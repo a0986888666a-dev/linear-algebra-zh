@@ -574,6 +574,12 @@ footer p{margin:4px 0}
 .why24 .g24{color:#2e8b6e}
 .why24 .v24{color:#8e44ad}
 .why24 .dim24{opacity:.32}
+/* 第二十五章：矩陣運算規則 AB ≠ BA */
+.planes25{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.planes25.one{grid-template-columns:minmax(0,430px);justify-content:center}
+.plane25-cap{text-align:center;font-weight:900;color:var(--coffee2);margin-bottom:4px;font-size:.95rem}
+.mats25-line{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:10px 14px;margin-top:12px}
+.emat21 .cell21.bad25{color:#c0392b}
 </style>
 </head>
 <body>
@@ -620,6 +626,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="22" aria-pressed="false">第二十二章 · 列交換也是矩陣</button>
       <button type="button" data-chapter-btn="23" aria-pressed="false">第二十三章 · 矩陣乘矩陣</button>
       <button type="button" data-chapter-btn="24" aria-pressed="false">第二十四章 · 乘法的四種看法</button>
+      <button type="button" data-chapter-btn="25" aria-pressed="false">第二十五章 · 矩陣運算規則</button>
     </div>
   </header>
 
@@ -2835,15 +2842,106 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play24Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第二十五章（製作中）</div>
+      <div class="k">下一章 · 第二十五章</div>
       <h3>矩陣運算規則</h3>
       <p>做得好——這是第二十四章〈乘法的四種看法〉的結尾。下一章：矩陣運算的規則，還有為什麼 <span class="math">AB</span> 通常不等於 <span class="math">BA</span>。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="23" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十三章〈矩陣乘矩陣〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="25" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈矩陣運算規則〉→</button><button class="btn ghost" type="button" data-goto-chapter="23" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十三章〈矩陣乘矩陣〉</button></div>
+    </div>
+  </section>
+  </div>
+    <!-- ================= 第二十五章 ================= -->
+  <div id="ch25View" hidden>
+  <section class="block" id="chapter25">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">普通數字的大部分規則，矩陣也成立；但有一條有名的規則不成立：<span class="math">AB</span> 通常不等於 <span class="math">BA</span>。這一章看哪些規則還在、哪一條破了。用詞和前面一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；平面圖上有一面小旗，幫你看平面被搬成了什麼樣子。框起來的數字可以上下拖，手機觸控也行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step25Kicker"></div>
+          <h3 class="step-title" id="step25Title"></h3>
+          <div class="step-body" id="step25Body"></div>
+          <div class="preset-row" id="preset25Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainRules25"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step25Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step25Dots"></div>
+        <button class="nav-btn primary" id="step25Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary25">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 通常 AB ≠ BA</h3><p><span class="math">AB</span> 的意思是：先 <span class="math">B</span>，再 <span class="math">A</span>。順序換了，動作就換了，答案通常也換了。</p></div>
+        <div class="sum-item"><h3>2 · 括號可以搬</h3><p><span class="math">(AB)C = A(BC)</span>：括號放哪裡都行，<span class="math">A、B、C</span> 的順序不變。兩邊都是先 <span class="math">C</span>、再 <span class="math">B</span>、再 <span class="math">A</span>。</p></div>
+        <div class="sum-item"><h3>3 · 和可以展開</h3><p><span class="math">A(B + C) = AB + AC</span>：<span class="math">A</span> 在每一項都留在左邊，永遠不是 <span class="math">BA</span>。</p></div>
+        <div class="sum-item"><h3>4 · I 與次方</h3><p><span class="math">AI = IA = A</span>；<span class="math">A² = AA</span>，是同一個動作做兩次，不是每個數字平方。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice25">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：兩個順序都算，接著判斷哪些規則永遠成立，再算次方與括號，最後親手改 <span class="math">B</span>，讓 <span class="math">AB = BA</span>。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 兩個順序都算</h3>
+      <p class="sec-intro" style="margin-bottom:6px">每一題，<span class="math">AB</span> 和 <span class="math">BA</span> 都算出來。</p>
+      <div id="ordQuiz25"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 哪些規則永遠成立？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">對每一個同樣大小的 <span class="math">A、B、C</span> 都成立嗎？</p>
+      <div id="ruleQuiz25"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 次方與括號</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先算次方，再算括號。</p>
+      <div id="powQuiz25"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 讓 AB = BA</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands25Task"></div>
+          <p style="color:var(--muted);margin:0">上下拖框起來的 <span class="math">B</span> 的數字，兩個乘積和兩張平面圖會即時跟著變。</p>
+          <div class="action-row">
+            <button class="btn" id="hands25Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands25HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands25Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands25Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands25Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsRules25"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground25">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。改 <span class="math">A</span> 或 <span class="math">B</span> 的任何數字，比較兩個動作：先 <span class="math">B</span> 再 <span class="math">A</span>，和先 <span class="math">A</span> 再 <span class="math">B</span>。試試看：<span class="math">A = B</span>；<span class="math">A = I</span>；兩個伸縮；兩個旋轉。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playRules25"></div>
+      <div class="action-row"><button class="btn ghost" id="play25Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第二十六章（製作中）</div>
+      <h3>反矩陣：把矩陣還原</h3>
+      <p>做得好——這是第二十五章〈矩陣運算規則〉的結尾。下一章：反矩陣，把一個動作還原的矩陣。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="24" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十四章〈乘法的四種看法〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十四章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十五章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -3307,7 +3405,7 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 24){
+      if (n >= 1 && n <= 25){
         html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
@@ -22617,6 +22715,893 @@ resetPlay24();
 document.getElementById('play24Reset').addEventListener('click', resetPlay24);
 goStep24(0);
 
+/* ================= 第二十五章：矩陣運算規則 =================
+   結構、步驟順序、範例數字與練習設計比照原站第二十五章
+   Rules for Matrix Arithmetic，以繁體中文重講。第三單元第三章。
+   橫排叫「列」、直排叫「行」：AB = 先 B，再 A（由右往左讀）。 */
+var SHEAR25 = [[1,1],[0,1]], TURN25 = [[0,-1],[1,0]], I25 = [[1,0],[0,1]];
+function rot25(deg){
+  var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return [[c,-s],[s,c]];
+}
+function shear25(q){ return [[1,q],[0,1]]; }
+function addM25(X, Y){ return X.map(function(r, i){ return r.map(function(v, j){ return v + Y[i][j]; }); }); }
+function matEq25(X, Y){
+  return X.every(function(r, i){ return r.every(function(v, j){ return Math.abs(v - Y[i][j]) < 1e-9; }); });
+}
+function matBracket25(M){
+  return '[' + M.map(function(r){ return r.map(function(v){ return fmtCoord(Math.round(v * 100) / 100); }).join(' '); }).join('; ') + ']';
+}
+
+/* ---- 元件：AB / BA 並排（或單一乘積、括號、和、清單）＋被搬動的平面圖 ---- */
+function createRules25(root){
+  var state = {
+    A: copyM23(TURN25), B: copyM23(SHEAR25), C: copyM23(I25),
+    nameA: 'A', nameB: 'B', nameC: 'C',
+    mode: 'pair', editable: 'none', hide: [], hl: [],
+    plane: 'pair', planeLabels: ['AB：先 B，再 A', 'BA：先 A，再 B'],
+    planeOverride: null, list: null, chain: null,
+    eq: '', note: '', work: '', readoutHTML: null, onChange: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<div class="planes25"></div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="mats25"></div>' +
+    '<div class="emat21-work"></div>' +
+    '<div class="readout"></div>';
+  var eqsEl = root.querySelector('.emat21-eqs'), noteEl = root.querySelector('.eq-note');
+  var planesEl = root.querySelector('.planes25'), hintEl = root.querySelector('.drag-hint');
+  var matsEl = root.querySelector('.mats25'), workEl = root.querySelector('.emat21-work');
+  var readoutEl = root.querySelector('.readout');
+  var rafId = null, animToken = 0;
+  function cancelAnim(){ animToken++; if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function AB(){ return prod23(state.A, state.B); }
+  function BA(){ return prod23(state.B, state.A); }
+  function editableKey(key){
+    var e = state.editable;
+    if (e === 'none') return false;
+    if (e === 'both') return key[0] === 'a' || key[0] === 'b';
+    if (e === 'A') return key[0] === 'a';
+    if (e === 'B') return key[0] === 'b';
+    return e.indexOf(key) >= 0;
+  }
+  function getKey(key){
+    var M = key[0] === 'a' ? state.A : key[0] === 'b' ? state.B : state.C;
+    return M[+key[1]][+key[2]];
+  }
+  function setKey(key, v){
+    v = clamp(Math.round(v), -12, 12);
+    if (getKey(key) === v) return;
+    var M = key[0] === 'a' ? state.A : key[0] === 'b' ? state.B : state.C;
+    M[+key[1]][+key[2]] = v;
+    state.planeOverride = null;
+    render();
+    if (state.onChange) state.onChange(state);
+  }
+  function matHTML(rows, cap, keyPrefix, instId, hideIt){
+    var html = '<div class="emat21-one"><div class="emat21-cap">' + cap + '</div>' +
+      '<div class="emat21" style="grid-template-columns:54px 54px" role="group" aria-label="' + cap + '">';
+    rows.forEach(function(row, ri){
+      row.forEach(function(v, ci){
+        var key = keyPrefix ? keyPrefix + ri + ci : '';
+        var ed = key && editableKey(key);
+        var cls = 'cell21' + (ed ? ' editable' : '');
+        state.hl.forEach(function(h){
+          if (h[0] !== instId) return;
+          if (h[1] === 'col' && ci === h[2]) cls += ' focus21';
+          if (h[1] === 'row' && ri === h[2]) cls += ' focus21';
+          if (h[1] === 'all') cls += ' focus21';
+        });
+        if (hideIt) cls += ' hide23';
+        var shown = hideIt ? '?' : fmtCoord(Math.round(v * 100) / 100);
+        html += '<span class="' + cls + '"' + (key ? ' data-key="' + key + '"' : '') +
+          (ed ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' + fmtCoord(v) + '，上下拖動或用上下鍵改"' : '') +
+          '>' + shown + '</span>';
+      });
+    });
+    return html + '</div></div>';
+  }
+  function opHTML(s){ return '<div class="emat21-op">' + s + '</div>'; }
+  function lineHTML(items){ return '<div class="mats25-line">' + items.join('') + '</div>'; }
+  function hidden(id){ return state.hide.indexOf(id) >= 0; }
+  function renderMats(){
+    var A = state.A, B = state.B, C = state.C, html = '';
+    if (state.mode === 'pair'){
+      html += lineHTML([matHTML(A, state.nameA, 'a', 'a1'), opHTML('·'),
+        matHTML(B, state.nameB, 'b', 'b1'), opHTML('='),
+        matHTML(AB(), state.nameA + state.nameB, null, 'ab', hidden('ab'))]);
+      html += lineHTML([matHTML(B, state.nameB, null, 'b2'), opHTML('·'),
+        matHTML(A, state.nameA, null, 'a2'), opHTML('='),
+        matHTML(BA(), state.nameB + state.nameA, null, 'ba', hidden('ba'))]);
+    } else if (state.mode === 'single'){
+      html += lineHTML([matHTML(A, state.nameA, 'a', 'a1'), opHTML('·'),
+        matHTML(B, state.nameB, 'b', 'b1'), opHTML('='),
+        matHTML(AB(), state.nameA + state.nameB, null, 'ab', hidden('ab'))]);
+    } else if (state.mode === 'assoc'){
+      var ab = AB(), bc = prod23(B, C);
+      html += lineHTML([matHTML(A, 'A', null, 'a1'), opHTML('·'), matHTML(B, 'B', null, 'b1'),
+        opHTML('='), matHTML(ab, 'AB', null, 'ab', hidden('ab'))]);
+      html += lineHTML([matHTML(ab, 'AB', null, 'ab2'), opHTML('·'), matHTML(C, 'C', null, 'c1'),
+        opHTML('='), matHTML(prod23(ab, C), '(AB)C', null, 'abc1', hidden('abc1'))]);
+      html += lineHTML([matHTML(B, 'B', null, 'b2'), opHTML('·'), matHTML(C, 'C', null, 'c2'),
+        opHTML('='), matHTML(bc, 'BC', null, 'bc', hidden('bc'))]);
+      html += lineHTML([matHTML(A, 'A', null, 'a2'), opHTML('·'), matHTML(bc, 'BC', null, 'bc2'),
+        opHTML('='), matHTML(prod23(A, bc), 'A(BC)', null, 'abc2', hidden('abc2'))]);
+    } else if (state.mode === 'dist'){
+      var bcSum = addM25(B, C), abP = AB(), acP = prod23(A, C);
+      html += lineHTML([matHTML(B, 'B', null, 'b1'), opHTML('+'), matHTML(C, 'C', null, 'c1'),
+        opHTML('='), matHTML(bcSum, 'B + C', null, 'bc', hidden('bc'))]);
+      html += lineHTML([matHTML(A, 'A', null, 'a1'), opHTML('·'), matHTML(bcSum, 'B + C', null, 'bc2'),
+        opHTML('='), matHTML(prod23(A, bcSum), 'A(B + C)', null, 'lhs', hidden('lhs'))]);
+      html += lineHTML([matHTML(A, 'A', null, 'a2'), opHTML('·'), matHTML(B, 'B', null, 'b2'),
+        opHTML('='), matHTML(abP, 'AB', null, 'ab', hidden('ab'))]);
+      html += lineHTML([matHTML(A, 'A', null, 'a3'), opHTML('·'), matHTML(C, 'C', null, 'c2'),
+        opHTML('='), matHTML(acP, 'AC', null, 'ac', hidden('ac'))]);
+      html += lineHTML([matHTML(abP, 'AB', null, 'ab2'), opHTML('+'), matHTML(acP, 'AC', null, 'ac2'),
+        opHTML('='), matHTML(addM25(abP, acP), 'AB + AC', null, 'sum', hidden('sum'))]);
+    } else if (state.mode === 'list' && state.list){
+      html += lineHTML(state.list.map(function(it){
+        return matHTML(it.mat, it.name, null, it.inst || '', it.hide);
+      }));
+    } else if (state.mode === 'chain' && state.chain){
+      html += lineHTML(state.chain.map(function(it){
+        return it.op ? opHTML(it.op) : matHTML(it.mat, it.name || '', null, it.inst || '', it.hide);
+      }));
+    }
+    matsEl.innerHTML = html;
+    matsEl.querySelectorAll('.cell21.editable').forEach(function(cellEl){
+      var key = cellEl.dataset.key;
+      cellEl.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); cellEl.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = getKey(key);
+        function move(e){ setKey(key, startV + Math.round((startY - e.clientY) / 16)); }
+        function up(){
+          cellEl.removeEventListener('pointermove', move);
+          cellEl.removeEventListener('pointerup', up);
+          cellEl.removeEventListener('pointercancel', up);
+        }
+        cellEl.addEventListener('pointermove', move);
+        cellEl.addEventListener('pointerup', up);
+        cellEl.addEventListener('pointercancel', up);
+      });
+      cellEl.addEventListener('keydown', function(ev){
+        if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        ev.preventDefault();
+        setKey(key, getKey(key) + (ev.key === 'ArrowUp' ? 1 : -1));
+      });
+    });
+  }
+  /* 平面圖：格線、小旗、單位正方形、兩行箭頭，被矩陣 M 搬動 */
+  function planeSVG(M, label, uid){
+    var S = 320, CTR = 160, SC = 36, R = 4;
+    function X(p){ return CTR + (M[0][0] * p[0] + M[0][1] * p[1]) * SC; }
+    function Y(p){ return CTR - (M[1][0] * p[0] + M[1][1] * p[1]) * SC; }
+    function X0(p){ return CTR + p[0] * SC; }
+    function Y0(p){ return CTR - p[1] * SC; }
+    var s = '<div><div class="plane25-cap">' + label + '</div>' +
+      '<svg class="plane-svg" viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="' + label + '：被搬動的平面與小旗">' +
+      '<defs><clipPath id="clip25' + uid + '"><rect x="2" y="2" width="' + (S - 4) + '" height="' + (S - 4) + '" rx="14"/></clipPath></defs>' +
+      '<g clip-path="url(#clip25' + uid + ')">';
+    var k;
+    for (k = -R; k <= R; k++){
+      if (k === 0) continue;
+      s += '<line x1="' + X0([k,-R]) + '" y1="' + Y0([k,-R]) + '" x2="' + X0([k,R]) + '" y2="' + Y0([k,R]) + '" class="grid-l" opacity=".45"/>';
+      s += '<line x1="' + X0([-R,k]) + '" y1="' + Y0([-R,k]) + '" x2="' + X0([R,k]) + '" y2="' + Y0([R,k]) + '" class="grid-l" opacity=".45"/>';
+    }
+    s += '<line x1="' + X0([-R,0]) + '" y1="' + Y0([-R,0]) + '" x2="' + X0([R,0]) + '" y2="' + Y0([R,0]) + '" class="axis-l" opacity=".35"/>';
+    s += '<line x1="' + X0([0,-R]) + '" y1="' + Y0([0,-R]) + '" x2="' + X0([0,R]) + '" y2="' + Y0([0,R]) + '" class="axis-l" opacity=".35"/>';
+    for (k = -R; k <= R; k++){
+      var wdt = k === 0 ? 3 : 1.4, op = k === 0 ? .9 : .55;
+      s += '<line x1="' + X([k,-R]) + '" y1="' + Y([k,-R]) + '" x2="' + X([k,R]) + '" y2="' + Y([k,R]) +
+        '" stroke="var(--axis)" stroke-width="' + wdt + '" opacity="' + op + '"/>';
+      s += '<line x1="' + X([-R,k]) + '" y1="' + Y([-R,k]) + '" x2="' + X([R,k]) + '" y2="' + Y([R,k]) +
+        '" stroke="var(--axis)" stroke-width="' + wdt + '" opacity="' + op + '"/>';
+    }
+    var sq = [[0,0],[1,0],[1,1],[0,1]];
+    s += '<polygon points="' + sq.map(function(p){ return X(p) + ',' + Y(p); }).join(' ') +
+      '" fill="rgba(201,138,44,.20)" stroke="var(--gold)" stroke-width="2.5"/>';
+    /* 小旗：旗桿 (0,0)→(0,2)，旗面三角形 */
+    s += '<line x1="' + X([0,0]) + '" y1="' + Y([0,0]) + '" x2="' + X([0,2]) + '" y2="' + Y([0,2]) +
+      '" stroke="var(--coffee2)" stroke-width="4" stroke-linecap="round"/>';
+    var fl = [[0,2],[1,1.7],[0,1.4]];
+    s += '<polygon points="' + fl.map(function(p){ return X(p) + ',' + Y(p); }).join(' ') +
+      '" fill="#c98a1b" stroke="var(--coffee2)" stroke-width="2"/>';
+    [[1,0],[0,1]].forEach(function(p, j){
+      var x2 = X(p), y2 = Y(p), dx = x2 - CTR, dy = y2 - CTR, len = Math.hypot(dx, dy);
+      if (len < 1e-9) return;
+      var ux = dx / len, uy = dy / len, head = 13;
+      s += '<line x1="' + CTR + '" y1="' + CTR + '" x2="' + (x2 - ux * head * .7) + '" y2="' + (y2 - uy * head * .7) +
+        '" stroke="' + COL23[j] + '" stroke-width="5" stroke-linecap="round"/>';
+      var bx = x2 - ux * head, by = y2 - uy * head, nx = -uy * 6, ny = -ux * 6;
+      s += '<polygon points="' + x2 + ',' + y2 + ' ' + (bx + nx) + ',' + (by + ny) + ' ' +
+        (bx - nx) + ',' + (by - ny) + '" fill="' + COL23[j] + '"/>';
+    });
+    s += '<circle cx="' + CTR + '" cy="' + CTR + '" r="4.5" fill="var(--coffee2)"/>';
+    s += '</g></svg></div>';
+    return s;
+  }
+  function planeMats(){
+    if (state.planeOverride) return state.planeOverride;
+    if (state.plane === 'pair') return [AB(), BA()];
+    if (state.plane === 'single') return [AB()];
+    return [];
+  }
+  function renderPlanes(){
+    var mats = planeMats();
+    if (!mats.length){ planesEl.innerHTML = ''; planesEl.className = 'planes25'; hintEl.textContent = ''; return; }
+    planesEl.className = 'planes25' + (mats.length === 1 ? ' one' : '');
+    planesEl.innerHTML = mats.map(function(M, i){
+      return planeSVG(M, state.planeLabels[i] || '', root.id + i);
+    }).join('');
+    hintEl.textContent = state.editable !== 'none'
+      ? '上下拖框起來的數字，乘積和平面圖即時跟著變。' : '';
+  }
+  function render(){
+    eqsEl.innerHTML = state.eq ? '<div class="emat21-eq">' + state.eq + '</div>' : '';
+    noteEl.textContent = state.note || '';
+    renderPlanes();
+    renderMats();
+    workEl.innerHTML = state.work || '';
+    readoutEl.innerHTML = state.readoutHTML || '';
+  }
+  var api = {
+    state: state, render: render,
+    AB: AB, BA: BA,
+    set: function(cfg){
+      cancelAnim();
+      Object.keys(cfg).forEach(function(k){ state[k] = cfg[k]; });
+      if (cfg.A) state.A = copyM23(cfg.A);
+      if (cfg.B) state.B = copyM23(cfg.B);
+      if (cfg.C) state.C = copyM23(cfg.C);
+      render();
+    },
+    /* 平面動畫：from 是起點矩陣陣列，seq 是 [{mats, dur}] 依序搬過去 */
+    playPlanes: function(from, seq){
+      cancelAnim();
+      var reduced = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var last = seq[seq.length - 1].mats;
+      if (reduced){ state.planeOverride = last; render(); return; }
+      var token = animToken, idx = 0, cur = from;
+      function runSeg(){
+        if (token !== animToken || idx >= seq.length) return;
+        var target = seq[idx].mats, dur = seq[idx].dur || 1400, t0 = null;
+        var start = cur;
+        function frame(ts){
+          if (token !== animToken) return;
+          if (!t0) t0 = ts;
+          var q = Math.min(1, (ts - t0) / dur);
+          var e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+          state.planeOverride = target.map(function(M, i){
+            return M.map(function(row, r){
+              return row.map(function(v, c){ return start[i][r][c] + (v - start[i][r][c]) * e; });
+            });
+          });
+          render();
+          if (q < 1) rafId = requestAnimationFrame(frame);
+          else { cur = target; idx++; rafId = null; runSeg(); }
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      state.planeOverride = from; render();
+      runSeg();
+    },
+    animateTo: function(target){
+      cancelAnim();
+      var from = {}, keys = Object.keys(target);
+      keys.forEach(function(k){ from[k] = getKey(k); });
+      var t0 = performance.now(), dur = 900;
+      function frame(now){
+        var u = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - u, 3);
+        keys.forEach(function(k){
+          var v = Math.round(from[k] + (target[k] - from[k]) * e);
+          var M = k[0] === 'a' ? state.A : state.B;
+          M[+k[1]][+k[2]] = v;
+        });
+        state.planeOverride = null;
+        render();
+        if (u < 1) rafId = requestAnimationFrame(frame);
+        else { rafId = null; if (state.onChange) state.onChange(state); }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+  render();
+  return api;
+}
+
+var mainRules25 = createRules25(document.getElementById('mainRules25'));
+function setStep25(cfg){
+  var base = { A: TURN25, B: SHEAR25, C: I25, nameA:'A', nameB:'B', nameC:'C',
+    mode:'pair', editable:'none', hide:[], hl:[],
+    plane:'pair', planeLabels:['AB：先 B，再 A', 'BA：先 A，再 B'],
+    planeOverride:null, list:null, chain:null,
+    eq:'', note:'', work:'', readoutHTML:null, onChange:null };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainRules25.set(base);
+}
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS25 = [
+  { kicker:'第 1 步 · 破掉的那一條', title:'AB 和 BA',
+    body:'<p>先從破掉的那一條規則開始。</p>' +
+      '<p><span class="math">A</span> 是 1、2、3、4。<span class="math">B</span> 是 0、1、1、0：第二十二章那個交換矩陣。</p>' +
+      '<p><span class="math">A</span> 乘以 <span class="math">B</span>。用行看：<span class="math">B</span> 的第 1 行 (0, 1) 取 <span class="math">A</span> 的第 2 行；第 2 行取 <span class="math">A</span> 的第 1 行。所以 <span class="math">AB</span> 是 <span class="math">A</span> 把各<b>行</b>交換：2、1、4、3。</p>' +
+      '<p>現在 <span class="math">B</span> 乘以 <span class="math">A</span>。用列看：<span class="math">B</span> 的第 1 列 (0, 1) 取 <span class="math">A</span> 的第 2 列；第 2 列取第 1 列。所以 <span class="math">BA</span> 是 <span class="math">A</span> 把各<b>列</b>交換：3、4、1、2。</p>' +
+      '<div class="try"><b><span class="math">AB ≠ BA</span>。普通數字 2 × 3 = 3 × 2，但矩陣的順序很重要。</b></div>',
+    presets:[
+      ['AB：用行看', function(){ setStep25({ A:[[1,2],[3,4]], B:[[0,1],[1,0]], plane:'none',
+        hide:['ba'], hl:[['b1','col',0],['b1','col',1],['ab','all',0]],
+        eq:'AB：B 的各行取 A 的各行', note:'B 第 1 行 (0, 1) 取 A 第 2 行；第 2 行取第 1 行',
+        readoutHTML:'<p><span class="math">AB</span> 是 <span class="math">A</span> 把各行交換：<b>[2 1; 4 3]</b>。</p>' }); }],
+      ['BA：用列看', function(){ setStep25({ A:[[1,2],[3,4]], B:[[0,1],[1,0]], plane:'none',
+        hl:[['b2','row',0],['b2','row',1],['ba','all',0]],
+        eq:'BA：B 的各列取 A 的各列', note:'B 第 1 列 (0, 1) 取 A 第 2 列；第 2 列取第 1 列',
+        readoutHTML:'<p><span class="math">BA</span> 是 <span class="math">A</span> 把各列交換：<b>[3 4; 1 2]</b>。</p>' }); }],
+      ['AB ≠ BA', function(){ setStep25({ A:[[1,2],[3,4]], B:[[0,1],[1,0]], plane:'none',
+        hl:[['ab','all',0],['ba','all',0]],
+        eq:'AB ≠ BA', note:'2 × 3 = 3 × 2，但矩陣的順序很重要',
+        readoutHTML:'<p><b>[2 1; 4 3] ≠ [3 4; 1 2]</b>。</p>' }); }]],
+    apply:function(){ setStep25({ A:[[1,2],[3,4]], B:[[0,1],[1,0]], plane:'none',
+      hide:['ab','ba'], eq:'AB 和 BA', note:'A 是 1、2、3、4；B 是交換矩陣',
+      readoutHTML:'<p>按下方按鈕，先算 <span class="math">AB</span>，再算 <span class="math">BA</span>。</p>' }); } },
+  { kicker:'第 2 步 · 先 B，再 A', title:'ABx = A(Bx)：先 B，再 A',
+    body:'<p>要看為什麼，把矩陣想成平面的一個動作，就像第十章。</p>' +
+      '<p><span class="math">AB</span> 乘以 <span class="math">x</span>，就是 <span class="math">A</span> 乘以 <span class="math">Bx</span>。<span class="math">B</span> 站在 <span class="math">x</span> 旁邊，所以 <span class="math">B</span> 先作用；然後 <span class="math">A</span> 作用在 <span class="math">B</span> 做出的東西上。</p>' +
+      '<p>讓 <span class="math">B</span> 是剪切 1、1、0、1，<span class="math">A</span> 是四分之一圈旋轉 0、−1、1、0。先 <span class="math">B</span>：平面剪切，小旗倒過去。再 <span class="math">A</span>：整個剪切過的平面轉四分之一圈。</p>' +
+      '<p>跟著點 (1, 0)：剪切讓它留在原地，旋轉把它帶到 (0, 1)。再跟著 (0, 1)：剪切把它移到 (1, 1)，旋轉把那個帶到 (−1, 1)。所以 <span class="math">AB</span> 的各行是 (0, 1) 和 (−1, 1)。一個元素一個元素算，得到同樣的：0、−1、1、1。</p>' +
+      '<div class="try"><b><span class="math">AB</span> 的意思是：先 <span class="math">B</span>，再 <span class="math">A</span>。由右往左讀。</b></div>',
+    presets:[
+      ['1. 先 B：剪切', function(){
+        setStep25({ mode:'single', plane:'single', planeLabels:['先 B：平面剪切'],
+          planeOverride:[copyM23(I25)], hide:['ab'], hl:[['b1','all',0]],
+          eq:'ABx = A(Bx)', note:'B 站在 x 旁邊，B 先作用',
+          readoutHTML:'<p>平面剪切，小旗倒過去。</p>' });
+        mainRules25.playPlanes([copyM23(I25)], [{ mats:[copyM23(SHEAR25)], dur:1600 }]); }],
+      ['2. 再 A：轉四分之一圈', function(){
+        setStep25({ mode:'single', plane:'single', planeLabels:['再 A：轉四分之一圈'],
+          planeOverride:[copyM23(SHEAR25)], hide:['ab'], hl:[['a1','all',0]],
+          eq:'ABx = A(Bx)', note:'然後 A 作用在 B 做出的東西上',
+          readoutHTML:'<p>整個剪切過的平面，轉四分之一圈。</p>' });
+        mainRules25.playPlanes([copyM23(SHEAR25)],
+          [{ mats:[prod23(TURN25, SHEAR25)], dur:1600 }]); }],
+      ['跟著 (1, 0) 和 (0, 1)', function(){ setStep25({ mode:'single', plane:'single',
+        planeLabels:['AB 的平面：先剪切，再旋轉'],
+        eq:'AB = [0 −1; 1 1]', note:'各行是 (0, 1) 和 (−1, 1)',
+        readoutHTML:'<p>(1, 0) → 剪切不動 → 旋轉到 <b>(0, 1)</b>。(0, 1) → 剪切到 (1, 1) → 旋轉到 <b>(−1, 1)</b>。</p>' }); }],
+      ['規則：由右往左讀', function(){ setStep25({ mode:'single', plane:'single',
+        planeLabels:['AB：先 B，再 A'],
+        eq:'AB = 先 B，再 A（由右往左讀）', note:'',
+        readoutHTML:'<p>一個元素一個元素算，也是 <b>[0 −1; 1 1]</b>。同一個答案。</p>' }); }]],
+    apply:function(){ setStep25({ mode:'single', plane:'single',
+      planeLabels:['還沒作用的平面'], planeOverride:[copyM23(I25)], hide:['ab'],
+      eq:'ABx = A(Bx)：先 B，再 A', note:'B 是剪切，A 是四分之一圈旋轉',
+      readoutHTML:'<p>按下方按鈕，一步一步看兩個動作。</p>' }); } },
+  { kicker:'第 3 步 · 兩種順序', title:'先剪切再旋轉，還是先旋轉再剪切',
+    body:'<p>現在把兩個動作換一個順序做，並排看。</p>' +
+      '<p>左邊 <span class="math">AB</span>：先剪切，再旋轉。右邊 <span class="math">BA</span>：先旋轉，再剪切。兩個一起看。</p>' +
+      '<p>第一步之後，圖就已經不同了：一個平面倒了，另一個轉了。兩步都做完，它們還是不同，小旗指向不同的方向。</p>' +
+      '<p><span class="math">AB</span> 是 0、−1、1、1。<span class="math">BA</span> 是 1、−1、1、0。</p>' +
+      '<div class="try"><b><span class="math">AB ≠ BA</span>：先穿襪子再穿鞋，不等於先穿鞋再穿襪子。</b></div>',
+    presets:[
+      ['兩個一起看', function(){
+        setStep25({ hide:['ab','ba'],
+          planeLabels:['AB：先剪切 B，再旋轉 A', 'BA：先旋轉 A，再剪切 B'],
+          planeOverride:[copyM23(I25), copyM23(I25)],
+          eq:'AB 和 BA：兩個動作，兩種順序', note:'第一步之後，圖就已經不同了',
+          readoutHTML:'<p>一個平面倒了，另一個轉了。兩步做完，小旗還是指向不同的方向。</p>' });
+        mainRules25.playPlanes([copyM23(I25), copyM23(I25)], [
+          { mats:[copyM23(SHEAR25), copyM23(TURN25)], dur:1500 },
+          { mats:[prod23(TURN25, SHEAR25), prod23(SHEAR25, TURN25)], dur:1500 }]); }],
+      ['數字', function(){ setStep25({
+        planeLabels:['AB：先剪切 B，再旋轉 A', 'BA：先旋轉 A，再剪切 B'],
+        hl:[['ab','all',0],['ba','all',0]],
+        eq:'AB = [0 −1; 1 1]，BA = [1 −1; 1 0]', note:'',
+        readoutHTML:'<p><b>AB ≠ BA</b>。</p>' }); }],
+      ['襪子與鞋子', function(){ setStep25({
+        planeLabels:['AB：先剪切 B，再旋轉 A', 'BA：先旋轉 A，再剪切 B'],
+        eq:'先穿襪子再穿鞋 ≠ 先穿鞋再穿襪子', note:'',
+        readoutHTML:'<p>順序就是動作的一部分。</p>' }); }]],
+    apply:function(){ setStep25({ hide:['ab','ba'],
+      planeLabels:['AB：先剪切 B，再旋轉 A', 'BA：先旋轉 A，再剪切 B'],
+      planeOverride:[copyM23(I25), copyM23(I25)],
+      eq:'先剪切再旋轉，還是先旋轉再剪切', note:'A 是四分之一圈旋轉，B 是剪切',
+      readoutHTML:'<p>按下方按鈕，兩個一起看。</p>' }); } },
+  { kicker:'第 4 步 · 小測驗', title:'小測驗：兩個順序都算',
+    body:'<p><span class="math">B</span> 是交換矩陣。把兩個順序都算出來。</p>' +
+      '<div id="q1Quiz25"></div>',
+    apply:function(){
+      setStep25({ A:[[1,0],[0,2]], B:[[0,1],[1,0]], plane:'none', hide:['ab','ba'],
+        eq:'小測驗', note:'B 交換。把兩個順序都算出來',
+        readoutHTML:'<p>填好按檢查，答案會揭曉。</p>' });
+      blankQuiz13('q1Quiz25', [
+        { label:'<span class="math">AB = [{0} {1}; {2} {3}]</span>', blanks:[0,1,2,0],
+          why:'B 在右邊，交換 A 的各行：[0 1; 2 0]。',
+          hint:'用行看：B 的第 1 行 (0, 1) 取 A 的第 2 行。' },
+        { label:'<span class="math">BA = [{0} {1}; {2} {3}]</span>', blanks:[0,2,1,0],
+          why:'B 在左邊，交換 A 的各列：[0 2; 1 0]。和 AB 不一樣。',
+          hint:'用列看：B 的第 1 列 (0, 1) 取 A 的第 2 列。' }
+      ], 'q1_25_');
+      var host = document.getElementById('q1Quiz25');
+      host.querySelector('button').addEventListener('click', function(){
+        mainRules25.state.hide = [];
+        mainRules25.render();
+      });
+    } },
+  { kicker:'第 5 步 · 有時候順序不重要', title:'有時候 AB = BA',
+    body:'<p>有時候，順序剛好不重要。</p>' +
+      '<p>單位矩陣：<span class="math">A</span> 乘以 <span class="math">I</span> 和 <span class="math">I</span> 乘以 <span class="math">A</span>，都是 <span class="math">A</span>。矩陣和它自己：<span class="math">A</span> 乘以 <span class="math">A</span>，當然等於 <span class="math">A</span> 乘以 <span class="math">A</span>。</p>' +
+      '<p>沿著座標軸的兩個伸縮：2、0、0、3 乘以 4、0、0、5，是 8、0、0、15，哪個順序都一樣。還有兩個旋轉：先轉一個角度再轉另一個，和換過來轉一樣。</p>' +
+      '<div class="try"><b>但這些都是特例。不知道的時候，永遠不要交換乘積的順序。</b></div>',
+    presets:[
+      ['單位矩陣', function(){ setStep25({ mode:'chain', plane:'none',
+        chain:[{ mat:[[2,1],[1,3]], name:'A' }, { op:'·' }, { mat:I25, name:'I' },
+               { op:'=' }, { mat:I25, name:'I' }, { op:'·' }, { mat:[[2,1],[1,3]], name:'A' },
+               { op:'=' }, { mat:[[2,1],[1,3]], name:'A' }],
+        eq:'AI = IA = A', note:'',
+        readoutHTML:'<p><span class="math">I</span> 什麼都不搬，放在前面或後面都一樣。</p>' }); }],
+      ['自己乘自己', function(){ setStep25({ mode:'chain', plane:'none',
+        chain:[{ mat:[[1,2],[3,4]], name:'A' }, { op:'·' }, { mat:[[1,2],[3,4]], name:'A' },
+               { op:'=' }, { mat:[[1,2],[3,4]], name:'A' }, { op:'·' }, { mat:[[1,2],[3,4]], name:'A' }],
+        eq:'AA = AA', note:'',
+        readoutHTML:'<p>當然一樣——兩邊寫的是同一件事。</p>' }); }],
+      ['兩個伸縮', function(){ setStep25({ mode:'chain', plane:'none',
+        chain:[{ mat:[[2,0],[0,3]], name:'' }, { op:'·' }, { mat:[[4,0],[0,5]], name:'' },
+               { op:'=' }, { mat:[[8,0],[0,15]], name:'' }, { op:'=' },
+               { mat:[[4,0],[0,5]], name:'' }, { op:'·' }, { mat:[[2,0],[0,3]], name:'' }],
+        eq:'沿著座標軸的兩個伸縮', note:'哪個順序都一樣',
+        readoutHTML:'<p>2·4 = 8，3·5 = 15。對角線上的數字，就是普通數字相乘。</p>' }); }],
+      ['兩個旋轉', function(){
+        setStep25({ mode:'list', list:[], plane:'single',
+          planeLabels:['先轉 30°，再轉 60°'], planeOverride:[copyM23(I25)],
+          eq:'兩個旋轉：30° 再 60° = 60° 再 30°', note:'',
+          readoutHTML:'<p>轉的角度相加，哪個順序都一樣。</p>' });
+        mainRules25.playPlanes([copyM23(I25)], [
+          { mats:[rot25(30)], dur:1100 }, { mats:[rot25(90)], dur:1400 }]); }]],
+    apply:function(){ setStep25({ mode:'chain', plane:'none',
+      chain:[{ mat:[[2,1],[1,3]], name:'A' }, { op:'·' }, { mat:I25, name:'I' },
+             { op:'=' }, { mat:I25, name:'I' }, { op:'·' }, { mat:[[2,1],[1,3]], name:'A' },
+             { op:'=' }, { mat:[[2,1],[1,3]], name:'A' }],
+      eq:'有時候 AB = BA', note:'特例：不知道的時候，永遠不要交換順序',
+      readoutHTML:'<p>按下方按鈕，一種一種看。</p>' }); } },
+  { kicker:'第 6 步 · 單位矩陣', title:'單位矩陣：AI = IA = A',
+    body:'<p>仔細看單位矩陣。</p>' +
+      '<p>取 <span class="math">A</span> = 2、1、1、3，乘以 <span class="math">I</span> = 1、0、0、1。用行看：<span class="math">I</span> 的第 1 行是 (1, 0)：一份 <span class="math">A</span> 的第 1 行，加零份第 2 行，就是 <span class="math">A</span> 的第 1 行。<span class="math">I</span> 的第 2 行取出 <span class="math">A</span> 的第 2 行。所以 <span class="math">AI</span> 是 <span class="math">A</span>。</p>' +
+      '<p>放在左邊，用列看：<span class="math">I</span> 的第 1 列 (1, 0) 取出 <span class="math">A</span> 的第 1 列，第 2 列取出第 2 列。<span class="math">IA</span> 也是 <span class="math">A</span>。</p>' +
+      '<div class="try"><b>當作動作，<span class="math">I</span> 什麼都不搬。在 <span class="math">A</span> 之前或之後什麼都不做，什麼都不改變。</b></div>',
+    presets:[
+      ['AI：用行看', function(){ setStep25({ A:[[2,1],[1,3]], B:I25, nameA:'A', nameB:'I',
+        mode:'single', plane:'none', hl:[['b1','col',0],['b1','col',1]],
+        eq:'AI = A', note:'I 的第 1 行 (1, 0) 取 A 第 1 行；第 2 行取第 2 行',
+        readoutHTML:'<p>一份第 1 行、零份第 2 行，就是第 1 行本身。</p>' }); }],
+      ['IA：用列看', function(){ setStep25({ A:I25, B:[[2,1],[1,3]], nameA:'I', nameB:'A',
+        mode:'single', plane:'none', hl:[['a1','row',0],['a1','row',1]],
+        eq:'IA = A', note:'I 的第 1 列 (1, 0) 取 A 第 1 列；第 2 列取第 2 列',
+        readoutHTML:'<p><span class="math">IA</span> 也是 <span class="math">A</span>。</p>' }); }],
+      ['I 什麼都不搬', function(){ setStep25({ A:[[2,1],[1,3]], B:I25, nameA:'A', nameB:'I',
+        mode:'single', plane:'single', planeLabels:['I 的平面：什麼都不搬'],
+        planeOverride:[copyM23(I25)],
+        eq:'AI = IA = A', note:'I 什麼都不搬',
+        readoutHTML:'<p>在 <span class="math">A</span> 之前或之後什麼都不做，什麼都不改變。</p>' }); }]],
+    apply:function(){ setStep25({ A:[[2,1],[1,3]], B:I25, nameA:'A', nameB:'I',
+      mode:'single', plane:'none', hide:['ab'],
+      eq:'單位矩陣：AI = IA = A', note:'A 是 2、1、1、3；I 是 1、0、0、1',
+      readoutHTML:'<p>按下方按鈕，用行看、用列看，再看圖。</p>' }); } },
+  { kicker:'第 7 步 · 括號可以搬', title:'(AB)C = A(BC)',
+    body:'<p>這裡有一條成立的規則。取三個矩陣 <span class="math">A、B、C</span>。</p>' +
+      '<p>我們可以先乘 <span class="math">AB</span>，再乘以 <span class="math">C</span>。<span class="math">AB</span> 是 2、1、0、1。乘以 <span class="math">C</span>：3、1、1、1。</p>' +
+      '<p>或者先 <span class="math">BC</span>，再用 <span class="math">A</span> 乘以那個。<span class="math">BC</span> 是 2、0、1、1。<span class="math">A</span> 乘以 <span class="math">BC</span>：3、1、1、1。同一個。</p>' +
+      '<p>括號放哪裡不重要，只要順序保持 <span class="math">A、B、C</span>。當作動作，兩邊都是：先 <span class="math">C</span>，再 <span class="math">B</span>，再 <span class="math">A</span>。</p>' +
+      '<div class="try"><b>第二十一章我們用過：<span class="math">E₃₂(E₂₁A)</span> 可以用任一種分組來做。</b></div>',
+    presets:[
+      ['先 AB，再乘以 C', function(){ setStep25({ A:SHEAR25, B:[[2,0],[0,1]], C:[[1,0],[1,1]],
+        mode:'assoc', plane:'none', hide:['bc','abc2'],
+        eq:'(AB)C', note:'AB 是 [2 1; 0 1]，再乘以 C',
+        readoutHTML:'<p><span class="math">(AB)C = [3 1; 1 1]</span>。</p>' }); }],
+      ['先 BC，再用 A 乘', function(){ setStep25({ A:SHEAR25, B:[[2,0],[0,1]], C:[[1,0],[1,1]],
+        mode:'assoc', plane:'none',
+        eq:'A(BC)', note:'BC 是 [2 0; 1 1]，再用 A 乘',
+        readoutHTML:'<p><span class="math">A(BC) = [3 1; 1 1]</span>。同一個。</p>' }); }],
+      ['括號搬，順序不變', function(){ setStep25({ A:SHEAR25, B:[[2,0],[0,1]], C:[[1,0],[1,1]],
+        mode:'assoc', plane:'none', hl:[['abc1','all',0],['abc2','all',0]],
+        eq:'(AB)C = A(BC)', note:'括號可以搬；A、B、C 的順序不變',
+        readoutHTML:'<p>當作動作：先 <span class="math">C</span>，再 <span class="math">B</span>，再 <span class="math">A</span>。第二十一章：<span class="math">E₃₂(E₂₁A) = (E₃₂E₂₁)A</span>。</p>' }); }]],
+    apply:function(){ setStep25({ A:SHEAR25, B:[[2,0],[0,1]], C:[[1,0],[1,1]],
+      mode:'assoc', plane:'none', hide:['ab','abc1','bc','abc2'],
+      eq:'(AB)C = A(BC)', note:'三個矩陣 A、B、C',
+      readoutHTML:'<p>按下方按鈕，兩種分組都算。</p>' }); } },
+  { kicker:'第 8 步 · 括號，再一次', title:'(AB)C = A(BC)，再一次',
+    body:'<p>再來一次，用交換、伸縮和剪切。</p>' +
+      '<p><span class="math">A</span> 是交換：0、1、1、0。<span class="math">B</span> 橫向伸縮：2、0、0、1。<span class="math">C</span> 是剪切：1、1、0、1。</p>' +
+      '<p>先 <span class="math">AB</span>。左邊的交換，交換了 <span class="math">B</span> 的各列：0、1 和 2、0。乘以 <span class="math">C</span>：0、1 和 2、2。</p>' +
+      '<p>現在先 <span class="math">BC</span>：2、2 和 0、1。左邊的交換，交換它的各列：0、1 和 2、2。又一次同一個矩陣。</p>' +
+      '<div class="try"><b>括號搬了，但 <span class="math">A、B、C</span> 的順序沒有。</b></div>',
+    presets:[
+      ['先 AB', function(){ setStep25({ A:[[0,1],[1,0]], B:[[2,0],[0,1]], C:SHEAR25,
+        mode:'assoc', plane:'none', hide:['bc','abc2'],
+        eq:'(AB)C', note:'A 是交換，B 是伸縮，C 是剪切',
+        readoutHTML:'<p>交換在左邊，交換 <span class="math">B</span> 的各列：<span class="math">AB = [0 1; 2 0]</span>，再乘以 <span class="math">C</span> 是 <b>[0 1; 2 2]</b>。</p>' }); }],
+      ['先 BC', function(){ setStep25({ A:[[0,1],[1,0]], B:[[2,0],[0,1]], C:SHEAR25,
+        mode:'assoc', plane:'none',
+        eq:'A(BC)', note:'BC 是 [2 2; 0 1]',
+        readoutHTML:'<p>交換在左邊，交換它的各列：<b>[0 1; 2 2]</b>。又一次同一個矩陣。</p>' }); }],
+      ['括號搬了', function(){ setStep25({ A:[[0,1],[1,0]], B:[[2,0],[0,1]], C:SHEAR25,
+        mode:'assoc', plane:'none', hl:[['abc1','all',0],['abc2','all',0]],
+        eq:'(AB)C = A(BC)', note:'括號搬了，A、B、C 的順序沒有',
+        readoutHTML:'<p>兩邊都是 <b>[0 1; 2 2]</b>。</p>' }); }]],
+    apply:function(){ setStep25({ A:[[0,1],[1,0]], B:[[2,0],[0,1]], C:SHEAR25,
+      mode:'assoc', plane:'none', hide:['ab','abc1','bc','abc2'],
+      eq:'(AB)C = A(BC)，再一次', note:'A 是交換，B 是伸縮，C 是剪切',
+      readoutHTML:'<p>按下方按鈕，兩種分組都算。</p>' }); } },
+  { kicker:'第 9 步 · 乘以一個和', title:'A(B + C) = AB + AC',
+    body:'<p>再一條規則：乘以一個和。</p>' +
+      '<p>要把兩個同樣大小的矩陣相加，一個數字一個數字相加。<span class="math">B + C</span>：1 + 0 是 1，0 + 1 是 1，2 + 1 是 3，1 + 0 是 1。</p>' +
+      '<p><span class="math">A</span> 乘以 <span class="math">B + C</span> 是 7、3、3、1。現在分開算：<span class="math">AB</span> 是 5、2、2、1。<span class="math">AC</span> 是 2、1、1、0。把它們相加：7、3、3、1。同一個。</p>' +
+      '<p>一行一行看：<span class="math">A</span> 乘以兩個向量的和，就是 <span class="math">A</span> 乘以每一個再相加。</p>' +
+      '<div class="try"><b>每一項都把 <span class="math">A</span> 留在左邊：<span class="math">AB + AC</span>，永遠不是 <span class="math">BA</span>。</b></div>',
+    presets:[
+      ['B + C：一個數字一個數字', function(){ setStep25({ A:[[1,2],[0,1]], B:[[1,0],[2,1]], C:[[0,1],[1,0]],
+        mode:'dist', plane:'none', hide:['lhs','ab','ac','sum'],
+        eq:'B + C = [1 1; 3 1]', note:'1 + 0、0 + 1、2 + 1、1 + 0',
+        readoutHTML:'<p>同一個位置的數字相加。</p>' }); }],
+      ['A(B + C)', function(){ setStep25({ A:[[1,2],[0,1]], B:[[1,0],[2,1]], C:[[0,1],[1,0]],
+        mode:'dist', plane:'none', hide:['ab','ac','sum'],
+        eq:'A(B + C) = [7 3; 3 1]', note:'',
+        readoutHTML:'<p>左邊算完了。</p>' }); }],
+      ['AB 與 AC，相加', function(){ setStep25({ A:[[1,2],[0,1]], B:[[1,0],[2,1]], C:[[0,1],[1,0]],
+        mode:'dist', plane:'none', hl:[['lhs','all',0],['sum','all',0]],
+        eq:'AB + AC = [7 3; 3 1]', note:'AB 是 [5 2; 2 1]，AC 是 [2 1; 1 0]',
+        readoutHTML:'<p>同一個。<span class="math">A</span> 在每一項都留在左邊：<span class="math">AB + AC</span>，永遠不是 <span class="math">BA</span>。</p>' }); }]],
+    apply:function(){ setStep25({ A:[[1,2],[0,1]], B:[[1,0],[2,1]], C:[[0,1],[1,0]],
+      mode:'dist', plane:'none', hide:['bc','lhs','ab','ac','sum'],
+      eq:'A(B + C) = AB + AC', note:'乘以一個和',
+      readoutHTML:'<p>按下方按鈕，兩邊都算。</p>' }); } },
+  { kicker:'第 10 步 · 和，再一次', title:'A(B + C) = AB + AC，再一次',
+    body:'<p>再來一次，用兩個我們很熟的矩陣。</p>' +
+      '<p><span class="math">A</span> 是 2、1、0、1。<span class="math">B</span> 是單位矩陣，<span class="math">C</span> 是交換。</p>' +
+      '<p><span class="math">B + C</span>：1 + 0、0 + 1、0 + 1、1 + 0。全部是 1。<span class="math">A</span> 乘以全部是 1 的矩陣：<span class="math">A</span> 的每一列，就是把它的兩個數字相加。3、3 和 1、1。</p>' +
+      '<p>現在 <span class="math">A</span> 乘以單位矩陣，就是 <span class="math">A</span> 本身：2、1、0、1。<span class="math">A</span> 乘以交換，交換 <span class="math">A</span> 的各行：1、2、1、0。相加：3、3 和 1、1。</p>' +
+      '<div class="try"><b>和 <span class="math">A(B + C)</span> 一樣，正如規則所說。</b></div>',
+    presets:[
+      ['B + C：全部是 1', function(){ setStep25({ A:[[2,1],[0,1]], B:I25, C:[[0,1],[1,0]],
+        mode:'dist', plane:'none', hide:['lhs','ab','ac','sum'],
+        eq:'B + C = [1 1; 1 1]', note:'B 是單位矩陣，C 是交換',
+        readoutHTML:'<p>1 + 0、0 + 1、0 + 1、1 + 0：全部是 1。</p>' }); }],
+      ['A(B + C)', function(){ setStep25({ A:[[2,1],[0,1]], B:I25, C:[[0,1],[1,0]],
+        mode:'dist', plane:'none', hide:['ab','ac','sum'],
+        eq:'A(B + C) = [3 3; 1 1]', note:'A 的每一列，把它的兩個數字相加',
+        readoutHTML:'<p>3、3 和 1、1。</p>' }); }],
+      ['AB 與 AC，相加', function(){ setStep25({ A:[[2,1],[0,1]], B:I25, C:[[0,1],[1,0]],
+        mode:'dist', plane:'none', hl:[['lhs','all',0],['sum','all',0]],
+        eq:'AB + AC = [3 3; 1 1]', note:'AB 就是 A；AC 是 A 把各行交換',
+        readoutHTML:'<p>和 <span class="math">A(B + C)</span> 一樣，正如規則所說。</p>' }); }]],
+    apply:function(){ setStep25({ A:[[2,1],[0,1]], B:I25, C:[[0,1],[1,0]],
+      mode:'dist', plane:'none', hide:['bc','lhs','ab','ac','sum'],
+      eq:'A(B + C) = AB + AC，再一次', note:'B 是單位矩陣，C 是交換',
+      readoutHTML:'<p>按下方按鈕，兩邊都算。</p>' }); } },
+  { kicker:'第 11 步 · 小測驗', title:'小測驗：檢查 A(B + C) = AB + AC',
+    body:'<p>在這組數字上，檢查規則 <span class="math">A(B + C) = AB + AC</span> 的兩邊。</p>' +
+      '<div id="q2Quiz25"></div>',
+    apply:function(){
+      setStep25({ A:[[2,0],[1,1]], B:SHEAR25, C:[[0,1],[1,0]],
+        mode:'dist', plane:'none', hide:['bc','lhs','ab','ac','sum'],
+        eq:'小測驗', note:'A(B + C) = AB + AC 的兩邊',
+        readoutHTML:'<p>填好按檢查，答案會揭曉。</p>' });
+      blankQuiz13('q2Quiz25', [
+        { label:'<span class="math">B + C = [{0} {1}; {2} {3}]</span>', blanks:[1,2,1,1],
+          why:'一個數字一個數字：1 + 0、1 + 1、0 + 1、1 + 0。',
+          hint:'同一個位置的數字相加。' },
+        { label:'<span class="math">A(B + C) = [{0} {1}; {2} {3}]</span>', blanks:[2,4,2,3],
+          why:'A 的第 1 列 (2, 0) 和第 2 列 (1, 1)，乘以各行 (1, 1) 和 (2, 1)。',
+          hint:'用上面那一行的 B + C。第 (i, j) 個元素：A 的第 i 列乘以第 j 行。' },
+        { label:'<span class="math">AB = [{0} {1}; {2} {3}]</span>', blanks:[2,2,1,2],
+          why:'A 的各列 (2, 0) 和 (1, 1)，乘以 B 的各行。',
+          hint:'第 (i, j) 個元素：A 的第 i 列乘以 B 的第 j 行。' },
+        { label:'<span class="math">AC = [{0} {1}; {2} {3}]</span>', blanks:[0,2,1,1],
+          why:'AB + AC = [2 4; 2 3]：和 A(B + C) 一樣。',
+          hint:'C 是交換：AC 是 A 把各行交換。' }
+      ], 'q2_25_');
+      var host = document.getElementById('q2Quiz25');
+      host.querySelector('button').addEventListener('click', function(){
+        mainRules25.state.hide = [];
+        mainRules25.render();
+      });
+    } },
+  { kicker:'第 12 步 · 次方', title:'次方：A² = AA，動作做兩次',
+    body:'<p>次方。<span class="math">A²</span> 的意思是 <span class="math">A</span> 乘以 <span class="math">A</span>：同一個動作做兩次。</p>' +
+      '<p>剪切 1、1、0、1。剪切兩次：<span class="math">S²</span> 是 1、2、0、1，小旗倒兩倍遠。三次：<span class="math">S³</span> 是 1、3、0、1。</p>' +
+      '<p>現在四分之一圈旋轉 <span class="math">T</span>。<span class="math">T²</span> 是半圈：−1、0、0、−1。小心：那不是每個數字平方。把 <span class="math">T</span> 的每個數字平方，會得到 0、1、1、0，一個翻轉，不是一個旋轉。</p>' +
+      '<p><span class="math">T³</span> 是三個四分之一圈。<span class="math">T⁴</span> 是一整圈：回到單位矩陣。</p>' +
+      '<div class="try"><b>同一個矩陣的次方，順序隨便：<span class="math">A²A = AA²</span>，兩邊都是 <span class="math">A³</span>。</b></div>',
+    presets:[
+      ['S、S²、S³：剪切', function(){
+        setStep25({ mode:'list', plane:'single', planeLabels:['剪切，一次、兩次、三次'],
+          planeOverride:[copyM23(I25)],
+          list:[{ name:'S', mat:SHEAR25 }, { name:'S²', mat:[[1,2],[0,1]] },
+                { name:'S³', mat:[[1,3],[0,1]] }],
+          eq:'S² = SS，S³ = SSS', note:'小旗一次倒得比一次遠',
+          readoutHTML:'<p>每剪切一次，就多倒一點。</p>' });
+        mainRules25.playPlanes([copyM23(I25)], [
+          { mats:[shear25(1)], dur:1200 }, { mats:[shear25(2)], dur:1200 },
+          { mats:[shear25(3)], dur:1200 }]); }],
+      ['T、T²：旋轉', function(){
+        setStep25({ mode:'list', plane:'single', planeLabels:['四分之一圈，再四分之一圈'],
+          planeOverride:[copyM23(I25)],
+          list:[{ name:'T', mat:TURN25 }, { name:'T²', mat:[[-1,0],[0,-1]] }],
+          eq:'T² = TT：半圈', note:'',
+          readoutHTML:'<p>兩個四分之一圈，就是半圈。</p>' });
+        mainRules25.playPlanes([copyM23(I25)], [
+          { mats:[rot25(90)], dur:1300 }, { mats:[rot25(180)], dur:1300 }]); }],
+      ['不是每個數字平方', function(){
+        setStep25({ mode:'list', plane:'single', planeLabels:['每個數字平方：一個翻轉'],
+          planeOverride:[copyM23(I25)],
+          list:[{ name:'T', mat:TURN25 }, { name:'不是 T²', mat:[[0,1],[1,0]] }],
+          eq:'每個數字平方 ≠ T²', note:'0、1、1、0：一個翻轉，不是一個旋轉',
+          readoutHTML:'<p>小心：<span class="math">T²</span> 是 <span class="math">T</span> 乘以 <span class="math">T</span>，不是把每個數字平方。</p>' });
+        mainRules25.playPlanes([copyM23(I25)], [{ mats:[[[0,1],[1,0]]], dur:1400 }]); }],
+      ['T³、T⁴ = I', function(){
+        setStep25({ mode:'list', plane:'single', planeLabels:['三個四分之一圈，再一個'],
+          planeOverride:[rot25(180)],
+          list:[{ name:'T³', mat:[[0,1],[-1,0]] }, { name:'T⁴', mat:I25 }],
+          eq:'T⁴ = I', note:'四個四分之一圈，是一整圈',
+          readoutHTML:'<p>回到單位矩陣。<span class="math">A²A = AA² = A³</span>：同一個矩陣的次方，順序隨便。</p>' });
+        mainRules25.playPlanes([rot25(180)], [
+          { mats:[rot25(270)], dur:1300 }, { mats:[rot25(360)], dur:1300 }]); }]],
+    apply:function(){ setStep25({ mode:'list', plane:'single',
+      planeLabels:['還沒作用的平面'], planeOverride:[copyM23(I25)],
+      list:[{ name:'S', mat:SHEAR25 }, { name:'S²', mat:[[1,2],[0,1]] },
+            { name:'S³', mat:[[1,3],[0,1]] }],
+      eq:'次方：A² = AA', note:'同一個動作做兩次',
+      readoutHTML:'<p>按下方按鈕，看剪切和旋轉的次方。</p>' }); } },
+  { kicker:'第 13 步 · 換你試試', title:'換你試試：讓 AB = BA',
+    body:'<p><span class="math">A</span> 是四分之一圈旋轉。改變 <span class="math">B</span>（上下拖框起來的數字），讓 <span class="math">AB = BA</span>：兩張平面圖最後落在同一個樣子。</p>' +
+      '<div class="action-row"><button class="btn" id="q3Check25" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q3Reset25" type="button">重來</button></div>' +
+      '<div class="feedback" id="q3Fb25"></div>',
+    apply:function(){
+      setStep25({ editable:'B',
+        eq:'換你試試：讓 AB = BA', note:'A 是四分之一圈旋轉；改變 B',
+        readoutHTML:'<p>上下拖 <span class="math">B</span> 的數字，看兩個乘積和兩張平面圖。</p>' });
+      document.getElementById('q3Reset25').addEventListener('click', function(){
+        STEPS25[curStep25].apply();
+      });
+      document.getElementById('q3Check25').addEventListener('click', function(){
+        var ab = mainRules25.AB(), ba = mainRules25.BA();
+        var fb = document.getElementById('q3Fb25');
+        var ok = matEq25(ab, ba);
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ AB = BA。對四分之一圈旋轉 A 來說，B 必須是 [a −b; b a] 的樣子：一個旋轉加伸縮（I 和 A 本身也可以）。'
+          : '還沒一樣。AB = ' + matBracket25(ab) + '，BA = ' + matBracket25(ba) +
+            '。試試 B 的對角線數字相等、兩個角落的數字互為相反數。';
+      });
+    } },
+  { kicker:'第 14 步 · 小結', title:'小結',
+    body:'<p>我們來總結。</p>' +
+      '<p><b>1.</b> 通常 <span class="math">AB ≠ BA</span>。<span class="math">AB</span> 的意思是：先 <span class="math">B</span>，再 <span class="math">A</span>。</p>' +
+      '<p><b>2.</b> 括號可以搬：<span class="math">(AB)C = A(BC)</span>。</p>' +
+      '<p><b>3.</b> 和可以展開：<span class="math">A(B + C) = AB + AC</span>。</p>' +
+      '<p><b>4.</b> <span class="math">AI = IA = A</span>；<span class="math">A² = AA</span>，動作做兩次。</p>' +
+      '<p>現在來做章末練習。</p>',
+    presets:[
+      ['1 順序', function(){ setStep25({
+        eq:'通常 AB ≠ BA：先 B，再 A', note:'',
+        readoutHTML:'<p>先穿襪子再穿鞋，不等於先穿鞋再穿襪子。</p>' }); }],
+      ['2 括號', function(){ setStep25({ A:SHEAR25, B:[[2,0],[0,1]], C:[[1,0],[1,1]],
+        mode:'assoc', plane:'none', hl:[['abc1','all',0],['abc2','all',0]],
+        eq:'(AB)C = A(BC)', note:'括號可以搬，順序不變',
+        readoutHTML:'<p>兩邊都是先 <span class="math">C</span>、再 <span class="math">B</span>、再 <span class="math">A</span>。</p>' }); }],
+      ['3 和', function(){ setStep25({ A:[[1,2],[0,1]], B:[[1,0],[2,1]], C:[[0,1],[1,0]],
+        mode:'dist', plane:'none', hl:[['lhs','all',0],['sum','all',0]],
+        eq:'A(B + C) = AB + AC', note:'A 在每一項都留在左邊',
+        readoutHTML:'<p>永遠不是 <span class="math">BA</span>。</p>' }); }],
+      ['4 I 與次方', function(){ setStep25({ mode:'list', plane:'single',
+        planeLabels:['T⁴：一整圈，回到原樣'], planeOverride:[copyM23(I25)],
+        list:[{ name:'T', mat:TURN25 }, { name:'T²', mat:[[-1,0],[0,-1]] },
+              { name:'T⁴ = I', mat:I25 }],
+        eq:'AI = IA = A；A² = AA', note:'動作做兩次',
+        readoutHTML:'<p>不是每個數字平方。</p>' }); }]],
+    apply:function(){ setStep25({
+      eq:'小結：矩陣運算規則', note:'',
+      readoutHTML:'<p>按下方按鈕，複習四句話。</p>' }); } }
+];
+var curStep25 = 0;
+var step25Dots = document.getElementById('step25Dots');
+STEPS25.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep25(i); });
+  step25Dots.appendChild(b);
+});
+function goStep25(i){
+  curStep25 = clamp(i, 0, STEPS25.length - 1);
+  var s = STEPS25[curStep25];
+  document.getElementById('step25Kicker').textContent = s.kicker;
+  document.getElementById('step25Title').textContent = s.title;
+  document.getElementById('step25Body').innerHTML = s.body;
+  var row = document.getElementById('preset25Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step25Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep25);
+  });
+  document.getElementById('step25Prev').disabled = curStep25 === 0;
+  document.getElementById('step25Next').textContent =
+    curStep25 === STEPS25.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step25Prev').addEventListener('click', function(){ goStep25(curStep25 - 1); });
+document.getElementById('step25Next').addEventListener('click', function(){
+  if (curStep25 === STEPS25.length - 1)
+    document.getElementById('summary25').scrollIntoView({ behavior: 'smooth' });
+  else goStep25(curStep25 + 1);
+});
+
+/* ---- 章末練習第 1 組：兩個順序都算（原站 ORDQ） ---- */
+var ORDQ25 = [
+  { A: SHEAR25, B: [[1,0],[1,1]] },
+  { A: [[2,0],[0,1]], B: [[0,1],[1,0]] },
+  { A: [[1,2],[3,4]], B: I25 }
+];
+(function ordQuiz25(){
+  var rows = [];
+  ORDQ25.forEach(function(q, qi){
+    var ab = prod23(q.A, q.B), ba = prod23(q.B, q.A);
+    rows.push({
+      label: '<span class="math">第 ' + (qi + 1) + ' 題　A 的各列 ' + matStr23(q.A) +
+        '；　B 的各列 ' + matStr23(q.B) + '：</span><br>' +
+        '<span class="math">AB = [{0} {1}; {2} {3}]</span>',
+      blanks: [ab[0][0], ab[0][1], ab[1][0], ab[1][1]],
+      why: 'AB = ' + matBracket25(ab) + '。',
+      hint: '第 (i, j) 個元素：A 的第 i 列乘以 B 的第 j 行。'
+    });
+    rows.push({
+      label: '<span class="math">BA = [{0} {1}; {2} {3}]</span>',
+      blanks: [ba[0][0], ba[0][1], ba[1][0], ba[1][1]],
+      why: 'BA = ' + matBracket25(ba) +
+        (matEq25(ab, ba) ? '：一樣，因為 B 是單位矩陣。' : '：不是 AB。'),
+      hint: '現在 B 在左邊：B 的第 i 列乘以 A 的第 j 行。'
+    });
+  });
+  blankQuiz13('ordQuiz25', rows, 'ord_25_');
+})();
+
+/* ---- 章末練習第 2 組：哪些規則永遠成立（原站 RULEQ） ---- */
+(function ruleQuiz25(){
+  var items = [
+    ['AB = BA，對每一個 A 和 B', false, '交換矩陣、還有剪切加旋轉，都打破了它。'],
+    ['(AB)C = A(BC)', true, '括號可以搬：兩邊都是先 C、再 B、再 A。'],
+    ['A(B + C) = AB + AC', true, '一行一行看，A 乘以一個和，就是 A 乘以每一個再相加。'],
+    ['(A + B)C = AC + BC', true, '同一條規則，只是 C 在每一項的右邊。'],
+    ['A(B + C) = BA + CA', false, '順序變了：應該是 AB + AC。'],
+    ['AI = IA = A', true, '單位矩陣什麼都不搬，放在前面或後面都一樣。'],
+    ['A²A = AA²', true, '兩邊都是 A 三次：A³。'],
+    ['(AB)² = A²B²，對每一個 A 和 B', false, '(AB)² = ABAB；把中間的 BA 換成 AB，需要 AB = BA。']
+  ];
+  buildQuiz2(document.getElementById('ruleQuiz25'), items.map(function(it, i){
+    return {
+      q: '第 ' + (i + 1) + ' 題：<span class="math">' + it[0] + '</span>',
+      opts: [['對', it[1]], ['錯', !it[1]]],
+      ok: it[2],
+      no: (it[1] ? '這條是對的。' : '這條是錯的。') + it[2]
+    };
+  }));
+})();
+
+/* ---- 章末練習第 3 組：次方與括號（原站 final3） ---- */
+blankQuiz13('powQuiz25', [
+  { label:'<span class="math">第 1 題　次方。S 的各列 (1, 1)，(0, 1)；T 的各列 (0, −1)，(1, 0)；D 的各列 (2, 0)，(0, 3)：</span><br>' +
+      '<span class="math">S⁴ = [{0} {1}; {2} {3}]</span>', blanks:[1,4,0,1],
+    why:'每剪切一次，就多倒一點：[1 4; 0 1]。',
+    hint:'S² = [1 2; 0 1]，S³ = [1 3; 0 1]。' },
+  { label:'<span class="math">T² = [{0} {1}; {2} {3}]</span>', blanks:[-1,0,0,-1],
+    why:'兩個四分之一圈：半圈。', hint:'T 乘以 T：一列乘以一行。' },
+  { label:'<span class="math">T⁸ = [{0} {1}; {2} {3}]</span>', blanks:[1,0,0,1],
+    why:'T⁴ = I，所以 T⁸ = I · I = I。', hint:'四個四分之一圈，是一整圈。' },
+  { label:'<span class="math">D³ = [{0} {1}; {2} {3}]</span>', blanks:[8,0,0,27],
+    why:'伸縮三次：2·2·2 和 3·3·3。', hint:'D² = [4 0; 0 9]。再乘一次 D。' },
+  { label:'<span class="math">第 2 題　括號。A 的各列 (1, 0)，(1, 1)；B 的各列 (2, 1)，(0, 1)；C 的各列 (1, 1)，(0, 1)：</span><br>' +
+      '<span class="math">BC = [{0} {1}; {2} {3}]</span>', blanks:[2,3,0,1],
+    why:'第 1 列 (2, 1) 乘以各行 (1, 0)、(1, 1)：2 和 3。',
+    hint:'第 (i, j) 個元素：B 的第 i 列乘以 C 的第 j 行。' },
+  { label:'<span class="math">A(BC) = [{0} {1}; {2} {3}]</span>', blanks:[2,3,2,4],
+    why:'A 把第 1 列加到第 2 列：(2, 3) 和 (2, 4)。(AB)C 給出同樣的。',
+    hint:'A 的第 2 列是 (1, 1)：BC 的第 1 列加第 2 列。' }
+], 'pow_25_');
+
+/* ---- 章末練習第 4 組：讓 AB = BA（原站 HANDS） ---- */
+var HANDS25 = [
+  { A: TURN25, B: SHEAR25,
+    task: 'A 是四分之一圈旋轉。改變 B，讓 AB = BA：兩張平面圖最後落在同一個樣子。',
+    tip: '試試 B 的對角線數字相等、兩個角落的數字互為相反數。',
+    why: '任何 [a −b; b a] 樣子的 B 都可以（一個旋轉加伸縮），例如 I，或旋轉本身。' },
+  { A: [[2,0],[0,1]], B: SHEAR25,
+    task: 'A 橫向伸縮。改變 B，讓 AB = BA。',
+    tip: '看 AB 和 BA 的角落數字：除非 B 的角落是 0，否則它們不同。',
+    why: 'B 不能把 x 和 y 混在一起：它的角落數字必須是 0，像 [a 0; 0 d]。' },
+  { A: SHEAR25, B: [[1,0],[1,1]],
+    task: 'A 是剪切。改變 B，讓 AB = BA。',
+    tip: '先從 B = A 開始，再試試右上角的其他數字。',
+    why: 'B 必須是 [a b; 0 a]：另一個剪切（乘上一個數字），或單位矩陣。' }
+];
+var hands25Idx = 0;
+var handsRules25 = createRules25(document.getElementById('handsRules25'));
+function loadHands25(i){
+  hands25Idx = i;
+  var h = HANDS25[i];
+  document.getElementById('hands25Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands25Feedback').className = 'feedback';
+  document.getElementById('hands25Next').hidden = true;
+  handsRules25.set({ A: h.A, B: h.B, nameA:'A', nameB:'B', nameC:'C',
+    mode:'pair', editable:'B', hide:[], hl:[],
+    plane:'pair', planeLabels:['AB：先 B，再 A', 'BA：先 A，再 B'],
+    planeOverride:null, list:null, chain:null,
+    eq:'讓 AB = BA', note:'改變 B（框起來的數字）', work:'',
+    readoutHTML:null, onChange:null });
+}
+function handsMsg25(){
+  var h = HANDS25[hands25Idx];
+  var ab = handsRules25.AB(), ba = handsRules25.BA();
+  var ok = matEq25(ab, ba);
+  var hint = 'AB = ' + matBracket25(ab) + '，BA = ' + matBracket25(ba) + '。' + h.tip;
+  return { ok: ok,
+    html: ok ? '答對了 ✓ AB = BA。' + h.why +
+        (hands25Idx === HANDS25.length - 1 ? '三題都做完了。' : '')
+      : '還沒一樣。' + hint,
+    hint: hint };
+}
+document.getElementById('hands25Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands25Feedback');
+  var r = handsMsg25();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands25Idx < HANDS25.length - 1)
+    document.getElementById('hands25Next').hidden = false;
+});
+document.getElementById('hands25HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands25Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg25().hint;
+});
+document.getElementById('hands25Ans').addEventListener('click', function(){
+  var h = HANDS25[hands25Idx], fb = document.getElementById('hands25Feedback');
+  handsRules25.animateTo({ b00: 1, b01: 0, b10: 0, b11: 1 });
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ B = I 時 AB = BA = A。' + h.why +
+    (hands25Idx === HANDS25.length - 1 ? '三題都做完了。' : '');
+  if (hands25Idx < HANDS25.length - 1)
+    document.getElementById('hands25Next').hidden = false;
+});
+document.getElementById('hands25Next').addEventListener('click', function(){
+  if (hands25Idx < HANDS25.length - 1) loadHands25(hands25Idx + 1);
+});
+loadHands25(0);
+
+/* ---- 自由探索（原站 Playground：AB 與 BA 並排） ---- */
+var playRules25 = createRules25(document.getElementById('playRules25'));
+function resetPlay25(){
+  playRules25.set({ A: TURN25, B: SHEAR25, nameA:'A', nameB:'B', nameC:'C',
+    mode:'pair', editable:'both', hide:[], hl:[],
+    plane:'pair', planeLabels:['AB：先 B，再 A', 'BA：先 A，再 B'],
+    planeOverride:null, list:null, chain:null,
+    eq:'AB 和 BA', note:'試試看：A = B；A = I；兩個伸縮；兩個旋轉', work:'',
+    readoutHTML:'<p>改 <span class="math">A</span> 或 <span class="math">B</span> 的任何數字，右邊跟著變。比較兩張平面圖。這裡不判對錯。</p>',
+    onChange:null });
+}
+resetPlay25();
+document.getElementById('play25Reset').addEventListener('click', resetPlay25);
+goStep25(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -22690,7 +23675,10 @@ var CHAPTER_META = {
      eq:'<span>AB</span><span class="arrow">=</span><span>A 乘以 B 的每一行</span>', mins:'約 10 分鐘'},
   24:{title:'乘法的四種看法', sub:'中文互動線性代數 · 第三單元 第二十四章',
      lede:'同一個乘積 AB，用四種不同的方法算出來：一個元素一個元素、一行一行、一列一列，還有一塊一塊。每種看法都給出同一個答案，也各有各的用處。',
-     eq:'<span>AB</span><span class="arrow">=</span><span>元素 · 行 · 列 · 分塊</span>', mins:'約 10 分鐘'}
+     eq:'<span>AB</span><span class="arrow">=</span><span>元素 · 行 · 列 · 分塊</span>', mins:'約 10 分鐘'},
+  25:{title:'矩陣運算規則', sub:'中文互動線性代數 · 第三單元 第二十五章',
+     lede:'普通數字的大部分規則，矩陣也成立；但有一條有名的規則不成立：AB 通常不等於 BA。這一章看哪些規則還在、哪一條破了——括號可以搬、和可以展開，順序不行。',
+     eq:'<span>AB ≠ BA</span><span class="arrow">⇄</span><span>先 B，再 A</span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -22717,6 +23705,7 @@ function showChapter(n, scroll){
   document.getElementById('ch22View').hidden = n !== 22;
   document.getElementById('ch23View').hidden = n !== 23;
   document.getElementById('ch24View').hidden = n !== 24;
+  document.getElementById('ch25View').hidden = n !== 25;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -22725,7 +23714,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -22764,6 +23753,7 @@ if (location.hash === '#ch21' || location.hash === '#chapter21') showChapter(21,
 if (location.hash === '#ch22' || location.hash === '#chapter22') showChapter(22, false);
 if (location.hash === '#ch23' || location.hash === '#chapter23') showChapter(23, false);
 if (location.hash === '#ch24' || location.hash === '#chapter24') showChapter(24, false);
+if (location.hash === '#ch25' || location.hash === '#chapter25') showChapter(25, false);
 
 </script>
 </body>
