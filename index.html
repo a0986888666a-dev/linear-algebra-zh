@@ -542,6 +542,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="17" aria-pressed="false">第十七章 · 主元與乘數</button>
       <button type="button" data-chapter-btn="18" aria-pressed="false">第十八章 · 消去法：三條方程式</button>
       <button type="button" data-chapter-btn="19" aria-pressed="false">第十九章 · 回代</button>
+      <button type="button" data-chapter-btn="20" aria-pressed="false">第二十章 · 消去法卡住的時候</button>
     </div>
   </header>
 
@@ -2295,15 +2296,110 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play19Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第二十章（製作中）</div>
+      <div class="k">下一章 · 第二十章</div>
       <h3>消去法卡住的時候</h3>
       <p>做得好——這是第十九章〈回代〉的結尾。下一章看消去法卡住的時候：當一個 0 落在主元應該在的位置，會發生什麼事。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="18" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十八章〈消去法：三條方程式〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="20" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈消去法卡住的時候〉→</button><button class="btn ghost" type="button" data-goto-chapter="18" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十八章〈消去法：三條方程式〉</button></div>
+    </div>
+  </section>
+  </div>
+    <!-- ================= 第二十章 ================= -->
+  <div id="ch20View" hidden>
+  <section class="block" id="chapter20">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">到現在為止，消去法每次都成功。這一章看它出什麼問題，又在什麼時候，簡單交換兩列就修好了。用詞和前面一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；顏色也一樣：第 1 列<span style="color:#1f7a8c;font-weight:900">藍綠色</span>、第 2 列<span style="color:#b4552d;font-weight:900">磚紅色</span>、三條方程式時第 3 列<span style="color:#2e8b6e;font-weight:900">綠色</span>、右邊的數字 <span style="color:var(--gold);font-weight:900">琥珀色</span>。乘數和數字都可以拖，圖也可以拖著轉，手機觸控也行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step20Kicker"></div>
+          <h3 class="step-title" id="step20Title"></h3>
+          <div class="step-body" id="step20Body"></div>
+          <div class="preset-row" id="preset20Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainBack20">
+          <div id="mainTwo20"></div>
+          <div id="mainSpace20"></div>
+          <div id="mainCol20"></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step20Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step20Dots"></div>
+        <button class="nav-btn primary" id="step20Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary20">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 主元位置有 0，就交換</h3><p>主元位置有一個 0：和下面一列<b>交換</b>，那一列在那個位置要有一個數字。</p></div>
+        <div class="sum-item"><h3>2 · 交換不移動圖</h3><p>交換不移動任何直線或平面：同一組方程式，只是<b>新的順序</b>。</p></div>
+        <div class="sum-item"><h3>3 · 沒有列可以換上來</h3><p>沒有列可以換上來，消去法就以左邊<b>一整列 0</b> 結尾。</p></div>
+        <div class="sum-item"><h3>4 · 0 = 0 或 0 = 4</h3><p><span class="math">0 = 0</span>：<b>無限多個解</b>。<span class="math">0 = 4</span>（或任何不是 0 的數）：<b>沒有解</b>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice20">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先交換兩列再解，接著消去並說有幾個解，再找缺的數字，最後親手把消去法弄卡住。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 交換兩列，再解</h3>
+      <p class="sec-intro" style="margin-bottom:6px">每題的第一條方程式都沒有 <span class="math">x</span>。交換兩列，然後解出來。</p>
+      <div id="swapQuiz20"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 消去，說有幾個解</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先消去，再說這個聯立方程式有幾個解。</p>
+      <div id="kindQuiz20"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 找缺的數字</h3>
+      <p class="sec-intro" style="margin-bottom:6px">找出缺的那個數字，讓消去法如題目所說的那樣結尾。</p>
+      <div id="missQuiz20"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 故意把它弄卡住</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="break20Task"></div>
+          <p style="color:var(--muted);margin:0">表下面即時顯示消去法剩下什麼。上下拖表裡可以改的數字，或左右拖框起來的乘數。</p>
+          <div class="action-row">
+            <button class="btn" id="break20Check" type="button">檢查</button>
+            <button class="btn ghost" id="break20HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="break20Ans" type="button">看答案</button>
+            <button class="btn ghost" id="break20Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="break20Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="breakElim20"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground20">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的聯立方程式。這裡不判對錯。試試看：做出 <span class="math">0 = 0</span>；做出 <span class="math">0 = 4</span>；在主元位置放一個 0，再拖乘數。改任何數字、拖乘數、拖一條線——用盡各種方法，讓消去法卡住。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playElim20"></div>
+      <div class="action-row"><button class="btn ghost" id="play20Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第二十一章（製作中）</div>
+      <h3>消去矩陣</h3>
+      <p>做得好——這是第二十章〈消去法卡住的時候〉的結尾。下一章，每一步消去都變成一個矩陣。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="19" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十九章〈回代〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十九章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -2767,8 +2863,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 19){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 20){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -15232,7 +15328,7 @@ function createElim16(root){
     A: [[1,2],[3,4]], b: [5,11], l: 0,
     showMat: false, showOp: false, showMeet: true, ghost: true, pin: false,
     thick1: false, thick2: false, hlCells: [], workLine: null,
-    editableNums: false, editableL: false, dragLines: false,
+    editableNums: false, editableL: false, dragLines: false, onlyNums: null,
     lStep: 1, lMin: -2, lMax: 8, opLabel: null, hidePlane: false, upperTri: false,
     note: '', readoutHTML: null, onChange: null
   };
@@ -15382,13 +15478,15 @@ function createElim16(root){
       row.forEach(function(cell, ci){
         if (ci === 2) html += '<div class="div16" aria-hidden="true"></div>';
         var key = cell[0];
+        var cellEd16 = state.editableNums &&
+          (!state.onlyNums || state.onlyNums.indexOf(key) >= 0);
         var cls = 'cell16' + (ci === 2 ? ' bcol' : '') +
-          (state.editableNums ? ' editable' : '') +
+          (cellEd16 ? ' editable' : '') +
           (state.hlCells.indexOf(key) >= 0 ? ' ring16' : '') +
           (state.hlCells.indexOf(key + '!') >= 0 ? ' ring16dash' : '') +
           (state.upperTri && key !== 'a10' && ci < 2 ? ' tri16' : '');
         html += '<span class="' + cls + '" data-key="' + key + '"' +
-          (state.editableNums ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' + fmt(cell[1]) + '，上下拖動或用上下鍵改"' : '') +
+          (cellEd16 ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' + fmt(cell[1]) + '，上下拖動或用上下鍵改"' : '') +
           '>' + (ci === 0 ? '<span class="rowbar16" style="background:' + LINE_COLORS[ri] + '"></span>' : '') +
           fmtCoord(cell[1]) + '</span>';
       });
@@ -15442,7 +15540,8 @@ function createElim16(root){
   }
   function renderOp(){
     if (!state.showOp){ opHost.innerHTML = ''; return; }
-    var lTxt = fmtCoord(Math.round((state.opLabel !== null && !state.editableL ? state.opLabel : state.l) * 10) / 10);
+    var lTxt = (typeof state.opLabel === 'string' && !state.editableL) ? state.opLabel
+      : fmtCoord(Math.round((state.opLabel !== null && !state.editableL ? state.opLabel : state.l) * 10) / 10);
     var html = '<div class="op16"><span style="color:' + LINE_COLORS[1] + '">第 2 列</span>' +
       '<span>−</span><span class="pill16' + (state.editableL ? ' editable' : '') + '"' +
       (state.editableL ? ' tabindex="0" role="slider" aria-label="乘數 ' + lTxt + '，左右拖動或用左右鍵改"' : '') +
@@ -17831,6 +17930,620 @@ resetPlay19();
 document.getElementById('play19Reset').addEventListener('click', resetPlay19);
 goStep19(0);
 
+/* ================= 第二十章：消去法卡住的時候 =================
+   結構、步驟順序、範例數字與練習設計比照原站第二十章
+   When Elimination Breaks Down，以繁體中文重講。
+   橫排叫「列」、直排叫「行」：主元位置的 0 有時交換兩列就修好
+   （暫時的麻煩），有時消去法以一整列 0 結尾（永久的麻煩）。 */
+var mainTwo20 = createElim16(document.getElementById('mainTwo20'));
+var mainSpace20 = createElim18(document.getElementById('mainSpace20'));
+var mainCol20 = createPlane14(document.getElementById('mainCol20'), {});
+function show20(which){
+  document.getElementById('mainTwo20').style.display = which === 'two' ? '' : 'none';
+  document.getElementById('mainSpace20').style.display = which === 'space' ? '' : 'none';
+  document.getElementById('mainCol20').style.display = which === 'col' ? '' : 'none';
+}
+function setTwo20(cfg){
+  show20('two');
+  var base = { A: [[0,2],[3,1]], b: [4,5], l: 0, showMat: true,
+    showOp: false, showMeet: true, ghost: true, pin: false,
+    thick1: false, thick2: false, hlCells: [], workLine: null,
+    editableNums: false, editableL: false, dragLines: false, onlyNums: null,
+    lStep: 1, lMin: -3, lMax: 5, opLabel: null, hidePlane: false, upperTri: false,
+    note: '', readoutHTML: null, onChange: null };
+  mainTwo20.set(Object.assign(base, cfg || {}));
+}
+function animTwo20(cfg, target){
+  setTwo20(cfg);
+  mainTwo20.animateL(target);
+}
+function setSpace20(cfg){
+  show20('space');
+  var base = { base: [[1,2,1,1],[2,4,3,3],[3,7,5,4]], op: null, l: 0, opLabel: null,
+    showOp: false, editableL: false, editableNums: false,
+    editableRhsOnly: false, points: [], showMeet: true,
+    hlCells: [], upperTri: false, focus: null, workLine: null,
+    capB: 'b', readoutHTML: null, onChange: null,
+    lStep: 0.5, lMin: -6, lMax: 6, view: { yaw: 32, pitch: 24 } };
+  mainSpace20.set(Object.assign(base, cfg || {}));
+}
+function animSpace20(cfg, target){
+  setSpace20(cfg);
+  mainSpace20.animateL(target);
+}
+function setCol20(cfg){
+  show20('col');
+  var s = mainCol20.state;
+  s.A = [[1,2],[2,4]]; s.b = [1,6]; s.view = 'row';
+  s.showEq = true; s.showColForm = false; s.showB = true; s.showCols = true;
+  s.lattice = null; s.showCombo = false; s.trips = null;
+  s.dragB = false; s.dragCols = false; s.editableA = false; s.editableB = false;
+  s.points = []; s.ring = null; s.hlCol = null;
+  s.note = ''; s.readoutText = null;
+  mainCol20.set(cfg || {});
+}
+/* 表下面即時顯示：第 2 列 − ℓ × 第 1 列剩下什麼（原站 verdict） */
+function verdict20(s){
+  if (!s.A[0][0])
+    return '<p><b>主元位置是 0：先交換兩列。</b></p>';
+  var l = s.A[1][0] / s.A[0][0];
+  var r1 = s.A[1][1] - l * s.A[0][1], r2 = s.b[1] - l * s.b[0];
+  var say;
+  if (Math.abs(r1) < 1e-9)
+    say = Math.abs(r2) < 1e-9
+      ? '<b>0 = 0：無限多個解</b>'
+      : '<b>0 = ' + fmtCoord(r2) + '：沒有解</b>';
+  else
+    say = '<b>一個主元：一個解</b>';
+  return '<p>第 2 列 − ' + fmtCoord(l) + ' × 第 1 列剩下：' +
+    '<span class="math">0x + ' + fmtCoord(r1) + 'y = ' + fmtCoord(r2) + '</span>。' + say + '。</p>';
+}
+function verdictOn20(api){
+  return function(s){ s.readoutHTML = verdict20(s); api.render(); };
+}
+
+var STEPS20 = [
+  { kicker:'第 1 步 · 主元位置的 0', title:'主元位置有一個 0',
+    body:'<p>這是一個一開始就不順的聯立方程式：<span class="math">0x + 2y = 4</span>，還有 <span class="math">3x + y = 5</span>。兩條線相交於 (1, 2)。</p>' +
+      '<p>消去法看主元——第 1 列的第一個數字。這裡主元位置放著一個 0。乘數會是 <span class="math">3 ÷ 0</span>，但沒有人可以除以 0。</p>' +
+      '<p>我們還是試幾個乘數。拿掉 1 × 第 1 列：<span class="math">3x − y = 1</span>。拿掉 2 × 第 1 列：<span class="math">3x − 3y = −3</span>。拿掉 −1 × 第 1 列：<span class="math">3x + 3y = 9</span>。</p>' +
+      '<p>線繞著交點轉，但 <span class="math">3x</span> 永遠不變。第 1 列是 <span class="math">0x</span>，任何數字乘以 0 還是 0。沒有乘數拿得掉那個 3。</p>',
+    presets:[
+      ['一開始就不順', function(){ setTwo20({ thick1:true,
+        readoutHTML:'<p><span class="math">0x + 2y = 4</span>，<span class="math">3x + y = 5</span>。</p>' }); }],
+      ['兩條線相交於 (1, 2)', function(){ setTwo20({ pin:true,
+        readoutHTML:'<p>兩條線相交於 (1, 2)。</p>' }); }],
+      ['主元位置是 0', function(){ setTwo20({ hlCells:['a00'],
+        readoutHTML:'<p>消去法看主元——第 1 列的第一個數字。這裡主元位置放著一個 <b>0</b>。</p>' }); }],
+      ['ℓ = 3 ÷ 0 = ?', function(){ setTwo20({ hlCells:['a00','a10!'], showOp:true, opLabel:'?',
+        readoutHTML:'<p>乘數會是 <span class="math">ℓ = 3 ÷ 0 = ?</span> 但沒有人可以除以 0：沒有數字乘以 0 會得到 3。</p>' }); }],
+      ['試 ℓ = 1', function(){ animTwo20({ showOp:true, editableL:true, pin:true, hlCells:['a10!'],
+        readoutHTML:'<p>拿掉 1 × 第 1 列：<span class="math">3x − y = 1</span>。3 還在。</p>' }, 1); }],
+      ['試 ℓ = 2', function(){ animTwo20({ showOp:true, editableL:true, pin:true, hlCells:['a10!'],
+        readoutHTML:'<p>拿掉 2 × 第 1 列：<span class="math">3x − 3y = −3</span>。3 還在。</p>' }, 2); }],
+      ['試 ℓ = −1', function(){ animTwo20({ showOp:true, editableL:true, pin:true, hlCells:['a10!'],
+        readoutHTML:'<p>拿掉 −1 × 第 1 列：<span class="math">3x + 3y = 9</span>。3 還是還在。</p>' }, -1); }],
+      ['3x 永遠不變', function(){ setTwo20({ showOp:true, editableL:true, l:-1, pin:true, hlCells:['a10!'],
+        readoutHTML:'<p>線繞著交點轉，但 <span class="math">3x</span> 永遠不變：<span class="math">0 · ℓ = 0</span>，所以 <span class="math">3 − 0 = 3</span>。拖乘數試試——<b>沒有乘數拿得掉那個 3x</b>。</p>' }); }]],
+    apply:function(){ setTwo20({ hlCells:['a00'],
+      readoutHTML:'<p><span class="math">0x + 2y = 4</span>，<span class="math">3x + y = 5</span>。主元位置放著一個 0。</p>' }); } },
+  { kicker:'第 2 步 · 交換兩列', title:'交換兩列',
+    body:'<p>出路很簡單。一個聯立方程式要求兩條方程式同時成立，所以我們寫的順序不重要。<b>交換兩列。</b></p>' +
+      '<p>圖上什麼都不移動：同樣的兩條線，同樣的交點。只有它們的名字交換位置。藍綠色的線現在是 <span class="math">3x + y = 5</span>。</p>' +
+      '<p>現在主元是 3，它下面已經有一個 0：沒有 x 要拿掉。表已經是一座三角形了。回代：<span class="math">2y = 4</span>，所以 <span class="math">y = 2</span>；再來 <span class="math">3x + 2 = 5</span>，<span class="math">3x = 3</span>，<span class="math">x = 1</span>。</p>' +
+      '<p>這叫<b>列交換</b>。主元位置的那個 0 只是暫時的麻煩，因為下面有一列有數字可以放進去。</p>',
+    presets:[
+      ['交換之前', function(){ setTwo20({ hlCells:['a00'],
+        readoutHTML:'<p>兩條方程式同時成立，順序不重要。</p>' }); }],
+      ['交換兩列', function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], pin:true,
+        readoutHTML:'<p>圖上什麼都不移動：同樣的兩條線，同樣的交點 (1, 2)。只有名字交換位置。</p>' }); }],
+      ['現在主元是 3', function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], hlCells:['a00'],
+        readoutHTML:'<p>藍綠色的線現在是 <span class="math">3x + y = 5</span>。主元是 <b>3</b>。</p>' }); }],
+      ['下面已經是 0', function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], hlCells:['a10!'], upperTri:true,
+        readoutHTML:'<p>主元下面已經有一個 0：沒有 x 要拿掉。表已經是一座三角形了。</p>' }); }],
+      ['2y = 4，y = 2', function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], thick2:true, upperTri:true,
+        readoutHTML:'<p>回代：<span class="math">2y = 4</span>，所以 <span class="math">y = 2</span>。</p>' }); }],
+      ['3x + 2 = 5，x = 1', function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], thick1:true, upperTri:true, pin:true,
+        readoutHTML:'<p><span class="math">3x + 2 = 5</span>，<span class="math">3x = 3</span>，<span class="math">x = 1</span>。</p>' }); }],
+      ['列交換：暫時的麻煩', function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], upperTri:true, pin:true,
+        readoutHTML:'<p><b>列交換</b>：主元位置的 0 只是暫時的麻煩，因為下面有一列有數字可以放進去。</p>' }); }]],
+    apply:function(){ setTwo20({ hlCells:['a00'],
+      readoutHTML:'<p>出路很簡單：交換兩列。</p>' }); } },
+  { kicker:'第 3 步 · 中間的 0', title:'中間出現一個 0',
+    body:'<p>同樣的事也會發生在消去法的中途。這裡有三條方程式：<span class="math">x + 2y + z = 1</span>，<span class="math">2x + 4y + 3z = 3</span>，還有 <span class="math">3x + 7y + 5z = 4</span>。</p>' +
+      '<p>第 1 行沒問題：主元是 1。第 2 列 − 2 × 第 1 列得到 0、0、1、1。第 3 列 − 3 × 第 1 列得到 0、1、2、1。</p>' +
+      '<p>現在看第 2 行。第二個主元位置，在第 2 列，放著一個 0。但第 3 列在它下面有一個 1。所以<b>交換第 2、3 列</b>。平面不移動，只有順序改變。</p>' +
+      '<p>看：表現在是一座三角形，主元是 1、1、1。從下面回代：<span class="math">z = 1</span>；<span class="math">y + 2 = 1</span>，<span class="math">y = −1</span>；<span class="math">x − 2 + 1 = 1</span>，<span class="math">x = 2</span>。三張平面相交於 (2, −1, 1)。</p>',
+    presets:[
+      ['三條方程式', function(){ setSpace20({ showMeet:false,
+        readoutHTML:'<p><span class="math">x + 2y + z = 1</span>，<span class="math">2x + 4y + 3z = 3</span>，<span class="math">3x + 7y + 5z = 4</span>。</p>' }); }],
+      ['第 1 行：主元 1', function(){ setSpace20({ showMeet:false, hlCells:['a00'],
+        readoutHTML:'<p>第 1 行沒問題：主元是 1。</p>' }); }],
+      ['第 2 列 − 2 × 第 1 列', function(){ animSpace20({ showMeet:false, op:{i:1,j:0}, showOp:true,
+        readoutHTML:'<p>第 2 列 − 2 × 第 1 列得到 0、0、1、1。</p>' }, 2); }],
+      ['第 3 列 − 3 × 第 1 列', function(){ animSpace20({ showMeet:false,
+        base:[[1,2,1,1],[0,0,1,1],[3,7,5,4]], op:{i:2,j:0}, showOp:true,
+        readoutHTML:'<p>第 3 列 − 3 × 第 1 列得到 0、1、2、1。</p>' }, 3); }],
+      ['第二個主元位置是 0', function(){ setSpace20({ showMeet:false,
+        base:[[1,2,1,1],[0,0,1,1],[0,1,2,1]], hlCells:['a11','a21!'],
+        readoutHTML:'<p>看第 2 行：第二個主元位置放著一個 <b>0</b>。但第 3 列在它下面有一個 1。</p>' }); }],
+      ['交換第 2、3 列', function(){ setSpace20({ showMeet:false,
+        base:[[1,2,1,1],[0,1,2,1],[0,0,1,1]], upperTri:true,
+        readoutHTML:'<p>平面不移動，只有順序改變。表現在是一座三角形。</p>' }); }],
+      ['主元 1、1、1', function(){ setSpace20({ showMeet:false,
+        base:[[1,2,1,1],[0,1,2,1],[0,0,1,1]], upperTri:true, hlCells:['a00','a11','a22'],
+        readoutHTML:'<p>主元是 1、1、1。</p>' }); }],
+      ['z = 1', function(){ setSpace20({ showMeet:false, focus:2,
+        base:[[1,2,1,1],[0,1,2,1],[0,0,1,1]], upperTri:true,
+        readoutHTML:'<p>從下面回代：<span class="math">z = 1</span>。</p>' }); }],
+      ['y + 2 = 1，y = −1', function(){ setSpace20({ showMeet:false, focus:[1,2],
+        base:[[1,2,1,1],[0,1,2,1],[0,0,1,1]], upperTri:true,
+        readoutHTML:'<p><span class="math">y + 2 = 1</span>，所以 <span class="math">y = −1</span>。</p>' }); }],
+      ['x − 2 + 1 = 1，x = 2', function(){ setSpace20({
+        base:[[1,2,1,1],[0,1,2,1],[0,0,1,1]], upperTri:true,
+        readoutHTML:'<p><span class="math">x − 2 + 1 = 1</span>，所以 <span class="math">x = 2</span>。三張平面相交於 (2, −1, 1)。交換修好了：暫時的麻煩。</p>' }); }]],
+    apply:function(){ setSpace20({ showMeet:false,
+      readoutHTML:'<p>同樣的事也會發生在消去法的中途。</p>' }); } },
+  { kicker:'第 4 步 · 換你試試', title:'換你試試：交換兩列，再解',
+    body:'<p>換你試試。主元位置放著一個 0：<span class="math">0x + 3y = 6</span>，<span class="math">2x + y = 4</span>。交換兩列，然後解出來。</p>' +
+      '<div id="q1Host20"></div>' +
+      '<div class="action-row">' +
+      '<button class="btn" id="q1Check20" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q1Hint20" type="button">提示</button>' +
+      '<button class="btn ghost" id="q1Ans20" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q1Fb20"></div>',
+    apply:function(){
+      setTwo20({ A:[[0,3],[2,1]], b:[6,4], showMeet:false, hlCells:['a00'],
+        readoutHTML:'<p>主元位置放著一個 0。交換兩列，然後解出來。</p>' });
+      var rows = [
+        { label:'<span class="math">交換之後，主元是　{0}　和　{1}</span>', blanks:[2,3],
+          why:'交換之後：2x + y = 4 在上面（主元 2），3y = 6 在下面（主元 3）。',
+          hint:'交換之後，2x + y = 4 是第 1 列。主元是對角線上的第一批數字。' },
+        { label:'<span class="math">y = {0}，　x = {1}</span>', blanks:[2,1],
+          why:'3y = 6 給出 y = 2；再來 2x + 2 = 4，所以 x = 1。',
+          hint:'3y = 6。再把 y 代進 2x + y = 4。' }
+      ];
+      document.getElementById('q1Host20').innerHTML = blankRowsHTML9(rows, 'q1_20_');
+      var fb = document.getElementById('q1Fb20');
+      function reveal(){
+        setTwo20({ A:[[2,1],[0,3]], b:[4,6], upperTri:true, pin:true,
+          readoutHTML:'<p>交換之後：<span class="math">2x + y = 4</span>，<span class="math">3y = 6</span>。交點 (1, 2)。</p>' });
+      }
+      document.getElementById('q1Check20').addEventListener('click', function(){
+        var ok = blankCheck13(rows, 'q1_20_', 'q1Fb20');
+        if (ok) reveal();
+      });
+      document.getElementById('q1Hint20').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = rows[0].hint + ' ' + rows[1].hint;
+      });
+      document.getElementById('q1Ans20').addEventListener('click', function(){
+        rows.forEach(function(r, i){
+          r.blanks.forEach(function(w, j){
+            document.getElementById('q1_20_' + i + '_' + j).value = w;
+          });
+        });
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ ' + rows.map(function(r){ return r.why; }).join(' ');
+        reveal();
+      });
+    } },
+  { kicker:'第 5 步 · 0 = 4', title:'一列說 0 = 4',
+    body:'<p>現在是另一種麻煩：<span class="math">x + 2y = 1</span>，還有 <span class="math">2x + 4y = 6</span>。你可能在第三章見過這兩條線：同樣的傾斜，不同的右邊。它們平行。</p>' +
+      '<p>但看看消去法怎麼說。主元是 1，要拿掉的數是 2，所以乘數是 2。2 × 第 1 列是 <span class="math">2x + 4y = 2</span>。把它從第 2 列拿掉。看磚紅色的線：沒有交點可以繞著轉，所以它滑走，不見了。</p>' +
+      '<p>第 2 列現在是 <span class="math">0x + 0y = 4</span>。不管 x、y 是什麼，<span class="math">0·x + 0·y</span> 都是 0。所以這一列說的是 <span class="math">0 = 4</span>。那不可能：<b>沒有解</b>。</p>' +
+      '<p>而且交換也幫不上忙：下面沒有列可以交換，第二個主元位置放著一個 0。這是<b>永久的麻煩</b>。</p>',
+    presets:[
+      ['另一種麻煩', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], showMeet:false,
+        readoutHTML:'<p><span class="math">x + 2y = 1</span>，<span class="math">2x + 4y = 6</span>。</p>' }); }],
+      ['同樣的傾斜：平行', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], showMeet:false, thick1:true, thick2:true,
+        readoutHTML:'<p>第三章的線：同樣的傾斜，不同的右邊。它們平行。</p>' }); }],
+      ['ℓ = 2 ÷ 1 = 2', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], showMeet:false,
+        showOp:true, opLabel:2, hlCells:['a00','a10!'],
+        readoutHTML:'<p>主元是 1，要拿掉的數是 2，所以 <span class="math">ℓ = 2 ÷ 1 = 2</span>。</p>' }); }],
+      ['2 × 第 1 列', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], showMeet:false,
+        showOp:true, opLabel:2, workLine:{ label:'2 × 第 1 列', vals:[2,4,2] },
+        readoutHTML:'<p>2 × 第 1 列是 <span class="math">2x + 4y = 2</span>。</p>' }); }],
+      ['從第 2 列拿掉它', function(){ animTwo20({ A:[[1,2],[2,4]], b:[1,6], showMeet:false,
+        showOp:true, editableL:true, lMax:4,
+        readoutHTML:'<p>看磚紅色的線：沒有交點可以繞著轉，所以它滑走，不見了。</p>' }, 2); }],
+      ['第 2 列：0x + 0y = 4', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], l:2, showMeet:false,
+        showOp:true, editableL:true, lMax:4, thick2:true,
+        readoutHTML:'<p>第 2 列現在是 <span class="math">0x + 0y = 4</span>。</p>' }); }],
+      ['0 = 4：不可能', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], l:2, showMeet:false,
+        showOp:true, editableL:true, lMax:4, hlCells:['a11'],
+        readoutHTML:'<p>這一列說的是 <span class="math">0 = 4</span>。那不可能：<b>沒有解</b>。</p>' }); }],
+      ['永久的麻煩', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], l:2, showMeet:false,
+        showOp:true, editableL:true, lMax:4, hlCells:['a11'],
+        readoutHTML:'<p>沒有主元，下面也沒有列：<b>永久的麻煩</b>。交換幫不上忙。</p>' }); }]],
+    apply:function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], showMeet:false,
+      readoutHTML:'<p>現在是另一種麻煩。</p>' }); } },
+  { kicker:'第 6 步 · 0 = 0', title:'一列說 0 = 0',
+    body:'<p>現在只改一個數字。右邊的 6 變成 2：<span class="math">x + 2y = 1</span>，還有 <span class="math">2x + 4y = 2</span>。現在第二條方程式是第一條的兩倍：同一條線，畫了兩次。</p>' +
+      '<p>乘數還是 2。拿掉 2 × 第 1 列。這一次線完全不移動，然後就不見了。第 2 列是 <span class="math">0x + 0y = 0</span>，也就是 <span class="math">0 = 0</span>。</p>' +
+      '<p>那永遠成立，所以它什麼都沒有排除。第 2 列沒有告訴我們任何新東西。只剩下第 1 列，它線上的每個點都解得開：(1, 0)、(3, −1)、(−1, 1)，還有無限多個。</p>' +
+      '<p><span class="math">0 = 0</span> 的意思是<b>無限多個解</b>。</p>',
+    presets:[
+      ['只改一個數字：6 變 2', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,2], showMeet:false,
+        readoutHTML:'<p>右邊的 6 變成 2：<span class="math">x + 2y = 1</span>，<span class="math">2x + 4y = 2</span>。</p>' }); }],
+      ['第 1 列的兩倍：同一條線', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,2], showMeet:false, thick1:true, thick2:true,
+        readoutHTML:'<p>第二條方程式是第一條的兩倍：同一條線，畫了兩次。</p>' }); }],
+      ['拿掉 2 × 第 1 列', function(){ animTwo20({ A:[[1,2],[2,4]], b:[1,2], showMeet:false,
+        showOp:true, editableL:true, lMax:4,
+        readoutHTML:'<p>乘數還是 2。這一次線完全不移動，然後就不見了。</p>' }, 2); }],
+      ['第 2 列：0x + 0y = 0', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,2], l:2, showMeet:false,
+        showOp:true, editableL:true, lMax:4,
+        readoutHTML:'<p>第 2 列是 <span class="math">0x + 0y = 0</span>。</p>' }); }],
+      ['0 = 0：永遠成立', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,2], l:2, showMeet:false,
+        showOp:true, editableL:true, lMax:4,
+        readoutHTML:'<p><span class="math">0 = 0</span> 永遠成立：它什麼都沒有排除。第 2 列沒有告訴我們任何新東西。</p>' }); }],
+      ['線上的每個點都是解', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,2], l:2, showMeet:false, thick1:true,
+        showOp:true, editableL:true, lMax:4,
+        readoutHTML:'<p>只剩下第 1 列：(1, 0)：1 + 2·0 = 1 ✓　(3, −1)：3 + 2·(−1) = 1 ✓　(−1, 1)：−1 + 2·1 = 1 ✓</p>' }); }],
+      ['無限多個解', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,2], l:2, showMeet:false, thick1:true,
+        showOp:true, editableL:true, lMax:4,
+        readoutHTML:'<p><span class="math">0 = 0</span> 的意思是<b>無限多個解</b>。</p>' }); }]],
+    apply:function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,6], showMeet:false,
+      readoutHTML:'<p>現在只改一個數字：右邊的 6 變成 2。</p>' }); } },
+  { kicker:'第 7 步 · 快速檢查', title:'快速檢查：有幾個解？',
+    body:'<p>快速檢查。把第 2 列的 <span class="math">x</span> 消去（在心裡算），說每個聯立方程式有什麼樣的答案。</p>' +
+      '<div id="q2Host20"></div>',
+    apply:function(){
+      setTwo20({ A:[[1,1],[3,3]], b:[2,6], showMeet:false,
+        readoutHTML:'<p>先看第一題：<span class="math">x + y = 2</span>，<span class="math">3x + 3y = 6</span>。第 2 列 − 3 × 第 1 列剩下什麼？</p>' });
+      buildChoice12(document.getElementById('q2Host20'), [
+        { q:'x + y = 2，　3x + 3y = 6', ans:'many', why:'第 2 列 − 3 × 第 1 列：0 = 6 − 6 = 0。' },
+        { q:'x − y = 1，　2x − 2y = 5', ans:'none', why:'第 2 列 − 2 × 第 1 列：0 = 5 − 2 = 3。' },
+        { q:'x + y = 2，　2x + 3y = 5', ans:'one', why:'第 2 列 − 2 × 第 1 列：y = 1，一個主元。再來 x = 1。' },
+        { q:'2x + 4y = 2，　x + 2y = 3', ans:'none', why:'ℓ = 1 ÷ 2：2 − ½·4 = 0，3 − ½·2 = 2，所以 0 = 2。' },
+        { q:'0x + y = 3，　x + 0y = 2', ans:'one', why:'交換：x = 2 在上面，y = 3 在下面。只是暫時的麻煩。' }
+      ], [['one','一個解'],['none','沒有解'],['many','無限多個']]);
+    } },
+  { kicker:'第 8 步 · 平行的平面', title:'三張平面，沒有交點',
+    body:'<p>在三維裡，同樣的兩件事也會發生：<span class="math">x + y + z = 2</span>，<span class="math">x + 2y + 3z = 5</span>，還有 <span class="math">2x + 3y + 4z = 9</span>。</p>' +
+      '<p>第 1 行：第 2 列 − 1 × 第 1 列得到 0、1、2、3。第 3 列 − 2 × 第 1 列得到 0、1、2、5。現在第 2、3 列左邊的數字相同，右邊不同。它們的平面平行，像地板和天花板。</p>' +
+      '<p>第 2 行：第 3 列 − 1 × 第 2 列。綠色的平面滑走，第 3 列變成 0、0、0、2。<span class="math">0 = 2</span>。沒有點同時在三張平面上：<b>沒有解</b>。</p>',
+    presets:[
+      ['三條方程式', function(){ setSpace20({ base:[[1,1,1,2],[1,2,3,5],[2,3,4,9]], showMeet:false,
+        readoutHTML:'<p><span class="math">x + y + z = 2</span>，<span class="math">x + 2y + 3z = 5</span>，<span class="math">2x + 3y + 4z = 9</span>。</p>' }); }],
+      ['第 2 列 − 1 × 第 1 列', function(){ animSpace20({ base:[[1,1,1,2],[1,2,3,5],[2,3,4,9]],
+        showMeet:false, op:{i:1,j:0}, showOp:true,
+        readoutHTML:'<p>第 1 行：第 2 列 − 1 × 第 1 列得到 0、1、2、3。</p>' }, 1); }],
+      ['第 3 列 − 2 × 第 1 列', function(){ animSpace20({ base:[[1,1,1,2],[0,1,2,3],[2,3,4,9]],
+        showMeet:false, op:{i:2,j:0}, showOp:true,
+        readoutHTML:'<p>第 3 列 − 2 × 第 1 列得到 0、1、2、5。</p>' }, 2); }],
+      ['左邊相同：平行的平面', function(){ setSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,1,2,5]],
+        showMeet:false, focus:[1,2],
+        readoutHTML:'<p>第 2、3 列左邊的數字相同，右邊不同：平行的平面，像地板和天花板。</p>' }); }],
+      ['第 3 列 − 1 × 第 2 列', function(){ animSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,1,2,5]],
+        showMeet:false, op:{i:2,j:1}, showOp:true,
+        readoutHTML:'<p>第 2 行：第 3 列 − 1 × 第 2 列。綠色的平面滑走。</p>' }, 1); }],
+      ['0 = 2：沒有解', function(){ setSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,0,0,2]],
+        showMeet:false, focus:2, hlCells:['b2'],
+        readoutHTML:'<p>第 3 列變成 0、0、0、2：<span class="math">0 = 2</span>。沒有點同時在三張平面上：<b>沒有解</b>。</p>' }); }]],
+    apply:function(){ setSpace20({ base:[[1,1,1,2],[1,2,3,5],[2,3,4,9]], showMeet:false,
+      readoutHTML:'<p>在三維裡，同樣的兩件事也會發生。</p>' }); } },
+  { kicker:'第 9 步 · 一條線的解', title:'三張平面，一條線',
+    body:'<p>現在把最後一個右邊的數字，9，改成 7。綠色的平面滑動。第 1 行給出和剛才一樣的列，只差一個右邊的數字：0、1、2、3，還有又是 0、1、2、3。第 2、3 列現在是同一條方程式，一張平面。</p>' +
+      '<p>第 3 列 − 第 2 列。第 3 列變成 0、0、0、0。<span class="math">0 = 0</span>：第 3 列什麼都沒說。</p>' +
+      '<p>三張平面共用一整條線，像書頁共用書脊。那條線上的每個點都解得開三條方程式：(−1, 3, 0)、(0, 1, 1)、(1, −1, 2)。<b>無限多個解。</b></p>',
+    presets:[
+      ['把 9 改成 7', function(){ setSpace20({ base:[[1,1,1,2],[1,2,3,5],[2,3,4,7]], showMeet:false,
+        readoutHTML:'<p><span class="math">x + y + z = 2</span>，<span class="math">x + 2y + 3z = 5</span>，<span class="math">2x + 3y + 4z = 7</span>。綠色的平面滑動。</p>' }); }],
+      ['第 1 行之後', function(){ setSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,1,2,3]], showMeet:false,
+        readoutHTML:'<p>第 1 行給出 0、1、2、3，還有又是 0、1、2、3。</p>' }); }],
+      ['第 2、3 列：同一張平面', function(){ setSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,1,2,3]],
+        showMeet:false, focus:[1,2],
+        readoutHTML:'<p>第 2、3 列是同一條方程式，一張平面。</p>' }); }],
+      ['第 3 列 − 第 2 列', function(){ animSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,1,2,3]],
+        showMeet:false, op:{i:2,j:1}, showOp:true,
+        readoutHTML:'<p>第 3 列 − 第 2 列。</p>' }, 1); }],
+      ['0 = 0：第 3 列什麼都沒說', function(){ setSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,0,0,0]],
+        showMeet:false, focus:2,
+        readoutHTML:'<p>第 3 列變成 0、0、0、0。<span class="math">0 = 0</span>：第 3 列什麼都沒說。</p>' }); }],
+      ['共用一整條線', function(){ setSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,0,0,0]], showMeet:false,
+        points:[{p:[-1,3,0], label:'(−1, 3, 0)'}, {p:[0,1,1], label:'(0, 1, 1)'}, {p:[1,-1,2], label:'(1, −1, 2)'}],
+        readoutHTML:'<p>三張平面共用一整條線，像書頁共用書脊。那條線上的每個點都解得開：(−1, 3, 0)、(0, 1, 1)、(1, −1, 2)。</p>' }); }],
+      ['無限多個解', function(){ setSpace20({ base:[[1,1,1,2],[0,1,2,3],[0,0,0,0]], showMeet:false,
+        points:[{p:[-1,3,0], label:'(−1, 3, 0)'}, {p:[0,1,1], label:'(0, 1, 1)'}, {p:[1,-1,2], label:'(1, −1, 2)'}],
+        readoutHTML:'<p><b>無限多個解。</b></p>' }); }]],
+    apply:function(){ setSpace20({ base:[[1,1,1,2],[1,2,3,5],[2,3,4,9]], showMeet:false,
+      readoutHTML:'<p>現在把最後一個右邊的數字，9，改成 7。</p>' }); } },
+  { kicker:'第 10 步 · 圖早就說了', title:'圖早就說了',
+    body:'<p>消去法找到的，是圖早就告訴我們的。這裡又是 <span class="math">x + 2y = 1</span> 和 <span class="math">2x + 4y = 6</span>。</p>' +
+      '<p>第三章，我們從直線讀它：同樣的傾斜，不同的右邊，所以平行，沒有解。</p>' +
+      '<p>第十四章，我們從行讀它。第 1 行是 (1, 2)。第 2 行是 (2, 4)，是第 1 行的兩倍。兩行都在同一條線上，它們的每個混合都留在那條線上。目標 <span class="math">b</span> 是 (1, 6)。它在線外，所以沒有混合到得了它。</p>' +
+      '<p>把 <span class="math">b</span> 移到 (1, 2)。現在 <span class="math">b</span> 在線上：1 個第 1 行到得了，½ 個第 2 行也到得了，還有無限多個其他混合。回到列圖像，兩條線是一條線。</p>' +
+      '<p>消去法用數字說同一件事：左邊一整列 0，然後 <span class="math">0 = 4</span>，或 <span class="math">0 = 0</span>。</p>',
+    presets:[
+      ['第三章：從直線讀', function(){ setCol20({ view:'row', b:[1,6],
+        note:'第三章：同樣的傾斜，不同的右邊',
+        readoutText:'<p>平行：<b>沒有解</b>。</p>' }); }],
+      ['第十四章：從行讀', function(){ setCol20({ view:'col', b:[1,6], showColForm:true,
+        lattice:{ lines:false, span:true, dots:false },
+        note:'第十四章：兩行',
+        readoutText:'<p>第 2 行 = 2 · 第 1 行：<b>同一條線</b>。每個混合都留在那條線上。</p>' }); }],
+      ['b 在線外', function(){ setCol20({ view:'col', b:[1,6], showColForm:true, ring:[1,6],
+        lattice:{ lines:false, span:true, dots:false },
+        note:'目標 b = (1, 6)',
+        readoutText:'<p><span class="math">b</span> 在線外：<b>沒有混合到得了它</b>。</p>' }); }],
+      ['把 b 移到 (1, 2)', function(){
+        setCol20({ view:'col', b:[1,6], showColForm:true,
+          lattice:{ lines:false, span:true, dots:false },
+          note:'把 b 移到線上',
+          readoutText:'<p><span class="math">b = 1 · 第 1 行 = ½ · 第 2 行 = …</span></p>' });
+        mainCol20.animateTo({ b:[1,2] }, 1400);
+      }],
+      ['回到列圖像：一條線', function(){ setCol20({ view:'row', b:[1,2],
+        note:'兩條線是一條線',
+        readoutText:'<p>一條線：<b>無限多個解</b>。</p>' }); }],
+      ['消去法用數字說', function(){ setTwo20({ A:[[1,2],[2,4]], b:[1,2], l:2, showMeet:false, thick1:true,
+        readoutHTML:'<p>消去法用數字說同一件事：左邊一整列 0，然後 <span class="math">0 = 4</span>，或 <span class="math">0 = 0</span>。</p>' }); }]],
+    apply:function(){ setCol20({ view:'row', b:[1,6],
+      note:'第三章：同樣的傾斜，不同的右邊',
+      readoutText:'<p>消去法找到的，是圖早就告訴我們的。</p>' }); } },
+  { kicker:'第 11 步 · 換你試試', title:'換你試試：拖乘數，看剩下什麼',
+    body:'<p>換你試試。<span class="math">x + y = 1</span>，<span class="math">3x + 3y = 9</span>。拖乘數，直到第 2 列沒有 <span class="math">x</span>，看剩下什麼。</p>' +
+      '<div class="action-row">' +
+      '<button class="btn" id="q3Check20" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q3Hint20" type="button">提示</button>' +
+      '<button class="btn ghost" id="q3Ans20" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q3Fb20"></div>',
+    apply:function(){
+      setTwo20({ A:[[1,1],[3,3]], b:[1,9], showOp:true, editableL:true,
+        lStep:0.5, lMin:-2, lMax:6, showMeet:false,
+        readoutHTML:'<p>拖乘數，直到第 2 列沒有 <span class="math">x</span>。</p>' });
+      var fb = document.getElementById('q3Fb20');
+      var okHtml = '答對了 ✓ ℓ = 3：第 2 列變成 0x + 0y = 6，所以 0 = 6。沒有解：兩條線本來就平行，磚紅色的線跑掉了。';
+      function msg(){
+        var r2 = row2Of16(mainTwo20.state);
+        var ok = Math.abs(r2[0]) < 1e-9;
+        return { ok: ok,
+          html: ok ? okHtml
+            : '第 2 列還剩 ' + fmtCoord(r2[0]) + 'x。主元是 1，要拿掉的數是 3。',
+          hint: '主元是 1，要拿掉的數是 3：ℓ = 3 ÷ 1。' };
+      }
+      document.getElementById('q3Check20').addEventListener('click', function(){
+        var r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = r.html;
+      });
+      document.getElementById('q3Hint20').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = msg().hint;
+      });
+      document.getElementById('q3Ans20').addEventListener('click', function(){
+        mainTwo20.animateL(3);
+        fb.className = 'feedback show ok';
+        fb.innerHTML = okHtml;
+      });
+    } },
+  { kicker:'第 12 步 · 暫時還是永久', title:'暫時的，還是永久的？',
+    body:'<p>所以主元位置放著一個 0 的時候，這樣做。看它下面，同一行裡。</p>' +
+      '<p>如果下面某一列有一個不是 0 的數字，把那一列<b>交換上來</b>。那是暫時的麻煩，消去法繼續。</p>' +
+      '<p>如果下面的數字也全是 0，那一行<b>沒有主元</b>。那麼，方程式和未知數一樣多的時候，消去法以左邊一整列 0 結尾。</p>' +
+      '<p>如果它的右邊也是 0，<span class="math">0 = 0</span>：無限多個解。如果它的右邊是任何其他數字：沒有解。</p>' +
+      '<p>不管哪一種，這個聯立方程式都<b>不是剛好一個答案</b>。</p>',
+    presets:[
+      ['主元位置有一個 0', function(){ setTwo20({ hlCells:['a00'],
+        readoutHTML:'<p>主元位置有一個 0。看它下面，同一行裡。</p>' }); }],
+      ['下面有不是 0 的數？', function(){ setTwo20({ hlCells:['a00','a10!'],
+        readoutHTML:'<p>下面有一個不是 0 的數字嗎？這裡有：3。</p>' }); }],
+      ['交換上來：暫時的', function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], upperTri:true, pin:true,
+        readoutHTML:'<p>把那一列交換上來：<b>暫時的麻煩</b>，消去法繼續。</p>' }); }],
+      ['下面的數全是 0？', function(){ setTwo20({ A:[[1,2],[0,0]], b:[1,0], showMeet:false, hlCells:['a10','a11'],
+        readoutHTML:'<p>下面的數字也全是 0：那一行沒有主元。消去法以左邊一整列 0 結尾。</p>' }); }],
+      ['0 = 0：無限多個', function(){ setTwo20({ A:[[1,2],[0,0]], b:[1,0], showMeet:false, thick1:true,
+        readoutHTML:'<p>右邊也是 0：<span class="math">0 = 0</span>，<b>無限多個解</b>。</p>' }); }],
+      ['0 = 4：沒有解', function(){ setTwo20({ A:[[1,2],[0,0]], b:[1,4], showMeet:false, hlCells:['b1'],
+        readoutHTML:'<p>右邊是其他數字：<span class="math">0 = 4</span>，<b>沒有解</b>。</p>' }); }],
+      ['不是剛好一個答案', function(){ setTwo20({ A:[[1,2],[0,0]], b:[1,4], showMeet:false,
+        readoutHTML:'<p>不管哪一種，這個聯立方程式都<b>不是剛好一個答案</b>。</p>' }); }]],
+    apply:function(){ setTwo20({ hlCells:['a00'],
+      readoutHTML:'<p>主元位置放著一個 0 的時候，看它下面，同一行裡。</p>' }); } },
+  { kicker:'第 13 步 · 總結', title:'總結：消去法卡住的四句話',
+    body:'<p>總結一下。</p>' +
+      '<p><b>1.</b> 主元位置有一個 0：和下面一列交換，那一列在那個位置要有一個數字。</p>' +
+      '<p><b>2.</b> 交換不移動任何直線或平面：同一組方程式，只是新的順序。</p>' +
+      '<p><b>3.</b> 沒有列可以換上來，消去法就以左邊一整列 0 結尾。</p>' +
+      '<p><b>4.</b> <span class="math">0 = 0</span> 的意思是無限多個解。<span class="math">0 = 4</span>（或任何不是 0 的數）的意思是沒有解。</p>' +
+      '<p>現在來做章末練習。</p>',
+    presets:[
+      ['交換上來', function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], upperTri:true, pin:true,
+        readoutHTML:'<p>主元位置有一個 0：和下面一列交換。</p>' }); }],
+      ['圖不移動', function(){ setTwo20({ A:[[0,2],[3,1]], b:[4,5], pin:true,
+        readoutHTML:'<p>交換不移動任何直線或平面：同一組方程式，新的順序。</p>' }); }],
+      ['左邊一整列 0', function(){ setTwo20({ A:[[1,2],[0,0]], b:[1,0], showMeet:false, hlCells:['a10','a11'],
+        readoutHTML:'<p>沒有列可以換上來：消去法以左邊一整列 0 結尾。</p>' }); }],
+      ['0 = 0 或 0 = 4', function(){ setTwo20({ A:[[1,2],[0,0]], b:[1,4], showMeet:false, hlCells:['b1'],
+        readoutHTML:'<p><span class="math">0 = 0</span>：無限多個解。<span class="math">0 = 4</span>：沒有解。</p>' }); }]],
+    apply:function(){ setTwo20({ A:[[3,1],[0,2]], b:[5,4], upperTri:true, pin:true,
+      readoutHTML:'<p>主元位置的 0，有時交換就修好，有時修不好。</p>' }); } }
+];
+var curStep20 = 0;
+var step20Dots = document.getElementById('step20Dots');
+STEPS20.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep20(i); });
+  step20Dots.appendChild(b);
+});
+function goStep20(i){
+  curStep20 = clamp(i, 0, STEPS20.length - 1);
+  var s = STEPS20[curStep20];
+  document.getElementById('step20Kicker').textContent = s.kicker;
+  document.getElementById('step20Title').textContent = s.title;
+  document.getElementById('step20Body').innerHTML = s.body;
+  var row = document.getElementById('preset20Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step20Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep20);
+  });
+  document.getElementById('step20Prev').disabled = curStep20 === 0;
+  document.getElementById('step20Next').textContent =
+    curStep20 === STEPS20.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step20Prev').addEventListener('click', function(){ goStep20(curStep20 - 1); });
+document.getElementById('step20Next').addEventListener('click', function(){
+  if (curStep20 === STEPS20.length - 1)
+    document.getElementById('summary20').scrollIntoView({ behavior: 'smooth' });
+  else goStep20(curStep20 + 1);
+});
+
+/* ---- 章末練習第 1 組：交換兩列，再解（原站 SWAPQ） ---- */
+blankQuiz13('swapQuiz20', [
+  { label:'<span class="math">0x + 2y = 6，　x + y = 4：　x = {0}，y = {1}</span>',
+    blanks:[1,3], why:'交換之後：x + y = 4，2y = 6。所以 y = 3，x + 3 = 4 給出 x = 1。',
+    hint:'交換之後，最下面一列 2y = 6 只有 y。' },
+  { label:'<span class="math">0x − y = 2，　3x + y = 1：　x = {0}，y = {1}</span>',
+    blanks:[1,-2], why:'−y = 2 給出 y = −2；再來 3x − 2 = 1，3x = 3，x = 1。',
+    hint:'−y = 2 的意思是 y = −2。把它代進 3x + y = 1。' },
+  { label:'<span class="math">0x + 4y = −4，　2x + 3y = 1：　x = {0}，y = {1}</span>',
+    blanks:[2,-1], why:'4y = −4 給出 y = −1；再來 2x − 3 = 1，2x = 4，x = 2。',
+    hint:'y = −4 ÷ 4。再來 3y 是 −3。' },
+  { label:'<span class="math">0x + 5y = 10，　−x + 2y = 6：　x = {0}，y = {1}</span>',
+    blanks:[-2,2], why:'5y = 10 給出 y = 2；再來 −x + 4 = 6，−x = 2，x = −2。',
+    hint:'y = 2。再來 −x + 4 = 6：−x 是多少？' }
+], 'swap_20_');
+
+/* ---- 章末練習第 2 組：消去，說有幾個解（原站 KINDQ） ---- */
+buildChoice12(document.getElementById('kindQuiz20'), [
+  { q:'x + 2y = 4，　3x + 6y = 12', ans:'many', why:'第 2 列 − 3 × 第 1 列：0 = 12 − 12 = 0。同一條線。' },
+  { q:'x + 2y = 4，　3x + 6y = 10', ans:'none', why:'第 2 列 − 3 × 第 1 列：0 = 10 − 12 = −2。平行的線。' },
+  { q:'2x − y = 1，　4x − 2y = 3', ans:'none', why:'第 2 列 − 2 × 第 1 列：0 = 3 − 2 = 1。' },
+  { q:'2x − y = 1，　4x + y = 5', ans:'one', why:'第 2 列 − 2 × 第 1 列：3y = 3，一個主元。y = 1，x = 1。' },
+  { q:'−x + 3y = 2，　2x − 6y = −4', ans:'many', why:'ℓ = 2 ÷ (−1) = −2：第 2 列 + 2 × 第 1 列是 0 = −4 + 4 = 0。' },
+  { q:'0x + 2y = 2，　3x + 0y = 6', ans:'one', why:'交換兩列：3x = 6，2y = 2。x = 2，y = 1。' }
+], [['one','一個解'],['none','沒有解'],['many','無限多個']]);
+
+/* ---- 章末練習第 3 組：找缺的數字（原站 MISSQ） ---- */
+blankQuiz13('missQuiz20', [
+  { label:'<span class="math">x + 3y = 2，　2x + 6y = {0}　　給出 0 = 0</span>',
+    blanks:[4], why:'2 × 第 1 列是 2x + 6y = 4；右邊也必須是 4。',
+    hint:'第 2 列 − 2 × 第 1 列剩下 0 =（你的數字）− 4。' },
+  { label:'<span class="math">3x − y = 5，　6x − 2y = {0}　　給出 0 = 0</span>',
+    blanks:[10], why:'2 × 第 1 列是 6x − 2y = 10。',
+    hint:'把第 1 列全部乘以 2，右邊也要乘。' },
+  { label:'<span class="math">x + y = 1，　4x + {0}y = 7　　給出沒有解</span>',
+    blanks:[4], why:'用 4y，第 2 列 − 4 × 第 1 列是 0 = 7 − 4 = 3。',
+    hint:'x 前面的數是 1 和 4，所以乘數是 4。4 × 第 1 列的 y 前面是多少？' },
+  { label:'<span class="math">2x + 5y = 1，　{0}x + 10y = 3　　給出沒有解</span>',
+    blanks:[4], why:'那樣 ℓ = 2：10 − 2·5 = 0，3 − 2·1 = 1，所以 0 = 1。',
+    hint:'第 2 列 y 前面的數是第 1 列的兩倍。讓它 x 前面的數也是第 1 列的兩倍。' },
+  { label:'<span class="math">x + y + z = 1，　x + 2y + z = 3，　2x + 3y + 2z = {0}　　給出 0 = 0</span>',
+    blanks:[4], why:'第 3 列的左邊是第 1 列 + 第 2 列的左邊；右邊用 1 + 3 = 4，消去法以 0 = 0 結尾。',
+    hint:'把第 1、2 列相加：左邊得到什麼？右邊呢？' }
+], 'miss_20_');
+
+/* ---- 章末練習第 4 組：故意把它弄卡住（原站 HANDS + 拖乘數） ---- */
+var HANDS20 = [
+  { A:[[1,2],[2,4]], b:[3,1], only:['b1'], answer:{ b1:6 },
+    task:'只改<b>磚紅色那一列右邊的數字</b>，直到消去法給出 <span class="math">0 = 0</span>。',
+    test:function(s){ return s.b[1] === 6; },
+    why:'右邊是 6：第 2 列 − 2 × 第 1 列是 0 = 6 − 6 = 0。兩條線是一條。',
+    hint:function(s){ return '現在第 2 列 − 2 × 第 1 列給出 0 = ' + fmt(s.b[1] - 6) + '。它的右邊必須變成 0。'; } },
+  { A:[[1,-1],[2,1]], b:[1,5], only:['a11'], answer:{ a11:-2 },
+    task:'只改<b>磚紅色那一列 y 前面的數字</b>，直到消去法給出<b>沒有解</b>。',
+    test:function(s){ return s.A[1][1] === -2; },
+    why:'−2y：第 2 列 − 2 × 第 1 列是 0x + 0y = 3，所以 0 = 3。兩條線平行。',
+    hint:function(s){ return '第 2 列 − 2 × 第 1 列剩下 ' + fmt(s.A[1][1] + 2) + 'y：它還是一個主元。讓它變成 0。'; } },
+  { A:[[3,1],[6,2]], b:[2,4], dragL:true, answerL:2,
+    task:'<b>拖乘數</b>，直到第 2 列沒有 <span class="math">x</span>。剩下什麼？',
+    test:function(s){ return Math.abs(row2Of16(s)[0]) < 1e-9; },
+    why:'ℓ = 2：第 2 列變成 0x + 0y = 0，所以 0 = 0。兩條線本來就是一條：無限多個解。',
+    hint:function(s){ return '第 2 列還剩 ' + fmtCoord(row2Of16(s)[0]) + 'x。主元是 3，要拿掉的數是 6。'; } }
+];
+var break20Idx = 0;
+var breakElim20 = createElim16(document.getElementById('breakElim20'));
+function loadBreak20(i){
+  break20Idx = i;
+  var h = HANDS20[i];
+  document.getElementById('break20Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('break20Feedback').className = 'feedback';
+  document.getElementById('break20Next').hidden = true;
+  breakElim20.set({ A:[[h.A[0][0],h.A[0][1]],[h.A[1][0],h.A[1][1]]], b:[h.b[0],h.b[1]], l:0,
+    showMat:true, showOp:!!h.dragL, showMeet:false, ghost:true, pin:false,
+    thick1:false, thick2:false, hlCells:[], workLine:null,
+    editableNums:!h.dragL, editableL:!!h.dragL, dragLines:false,
+    onlyNums:h.only || null,
+    lStep:0.5, lMin:-2, lMax:6, opLabel:null, hidePlane:false, upperTri:false,
+    note:'', readoutHTML:h.dragL ? null : verdict20(breakElim20.state),
+    onChange:h.dragL ? null : verdictOn20(breakElim20) });
+  if (!h.dragL){
+    breakElim20.state.readoutHTML = verdict20(breakElim20.state);
+    breakElim20.render();
+  }
+}
+function breakMsg20(){
+  var h = HANDS20[break20Idx];
+  var ok = h.test(breakElim20.state);
+  return { ok: ok,
+    html: ok ? '答對了 ✓ ' + h.why +
+        (break20Idx === HANDS20.length - 1 ? '三題都做完了。' : '')
+      : '還沒到。' + h.hint(breakElim20.state),
+    hint: h.hint(breakElim20.state) };
+}
+document.getElementById('break20Check').addEventListener('click', function(){
+  var fb = document.getElementById('break20Feedback');
+  var r = breakMsg20();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && break20Idx < HANDS20.length - 1)
+    document.getElementById('break20Next').hidden = false;
+});
+document.getElementById('break20HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('break20Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = breakMsg20().hint;
+});
+document.getElementById('break20Ans').addEventListener('click', function(){
+  var h = HANDS20[break20Idx], fb = document.getElementById('break20Feedback');
+  if (h.dragL){
+    breakElim20.animateL(h.answerL);
+  } else {
+    var s = breakElim20.state;
+    if (h.answer.b1 !== undefined) s.b[1] = h.answer.b1;
+    if (h.answer.a11 !== undefined) s.A[1][1] = h.answer.a11;
+    s.readoutHTML = verdict20(s);
+    breakElim20.render();
+  }
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (break20Idx === HANDS20.length - 1 ? '三題都做完了。' : '');
+  if (break20Idx < HANDS20.length - 1)
+    document.getElementById('break20Next').hidden = false;
+});
+document.getElementById('break20Next').addEventListener('click', function(){
+  if (break20Idx < HANDS20.length - 1) loadBreak20(break20Idx + 1);
+});
+loadBreak20(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playElim20 = createElim16(document.getElementById('playElim20'));
+function resetPlay20(){
+  playElim20.set({ A:[[1,2],[2,4]], b:[1,6], l:0,
+    showMat:true, showOp:true, showMeet:true, ghost:true, pin:false,
+    thick1:false, thick2:false, hlCells:[], workLine:null,
+    editableNums:true, editableL:true, dragLines:true, onlyNums:null,
+    lStep:0.5, lMin:-3, lMax:6, opLabel:null, hidePlane:false, upperTri:false,
+    note:'', readoutHTML:null, onChange:verdictOn20(playElim20) });
+  playElim20.state.readoutHTML = verdict20(playElim20.state);
+  playElim20.render();
+}
+resetPlay20();
+document.getElementById('play20Reset').addEventListener('click', resetPlay20);
+goStep20(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -17889,7 +18602,10 @@ var CHAPTER_META = {
      eq:'<span>第 1 行先，再來第 2 行</span><span class="arrow">→</span><span>三角形 U</span>', mins:'約 11 分鐘'},
   19:{title:'回代', sub:'中文互動線性代數 · 第二單元 第十九章',
      lede:'消去法留下了一座三角形。現在三角形把答案交出來，一次一個未知數，從最下面一列往上——先 z，再 y，再 x。',
-     eq:'<span>z</span><span class="arrow">↗</span><span>y</span><span class="arrow">↗</span><span>x</span><span class="arrow">⇄</span><span>從最下面一列往上</span>', mins:'約 11 分鐘'}
+     eq:'<span>z</span><span class="arrow">↗</span><span>y</span><span class="arrow">↗</span><span>x</span><span class="arrow">⇄</span><span>從最下面一列往上</span>', mins:'約 11 分鐘'},
+  20:{title:'消去法卡住的時候', sub:'中文互動線性代數 · 第二單元 第二十章',
+     lede:'到現在為止，消去法每次都成功。這一章看它出什麼問題，又在什麼時候，簡單交換兩列就修好了——主元位置有一個 0，有時是暫時的麻煩，有時是永久的。',
+     eq:'<span>主元位置的 0</span><span class="arrow">⇄</span><span>交換兩列，或 0 = 0、0 = 4</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -17911,6 +18627,7 @@ function showChapter(n, scroll){
   document.getElementById('ch17View').hidden = n !== 17;
   document.getElementById('ch18View').hidden = n !== 18;
   document.getElementById('ch19View').hidden = n !== 19;
+  document.getElementById('ch20View').hidden = n !== 20;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -17919,7 +18636,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -17953,6 +18670,7 @@ if (location.hash === '#ch16' || location.hash === '#chapter16') showChapter(16,
 if (location.hash === '#ch17' || location.hash === '#chapter17') showChapter(17, false);
 if (location.hash === '#ch18' || location.hash === '#chapter18') showChapter(18, false);
 if (location.hash === '#ch19' || location.hash === '#chapter19') showChapter(19, false);
+if (location.hash === '#ch20' || location.hash === '#chapter20') showChapter(20, false);
 
 </script>
 </body>
