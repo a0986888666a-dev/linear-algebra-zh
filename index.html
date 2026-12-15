@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>中文互動線性代數｜第一章 一條方程式，一條直線</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3e7d7; --bg2:#ecdcc4; --card:#fffaf1; --card2:#f8ecd9;
+  --ink:#3a281a; --muted:#7a5f49; --line:#ddc7a8;
+  --coffee:#5d3d24; --coffee2:#3e2817; --accent:#b4552d; --accent2:#1f7a8c;
+  --gold:#c98a1b; --good:#2e7d4f; --bad:#b3382e;
+  --plane:#fffdf7; --grid:#e7d9c2; --axis:#4a3421; --tick:#8a6d52;
+  --shadow:0 10px 30px rgba(62,40,23,.14);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#211610; --bg2:#2a1c12; --card:#2e2015; --card2:#37271a;
+    --ink:#f2e4d0; --muted:#c4a888; --line:#4d3826;
+    --coffee:#e8c9a0; --coffee2:#f6e7d2; --accent:#e07a4a; --accent2:#4fc3d9;
+    --gold:#eab54d; --good:#6fce97; --bad:#ff8a7a;
+    --plane:#241a11; --grid:#3d2c1d; --axis:#e8c9a0; --tick:#b99a76;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -5%, var(--bg2), transparent 60%),
+    radial-gradient(700px 420px at -10% 30%, var(--bg2), transparent 55%),
+    var(--bg);
+  line-height:1.75; font-size:16.5px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button,input,summary{min-height:36px;font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.35;margin:0}
+a{color:var(--accent)}
+.math{font-family:"Noto Serif TC",serif;font-style:italic;letter-spacing:.02em}
+.math b{font-style:normal}
+.ca{color:var(--accent);font-weight:900;font-style:normal}
+.cb{color:var(--accent2);font-weight:900;font-style:normal}
+.cc{color:var(--gold);font-weight:900;font-style:normal}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px;text-align:center}
+.hero .cafe{color:var(--muted);font-weight:700;letter-spacing:.35em;font-size:.82rem}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;color:var(--coffee2);margin:10px 0 4px}
+.hero .sub{font-family:"Noto Serif TC",serif;font-size:clamp(1.05rem,3vw,1.35rem);color:var(--accent);font-weight:700}
+.hero p.lede{max-width:640px;margin:16px auto 0;color:var(--muted)}
+.hero .eqhero{
+  display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;
+  margin:22px auto 6px;padding:14px 26px;border-radius:999px;
+  background:var(--coffee2);color:#f6e7d2;box-shadow:var(--shadow);
+  font-family:"Noto Serif TC",serif;font-size:clamp(1.25rem,4vw,1.7rem);font-style:italic;
+}
+@media (prefers-color-scheme: dark){.hero .eqhero{background:#120b06;color:#f6e7d2}}
+.hero .eqhero .arrow{font-style:normal;color:var(--gold)}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 22px;
+  border-radius:999px;border:2px solid var(--coffee);background:var(--coffee);color:#fff7ea;
+  font-weight:700;text-decoration:none;transition:transform .15s,background .15s;
+}
+@media (prefers-color-scheme: dark){.btn{background:#8a5a33;border-color:#8a5a33}}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--coffee)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:.85rem;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:3px 14px;background:var(--card)}
+
+/* ---------- TOC ---------- */
+details.toc{
+  margin:34px 0 8px;background:var(--card);border:1.5px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+}
+details.toc summary{
+  cursor:pointer;list-style:none;padding:16px 22px;font-family:"Noto Serif TC",serif;
+  font-weight:900;font-size:1.12rem;color:var(--coffee2);display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+details.toc summary::-webkit-details-marker{display:none}
+details.toc summary .hint{font-family:"Noto Sans TC",sans-serif;font-size:.85rem;font-weight:700;color:var(--muted)}
+.toc-body{padding:4px 22px 20px;border-top:1.5px dashed var(--line)}
+.toc-unit{margin-top:18px}
+.toc-unit h3{font-size:1rem;color:var(--accent);margin-bottom:8px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.toc-item{
+  display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;
+  background:var(--card2);border:1px solid var(--line);font-size:.93rem;line-height:1.45;
+}
+.toc-item .no{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--bg2);color:var(--muted);font-weight:900;font-size:.85rem;
+}
+.toc-item .t{flex:1}
+.toc-item .st{font-size:.75rem;font-weight:700;color:var(--muted);white-space:nowrap}
+a.toc-item{text-decoration:none;color:var(--ink);border-color:var(--accent);background:var(--card)}
+a.toc-item .no{background:var(--accent);color:#fff}
+a.toc-item .st{color:var(--accent)}
+
+/* ---------- sections ---------- */
+section.block{margin-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head .no{
+  font-family:"Noto Serif TC",serif;font-weight:900;color:#fff;background:var(--accent);
+  border-radius:12px;padding:2px 14px;font-size:1rem;
+}
+.sec-head h2{font-size:clamp(1.45rem,4vw,1.9rem);color:var(--coffee2)}
+.sec-head .en{color:var(--muted);font-weight:700;font-size:.9rem;letter-spacing:.06em}
+.sec-intro{color:var(--muted);max-width:760px;margin:4px 0 18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+@media (max-width:640px){.card{padding:18px 14px}}
+
+/* stepper */
+.step-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+@media (max-width:860px){.step-layout{grid-template-columns:1fr}}
+.step-kicker{color:var(--accent);font-weight:900;font-size:.88rem;letter-spacing:.12em}
+.step-title{font-size:1.4rem;color:var(--coffee2);margin:4px 0 10px}
+.step-body p{margin:0 0 12px}
+.step-body table{border-collapse:collapse;margin:10px 0;font-family:"Noto Serif TC",serif}
+.step-body th,.step-body td{border:1.5px solid var(--line);padding:4px 16px;text-align:center;background:var(--card2)}
+.step-body th{color:var(--muted);font-size:.9rem}
+.try{
+  margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--card2);
+  border:1.5px dashed var(--gold);font-size:.96rem;
+}
+.try b{color:var(--gold)}
+.warn{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--card2);border:1.5px dashed var(--bad);font-size:.96rem}
+.warn b{color:var(--bad)}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.preset-row button{
+  border:1.5px solid var(--accent2);color:var(--accent2);background:transparent;
+  border-radius:999px;padding:6px 16px;font-weight:700;min-height:40px;
+}
+.preset-row button.on{background:var(--accent2);color:#fff}
+.step-nav{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.step-dots{display:flex;gap:7px;flex:1;justify-content:center}
+.step-dots button{width:36px;height:36px;min-height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card2);color:var(--muted);font-weight:900;padding:0}
+.step-dots button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.nav-btn{border:2px solid var(--coffee);background:transparent;color:var(--coffee);border-radius:999px;padding:8px 20px;font-weight:700;min-height:44px}
+.nav-btn.primary{background:var(--coffee);color:#fff7ea}
+@media (prefers-color-scheme: dark){.nav-btn.primary{background:#8a5a33}}
+.nav-btn:disabled{opacity:.4;cursor:default}
+
+/* ---------- plane ---------- */
+.plane-wrap{min-width:0}
+.eqbar{text-align:center;margin-bottom:8px}
+.eq{
+  font-family:"Noto Serif TC",serif;font-size:clamp(1.7rem,5.5vw,2.3rem);font-weight:700;font-style:italic;
+  color:var(--coffee2);line-height:1.3;white-space:nowrap;
+}
+.eq .zero{opacity:.38}
+.eq-note{color:var(--muted);font-size:.9rem;min-height:1.6em}
+.plane-svg{
+  width:100%;height:auto;display:block;background:var(--plane);
+  border:1.5px solid var(--line);border-radius:16px;
+}
+.plane-svg .grid-l{stroke:var(--grid);stroke-width:1}
+.plane-svg .axis-l{stroke:var(--axis);stroke-width:3;stroke-linecap:round}
+.plane-svg .axis-arrow{fill:var(--axis)}
+.plane-svg .tick-t{fill:var(--tick);font-size:15px;font-family:"Noto Sans TC",sans-serif}
+.plane-svg .axis-name{fill:var(--axis);font-size:22px;font-style:italic;font-family:"Noto Serif TC",serif;font-weight:700}
+.plane-svg .main-line{stroke:var(--accent2);stroke-width:5;stroke-linecap:round}
+.plane-svg .ghost-line{stroke:var(--accent2);stroke-width:2.5;stroke-dasharray:7 7;opacity:.45;stroke-linecap:round}
+.plane-svg .guide-l{stroke:var(--gold);stroke-width:2;stroke-dasharray:5 6;opacity:.8}
+.plane-svg .pt-label{font-size:19px;font-weight:700;font-family:"Noto Sans TC",sans-serif;paint-order:stroke;stroke:var(--plane);stroke-width:5px}
+.plane-svg .drag-pt{cursor:grab;touch-action:none;outline:none}
+.plane-svg .drag-pt:active{cursor:grabbing}
+.plane-svg .drag-pt:focus .pt-ring{stroke:var(--gold);stroke-width:4}
+.plane-svg .pt-ring{fill:none;stroke:transparent;stroke-width:3}
+.plane-svg .target-ring{fill:none;stroke:var(--gold);stroke-width:3.5}
+.plane-svg .target-dot{fill:var(--gold)}
+.plane-svg .intercept-dot{fill:var(--plane);stroke:var(--accent);stroke-width:3.5}
+.drag-hint{text-align:center;color:var(--muted);font-size:.88rem;margin-top:6px}
+.controls{margin-top:14px;display:grid;gap:10px}
+.ctrl{
+  display:grid;grid-template-columns:118px 44px 1fr 44px;align-items:center;gap:10px;
+  background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;
+}
+@media (max-width:520px){.ctrl{grid-template-columns:96px 40px 1fr 40px;gap:7px;padding:8px}}
+.ctrl .lab{font-weight:700;font-size:.92rem;line-height:1.4}
+.ctrl .lab .sym{font-family:"Noto Serif TC",serif;font-style:italic;font-size:1.25rem;margin-right:4px}
+.ctrl .pm{
+  width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);
+  color:var(--coffee2);font-size:1.3rem;font-weight:900;line-height:1;padding:0;
+}
+@media (max-width:520px){.ctrl .pm{width:40px;height:40px}}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent);height:36px;margin:0}
+.ctrl .val{
+  grid-column:1/-1;text-align:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.05rem;
+}
+.num-pill{
+  display:inline-block;min-width:52px;padding:2px 10px;border-radius:999px;cursor:ns-resize;
+  touch-action:none;user-select:none;-webkit-user-select:none;font-style:normal;
+  border:2px solid currentColor;background:var(--card);
+}
+.readout{
+  margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--card2);
+  border:1px solid var(--line);font-size:.97rem;
+}
+.readout p{margin:0 0 6px}
+.readout p:last-child{margin-bottom:0}
+.toggle-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toggle-row button{
+  border:1.5px solid var(--line);background:var(--card2);color:var(--muted);
+  border-radius:999px;padding:6px 16px;font-weight:700;min-height:40px;
+}
+.toggle-row button[aria-pressed="true"]{background:var(--coffee);color:#fff7ea;border-color:var(--coffee)}
+@media (prefers-color-scheme: dark){.toggle-row button[aria-pressed="true"]{background:#8a5a33}}
+
+/* quiz */
+.quiz-q{padding:18px 0;border-bottom:1.5px dashed var(--line)}
+.quiz-q:last-child{border-bottom:none;padding-bottom:4px}
+.quiz-q:first-child{padding-top:4px}
+.quiz-q .qtext{font-weight:700;font-size:1.06rem;margin-bottom:12px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts button{
+  border:2px solid var(--line);background:var(--card2);color:var(--ink);
+  border-radius:14px;padding:10px 20px;font-weight:700;min-height:48px;
+}
+.opts button.right{border-color:var(--good);background:var(--card);color:var(--good)}
+.opts button.wrong{border-color:var(--bad);background:var(--card);color:var(--bad)}
+.feedback{margin-top:12px;padding:12px 16px;border-radius:14px;display:none;font-size:.97rem}
+.feedback.show{display:block}
+.feedback.ok{background:var(--card2);border:1.5px solid var(--good)}
+.feedback.no{background:var(--card2);border:1.5px solid var(--bad)}
+.quiz-score{margin-top:16px;font-weight:900;color:var(--coffee2);font-family:"Noto Serif TC",serif;font-size:1.1rem}
+
+/* your turn / playground layout */
+.two-col{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+@media (max-width:860px){.two-col{grid-template-columns:1fr}}
+.task-box{padding:16px 18px;border-radius:14px;background:var(--card2);border:1.5px dashed var(--gold);margin:14px 0}
+.task-box .big{font-family:"Noto Serif TC",serif;font-size:1.25rem;font-weight:900;color:var(--coffee2)}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* summary */
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.sum-item{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sum-item h3{font-size:1.05rem;color:var(--accent);margin-bottom:6px}
+.sum-item p{margin:0;font-size:.96rem}
+.next-card{
+  margin-top:26px;padding:26px;border-radius:var(--radius);color:#f6e7d2;
+  background:linear-gradient(135deg,#4a2f1a,#6b4423);box-shadow:var(--shadow);
+}
+.next-card h3{font-size:1.45rem;margin:4px 0 8px}
+.next-card .k{color:#eab54d;font-weight:900;letter-spacing:.14em;font-size:.85rem}
+.next-card p{margin:0;color:#ecd9bd;max-width:680px}
+.next-card .eqs{font-family:"Noto Serif TC",serif;font-style:italic;font-size:1.3rem;margin-top:14px;color:#fff}
+footer{margin-top:52px;padding-top:22px;border-top:1.5px dashed var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="cafe">向宇老師的數學微故事咖啡館</div>
+    <h1>一條方程式，一條直線</h1>
+    <div class="sub">中文互動線性代數 · 第一單元 第一章</div>
+    <p class="lede">先點一杯咖啡，慢慢來。線性代數的起點其實很樸素：一條寫在紙上的方程式，畫出來就是一條直線。改一個數字，直線就跟著動；拖動直線，數字也跟著改。兩邊永遠說著同一件事。</p>
+    <div class="eqhero"><span>2x − y = 0</span><span class="arrow">⇄</span><span>一條過原點的直線</span></div>
+    <div class="cta">
+      <a class="btn" href="#chapter">開始這一章</a>
+      <a class="btn ghost" href="#playground">先去自由探索</a>
+    </div>
+    <div class="meta-row">
+      <span class="chip">約 10 分鐘</span>
+      <span class="chip">可以拖的圖</span>
+      <span class="chip">小測驗 + 練習</span>
+      <span class="chip">全書 5 單元 · 40 章</span>
+    </div>
+  </header>
+
+  <details class="toc" id="toc">
+    <summary><span>全書目錄</span><span class="hint">5 單元 · 40 章 · 點開看規模 ▾</span></summary>
+    <div class="toc-body" id="tocBody"></div>
+  </details>
+
+  <!-- ============ 觀念講解 ============ -->
+  <section class="block" id="chapter">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">先把符號說清楚：<span class="math">x</span> 和 <span class="math">y</span> 是兩個<b>未知數</b>，也就是還沒找到的數字；<span class="ca math">a</span>、<span class="cb math">b</span> 是站在未知數前面的<b>係數</b>；<span class="cc math">c</span> 是等號右邊的<b>常數</b>。這一章只研究一條方程式：<span class="math"><span class="ca">a</span>x + <span class="cb">b</span>y = <span class="cc">c</span></span>。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="stepKicker"></div>
+          <h3 class="step-title" id="stepTitle"></h3>
+          <div class="step-body" id="stepBody"></div>
+          <div class="preset-row" id="presetRow"></div>
+        </div>
+        <div class="plane-wrap" id="mainPlane"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="stepPrev" type="button">← 上一步</button>
+        <div class="step-dots" id="stepDots"></div>
+        <button class="nav-btn primary" id="stepNext" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Quick check ============ -->
+  <section class="block" id="quickcheck">
+    <div class="sec-head"><span class="no">2</span><h2>小測驗</h2><span class="en">Quick check · 立刻知道對不對</span></div>
+    <p class="sec-intro">四題就好，答錯也沒關係，說明會告訴你卡在哪裡。</p>
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ============ Your turn ============ -->
+  <section class="block" id="yourturn">
+    <div class="sec-head"><span class="no">3</span><h2>換你試試</h2><span class="en">Your turn · 用拖的</span></div>
+    <p class="sec-intro">圖上有兩個金色的目標點。把直線上的 <b style="color:var(--accent)">P</b>、<b style="color:#8e44ad">Q</b> 兩個點拖過去，讓你的直線正好通過這兩個目標點，再按「檢查」。</p>
+    <div class="card">
+      <div class="two-col">
+        <div>
+          <h3 style="color:var(--coffee2);font-size:1.25rem" id="turnTitle"></h3>
+          <div class="task-box" id="turnTask"></div>
+          <p style="color:var(--muted);margin:0">小提示：拖動時點會吸附在整數格點上。P 和 Q 誰去哪一邊都可以，只要直線通過兩個金色點就好。拖的時候看著方程式——它會即時跟著變。</p>
+          <div class="action-row">
+            <button class="btn" id="turnCheck" type="button">檢查</button>
+            <button class="btn ghost" id="turnReset" type="button">重來</button>
+            <button class="btn ghost" id="turnNext" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="turnFeedback"></div>
+        </div>
+        <div class="plane-wrap" id="turnPlane"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Playground ============ -->
+  <section class="block" id="playground">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡沒有題目。拖點、拉滑桿、按加減，或上下拖方程式裡的數字，看直線怎麼回應。還有一顆金色的測試點 <b>R</b>：把它拖到直線上、拖離直線，看看代入方程式後左右兩邊發生什麼事。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playPlane"></div>
+    </div>
+  </section>
+
+  <!-- ============ 小結 ============ -->
+  <section class="block" id="summary">
+    <div class="sec-head"><span class="no">5</span><h2>本章小結</h2><span class="en">喝完這杯，帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>解就是點，全部的解就是線</h3><p><span class="math">ax + by = c</span> 的每一組解 <span class="math">(x, y)</span> 是平面上的一個點；所有解連起來，正好是一條直線。點在線上 ⟺ 代入成立。</p></div>
+        <div class="sum-item"><h3>係數管方向，常數管位置</h3><p><span class="ca math">a</span>、<span class="cb math">b</span> 的比例決定直線的傾斜方向；只改 <span class="cc math">c</span>，直線平行移動，方向不變。</p></div>
+        <div class="sum-item"><h3>兩個點就畫得出來</h3><p>令 <span class="math">y = 0</span> 得 x 截距、令 <span class="math">x = 0</span> 得 y 截距，連起兩點就是整條線。<span class="math">c = 0</span> 時兩截距重合在原點，要另外再找一點。</p></div>
+        <div class="sum-item"><h3>特例別慌</h3><p><span class="ca math">a = 0</span> 是水平線、<span class="cb math">b = 0</span> 是鉛直線；<span class="math">a = b = 0</span> 就不是直線了——它要嘛無解，要嘛整個平面都是解。</p></div>
+      </div>
+      <div class="next-card">
+        <div class="k">下一章預告 · 第二章（製作中）</div>
+        <h3>兩條方程式，一個交點</h3>
+        <p>一條方程式是一條直線；那兩條方程式呢？就是兩條直線。同時滿足兩條方程式的解，就是兩條線的交點——聯立方程式的答案，原來是這樣「看」出來的。</p>
+        <div class="eqs">2x − y = 0<br>−x + 2y = 3&nbsp;&nbsp;→&nbsp;&nbsp;交點 (1, 2)</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一章範例）</p>
+    <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ================= 工具 ================= */
+var RANGE = 6, SIZE = 560, CENTER = 280, SCALE = 40;
+function px(x){ return CENTER + x * SCALE; }
+function py(y){ return CENTER - y * SCALE; }
+function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = a % b; a = b; b = t; } return a; }
+function fmt(n){
+  if (Object.is(n, -0)) n = 0;
+  var s = (Math.round(n * 100) / 100).toString();
+  return s.replace('-', '−');
+}
+function fmtPt(p){ return '(' + fmt(p.x) + ', ' + fmt(p.y) + ')'; }
+function frac(n, d){
+  if (d < 0){ n = -n; d = -d; }
+  var g = gcd(n, d) || 1; n /= g; d /= g;
+  return d === 1 ? fmt(n) : fmt(n) + '/' + fmt(d);
+}
+/* 方程式文字：係數 1 省略、−1 只留負號、0 淡色顯示讓「少了誰」看得見 */
+function termHTML(coef, sym, cls, first){
+  var body;
+  if (coef === 0) body = '<span class="zero">0' + sym + '</span>';
+  else if (Math.abs(coef) === 1) body = sym;
+  else body = fmt(Math.abs(coef)) + sym;
+  var wrapped = '<span class="' + cls + '">' + body + '</span>';
+  if (first) return (coef < 0 ? '−' : '') + wrapped;
+  return (coef < 0 ? ' − ' : ' + ') + wrapped;
+}
+function eqHTML(a, b, c){
+  return termHTML(a, 'x', 'ca', true) + termHTML(b, 'y', 'cb', false) +
+         ' = <span class="cc">' + fmt(c) + '</span>';
+}
+function eqText(a, b, c){
+  function t(coef, sym, first){
+    var body = coef === 0 ? '0' + sym : Math.abs(coef) === 1 ? sym : Math.abs(coef) + sym;
+    if (first) return (coef < 0 ? '−' : '') + body;
+    return (coef < 0 ? ' − ' : ' + ') + body;
+  }
+  return t(a, 'x', true) + t(b, 'y', false) + ' = ' + fmt(c);
+}
+
+/* 直線 ax+by=c 與方框 [−RANGE,RANGE]^2 的交段 */
+function clipLine(a, b, c){
+  var pts = [];
+  if (b !== 0){
+    [-RANGE, RANGE].forEach(function(x){
+      var y = (c - a * x) / b;
+      if (y >= -RANGE - 1e-9 && y <= RANGE + 1e-9) pts.push({x:x, y:clamp(y,-RANGE,RANGE)});
+    });
+  }
+  if (a !== 0){
+    [-RANGE, RANGE].forEach(function(y){
+      var x = (c - b * y) / a;
+      if (x >= -RANGE - 1e-9 && x <= RANGE + 1e-9) pts.push({x:clamp(x,-RANGE,RANGE), y:y});
+    });
+  }
+  var uniq = [];
+  pts.forEach(function(p){
+    if (!uniq.some(function(q){ return Math.abs(q.x-p.x) < 1e-6 && Math.abs(q.y-p.y) < 1e-6; })) uniq.push(p);
+  });
+  if (uniq.length < 2) return null;
+  var best = [uniq[0], uniq[1]], bd = -1;
+  for (var i = 0; i < uniq.length; i++) for (var j = i + 1; j < uniq.length; j++){
+    var d = Math.hypot(uniq[i].x - uniq[j].x, uniq[i].y - uniq[j].y);
+    if (d > bd){ bd = d; best = [uniq[i], uniq[j]]; }
+  }
+  return best;
+}
+/* 由係數找兩個落在線上的點：優先整數格點，找不到就用解析點 */
+function pointsFor(a, b, c){
+  var sols = [];
+  for (var x = -5; x <= 5; x++) for (var y = -5; y <= 5; y++)
+    if (a * x + b * y === c) sols.push({x:x, y:y});
+  if (sols.length >= 2){
+    var best = null, bd = -1;
+    for (var i = 0; i < sols.length; i++) for (var j = i + 1; j < sols.length; j++){
+      var d = Math.hypot(sols[i].x - sols[j].x, sols[i].y - sols[j].y)
+            - 0.12 * (Math.hypot(sols[i].x, sols[i].y) + Math.hypot(sols[j].x, sols[j].y));
+      if (d > bd){ bd = d; best = [sols[i], sols[j]]; }
+    }
+    return best;
+  }
+  var denom = a * a + b * b;
+  var p0 = { x: a * c / denom, y: b * c / denom };
+  var step = { x: -b, y: a };
+  var m = Math.max(Math.abs(step.x), Math.abs(step.y)) || 1;
+  var k = 2.6 / m;
+  return [
+    { x: clamp(p0.x - step.x * k, -5.6, 5.6), y: clamp(p0.y - step.y * k, -5.6, 5.6) },
+    { x: clamp(p0.x + step.x * k, -5.6, 5.6), y: clamp(p0.y + step.y * k, -5.6, 5.6) }
+  ];
+}
+/* 由兩點反推正規化係數（約分、首個非零係數為正） */
+function coeffsFor(P, Q){
+  var a = Q.y - P.y, b = -(Q.x - P.x);
+  var c = a * P.x + b * P.y;
+  var g = gcd(gcd(a, b), c) || 1;
+  a /= g; b /= g; c /= g;
+  if (a < 0 || (a === 0 && b < 0)){ a = -a; b = -b; c = -c; }
+  return { a:a, b:b, c:c };
+}
+
+/* ================= 座標平面元件 =================
+   狀態：係數 a,b,c + 線上兩點 P,Q（可拖）+ 選用測試點 R（可拖）。
+   拖點 → 反推係數；改係數 → 重找線上兩點。雙向連動。 */
+var SVGNS = 'http://www.w3.org/2000/svg';
+function el(name, attrs, parent){
+  var e = document.createElementNS(SVGNS, name);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+function createPlane(root, opts){
+  opts = opts || {};
+  var state = {
+    a: opts.a, b: opts.b, c: opts.c,
+    P: null, Q: null,
+    R: opts.testPoint ? { x: opts.testPoint[0], y: opts.testPoint[1] } : null,
+    showR: !!opts.testPoint,
+    ghosts: [], targets: [],
+    showIntercepts: false,
+    note: ''
+  };
+  var pts = pointsFor(state.a, state.b, state.c);
+  state.P = pts[0]; state.Q = pts[1];
+  if (opts.points){ state.P = {x:opts.points[0][0], y:opts.points[0][1]}; state.Q = {x:opts.points[1][0], y:opts.points[1][1]}; }
+
+  root.innerHTML =
+    '<div class="eqbar"><div class="eq" aria-live="polite"></div><div class="eq-note"></div></div>' +
+    '<svg class="plane-svg" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="座標平面與直線"></svg>' +
+    '<div class="drag-hint">拖動 <b style="color:var(--accent)">P</b>、<b style="color:#8e44ad">Q</b> 兩點改直線，方程式即時跟著變（吸附整數格點）</div>' +
+    (opts.controls ? '<div class="controls"></div>' : '') +
+    (opts.toggles ? '<div class="toggle-row"></div>' : '') +
+    '<div class="readout"></div>';
+
+  var eqEl = root.querySelector('.eq');
+  var noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('svg');
+  var readoutEl = root.querySelector('.readout');
+
+  /* 靜態層：格線、座標軸、刻度 */
+  var gStatic = el('g', {}, svg);
+  for (var i = -RANGE; i <= RANGE; i++){
+    if (i !== 0){
+      el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, gStatic);
+      el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, gStatic);
+    }
+  }
+  el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, gStatic);
+  el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, gStatic);
+  el('polygon', {points:(px(RANGE))+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, gStatic);
+  el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, gStatic);
+  for (var t = -RANGE; t <= RANGE; t++){
+    if (t === 0) continue;
+    var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, gStatic);
+    tx.textContent = fmt(t);
+    var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, gStatic);
+    ty.textContent = fmt(t);
+  }
+  var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, gStatic);
+  t0.textContent = '0';
+  var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, gStatic);
+  xn.textContent = 'x';
+  var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, gStatic);
+  yn.textContent = 'y';
+  var gDyn = el('g', {}, svg);
+
+  /* 控制列：a、b、c 各一列（−、滑桿、＋、可上下拖的數字） */
+  var ctrlEls = {};
+  if (opts.controls){
+    var box = root.querySelector('.controls');
+    [['a','係數','ca'], ['b','係數','cb'], ['c','常數','cc']].forEach(function(cfg){
+      var key = cfg[0];
+      var row = document.createElement('div');
+      row.className = 'ctrl';
+      row.innerHTML =
+        '<div class="lab"><span class="sym ' + cfg[2] + '">' + key + '</span>' + cfg[1] + '</div>' +
+        '<button type="button" class="pm" data-d="-1" aria-label="' + key + ' 減 1">−</button>' +
+        '<input type="range" step="1" aria-label="調整 ' + key + '">' +
+        '<button type="button" class="pm" data-d="1" aria-label="' + key + ' 加 1">＋</button>' +
+        '<div class="val"><span class="num-pill ' + cfg[2] + '" title="上下拖動改數字" aria-label="' + key + ' 的值，可上下拖動"></span></div>';
+      box.appendChild(row);
+      var slider = row.querySelector('input[type=range]');
+      var pill = row.querySelector('.num-pill');
+      ctrlEls[key] = { slider: slider, pill: pill };
+      row.querySelectorAll('.pm').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          setCoeff(key, state[key] + parseInt(btn.dataset.d, 10));
+        });
+      });
+      slider.addEventListener('input', function(){ setCoeff(key, parseInt(slider.value, 10)); });
+      /* 數字上下拖：每 16px 變 1 */
+      pill.addEventListener('pointerdown', function(ev){
+        ev.preventDefault();
+        pill.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = state[key];
+        function move(e){
+          var v = startV + Math.round((startY - e.clientY) / 16);
+          if (v !== state[key]) setCoeff(key, v);
+        }
+        function up(){
+          pill.removeEventListener('pointermove', move);
+          pill.removeEventListener('pointerup', up);
+          pill.removeEventListener('pointercancel', up);
+        }
+        pill.addEventListener('pointermove', move);
+        pill.addEventListener('pointerup', up);
+        pill.addEventListener('pointercancel', up);
+      });
+    });
+  }
+
+  /* 開關按鈕（截距 / 測試點） */
+  var toggleEls = {};
+  if (opts.toggles){
+    var trow = root.querySelector('.toggle-row');
+    opts.toggles.forEach(function(cfg){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = cfg.label;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', function(){
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(on));
+        cfg.onToggle(on, api);
+        render();
+      });
+      trow.appendChild(btn);
+      toggleEls[cfg.id] = btn;
+    });
+  }
+
+  function setCoeff(key, v){
+    v = clamp(Math.round(v), -12, 12);
+    var next = { a: state.a, b: state.b, c: state.c };
+    next[key] = v;
+    if (next.a === 0 && next.b === 0){
+      state.note = 'a、b 不能同時是 0——那就不是一條直線了（見第 6 步）。';
+      render();
+      return;
+    }
+    state.note = '';
+    state.a = next.a; state.b = next.b; state.c = next.c;
+    var p = pointsFor(state.a, state.b, state.c);
+    state.P = p[0]; state.Q = p[1];
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+
+  function setFromPoints(){
+    var cf = coeffsFor(state.P, state.Q);
+    state.a = cf.a; state.b = cf.b; state.c = cf.c;
+    state.note = '';
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+
+  function svgPoint(ev){
+    var r = svg.getBoundingClientRect();
+    var sx = (ev.clientX - r.left) / r.width * SIZE;
+    var sy = (ev.clientY - r.top) / r.height * SIZE;
+    return {
+      x: clamp(Math.round((sx - CENTER) / SCALE), -RANGE, RANGE),
+      y: clamp(Math.round((CENTER - sy) / SCALE), -RANGE, RANGE)
+    };
+  }
+
+  function dragPoint(g, get, set){
+    g.addEventListener('pointerdown', function(ev){
+      ev.preventDefault();
+      g.setPointerCapture(ev.pointerId);
+      function move(e){ set(svgPoint(e)); }
+      function up(){
+        g.removeEventListener('pointermove', move);
+        g.removeEventListener('pointerup', up);
+        g.removeEventListener('pointercancel', up);
+      }
+      g.addEventListener('pointermove', move);
+      g.addEventListener('pointerup', up);
+      g.addEventListener('pointercancel', up);
+      move(ev);
+    });
+    g.addEventListener('keydown', function(ev){
+      var p = get(), dx = 0, dy = 0;
+      if (ev.key === 'ArrowLeft') dx = -1;
+      else if (ev.key === 'ArrowRight') dx = 1;
+      else if (ev.key === 'ArrowUp') dy = 1;
+      else if (ev.key === 'ArrowDown') dy = -1;
+      else return;
+      ev.preventDefault();
+      set({ x: clamp(Math.round(p.x) + dx, -RANGE, RANGE), y: clamp(Math.round(p.y) + dy, -RANGE, RANGE) });
+    });
+  }
+
+  function labelFor(p, name, color, parent, below){
+    var anchor = p.x > 3.4 ? 'end' : 'start';
+    var dx = p.x > 3.4 ? -16 : 16;
+    var dy = below ? 36 : (p.y > 4.6 ? 30 : -14);
+    var t = el('text', {
+      x: px(p.x) + dx, y: py(p.y) + dy, 'text-anchor': anchor,
+      'class': 'pt-label', fill: color
+    }, parent);
+    t.textContent = name + ' ' + fmtPt(p);
+  }
+
+  function render(){
+    eqEl.innerHTML = eqHTML(state.a, state.b, state.c);
+    noteEl.textContent = state.note || '';
+    ['a','b','c'].forEach(function(key){
+      if (!ctrlEls[key]) return;
+      var base = key === 'c' ? 8 : 4;
+      ctrlEls[key].slider.min = Math.min(-base, state[key]);
+      ctrlEls[key].slider.max = Math.max(base, state[key]);
+      ctrlEls[key].slider.value = state[key];
+      ctrlEls[key].pill.textContent = key + ' = ' + fmt(state[key]);
+    });
+
+    while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+
+    state.ghosts.forEach(function(g){
+      var seg = clipLine(g[0], g[1], g[2]);
+      if (seg) el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y), 'class':'ghost-line'}, gDyn);
+    });
+
+    var seg = clipLine(state.a, state.b, state.c);
+    if (seg) el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y), 'class':'main-line'}, gDyn);
+
+    if (state.showIntercepts){
+      var marks = [];
+      if (state.a !== 0) marks.push({x: state.c / state.a, y: 0});
+      if (state.b !== 0) marks.push({x: 0, y: state.c / state.b});
+      marks.forEach(function(m){
+        if (Math.abs(m.x) <= RANGE && Math.abs(m.y) <= RANGE){
+          el('circle', {cx:px(m.x), cy:py(m.y), r:9, 'class':'intercept-dot'}, gDyn);
+          labelFor(m, '', '#b4552d', gDyn);
+        }
+      });
+    }
+
+    state.targets.forEach(function(tp){
+      el('circle', {cx:px(tp.x), cy:py(tp.y), r:15, 'class':'target-ring'}, gDyn);
+      el('circle', {cx:px(tp.x), cy:py(tp.y), r:5, 'class':'target-dot'}, gDyn);
+      labelFor(tp, '', '#c98a1b', gDyn, true);
+    });
+
+    if (state.showR && state.R){
+      el('line', {x1:px(state.R.x), y1:py(0), x2:px(state.R.x), y2:py(state.R.y), 'class':'guide-l'}, gDyn);
+      el('line', {x1:px(0), y1:py(state.R.y), x2:px(state.R.x), y2:py(state.R.y), 'class':'guide-l'}, gDyn);
+      var gR = el('g', {'class':'drag-pt', tabindex:'0', role:'slider', 'aria-label':'測試點 R，可拖動或用方向鍵移動'}, gDyn);
+      el('circle', {cx:px(state.R.x), cy:py(state.R.y), r:26, fill:'transparent'}, gR);
+      el('circle', {cx:px(state.R.x), cy:py(state.R.y), r:17, 'class':'pt-ring'}, gR);
+      el('polygon', {
+        points: px(state.R.x)+','+(py(state.R.y)-13)+' '+(px(state.R.x)+13)+','+py(state.R.y)+' '+
+                px(state.R.x)+','+(py(state.R.y)+13)+' '+(px(state.R.x)-13)+','+py(state.R.y),
+        fill:'#c98a1b', stroke:'#fffaf1', 'stroke-width':2.5
+      }, gR);
+      labelFor(state.R, 'R', '#c98a1b', gR);
+      dragPoint(gR,
+        function(){ return state.R; },
+        function(p){ state.R = p; render(); if (opts.onChange) opts.onChange(state); });
+    }
+
+    [['P', '#b4552d'], ['Q', '#8e44ad']].forEach(function(cfg){
+      var name = cfg[0], color = cfg[1], p = state[name];
+      var g = el('g', {'class':'drag-pt', tabindex:'0', role:'slider',
+        'aria-label':'直線上的點 ' + name + ' ' + fmtPt(p) + '，可拖動或用方向鍵移動'}, gDyn);
+      el('circle', {cx:px(p.x), cy:py(p.y), r:28, fill:'transparent'}, g);
+      el('circle', {cx:px(p.x), cy:py(p.y), r:18, 'class':'pt-ring'}, g);
+      el('circle', {cx:px(p.x), cy:py(p.y), r:11, fill:color, stroke:'#fffaf1', 'stroke-width':3}, g);
+      labelFor(p, name, color, g);
+      dragPoint(g,
+        function(){ return state[name]; },
+        function(np){
+          var other = state[name === 'P' ? 'Q' : 'P'];
+          if (np.x === other.x && np.y === other.y) return;
+          state[name] = np;
+          setFromPoints();
+        });
+    });
+
+    renderReadout();
+  }
+
+  function renderReadout(){
+    var a = state.a, b = state.b, c = state.c;
+    var lines = [];
+    lines.push('<p>線上兩點：<b style="color:var(--accent)">P ' + fmtPt(state.P) + '</b>、<b style="color:#8e44ad">Q ' + fmtPt(state.Q) + '</b>' +
+      '，代入檢查 P：<span class="math">' + fmt(a) + '×' + fmt(state.P.x) + ' + ' + fmt(b) + '×' + fmt(state.P.y) + ' = ' + fmt(a*state.P.x + b*state.P.y) + '</span>' +
+      (a*state.P.x + b*state.P.y === c ? '，等於 c，成立 ✓' : '') + '</p>');
+    var desc = [];
+    if (a === 0) desc.push('a = 0：x 不見了，剩 <span class="math">' + eqText(a,b,c) + '</span>，是一條<b>水平線</b>，每個點的 y 都一樣');
+    else if (b === 0) desc.push('b = 0：y 不見了，剩 <span class="math">' + eqText(a,b,c) + '</span>，是一條<b>鉛直線</b>，每個點的 x 都一樣');
+    else desc.push('斜率 m = −a/b = <span class="math">' + frac(-a, b) + '</span>（x 每增加 1，y 改變 ' + frac(-a, b) + '）');
+    if (c === 0) desc.push('c = 0：直線<b>通過原點</b> (0, 0)');
+    if (c !== 0 && a !== 0 && Math.abs(c / a) <= RANGE) desc.push('x 截距 ' + fmtPt({x:c/a, y:0}));
+    if (c !== 0 && b !== 0 && Math.abs(c / b) <= RANGE) desc.push('y 截距 ' + fmtPt({x:0, y:c/b}));
+    lines.push('<p>' + desc.join('；') + '。</p>');
+    if (state.showR && state.R){
+      var lhs = a * state.R.x + b * state.R.y;
+      var on = lhs === c;
+      lines.push('<p>測試點 <b style="color:var(--gold)">R ' + fmtPt(state.R) + '</b> 代入左邊：<span class="math">' +
+        fmt(a) + '×' + fmt(state.R.x) + ' + ' + fmt(b) + '×' + fmt(state.R.y) + ' = ' + fmt(lhs) + '</span>，' +
+        (on ? '等於 c = ' + fmt(c) + '，所以 <b>R 在直線上，是解</b> ✓'
+            : '不等於 c = ' + fmt(c) + '，所以 <b>R 不在直線上，不是解</b>') + '。</p>');
+    }
+    readoutEl.innerHTML = lines.join('');
+  }
+
+  var api = {
+    state: state,
+    render: render,
+    setABC: function(a, b, c, points){
+      state.a = a; state.b = b; state.c = c; state.note = '';
+      if (points){
+        state.P = {x:points[0][0], y:points[0][1]};
+        state.Q = {x:points[1][0], y:points[1][1]};
+      } else {
+        var p = pointsFor(a, b, c);
+        state.P = p[0]; state.Q = p[1];
+      }
+      render();
+    },
+    setToggle: function(id, on){
+      if (toggleEls[id]) toggleEls[id].setAttribute('aria-pressed', String(on));
+    }
+  };
+  render();
+  return api;
+}
+
+/* ================= 全書目錄（5 單元 40 章） ================= */
+var BOOK = [
+  ['第一單元 · 線性方程式的幾何', [
+    '一條方程式，一條直線','兩條方程式，一個交點','相交、平行，還是同一條線',
+    '向量：箭頭與一欄數字','向量的加法與伸縮','線性組合','行向量圖像',
+    '矩陣與 Ax = b','矩陣乘向量，兩種看法','一個矩陣移動整個平面',
+    '三個未知數：空間中的平面','三個平面，一個交點','空間中的三個行向量',
+    '對每個 b 都解得出來嗎？','數字比座標軸還多']],
+  ['第二單元 · 用矩陣消去', [
+    '消去法：兩條方程式','主元與乘數','消去法：三條方程式','回代',
+    '消去法卡住的時候','消去矩陣','列交換也是矩陣']],
+  ['第三單元 · 矩陣乘法與反矩陣', [
+    '矩陣乘矩陣','乘法的四種看法','矩陣運算規則','反矩陣：把矩陣還原',
+    '用 Gauss–Jordan 找反矩陣','沒有反矩陣的矩陣']],
+  ['第四單元 · 分解成 A = LU', [
+    '還原消去法','A = LU','為什麼 L 乾淨、E 不乾淨','A = LDU',
+    '消去法要多少運算？','PA = LU']],
+  ['第五單元 · 轉置與向量空間', [
+    '轉置矩陣','對稱矩陣','什麼是向量空間？','平面的子空間','空間的子空間','行空間']]
+];
+(function buildTOC(){
+  var host = document.getElementById('tocBody');
+  var n = 0, html = '';
+  BOOK.forEach(function(unit){
+    html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
+    unit[1].forEach(function(title){
+      n++;
+      if (n === 1){
+        html += '<a class="toc-item" href="#chapter"><span class="no">1</span><span class="t">' + title + '</span><span class="st">本章 · 約 10 分鐘</span></a>';
+      } else {
+        html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
+      }
+    });
+    html += '</div></div>';
+  });
+  host.innerHTML = html;
+})();
+
+/* ================= 觀念講解：六步 ================= */
+var mainPlane = createPlane(document.getElementById('mainPlane'), {
+  a: 1, b: 1, c: 4, points: [[0,4],[4,0]], controls: true
+});
+
+var STEPS = [
+  {
+    kicker: '第 1 步 · 先找解',
+    title: '一條方程式，解不只一個',
+    body:
+      '<p>看最簡單的一條：<span class="math">x + y = 4</span>。這裡 <span class="ca math">a = 1</span>、<span class="cb math">b = 1</span>、<span class="cc math">c = 4</span>。</p>' +
+      '<p>什麼叫<b>解</b>？一對數字 <span class="math">(x, y)</span> 代進去讓等式成立，就是一組解。注意順序：<b>x 在前、y 在後</b>，(1, 3) 和 (3, 1) 是不同的兩組。</p>' +
+      '<table><tr><th>x</th><th>y</th><th>x + y</th></tr>' +
+      '<tr><td>1</td><td>3</td><td>1 + 3 = 4 ✓</td></tr>' +
+      '<tr><td>2</td><td>2</td><td>2 + 2 = 4 ✓</td></tr>' +
+      '<tr><td>4</td><td>0</td><td>4 + 0 = 4 ✓</td></tr>' +
+      '<tr><td>−1</td><td>5</td><td>−1 + 5 = 4 ✓</td></tr></table>' +
+      '<p>還沒完：(0, 4)、(3, 1)、(0.5, 3.5)、(10, −6)……解有<b>無限多組</b>，而且不只有整數。一條方程式、兩個未知數，通常就是這樣：條件不夠把 x 和 y 都釘死。</p>' +
+      '<div class="try"><b>先別急著往下：</b>自己再想一組解，代進去驗算一次。</div>',
+    apply: function(){
+      mainPlane.state.ghosts = []; mainPlane.state.showR = false;
+      mainPlane.state.showIntercepts = false;
+      mainPlane.setABC(1, 1, 4, [[0,4],[4,0]]);
+    }
+  },
+  {
+    kicker: '第 2 步 · 解變成點',
+    title: '把解畫在平面上，它們排成一條直線',
+    body:
+      '<p>座標平面上，每一對 <span class="math">(x, y)</span> 都是一個點：先沿 x 軸走 x 步，再沿 y 軸走 y 步。把剛才的解一組一組畫上去——(1, 3)、(2, 2)、(4, 0)、(−1, 5)——它們整整齊齊排在同一條直線上。</p>' +
+      '<p>這不是巧合，這是整章最重要的一句話：</p>' +
+      '<div class="try"><b>點在直線上 ⟺ 這對 (x, y) 是方程式的解。</b></div>' +
+      '<p>圖上多了一顆金色的測試點 <b>R (2, 3)</b>：代入得 2 + 3 = 5，不等於 4，所以它不在線上。把 R 拖到線上再拖離，盯著下方讀數看。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>「解」是一對數字，不是一個數字。說「x = 1 是解」是沒講完——要連 y 一起說：(1, 3) 是解。</div>',
+    apply: function(){
+      mainPlane.state.ghosts = []; mainPlane.state.showIntercepts = false;
+      mainPlane.state.R = {x:2, y:3}; mainPlane.state.showR = true;
+      mainPlane.setABC(1, 1, 4, [[0,4],[4,0]]);
+    }
+  },
+  {
+    kicker: '第 3 步 · 常數 c 的工作',
+    title: '只改 c：直線平行移動',
+    body:
+      '<p>保持 <span class="ca math">a = 1</span>、<span class="cb math">b = 1</span> 不動，只把 <span class="cc math">c</span> 從 4 改成 1、再改成 7（虛線就是這兩條）。</p>' +
+      '<p>直線沒有轉向，只是整條<b>平移</b>：c 變大，往右上移；c 變小，往左下移。三條線互相平行，永遠不相交——因為同一個點不可能同時讓 x + y 等於 1 又等於 4。</p>' +
+      '<div class="try"><b>動手：</b>只拉 c 的滑桿（金色那列），a、b 都別碰，確認直線真的只是平移、傾斜程度完全不變。</div>' +
+      '<p>所以記住分工的第一半：<b><span class="cc math">c</span> 決定直線「在哪裡」</b>。</p>',
+    apply: function(){
+      mainPlane.state.showR = false; mainPlane.state.showIntercepts = false;
+      mainPlane.state.ghosts = [[1,1,1],[1,1,7]];
+      mainPlane.setABC(1, 1, 4, [[0,4],[4,0]]);
+    }
+  },
+  {
+    kicker: '第 4 步 · 係數 a、b 的工作',
+    title: '改 a 或 b：直線轉向',
+    body:
+      '<p>換一條：<span class="math">2x − y = 0</span>，也就是 <span class="ca math">a = 2</span>、<span class="cb math">b = −1</span>、<span class="cc math">c = 0</span>。移項得 y = 2x，x 每增加 1，y 增加 2，斜率是 2。</p>' +
+      '<p>一般來說（b ≠ 0 時）斜率 <span class="math">m = −a/b</span>。<b>a 與 b 的比例決定方向</b>：比例變了，線就轉向；只改其中一個，方向也會變。</p>' +
+      '<div class="try"><b>動手：</b>把 b 從 −1 改成 1（變成 2x + y = 0），看直線從右上傾斜翻成右下傾斜；再把 a 改成 1、2、4，感受陡峭程度。</div>' +
+      '<div class="warn"><b>易錯提醒：</b>a、b、c 同乘一個非零數，還是同一條線。2x − y = 0 和 4x − 2y = 0 畫出來完全重合——係數變大不代表線變陡，看的是<b>比例</b>。拖動 P、Q 時方程式會自動約分，就是這個道理。</div>',
+    apply: function(){
+      mainPlane.state.ghosts = []; mainPlane.state.showR = false;
+      mainPlane.state.showIntercepts = false;
+      mainPlane.setABC(2, -1, 0, [[0,0],[2,4]]);
+    }
+  },
+  {
+    kicker: '第 5 步 · 怎麼畫',
+    title: '兩個截距，連起來就是整條線',
+    body:
+      '<p>要畫 <span class="math">2x + y = 4</span>，不必一組一組找解。找它和兩條座標軸的交點就夠了：</p>' +
+      '<p>· <b>x 截距</b>：線與 x 軸的交點，那裡 y = 0，代入得 2x = 4，x = 2，交點 <b>(2, 0)</b>。<br>' +
+      '· <b>y 截距</b>：線與 y 軸的交點，那裡 x = 0，代入得 y = 4，交點 <b>(0, 4)</b>。</p>' +
+      '<p>圖上兩個空心圈就是它們。兩點決定一條直線，連起來，整條線就畫好了——P、Q 正好就放在這兩個截距上。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>截距是一個<b>點</b>（或它的座標值），別把 x 截距和 y 截距對調：令 y = 0 求到的是 x 截距。</div>',
+    apply: function(){
+      mainPlane.state.ghosts = []; mainPlane.state.showR = false;
+      mainPlane.state.showIntercepts = true;
+      mainPlane.setABC(2, 1, 4, [[2,0],[0,4]]);
+    }
+  },
+  {
+    kicker: '第 6 步 · 特例',
+    title: 'c = 0、少了 x、少了 y',
+    body:
+      '<p>三種特別但常見的情形，用下方按鈕逐一試：</p>' +
+      '<p>· <b>c = 0</b>（2x − y = 0）：(0, 0) 代入成立，直線<b>通過原點</b>。這時兩截距重合，畫圖要另外再找一點。<br>' +
+      '· <b>a = 0</b>（0x + y = 2，即 y = 2）：x 消失了，不管 x 是多少 y 都是 2，是一條<b>水平線</b>，斜率 0。<br>' +
+      '· <b>b = 0</b>（x + 0y = 3，即 x = 3）：y 消失了，是一條<b>鉛直線</b>。它沒有斜率（不是斜率 0，別混淆）。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>a、b 同時為 0 就不是直線：0x + 0y = 5 無解；0x + 0y = 0 則整個平面每一點都是解。所以規定 a、b 不可同時為 0——你在滑桿上試，程式會擋下來。</div>',
+    presets: [
+      ['c = 0：過原點', function(){ mainPlane.setABC(2, -1, 0, [[0,0],[2,4]]); }],
+      ['a = 0：水平線 y = 2', function(){ mainPlane.setABC(0, 1, 2, [[-3,2],[3,2]]); }],
+      ['b = 0：鉛直線 x = 3', function(){ mainPlane.setABC(1, 0, 3, [[3,-3],[3,3]]); }]
+    ],
+    apply: function(){
+      mainPlane.state.ghosts = []; mainPlane.state.showR = false;
+      mainPlane.state.showIntercepts = false;
+      mainPlane.setABC(2, -1, 0, [[0,0],[2,4]]);
+    }
+  }
+];
+
+var curStep = 0;
+var stepKicker = document.getElementById('stepKicker');
+var stepTitle = document.getElementById('stepTitle');
+var stepBody = document.getElementById('stepBody');
+var presetRow = document.getElementById('presetRow');
+var stepDots = document.getElementById('stepDots');
+var stepPrev = document.getElementById('stepPrev');
+var stepNext = document.getElementById('stepNext');
+
+STEPS.forEach(function(_, i){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep(i); });
+  stepDots.appendChild(b);
+});
+function goStep(i){
+  curStep = clamp(i, 0, STEPS.length - 1);
+  var s = STEPS[curStep];
+  stepKicker.textContent = s.kicker;
+  stepTitle.textContent = s.title;
+  stepBody.innerHTML = s.body;
+  presetRow.innerHTML = '';
+  (s.presets || []).forEach(function(cfg, idx){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = cfg[0];
+    if (idx === 0) b.className = 'on';
+    b.addEventListener('click', function(){
+      presetRow.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      cfg[1]();
+    });
+    presetRow.appendChild(b);
+  });
+  stepDots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep);
+  });
+  stepPrev.disabled = curStep === 0;
+  stepNext.textContent = curStep === STEPS.length - 1 ? '去小測驗 ↓' : '下一步 →';
+  s.apply();
+}
+stepPrev.addEventListener('click', function(){ goStep(curStep - 1); });
+stepNext.addEventListener('click', function(){
+  if (curStep === STEPS.length - 1){
+    document.getElementById('quickcheck').scrollIntoView({behavior:'smooth'});
+  } else goStep(curStep + 1);
+});
+goStep(0);
+
+/* ================= 小測驗 ================= */
+var QUIZ = [
+  {
+    q: '第 1 題：(2, 1) 是 x + 3y = 5 的解嗎？',
+    opts: [['是', true], ['不是', false]],
+    ok: '代入：2 + 3×1 = 5，成立。所以 (2, 1) 在這條直線上。',
+    no: '代入看看：x = 2、y = 1，2 + 3×1 = 5，成立，所以答案是「是」。記得 x 在前、y 在後；若把順序看反成 (1, 2)，1 + 3×2 = 7，就不成立了。'
+  },
+  {
+    q: '第 2 題：x + y = 9 變成 x + y = 4，直線會怎麼動？',
+    opts: [['平行移動（方向不變）', true], ['轉向（變陡或變緩）', false]],
+    ok: 'a、b 都沒變，只有 c 從 9 變 4，所以方向不變、整條平行移動。',
+    no: '看分工：a、b 管方向，c 管位置。這裡只有 c 從 9 變 4，a、b 沒動，所以是平行移動，不會轉向。'
+  },
+  {
+    q: '第 3 題：0x + 2y = 6 畫出來是什麼？',
+    opts: [['水平線 y = 3', true], ['鉛直線 x = 3', false], ['斜線，斜率 2', false]],
+    ok: 'a = 0，x 消失，2y = 6 得 y = 3：不管 x 是多少，y 永遠是 3，水平線。',
+    no: 'a = 0 表示 x 不見了，只剩 2y = 6，y = 3。x 隨便取、y 固定是 3，所以是水平線 y = 3。鉛直線是 b = 0 的情形，別對調。'
+  },
+  {
+    q: '第 4 題：哪一組是 2x − y = 0 的解？',
+    opts: [['(3, 6)', true], ['(6, 3)', false], ['(1, 1)', false]],
+    ok: '2×3 − 6 = 0，成立。這條線是 y = 2x，y 永遠是 x 的兩倍。',
+    no: '逐一代入：(3, 6)：2×3 − 6 = 0 ✓；(6, 3)：2×6 − 3 = 9 ✗；(1, 1)：2×1 − 1 = 1 ✗。所以是 (3, 6)。'
+  }
+];
+(function buildQuiz(){
+  var host = document.getElementById('quizCard');
+  var answered = QUIZ.map(function(){ return null; });
+  QUIZ.forEach(function(item, qi){
+    var div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext">' + item.q + '</div><div class="opts"></div><div class="feedback"></div>';
+    var optsBox = div.querySelector('.opts');
+    var fb = div.querySelector('.feedback');
+    item.opts.forEach(function(opt){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = opt[0];
+      b.addEventListener('click', function(){
+        var right = opt[1];
+        answered[qi] = right;
+        optsBox.querySelectorAll('button').forEach(function(x){ x.className = ''; });
+        b.className = right ? 'right' : 'wrong';
+        fb.className = 'feedback show ' + (right ? 'ok' : 'no');
+        fb.innerHTML = (right ? '答對了 ✓ ' : '再想想 ✗ ') + (right ? item.ok : item.no);
+        updateScore();
+      });
+      optsBox.appendChild(b);
+    });
+    host.appendChild(div);
+  });
+  var score = document.createElement('div');
+  score.className = 'quiz-score';
+  host.appendChild(score);
+  function updateScore(){
+    var done = answered.filter(function(x){ return x !== null; }).length;
+    var right = answered.filter(function(x){ return x === true; }).length;
+    if (done === 0){ score.textContent = ''; return; }
+    score.textContent = '目前答對 ' + right + ' / ' + QUIZ.length + ' 題' +
+      (done === QUIZ.length
+        ? (right === QUIZ.length ? '，全對，這杯咖啡喝得很透 ☕' : '，答錯的題目可以點別的選項再試一次。')
+        : '，繼續加油。');
+  }
+})();
+
+/* ================= 換你試試 ================= */
+var TURN_ROUNDS = [
+  { targets: [{x:-3,y:2},{x:3,y:-1}], start: [1,1,0], startPts: [[-2,2],[2,-2]] },
+  { targets: [{x:-2,y:-3},{x:2,y:3}], start: [1,-1,2], startPts: [[-1,3],[3,-1]] },
+  { targets: [{x:-4,y:1},{x:4,y:1}], start: [1,1,-2], startPts: [[-3,1],[1,-3]] }
+];
+var turnPlane = createPlane(document.getElementById('turnPlane'), {
+  a: 1, b: 1, c: 0, points: [[-2,2],[2,-2]], controls: false
+});
+var turnIdx = 0;
+var turnTitle = document.getElementById('turnTitle');
+var turnTask = document.getElementById('turnTask');
+var turnFeedback = document.getElementById('turnFeedback');
+var turnNextBtn = document.getElementById('turnNext');
+
+function loadRound(i){
+  turnIdx = i;
+  var r = TURN_ROUNDS[i];
+  turnTitle.textContent = '第 ' + (i + 1) + ' 題（共 ' + TURN_ROUNDS.length + ' 題）';
+  turnTask.innerHTML = '<div class="big">讓直線通過 ' + fmtPt(r.targets[0]) + ' 和 ' + fmtPt(r.targets[1]) + '</div>' +
+    '<div style="color:var(--muted);font-size:.93rem">把 P、Q 拖到兩個金色點上（順序不限），再按「檢查」。</div>';
+  turnFeedback.className = 'feedback';
+  turnFeedback.innerHTML = '';
+  turnNextBtn.hidden = true;
+  turnPlane.state.targets = r.targets;
+  turnPlane.state.ghosts = [];
+  turnPlane.setABC(r.start[0], r.start[1], r.start[2], r.startPts);
+}
+document.getElementById('turnReset').addEventListener('click', function(){ loadRound(turnIdx); });
+turnNextBtn.addEventListener('click', function(){
+  if (turnIdx < TURN_ROUNDS.length - 1) loadRound(turnIdx + 1);
+});
+document.getElementById('turnCheck').addEventListener('click', function(){
+  var r = TURN_ROUNDS[turnIdx];
+  var s = turnPlane.state;
+  var want = coeffsFor(r.targets[0], r.targets[1]);
+  var hit = function(p){ return r.targets.some(function(t){ return t.x === p.x && t.y === p.y; }); };
+  var pHit = hit(s.P), qHit = hit(s.Q);
+  turnFeedback.className = 'feedback show ' + ((s.a===want.a && s.b===want.b && s.c===want.c) ? 'ok' : 'no');
+  if (s.a === want.a && s.b === want.b && s.c === want.c){
+    turnFeedback.innerHTML = '答對了 ✓ 你的直線是 <span class="math">' + eqText(s.a, s.b, s.c) + '</span>，' +
+      '把兩個目標點代入都成立：' +
+      r.targets.map(function(t){
+        return fmtPt(t) + '：' + fmt(s.a) + '×' + fmt(t.x) + ' + ' + fmt(s.b) + '×' + fmt(t.y) + ' = ' + fmt(s.c);
+      }).join('；') + '。' +
+      (turnIdx === TURN_ROUNDS.length - 1 ? '三題全過，拖點改方程式你已經上手了 ☕' : '');
+    if (turnIdx < TURN_ROUNDS.length - 1) turnNextBtn.hidden = false;
+  } else if (pHit && qHit){
+    turnFeedback.innerHTML = 'P、Q 都站在金色點上了，但方程式還沒對齊？再按一次檢查，或輕拖一下任一點。';
+  } else if (pHit || qHit){
+    turnFeedback.innerHTML = '快了：' + (pHit ? 'P' : 'Q') + ' 已經站在目標點上，另一個點還沒到。' +
+      '目前的直線是 <span class="math">' + eqText(s.a, s.b, s.c) + '</span>，把另一個點拖到剩下的金色點上。';
+  } else {
+    turnFeedback.innerHTML = '還沒通過目標點。目前的直線是 <span class="math">' + eqText(s.a, s.b, s.c) + '</span>。' +
+      '把 P 拖到 ' + fmtPt(r.targets[0]) + '、Q 拖到 ' + fmtPt(r.targets[1]) + '（互換也可以）。';
+  }
+});
+loadRound(0);
+
+/* ================= 自由探索 ================= */
+var playPlane = createPlane(document.getElementById('playPlane'), {
+  a: 2, b: -1, c: 0, points: [[0,0],[2,4]], controls: true,
+  testPoint: [3, 2],
+  toggles: [
+    { id:'intercepts', label:'顯示截距', onToggle: function(on, api){ api.state.showIntercepts = on; } },
+    { id:'testpt', label:'顯示測試點 R', onToggle: function(on, api){ api.state.showR = on; } }
+  ]
+});
+playPlane.state.showR = true;
+playPlane.setToggle('testpt', true);
+playPlane.render();
+</script>
+</body>
+</html>
