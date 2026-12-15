@@ -654,6 +654,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="25" aria-pressed="false">第二十五章 · 矩陣運算規則</button>
       <button type="button" data-chapter-btn="26" aria-pressed="false">第二十六章 · 反矩陣：把矩陣還原</button>
       <button type="button" data-chapter-btn="27" aria-pressed="false">第二十七章 · 用 Gauss–Jordan 找反矩陣</button>
+      <button type="button" data-chapter-btn="28" aria-pressed="false">第二十八章 · 沒有反矩陣的矩陣</button>
     </div>
   </header>
 
@@ -3148,15 +3149,110 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play27Reset" type="button">重設表格</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第二十八章（製作中）</div>
+      <div class="k">下一章 · 第二十八章</div>
       <h3>沒有反矩陣的矩陣</h3>
       <p>做得好——這是第二十七章〈用 Gauss–Jordan 找反矩陣〉的結尾。下一章：沒有反矩陣的矩陣，還有乘積的反矩陣。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="26" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十六章〈反矩陣：把矩陣還原〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="28" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈沒有反矩陣的矩陣〉→</button><button class="btn ghost" type="button" data-goto-chapter="26" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十六章〈反矩陣：把矩陣還原〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第二十八章 ================= -->
+  <div id="ch28View" hidden>
+  <section class="block" id="chapter28">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">不是每個矩陣都能還原。這一章給出分辨它們的檢驗，再依序還原兩個矩陣。用詞和前面一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；<span class="math">x</span> 是一個點（兩個數字），<span class="math">Ax</span> 是 <span class="math">A</span> 把它送到的地方；紅色虛線是整條被送到 <span class="math">(0, 0)</span> 的點。箭頭尖端、金色的點 <span class="math">x</span> 和框起來的數字都可以拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step28Kicker"></div>
+          <h3 class="step-title" id="step28Title"></h3>
+          <div class="step-body" id="step28Body"></div>
+          <div class="preset-row" id="preset28Row"></div>
+        </div>
+        <div>
+          <div class="plane-wrap" id="mainInv28"></div>
+          <div class="plane-wrap" id="mainGJ28" hidden></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step28Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step28Dots"></div>
+        <button class="nav-btn primary" id="step28Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary28">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 檢驗：Ax = 0</h3><p>有某個 <span class="math">x ≠ 0</span> 使 <span class="math">Ax = 0</span>，<span class="math">A</span> 就沒有反矩陣。</p></div>
+        <div class="sum-item"><h3>2 · 格線壓扁</h3><p>那時各行躺在同一條線上（或同一個平面上）：格線壓扁，點撞在一起。</p></div>
+        <div class="sum-item"><h3>3 · 三種檢驗，同一答案</h3><p>消去法看見一整列 0；<span class="math">2 × 2</span> 時 <span class="math">ad − bc = 0</span>。</p></div>
+        <div class="sum-item"><h3>4 · 襪子和鞋子</h3><p><span class="math">(AB)⁻¹ = B⁻¹A⁻¹</span>：反序還原，像脫襪子和鞋子。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice28">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：哪些矩陣有反矩陣，接著找遺失的方向，再來乘積的反矩陣，最後親手拖。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 哪些矩陣有反矩陣？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">用任何一種檢驗：某個 <span class="math">x ≠ 0</span> 使 <span class="math">Ax = 0</span>、一整列 0、或 <span class="math">ad − bc = 0</span>。</p>
+      <div id="whichQuiz28"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 找遺失的方向</h3>
+      <p class="sec-intro" style="margin-bottom:6px">找一個 <span class="math">x ≠ 0</span> 使 <span class="math">Ax = 0</span>。任何倍數都可以。</p>
+      <div id="lostQuiz28"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 乘積的反矩陣</h3>
+      <p class="sec-intro" style="margin-bottom:6px">反序：<span class="math">(AB)⁻¹ = B⁻¹A⁻¹</span>。</p>
+      <div id="prodQuiz28"></div>
+      <div id="prodChoice28" style="margin-top:18px"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手做</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands28Task"></div>
+          <p style="color:var(--muted);margin:0">拖箭頭尖端或金色的點 <span class="math">x</span>，也可以上下拖框起來的數字。</p>
+          <div class="action-row">
+            <button class="btn" id="hands28Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands28HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands28Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands28Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands28Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsInv28"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground28">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。<span class="math">A</span>、<span class="math">x</span>、<span class="math">Ax</span> 和 <span class="math">A⁻¹</span>，即時連動。試試看：讓平面壓扁，再把 <span class="math">x</span> 拖到紅線上，看著 <span class="math">Ax</span>。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playInv28"></div>
+      <div class="action-row"><button class="btn ghost" id="play28Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第四單元 第二十九章（製作中）</div>
+      <h3>還原消去法</h3>
+      <p>做得好——這是第二十八章〈沒有反矩陣的矩陣〉的結尾，也是第三單元的結尾。下一單元：把 <span class="math">A</span> 分解成 <span class="math">L</span> 乘以 <span class="math">U</span>。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="27" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十七章〈用 Gauss–Jordan 找反矩陣〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十七章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十八章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -3620,8 +3716,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 27){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 28){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -23133,6 +23229,27 @@ function createRules25(root){
       s += '<polygon points="' + x2 + ',' + y2 + ' ' + (bx + nx) + ',' + (by + ny) + ' ' +
         (bx - nx) + ',' + (by - ny) + '" fill="' + COL23[j] + '"/>';
     });
+    if (state.xPt){
+      var xp = state.xPt;
+      var axp = [state.A[0][0]*xp[0] + state.A[0][1]*xp[1],
+                 state.A[1][0]*xp[0] + state.A[1][1]*xp[1]];
+      if (Math.hypot(axp[0]-xp[0], axp[1]-xp[1]) > 1e-9){
+        s += '<line x1="' + X0(xp) + '" y1="' + Y0(xp) + '" x2="' + X0(axp) + '" y2="' + Y0(axp) +
+          '" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="5 6" opacity=".8"/>';
+        s += '<circle cx="' + X0(axp) + '" cy="' + Y0(axp) + '" r="8" fill="var(--accent)" stroke="var(--plane)" stroke-width="2.5"/>';
+        s += '<text x="' + (X0(axp)+14) + '" y="' + (Y0(axp)+26) + '" class="pt-label" fill="var(--accent)">Ax = (' +
+          fmtCoord(Math.round(axp[0]*100)/100) + ', ' + fmtCoord(Math.round(axp[1]*100)/100) + ')</text>';
+      }
+      s += '<circle cx="' + X0(xp) + '" cy="' + Y0(xp) + '" r="9" fill="var(--gold)" stroke="var(--plane)" stroke-width="2.5"/>';
+      s += '<text x="' + (X0(xp)+14) + '" y="' + (Y0(xp)-14) + '" class="pt-label" fill="var(--gold)">x = (' +
+        fmtCoord(xp[0]) + ', ' + fmtCoord(xp[1]) + ')</text>';
+      if (state.dragX){
+        s += '<g class="drag-pt" data-xpt="1" tabindex="0" role="slider" aria-label="拖動點 x，目前 (' +
+          fmtCoord(xp[0]) + ', ' + fmtCoord(xp[1]) + ')">' +
+          '<circle cx="' + X0(xp) + '" cy="' + Y0(xp) + '" r="28" fill="transparent"/>' +
+          '<circle class="pt-ring" cx="' + X0(xp) + '" cy="' + Y0(xp) + '" r="18" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="5 5"/></g>';
+      }
+    }
     s += '<circle cx="' + CTR + '" cy="' + CTR + '" r="4.5" fill="var(--coffee2)"/>';
     s += '</g></svg></div>';
     return s;
@@ -23842,7 +23959,8 @@ function createInv26(root){
     A: [[2,1],[1,1]], B: copyM23(I26), mats: [],
     eq: '', note: '', work: '', readoutHTML: null,
     plane: 'A', planeLabel: '', override: null,
-    drag: null, arrows: null, points: [], lostLine: false, onChange: null
+    drag: null, arrows: null, points: [], lostLine: false, onChange: null,
+    xPt: null, dragX: false, xSnap: .5
   };
   root.innerHTML =
     '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
@@ -23959,12 +24077,19 @@ function createInv26(root){
       s += '<line x1="' + X([-R,k]) + '" y1="' + Y([-R,k]) + '" x2="' + X([R,k]) + '" y2="' + Y([R,k]) +
         '" stroke="var(--axis)" stroke-width="' + wdt + '" opacity="' + op + '"/>';
     }
-    if (state.lostLine){
-      /* 遺失的方向：輸入平面上整條紅線都落到原點 */
-      s += '<line x1="' + X0([-5,2.5]) + '" y1="' + Y0([-5,2.5]) + '" x2="' + X0([5,-2.5]) + '" y2="' + Y0([5,-2.5]) +
+    if (state.lostLine && Math.abs(det26(state.A)) < 1e-9 &&
+        (state.A[0][0] || state.A[0][1] || state.A[1][0] || state.A[1][1])){
+      /* 遺失的方向：輸入平面上整條紅線都落到原點（方向由 A 算出） */
+      var ld = (state.A[0][0] || state.A[0][1])
+        ? [-state.A[0][1], state.A[0][0]] : [-state.A[1][1], state.A[1][0]];
+      var ll = Math.hypot(ld[0], ld[1]) || 1;
+      ld = [ld[0]/ll*5.2, ld[1]/ll*5.2];
+      s += '<line x1="' + X0([-ld[0],-ld[1]]) + '" y1="' + Y0([-ld[0],-ld[1]]) +
+        '" x2="' + X0(ld) + '" y2="' + Y0(ld) +
         '" stroke="#c0392b" stroke-width="3.5" stroke-dasharray="8 6" opacity=".85"/>';
-      [-4,-2,2,4].forEach(function(a){
-        s += '<circle cx="' + X0([a,-a/2]) + '" cy="' + Y0([a,-a/2]) + '" r="6" fill="#c0392b" stroke="var(--plane)" stroke-width="2"/>';
+      [-.75,-.4,.4,.75].forEach(function(a){
+        s += '<circle cx="' + X0([ld[0]*a, ld[1]*a]) + '" cy="' + Y0([ld[0]*a, ld[1]*a]) +
+          '" r="6" fill="#c0392b" stroke="var(--plane)" stroke-width="2"/>';
       });
     }
     var sq = [[0,0],[1,0],[1,1],[0,1]];
@@ -24015,12 +24140,55 @@ function createInv26(root){
     capEl.textContent = state.planeLabel || '';
     if (!M){ hostEl.innerHTML = ''; hintEl.textContent = ''; return; }
     hostEl.innerHTML = planeSVG(M);
-    hintEl.textContent = state.drag
+    hintEl.textContent = (state.drag && state.dragX)
+      ? '拖兩支箭頭的尖端、拖金色的點 x，或上下拖框起來的數字，兩邊即時連動。'
+      : state.drag
       ? '拖兩支箭頭的尖端，或上下拖框起來的數字，兩邊即時連動。'
+      : state.dragX
+      ? '拖金色的點 x，看 Ax 落在哪裡。'
       : (state.mats.some(function(m){ return m.editable; }) ? '上下拖框起來的數字，平面和反矩陣即時跟著變。' : '');
-    if (!state.drag) return;
+    if (!state.drag && !state.dragX) return;
     var svg = hostEl.querySelector('svg');
-    svg.querySelectorAll('.drag-pt').forEach(function(g){
+    var xg = svg.querySelector('.drag-pt[data-xpt]');
+    if (xg && state.dragX){
+      function setX(x, y){
+        var sn = state.xSnap || .5;
+        x = clamp(Math.round(x/sn)*sn, -5, 5); y = clamp(Math.round(y/sn)*sn, -5, 5);
+        if (state.xPt[0] === x && state.xPt[1] === y) return;
+        state.xPt = [x, y]; state.override = null; render();
+        if (state.onChange) state.onChange(state);
+        var ng = hostEl.querySelector('.drag-pt[data-xpt]');
+        if (ng && document.activeElement === xg) ng.focus();
+      }
+      xg.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); xg.setPointerCapture(ev.pointerId);
+        function move(e){
+          var rect = svg.getBoundingClientRect();
+          var vx = (e.clientX - rect.left) / rect.width * 360;
+          var vy = (e.clientY - rect.top) / rect.height * 360;
+          setX((vx-180)/curSC, (180-vy)/curSC);
+        }
+        function up(){
+          xg.removeEventListener('pointermove', move);
+          xg.removeEventListener('pointerup', up);
+          xg.removeEventListener('pointercancel', up);
+        }
+        xg.addEventListener('pointermove', move);
+        xg.addEventListener('pointerup', up);
+        xg.addEventListener('pointercancel', up);
+      });
+      xg.addEventListener('keydown', function(ev){
+        var sn = state.xSnap || .5, x = state.xPt[0], y = state.xPt[1];
+        if (ev.key === 'ArrowLeft') x -= sn;
+        else if (ev.key === 'ArrowRight') x += sn;
+        else if (ev.key === 'ArrowUp') y += sn;
+        else if (ev.key === 'ArrowDown') y -= sn;
+        else return;
+        ev.preventDefault(); setX(x, y);
+      });
+    }
+    if (!state.drag) return;
+    svg.querySelectorAll('.drag-pt[data-col]').forEach(function(g){
       var col = +g.dataset.col;
       function setCol(x, y){
         x = clamp(Math.round(x*2)/2, -5, 5); y = clamp(Math.round(y*2)/2, -5, 5);
@@ -24128,7 +24296,8 @@ var mainInv26 = createInv26(document.getElementById('mainInv26'));
 function setStep26(cfg){
   var base = { A: [[2,1],[1,1]], B: I26, mats: [], eq: '', note: '', work: '',
     readoutHTML: null, plane: 'A', planeLabel: '', override: null,
-    drag: null, arrows: null, points: [], lostLine: false, onChange: null };
+    drag: null, arrows: null, points: [], lostLine: false, onChange: null,
+    xPt: null, dragX: false, xSnap: .5 };
   Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
   mainInv26.set(base);
 }
@@ -25798,6 +25967,775 @@ document.querySelectorAll('[data-play27-op]').forEach(function(b){
 document.getElementById('play27Reset').addEventListener('click', resetPlay27);
 goStep27(0);
 
+/* ================= 第二十八章：沒有反矩陣的矩陣 =================
+   結構、步驟順序、範例數字與練習設計比照原站第二十八章
+   Matrices with No Inverse，以繁體中文重講。第三單元最後一章。
+   橫排叫「列」、直排叫「行」：x ≠ 0、Ax = 0 → 沒有反矩陣；(AB)⁻¹ = B⁻¹A⁻¹。 */
+var A1_28 = [[1,3],[2,6]], A2_28 = [[2,-2],[-1,1]];
+var SHEAR28 = [[1,1],[0,1]], TURN28 = [[0,-1],[1,0]];
+var AB28 = [[0,-1],[1,1]], ABI28 = [[1,1],[-1,0]];
+function flat28(M){
+  return Math.abs(det26(M)) < 1e-9 && (M[0][0] || M[0][1] || M[1][0] || M[1][1]);
+}
+function axOf28(A, x){
+  return [A[0][0]*x[0] + A[0][1]*x[1], A[1][0]*x[0] + A[1][1]*x[1]];
+}
+function pt28(p){ return '(' + fmtCoord(Math.round(p[0]*100)/100) + ', ' +
+  fmtCoord(Math.round(p[1]*100)/100) + ')'; }
+
+var mainInv28 = createInv26(document.getElementById('mainInv28'));
+var mainGJ28 = createGJ27(document.getElementById('mainGJ28'));
+function setStep28(cfg){
+  document.getElementById('mainInv28').hidden = false;
+  document.getElementById('mainGJ28').hidden = true;
+  var base = { A: [[2,1],[1,1]], B: I26, mats: [], eq: '', note: '', work: '',
+    readoutHTML: null, plane: 'A', planeLabel: '', override: null,
+    drag: null, arrows: null, points: [], lostLine: false, onChange: null,
+    xPt: null, dragX: false, xSnap: .5 };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainInv28.set(base);
+}
+function setStep28GJ(cfg){
+  document.getElementById('mainInv28').hidden = true;
+  document.getElementById('mainGJ28').hidden = false;
+  var base = { n:2, base:rowsOf27(A1_28), open:null, ell:0,
+    names:['A', 'I'], eq:'', note:'', work:'', readoutHTML:'',
+    showPlane:true, planeLabel:'', rings:[], block:null, points:[], onChange:null };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainGJ28.set(base);
+}
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS28 = [
+  { kicker:'第 1 步 · 沒有反矩陣的矩陣', title:'平面壓扁，就回不來',
+    body:'<p>不是每個矩陣都能還原。</p>' +
+      '<p>這一章給出分辨它們的檢驗，然後依序還原兩個矩陣——一個接一個。</p>' +
+      '<div class="try"><b>先看圖：</b>平面壓扁的時候，什麼都沒辦法把它再立起來；剪切這種動作，還原得了。</div>',
+    presets:[
+      ['平面壓扁', function(){
+        setStep28({ A:[[1,.5],[.5,.25]], mats:[{name:'A', mat:'A'}],
+          planeLabel:'整個平面壓到一條線上', override:copyM23(I26), lostLine:true,
+          eq:'平面壓扁，就回不來', note:'兩行躺在同一條線上',
+          readoutHTML:'<p>格線全倒在同一條線上。</p>' });
+        mainInv28.play(copyM23(I26), [[[1,.5],[.5,.25]]]); }],
+      ['剪切，還原得了', function(){
+        setStep28({ A:SHEAR28, mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv'}],
+          planeLabel:'剪切之後，再剪切回去', override:copyM23(I26),
+          eq:'剪切，還原得了', note:'先剪切，再剪切回去',
+          readoutHTML:'<p>平面回家了。這一章分辨這兩種矩陣。</p>' });
+        mainInv28.play(copyM23(I26), [SHEAR28, copyM23(I26)]); }]],
+    apply:function(){ setStep28({ A:[[1,.5],[.5,.25]],
+      mats:[{name:'A', mat:'A'}], planeLabel:'還沒作用的平面',
+      override:copyM23(I26), lostLine:true,
+      eq:'沒有反矩陣的矩陣', note:'不是每個矩陣都能還原',
+      readoutHTML:'<p>按下方按鈕，看壓扁和還原。</p>' }); } },
+  { kicker:'第 2 步 · 檢驗：Ax = 0', title:'檢驗：某個 x ≠ 0 使 Ax = 0',
+    body:'<p>取 <span class="math">A</span>：第 1 列 1、3，第 2 列 2、6。</p>' +
+      '<p>看它的各行：(1, 2) 和 (3, 6)。第 2 行是第 1 行的 3 倍，兩行躺在同一條線上。所以 <span class="math">A</span> 把整個平面壓到那條線上。</p>' +
+      '<p>現在取 <span class="math">x = (3, −1)</span>。<span class="math">Ax</span> 是 3 倍的第 1 行減第 2 行：3 − 3 和 6 − 6，也就是 (0, 0)。</p>' +
+      '<div class="warn"><b>檢驗來了：有某個 <span class="math">x ≠ 0</span> 使 <span class="math">Ax = 0</span>，那麼 <span class="math">A</span> 沒有反矩陣。</b></div>',
+    presets:[
+      ['看各行：第 2 行 = 3 × 第 1 行', function(){
+        setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'兩行躺在同一條線上', override:copyM23(I26),
+          eq:'第 2 行 = 3 × 第 1 行：同一條線', note:'第 1 行 (1, 2)，第 2 行 (3, 6)',
+          readoutHTML:'<p>兩支箭頭指向同一個方向。</p>' }); }],
+      ['A 把平面壓到那條線上', function(){
+        setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'整個平面壓到一條線上', override:copyM23(I26),
+          eq:'A 把整個平面壓到那條線上', note:'A 的各列 (1, 3)、(2, 6)',
+          readoutHTML:'<p>格線全倒在同一條線上。</p>' });
+        mainInv28.play(copyM23(I26), [A1_28]); }],
+      ['x = (3, −1)：Ax = (0, 0)', function(){
+        setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'x 落在 (0, 0)', override:A1_28, xPt:[3,-1], lostLine:true,
+          work:'Ax = 3·(1, 2) − 1·(3, 6) = (3 − 3, 6 − 6) = (0, 0)',
+          eq:'x ≠ 0，Ax = 0 → A 沒有反矩陣', note:'這就是檢驗',
+          readoutHTML:'<p>金色的 <span class="math">x</span> 在紅線上，它被送到原點。</p>' }); }]],
+    apply:function(){ setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+      planeLabel:'還沒作用的平面', override:copyM23(I26),
+      eq:'檢驗：某個 x ≠ 0 使 Ax = 0', note:'A 的各列 (1, 3)、(2, 6)',
+      readoutHTML:'<p>按下方按鈕，一步一步看。</p>' }); } },
+  { kicker:'第 3 步 · 為什麼沒有反矩陣', title:'為什麼：假設 A⁻¹ 存在',
+    body:'<p>為什麼這樣就排除了反矩陣？</p>' +
+      '<p>假設 <span class="math">A⁻¹</span> 真的存在。從 <span class="math">Ax = 0</span> 開始，兩邊乘以 <span class="math">A⁻¹</span>。</p>' +
+      '<p>左邊，<span class="math">A⁻¹Ax</span> 就是 <span class="math">x</span>。右邊，<span class="math">A⁻¹</span> 乘以 0 是 0：任何矩陣乘以 0 都是 0。</p>' +
+      '<p>所以 <span class="math">x</span> 必須是 0。但 <span class="math">x = (3, −1)</span>，不是 0。不可能，所以沒有 <span class="math">A⁻¹</span>。</p>' +
+      '<p>圖裡看：<span class="math">x</span> 和原點都落在 (0, 0)。反矩陣必須把 0 同時送回它們兩個地方。</p>',
+    presets:[
+      ['兩邊乘以 A⁻¹', function(){
+        setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}],
+          planeLabel:'x 和原點都落在 (0, 0)', override:A1_28, xPt:[3,-1], lostLine:true,
+          work:'Ax = 0　→　A⁻¹Ax = A⁻¹0　→　x = 0',
+          eq:'假設 A⁻¹ 存在……', note:'左邊是 x，右邊是 0',
+          readoutHTML:'<p>所以 <span class="math">x</span> 必須是 0。</p>' }); }],
+      ['但 x = (3, −1)，不是 0', function(){
+        setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}],
+          planeLabel:'反矩陣要把 0 送回兩個地方？', override:A1_28, xPt:[3,-1], lostLine:true,
+          work:'x = (3, −1) ≠ 0：不可能',
+          eq:'所以 A 沒有反矩陣', note:'x 和原點都落在 (0, 0)',
+          readoutHTML:'<p>反矩陣必須把 0 同時送回它們兩個地方——做不到。</p>' }); }]],
+    apply:function(){ setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}],
+      planeLabel:'x 和原點都落在 (0, 0)', override:A1_28, xPt:[3,-1], lostLine:true,
+      eq:'為什麼：假設 A⁻¹ 存在', note:'從 Ax = 0 開始',
+      readoutHTML:'<p>按下方按鈕，看推導。</p>' }); } },
+  { kicker:'第 4 步 · 第二個例子', title:'另一個：A = [2 −2; −1 1]',
+    body:'<p>第二個例子。<span class="math">A</span> 第 1 列 2、−2，第 2 列 −1、1。</p>' +
+      '<p>第 2 行是第 1 行的 −1 倍：兩行又躺在同一條線上。</p>' +
+      '<p>試 <span class="math">x = (1, 1)</span>：2 − 2 是 0，−1 + 1 是 0。<span class="math">Ax</span> 是 0。</p>' +
+      '<p>而且不只 (1, 1)：(2, 2)、(−1, −1)，紅線上每一個點都落在 0。整條線都遺失了。所以這個 <span class="math">A</span> 也沒有反矩陣。</p>',
+    presets:[
+      ['第 2 行 = −1 × 第 1 行', function(){
+        setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'兩行躺在同一條線上', override:copyM23(I26),
+          eq:'第 2 行 = −1 × 第 1 行', note:'第 1 行 (2, −1)，第 2 行 (−2, 1)',
+          readoutHTML:'<p>兩支箭頭在同一條線上，方向相反。</p>' }); }],
+      ['x = (1, 1)：Ax = (0, 0)', function(){
+        setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'x 落在 (0, 0)', override:A2_28, xPt:[1,1], lostLine:true,
+          work:'Ax = (2 − 2, −1 + 1) = (0, 0)',
+          eq:'x = (1, 1)，Ax = 0', note:'檢驗通過：沒有反矩陣',
+          readoutHTML:'<p>金色的 <span class="math">x</span> 被送到原點。</p>' }); }],
+      ['整條紅線都落在 (0, 0)', function(){
+        setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}],
+          planeLabel:'紅線整條落在 (0, 0)', override:A2_28, lostLine:true,
+          points:[{p:[2,2], label:'(2, 2)', color:'#c0392b'},
+                  {p:[-1,-1], label:'(−1, −1)', color:'#c0392b', dx:-86, dy:26},
+                  {p:[3,3], label:'(3, 3)', color:'#c0392b'},
+                  {p:[-2,-2], label:'(−2, −2)', color:'#c0392b', dx:-96, dy:26}],
+          eq:'紅線整條落在 (0, 0)', note:'整條線都遺失了',
+          readoutHTML:'<p>所以這個 <span class="math">A</span> 也沒有反矩陣。</p>' }); }]],
+    apply:function(){ setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+      planeLabel:'還沒作用的平面', override:copyM23(I26),
+      eq:'第二個例子：A = [2 −2; −1 1]', note:'各列 (2, −2)、(−1, 1)',
+      readoutHTML:'<p>按下方按鈕，一步一步看。</p>' }); } },
+  { kicker:'第 5 步 · 很多點，一個落點', title:'A 把整條線摺到一個點',
+    body:'<p>還有更強的事實。取任何一個點，例如 (1, 0)。<span class="math">A</span> 把它送到 (2, −1)。</p>' +
+      '<p>現在沿著遺失的方向滑動它：到 (2, 1)，再到 (3, 2)。它們全都落在同一個點 (2, −1)。</p>' +
+      '<p><span class="math">A</span> 把每一條這樣的線摺到單一個點。很多點，一個落點。沒有矩陣能把它展開。</p>',
+    presets:[
+      ['A·(1, 0) = (2, −1)', function(){
+        setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'(1, 0) 被送到 (2, −1)', override:A2_28, xPt:[1,0], lostLine:true,
+          work:'A·(1, 0) = (2, −1)',
+          eq:'取一個點：(1, 0)', note:'A 把它送到 (2, −1)',
+          readoutHTML:'<p>金色的點和它的落點。</p>' }); }],
+      ['沿遺失方向滑：(2, 1)、(3, 2)', function(){
+        setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'三個點，同一個落點', override:A2_28, lostLine:true,
+          points:[{p:[1,0], label:'(1, 0)', color:'#c98a1b'},
+                  {p:[2,1], label:'(2, 1)', color:'#c98a1b'},
+                  {p:[3,2], label:'(3, 2)', color:'#c98a1b'},
+                  {p:[2,-1], label:'(2, −1)', color:'#b4552d', ring:true, dx:-86, dy:34}],
+          work:'A·(2, 1) = (4 − 2, −2 + 1) = (2, −1)',
+          eq:'整條線 → 一個點', note:'沿著遺失的方向滑動',
+          readoutHTML:'<p>三個點全都落在 (2, −1)。沒有矩陣能展開它。</p>' }); }]],
+    apply:function(){ setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+      planeLabel:'A 壓扁的平面', override:A2_28, lostLine:true,
+      eq:'A 把整條線摺到一個點', note:'很多點，一個落點',
+      readoutHTML:'<p>按下方按鈕，看三個點撞在一起。</p>' }); } },
+  { kicker:'第 6 步 · 有些 b 永遠到不了', title:'而且有些點永遠到不了',
+    body:'<p>還有第二個問題。取 <span class="math">b = (1, 1)</span>，在那條線之外。沒有 <span class="math">x</span> 落在那裡，因為一切都落在那條線上。</p>' +
+      '<p>所以 <span class="math">Ax = (1, 1)</span> 根本無解。那是第十四章的問題：各行躺在同一條線上時，不是每個 <span class="math">b</span> 都到得了。</p>' +
+      '<p>所以沒有反矩陣的矩陣，失敗兩次：<b>1. 有些點撞在一起（<span class="math">x ≠ 0</span> 卻 <span class="math">Ax = 0</span>）；2. 有些點永遠到不了。</b></p>',
+    presets:[
+      ['b = (1, 1)，在線之外', function(){
+        setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'b 在那條線之外', override:A2_28,
+          points:[{p:[1,1], label:'b = (1, 1)', color:'#c98a1b', ring:true}],
+          eq:'b = (1, 1)，在線之外', note:'沒有 x 落在那裡',
+          readoutHTML:'<p>金色圈圈不在壓扁的那條線上。</p>' }); }],
+      ['每個 Ax 都落在這條線上', function(){
+        setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'每個 Ax 都落在這條線上', override:A2_28,
+          points:[{p:[1,1], label:'b = (1, 1)', color:'#c98a1b', ring:true},
+                  {p:[-1,2], color:'#c98a1b', ring:true},
+                  {p:[3,2], color:'#c98a1b', ring:true},
+                  {p:[-2,-3], color:'#c98a1b', ring:true},
+                  {p:[2,4], color:'#c98a1b', ring:true}],
+          work:'Ax = (1, 1)：無解',
+          eq:'每個 Ax 都落在這條線上', note:'第十四章：不是每個 b 都到得了',
+          readoutHTML:'<p>1. 有些點撞在一起；2. 有些點永遠到不了。</p>' }); }]],
+    apply:function(){ setStep28({ A:A2_28, mats:[{name:'A', mat:'A'}], arrows:'A',
+      planeLabel:'A 壓扁的平面', override:A2_28,
+      eq:'而且有些點永遠到不了', note:'第二個問題',
+      readoutHTML:'<p>按下方按鈕，看 b 在哪裡。</p>' }); } },
+  { kicker:'第 7 步 · 找遺失的 x', title:'怎麼找 x：比較各行',
+    body:'<p>怎麼找到這樣的 <span class="math">x</span>？比較各行。</p>' +
+      '<p><span class="math">A</span> 第 1 列 2、4，第 2 列 1、2：第 2 行是第 1 行的 2 倍。所以 2 份第 1 行減 1 份第 2 行是 0。那就是 <span class="math">x = (2, −1)</span>。用列檢查：2·2 − 4 是 0，1·2 − 2 是 0。</p>' +
+      '<p>另一個：第 1 列 3、−6，第 2 列 1、−2。第 2 行是第 1 行的 −2 倍。所以 2 份第 1 行加 1 份第 2 行是 0，<span class="math">x = (2, 1)</span>。檢查：3·2 − 6 是 0，2 − 2 是 0。</p>' +
+      '<p>而且 <span class="math">x</span> 的任何倍數都可以：穿過它的整條紅線都遺失了。</p>',
+    presets:[
+      ['例 1：第 2 行 = 2 × 第 1 行', function(){
+        setStep28({ A:[[2,4],[1,2]], mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'x 落在 (0, 0)', override:[[2,4],[1,2]], xPt:[2,-1], lostLine:true,
+          work:'2·(2, 1) − 1·(4, 2) = (0, 0)　→　x = (2, −1)',
+          eq:'第 2 行 = 2 × 第 1 行', note:'列檢查：2·2 − 4 = 0，1·2 − 2 = 0',
+          readoutHTML:'<p>2 份第 1 行減 1 份第 2 行。</p>' }); }],
+      ['例 2：第 2 行 = −2 × 第 1 行', function(){
+        setStep28({ A:[[3,-6],[1,-2]], mats:[{name:'A', mat:'A'}], arrows:'A',
+          planeLabel:'x 落在 (0, 0)', override:[[3,-6],[1,-2]], xPt:[2,1], lostLine:true,
+          work:'2·(3, 1) + 1·(−6, −2) = (0, 0)　→　x = (2, 1)',
+          eq:'第 2 行 = −2 × 第 1 行', note:'列檢查：3·2 − 6 = 0，2 − 2 = 0',
+          readoutHTML:'<p>2 份第 1 行加 1 份第 2 行。任何倍數都可以。</p>' }); }]],
+    apply:function(){ setStep28({ A:[[2,4],[1,2]], mats:[{name:'A', mat:'A'}], arrows:'A',
+      planeLabel:'還沒作用的平面', override:copyM23(I26),
+      eq:'怎麼找 x：比較各行', note:'先看例 1',
+      readoutHTML:'<p>按下方按鈕，兩個例子各看一次。</p>' }); } },
+  { kicker:'第 8 步 · 小測驗', title:'小測驗：把平面壓扁',
+    body:'<p>換你了。拖一支行箭頭的尖端，讓整個平面壓扁（<span class="math">ad − bc = 0</span>）。</p>' +
+      '<div class="action-row"><button class="btn" id="q1Check28" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q1Hint28" type="button">提示</button>' +
+      '<button class="btn ghost" id="q1Ans28" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q1Fb28"></div>',
+    apply:function(){
+      setStep28({ A:[[1,1],[2,-1]],
+        mats:[{name:'A（拖我）', mat:'A', editable:'A'}],
+        plane:'A', planeLabel:'拖行箭頭尖端，把平面壓扁', drag:'A', arrows:'A',
+        lostLine:true,
+        eq:'拖一支行箭頭的尖端，讓平面壓扁', note:'ad − bc = 0',
+        readoutHTML:'<p>兩行躺在同一條線上，平面就倒在那條線上。</p>' });
+      var fb = document.getElementById('q1Fb28');
+      document.getElementById('q1Check28').addEventListener('click', function(){
+        var A = mainInv28.state.A, ok = flat28(A);
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ 兩行在同一條線上：平面倒在那條線上，紅線上的點落在 (0, 0)。'
+          : '還沒壓扁。現在 ad − bc = ' + fmtCoord(det26(A)) + '，要等於 0。';
+      });
+      document.getElementById('q1Hint28').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = '提示：把第 2 行放到穿過 (0, 0) 和第 1 行 (1, 2) 的那條線上：(2, 4)、(−1, −2) 或 (0, 0)……';
+      });
+      document.getElementById('q1Ans28').addEventListener('click', function(){
+        mainInv28.state.A = [[1,-1],[2,-2]]; mainInv28.state.override = null;
+        mainInv28.render();
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ 第 2 行 (−1, −2) 在同一條線上：平面壓扁了，紅線上的點落在 (0, 0)。';
+      });
+    } },
+  { kicker:'第 9 步 · 小測驗', title:'小測驗：找被送到 0 的點',
+    body:'<p>拖金色的點 <span class="math">x</span>（不要放在 (0, 0)），讓 <span class="math">A</span> 把它送到 (0, 0)。<span class="math">A</span> 的各列是 (1, 2) 和 (2, 4)。</p>' +
+      '<div class="action-row"><button class="btn" id="q2Check28" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q2Hint28" type="button">提示</button>' +
+      '<button class="btn ghost" id="q2Ans28" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q2Fb28"></div>',
+    apply:function(){
+      setStep28({ A:[[1,2],[2,4]], mats:[{name:'A', mat:'A'}], arrows:'A',
+        plane:'A', planeLabel:'拖 x，看 Ax 落在哪裡', override:[[1,2],[2,4]],
+        xPt:[1,0], dragX:true, xSnap:1, lostLine:true,
+        eq:'拖 x（不是 (0, 0)），讓 Ax = (0, 0)', note:'A 的各列 (1, 2)、(2, 4)',
+        readoutHTML:'<p>看著 <span class="math">Ax</span> 的落點。</p>' });
+      var fb = document.getElementById('q2Fb28');
+      document.getElementById('q2Check28').addEventListener('click', function(){
+        var x = mainInv28.state.xPt, ax = axOf28([[1,2],[2,4]], x);
+        var ok = (x[0] || x[1]) && x[0] + 2*x[1] === 0;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ A·' + pt28(x) + ' = ' + pt28(ax) + '。(2, −1) 的每個倍數都可以。'
+          : (!x[0] && !x[1]
+            ? '還不對。不要 (0, 0) 本身：我們要 x ≠ 0。'
+            : '還不對。A·' + pt28(x) + ' = ' + pt28(ax) + '，不是 (0, 0)。試 x + 2y = 0，像 (2, −1)。');
+      });
+      document.getElementById('q2Hint28').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = '提示：試 x + 2y = 0，像 (2, −1)。';
+      });
+      document.getElementById('q2Ans28').addEventListener('click', function(){
+        mainInv28.state.xPt = [2,-1]; mainInv28.state.override = null;
+        mainInv28.render();
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ A·(2, −1) = (0, 0)。(2, −1) 的每個倍數都可以。';
+      });
+    } },
+  { kicker:'第 10 步 · 消去法也找得到', title:'Gauss–Jordan 卡住了',
+    body:'<p>消去法找到同一件事。取 1、3、2、6 那個 <span class="math">A</span>，把它寫在 <span class="math">I</span> 旁邊。</p>' +
+      '<p>第 2 列 − 2 × 第 1 列。第 2 列的左半邊變成 0、0。沒有第二個主元，下面也沒有列可以換上來。</p>' +
+      '<p>左半邊永遠變不成 <span class="math">I</span>，所以 Gauss–Jordan 停下來：沒有反矩陣。</p>' +
+      '<div class="try"><b>三種檢驗，同一答案：1. <span class="math">ad − bc = 6 − 6 = 0</span>；2. <span class="math">A·(3, −1) = (0, 0)</span>；3. 消去法：一整列 0。</b></div>',
+    presets:[
+      ['寫下 [ A | I ]', function(){
+        setStep28GJ({ base:rowsOf27(A1_28), open:[1,0], ell:0,
+          eq:'[ A | I ]', note:'第 2 列 − 2 × 第 1 列',
+          planeLabel:'左半邊搬動的平面',
+          readoutHTML:'<p>拖 <span class="math">ℓ</span>，或按下一個按鈕。</p>' }); }],
+      ['第 2 列 − 2 × 第 1 列', function(){
+        setStep28GJ({ base:rowsOf27(A1_28), open:[1,0], ell:0,
+          eq:'第 2 列 − 2 × 第 1 列', note:'左半邊變成 0、0',
+          planeLabel:'左半邊把平面壓扁了',
+          readoutHTML:'<p>看左半邊第 2 列。</p>' });
+        mainGJ28.animateEll(2); }],
+      ['一整列 0：沒有第二個主元', function(){
+        setStep28GJ({ base:[[1,3,1,0],[0,0,-2,1]], rings:[[1,0],[1,1]], block:0,
+          eq:'沒有第二個主元，也沒有列可換', note:'左半邊永遠變不成 I',
+          work:'1. ad − bc = 6 − 6 = 0　2. A·(3, −1) = (0, 0)　3. 消去法：一整列 0',
+          planeLabel:'左半邊把平面壓扁了',
+          readoutHTML:'<p>Gauss–Jordan 停下來：沒有反矩陣。</p>' }); }]],
+    apply:function(){ setStep28GJ({ base:rowsOf27(A1_28), open:[1,0], ell:0,
+      eq:'Gauss–Jordan 卡住了', note:'消去法找到同一件事',
+      planeLabel:'左半邊搬動的平面',
+      readoutHTML:'<p>按下方按鈕，一步一步做。</p>' }); } },
+  { kicker:'第 11 步 · 3 × 3', title:'3 × 3 也一樣',
+    body:'<p><span class="math">3 × 3</span> 也發生同樣的事。<span class="math">A</span> 的各列是 (1, 0, 1)、(2, 1, 3)、(0, 1, 1)。</p>' +
+      '<p>仔細看：第 3 行 = 第 1 行 + 第 2 行。所以 <span class="math">x = (1, 1, −1)</span> 使 <span class="math">Ax = 0</span>：第 1 列 1 + 0 − 1 = 0；第 2 列 2 + 1 − 3 = 0；第 3 列 0 + 1 − 1 = 0。</p>' +
+      '<p>消去法也同意。第 2 列 − 2 × 第 1 列得到 0、1、1。再來第 3 列 − 第 2 列得到 0、0、0。一整列 0，只有兩個主元：沒有反矩陣。</p>' +
+      '<p>在空間裡，這個 <span class="math">A</span> 把一切壓到一個平面上。</p>',
+    presets:[
+      ['第 3 行 = 第 1 行 + 第 2 行', function(){
+        setStep28GJ({ n:3, showPlane:false,
+          base:rowsOf27([[1,0,1],[2,1,3],[0,1,1]]),
+          eq:'第 3 行 = 第 1 行 + 第 2 行', note:'x = (1, 1, −1)：Ax = 0',
+          work:'第 1 列：1 + 0 − 1 = 0　第 2 列：2 + 1 − 3 = 0　第 3 列：0 + 1 − 1 = 0',
+          readoutHTML:'<p>檢驗通過：沒有反矩陣。</p>' }); }],
+      ['消去：第 2 列 − 2 × 第 1 列', function(){
+        setStep28GJ({ n:3, showPlane:false,
+          base:[[1,0,1,1,0,0],[0,1,1,-2,1,0],[0,1,1,0,0,1]],
+          eq:'第 2 列 − 2 × 第 1 列', note:'得到 0、1、1',
+          readoutHTML:'<p>再來清第 3 列。</p>' }); }],
+      ['第 3 列 − 第 2 列：一整列 0', function(){
+        setStep28GJ({ n:3, showPlane:false,
+          base:[[1,0,1,1,0,0],[0,1,1,-2,1,0],[0,0,0,2,-1,1]],
+          rings:[[2,0],[2,1],[2,2]],
+          eq:'一整列 0，只有兩個主元：沒有反矩陣',
+          note:'在空間裡，一切都落到一個平面上',
+          readoutHTML:'<p>消去法也同意。</p>' }); }]],
+    apply:function(){ setStep28GJ({ n:3, showPlane:false,
+      base:rowsOf27([[1,0,1],[2,1,3],[0,1,1]]),
+      eq:'3 × 3 也一樣', note:'A 的各列 (1, 0, 1)、(2, 1, 3)、(0, 1, 1)',
+      readoutHTML:'<p>按下方按鈕，一步一步看。</p>' }); } },
+  { kicker:'第 12 步 · 小測驗', title:'小測驗：哪些有反矩陣？',
+    body:'<p>哪些有反矩陣？檢驗：某個 <span class="math">x ≠ 0</span> 使 <span class="math">Ax = 0</span>、一整列 0、<span class="math">ad − bc = 0</span>。</p>' +
+      '<div id="q3Quiz28"></div>',
+    apply:function(){
+      setStep28({ mats:[], plane:'none',
+        eq:'小測驗：哪些有反矩陣？', note:'用任何一種檢驗',
+        readoutHTML:'<p>一題一題判斷，說明會告訴你為什麼。</p>' });
+      var items = [
+        { A:[[1,2],[3,6]], yes:false, why:'第 2 行 = 2 × 第 1 行。' },
+        { A:[[2,1],[1,1]], yes:true, why:'ad − bc = 2 − 1 = 1。' },
+        { A:[[1,0,1],[0,1,1],[1,1,2]], yes:false,
+          why:'第 3 行 = 第 1 行 + 第 2 行：x = (1, 1, −1) 使 Ax = 0。' },
+        { A:[[1,0,0],[0,2,0],[0,0,3]], yes:true, why:'三個主元，1、2 和 3。' }
+      ];
+      buildQuiz2(document.getElementById('q3Quiz28'), items.map(function(it, i){
+        return {
+          q:'第 ' + (i+1) + ' 題：<span class="math">A = ' + matBracket26(it.A) + '</span>',
+          opts:[['有反矩陣', it.yes], ['沒有反矩陣', !it.yes]],
+          ok:it.why, no:(it.yes ? '它有反矩陣。' : '它沒有反矩陣。') + it.why
+        };
+      }));
+    } },
+  { kicker:'第 13 步 · 襪子和鞋子', title:'還原兩個動作：襪子和鞋子',
+    body:'<p>現在看另一邊：<span class="math">A</span> 和 <span class="math">B</span> 都有反矩陣時，<span class="math">AB</span> 也有。想想襪子和鞋子。</p>' +
+      '<p>早上你先穿襪子，再穿鞋子。晚上你先脫鞋子，再脫襪子。最後穿上的，最先脫下來。</p>' +
+      '<p>矩陣也一樣。先 <span class="math">B</span> 剪切平面，再 <span class="math">A</span> 旋轉它。合起來是 <span class="math">AB</span>：<span class="math">B</span> 先作用，所以它站在右邊。</p>' +
+      '<p>要還原，先用 <span class="math">A⁻¹</span> 還原旋轉——平面回到只有剪切的樣子。再用 <span class="math">B⁻¹</span> 還原剪切。回家了。</p>' +
+      '<div class="try"><b>所以 <span class="math">(AB)⁻¹ = B⁻¹A⁻¹</span>。<span class="math">A⁻¹</span> 先作用，所以它站在右邊。反序。</b></div>',
+    presets:[
+      ['穿上：襪子（B 剪切），再鞋子（A 旋轉）', function(){
+        setStep28({ A:AB28, mats:[{name:'B：剪切（襪子）', mat:SHEAR28},
+            {name:'A：旋轉（鞋子）', mat:TURN28}, {name:'合起來：AB', mat:'A'}],
+          planeLabel:'先 B，再 A', override:copyM23(I26),
+          eq:'合起來：AB（B 先作用，站在右邊）', note:'穿上：襪子，再鞋子',
+          readoutHTML:'<p>看平面先剪切，再旋轉。</p>' });
+        mainInv28.play(copyM23(I26), [SHEAR28, AB28]); }],
+      ['脫下：鞋子先（A⁻¹），再襪子（B⁻¹）', function(){
+        setStep28({ A:AB28, mats:[{name:'A⁻¹：轉回去', mat:[[0,1],[-1,0]]},
+            {name:'B⁻¹：剪切回去', mat:[[1,-1],[0,1]]}],
+          planeLabel:'先還原旋轉，再還原剪切', override:AB28,
+          eq:'(AB)⁻¹ = B⁻¹A⁻¹', note:'反序：脫下，鞋子先',
+          readoutHTML:'<p>平面回家了。</p>' });
+        mainInv28.play(AB28, [SHEAR28, copyM23(I26)]); }]],
+    apply:function(){ setStep28({ A:AB28,
+      mats:[{name:'B：剪切（襪子）', mat:SHEAR28}, {name:'A：旋轉（鞋子）', mat:TURN28}],
+      planeLabel:'還沒作用的平面', override:copyM23(I26),
+      eq:'還原兩個動作：襪子和鞋子', note:'穿上：襪子，再鞋子；脫下：鞋子先',
+      readoutHTML:'<p>按下方按鈕，穿上再脫下。</p>' }); } },
+  { kicker:'第 14 步 · 順序錯了', title:'順序錯了，還原不了',
+    body:'<p>如果我們用錯的順序還原呢？從 <span class="math">AB</span> 重新開始。</p>' +
+      '<p>先用 <span class="math">B⁻¹</span> 還原剪切，再用 <span class="math">A⁻¹</span> 還原旋轉。</p>' +
+      '<p>平面沒有回家，小旗在別的地方。<span class="math">A⁻¹B⁻¹</span> 不是 <span class="math">AB</span> 的反矩陣。順序重要，就像 <span class="math">AB</span> 和 <span class="math">BA</span> 不一樣。</p>',
+    presets:[
+      ['先 B⁻¹，再 A⁻¹', function(){
+        setStep28({ A:AB28, mats:[{name:'B⁻¹ 先', mat:[[1,-1],[0,1]]},
+            {name:'A⁻¹ 其次', mat:[[0,1],[-1,0]]}],
+          planeLabel:'順序錯了：小旗在別的地方', override:AB28,
+          work:'A⁻¹B⁻¹(AB) = [1 1; 1 2] ≠ I',
+          eq:'沒有回家：小旗在別的地方', note:'順序重要，就像 AB ≠ BA',
+          readoutHTML:'<p>格線沒有回到原來的樣子。</p>' });
+        mainInv28.play(AB28, [[[-1,-2],[1,1]], [[1,1],[1,2]]]); }]],
+    apply:function(){ setStep28({ A:AB28, mats:[{name:'開始：AB', mat:'A'}],
+      planeLabel:'AB 作用之後的平面', override:AB28,
+      eq:'順序錯了，還原不了', note:'從 AB 重新開始',
+      readoutHTML:'<p>按下方按鈕，用錯的順序還原。</p>' }); } },
+  { kicker:'第 15 步 · 用代數檢查', title:'檢查：(AB)(B⁻¹A⁻¹) = I',
+    body:'<p>用代數檢查。把 <span class="math">AB</span> 乘以 <span class="math">B⁻¹A⁻¹</span>。</p>' +
+      '<p>中間，<span class="math">B</span> 乘以 <span class="math">B⁻¹</span> 是 <span class="math">I</span>。<span class="math">A</span> 乘以 <span class="math">I</span> 是 <span class="math">A</span>，而 <span class="math">A</span> 乘以 <span class="math">A⁻¹</span> 是 <span class="math">I</span>。</p>' +
+      '<p>用數字看：<span class="math">AB</span> 是 [0 −1; 1 1]，<span class="math">B⁻¹A⁻¹</span> 是 [1 1; −1 0]。列 (0, −1) 乘以行 (1, −1) 得 1；乘以行 (1, 0) 得 0。列 (1, 1) 乘以行 (1, −1) 得 0；乘以 (1, 0) 得 1。單位矩陣。</p>' +
+      '<div class="try"><b>反序，管用。</b></div>',
+    presets:[
+      ['代數：中間先化簡', function(){
+        setStep28({ A:AB28, B:ABI28,
+          mats:[{name:'AB', mat:'A'}, {op:'×'}, {name:'B⁻¹A⁻¹', mat:'B'},
+                {op:'='}, {name:'I', mat:'prodAB'}],
+          planeLabel:'(AB)(B⁻¹A⁻¹) 把平面帶回家', override:AB28,
+          work:'(AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AIA⁻¹ = AA⁻¹ = I',
+          eq:'檢查：(AB)(B⁻¹A⁻¹) = I', note:'中間，BB⁻¹ = I',
+          readoutHTML:'<p>括號可以搬（第二十五章），中間先化簡。</p>' });
+        mainInv28.play(AB28, [copyM23(I26)]); }],
+      ['數字：第 1 列', function(){
+        setStep28({ A:AB28, B:ABI28,
+          mats:[{name:'AB', mat:'A', hl:[[0,0],[0,1]]}, {op:'×'},
+                {name:'B⁻¹A⁻¹', mat:'B'}, {op:'='}, {name:'I', mat:'prodAB', hl:[[0,0],[0,1]]}],
+          plane:'none',
+          work:'(0, −1)·(1, −1) = 0 + 1 = 1　　(0, −1)·(1, 0) = 0 + 0 = 0',
+          eq:'第 1 列：1 和 0', note:'列乘以行',
+          readoutHTML:'<p>左上角 1，右上角 0。</p>' }); }],
+      ['數字：第 2 列', function(){
+        setStep28({ A:AB28, B:ABI28,
+          mats:[{name:'AB', mat:'A', hl:[[1,0],[1,1]]}, {op:'×'},
+                {name:'B⁻¹A⁻¹', mat:'B'}, {op:'='}, {name:'I', mat:'prodAB', hl:[[1,0],[1,1]]}],
+          plane:'none',
+          work:'(1, 1)·(1, −1) = 1 − 1 = 0　　(1, 1)·(1, 0) = 1 + 0 = 1',
+          eq:'第 2 列：0 和 1——單位矩陣', note:'反序，管用',
+          readoutHTML:'<p>四個數字都對：<span class="math">(AB)(B⁻¹A⁻¹) = I</span>。</p>' }); }]],
+    apply:function(){ setStep28({ A:AB28, B:ABI28,
+      mats:[{name:'AB', mat:'A'}, {op:'×'}, {name:'B⁻¹A⁻¹', mat:'B'}],
+      planeLabel:'AB 作用之後的平面', override:AB28,
+      eq:'檢查：(AB)(B⁻¹A⁻¹) = I', note:'先代數，再數字',
+      readoutHTML:'<p>按下方按鈕，一步一步檢查。</p>' }); } },
+  { kicker:'第 16 步 · 小測驗', title:'小測驗：乘積的反矩陣',
+    body:'<p><span class="math">A⁻¹</span> 是 [1 2; 0 1]，<span class="math">B⁻¹</span> 是 [1 0; 3 1]。求 <span class="math">(AB)⁻¹</span>。</p>' +
+      '<div id="q4Quiz28"></div>',
+    apply:function(){
+      setStep28({ mats:[{name:'A⁻¹', mat:[[1,2],[0,1]]},
+          {name:'B⁻¹', mat:[[1,0],[3,1]]}],
+        plane:'none', eq:'小測驗：求 (AB)⁻¹', note:'反序',
+        readoutHTML:'<p>填好按檢查。</p>' });
+      blankQuiz13('q4Quiz28', [
+        { label:'<span class="math">第 1 列：({0}, {1})</span>', blanks:[1,2],
+          why:'(AB)⁻¹ = B⁻¹A⁻¹：B⁻¹ 的第 1 列 (1, 0) 乘以 A⁻¹ 的各行。',
+          hint:'反序：B⁻¹ 在左邊，A⁻¹ 在右邊。(A⁻¹B⁻¹ 是錯的順序。)' },
+        { label:'<span class="math">第 2 列：({0}, {1})</span>', blanks:[3,7],
+          why:'(3, 1)·(1, 0) = 3，(3, 1)·(2, 1) = 7。(AB)⁻¹ = [1 2; 3 7]。',
+          hint:'B⁻¹ 的第 2 列是 (3, 1)。乘以 A⁻¹ 的第 1 行 (1, 0)；乘以第 2 行 (2, 1)。' }
+      ], 'q4_28_');
+    } },
+  { kicker:'第 17 步 · 小結', title:'小結',
+    body:'<p><b>1.</b> 有某個 <span class="math">x ≠ 0</span> 使 <span class="math">Ax = 0</span> 時，<span class="math">A</span> 沒有反矩陣。</p>' +
+      '<p><b>2.</b> 那時各行躺在同一條線上（或同一個平面上）：格線壓扁，點撞在一起。</p>' +
+      '<p><b>3.</b> 消去法看見一整列 0；<span class="math">2 × 2</span> 時 <span class="math">ad − bc = 0</span>。</p>' +
+      '<p><b>4.</b> <span class="math">A</span> 和 <span class="math">B</span> 有反矩陣時，<span class="math">AB</span> 的反矩陣是 <span class="math">B⁻¹A⁻¹</span>：反序，像襪子和鞋子。</p>' +
+      '<p>現在試試章末練習。</p>',
+    presets:[
+      ['壓扁：沒有反矩陣', function(){
+        setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}],
+          planeLabel:'格線壓扁，點撞在一起', override:copyM23(I26), lostLine:true,
+          eq:'x ≠ 0、Ax = 0：沒有反矩陣', note:'各行在同一條線上',
+          readoutHTML:'<p>消去法看見一整列 0；<span class="math">ad − bc = 0</span>。</p>' });
+        mainInv28.play(copyM23(I26), [A1_28]); }],
+      ['襪子和鞋子：反序還原', function(){
+        setStep28({ A:AB28, mats:[{name:'AB', mat:'A'}, {name:'(AB)⁻¹ = B⁻¹A⁻¹', mat:ABI28}],
+          planeLabel:'先旋轉回去，再剪切回去', override:AB28,
+          eq:'(AB)⁻¹ = B⁻¹A⁻¹', note:'反序，像襪子和鞋子',
+          readoutHTML:'<p>平面回家了。第三單元收尾。</p>' });
+        mainInv28.play(AB28, [SHEAR28, copyM23(I26)]); }]],
+    apply:function(){ setStep28({ A:A1_28, mats:[{name:'A', mat:'A'}],
+      planeLabel:'還沒作用的平面', override:copyM23(I26), lostLine:true,
+      eq:'小結', note:'四句話帶走',
+      readoutHTML:'<p>按下方按鈕，重看兩個畫面。</p>' }); } }
+];
+var curStep28 = 0;
+var step28Dots = document.getElementById('step28Dots');
+STEPS28.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep28(i); });
+  step28Dots.appendChild(b);
+});
+function goStep28(i){
+  curStep28 = clamp(i, 0, STEPS28.length - 1);
+  var s = STEPS28[curStep28];
+  document.getElementById('step28Kicker').textContent = s.kicker;
+  document.getElementById('step28Title').textContent = s.title;
+  document.getElementById('step28Body').innerHTML = s.body;
+  var row = document.getElementById('preset28Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step28Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep28);
+  });
+  document.getElementById('step28Prev').disabled = curStep28 === 0;
+  document.getElementById('step28Next').textContent =
+    curStep28 === STEPS28.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step28Prev').addEventListener('click', function(){ goStep28(curStep28 - 1); });
+document.getElementById('step28Next').addEventListener('click', function(){
+  if (curStep28 === STEPS28.length - 1)
+    document.getElementById('summary28').scrollIntoView({ behavior: 'smooth' });
+  else goStep28(curStep28 + 1);
+});
+
+/* ---- 章末練習第 1 組：哪些矩陣有反矩陣（原站 WHICHQ） ---- */
+var WHICHQ28 = [
+  { A:[[2,4],[3,6]], yes:false, why:'第 2 行 = 2 × 第 1 行；x = (2, −1) 使 Ax = 0。' },
+  { A:[[1,2],[2,1]], yes:true, why:'ad − bc = 1 − 4 = −3，不是 0。' },
+  { A:[[0,0],[3,1]], yes:false, why:'一整列 0：x = (1, −3) 使 Ax = 0。' },
+  { A:[[1,1,0],[0,1,1],[1,2,1]], yes:false,
+    why:'第 3 列 = 第 1 列 + 第 2 列：消去法得到一整列 0。(x = (1, −1, 1) 使 Ax = 0。)' },
+  { A:[[2,0,0],[0,3,0],[0,0,1]], yes:true, why:'三個主元 2、3、1：各除以主元。' },
+  { A:[[3,1],[6,2]], yes:false, why:'第 2 列 = 2 × 第 1 列：ad − bc = 6 − 6 = 0。' }
+];
+buildQuiz2(document.getElementById('whichQuiz28'), WHICHQ28.map(function(it, i){
+  return {
+    q:'第 ' + (i+1) + ' 題：<span class="math">A = ' + matBracket26(it.A) + '</span>',
+    opts:[['有反矩陣', it.yes], ['沒有反矩陣', !it.yes]],
+    ok:it.why, no:(it.yes ? '它有反矩陣。' : '它沒有反矩陣。') + it.why
+  };
+}));
+
+/* ---- 章末練習第 2 組：找遺失的方向（原站 LOSTQ，任何倍數都可以） ---- */
+var LOSTQ28 = [
+  { A:[[1,2],[3,6]], x:[2,-1] }, { A:[[2,6],[1,3]], x:[3,-1] },
+  { A:[[4,-2],[2,-1]], x:[1,2] }, { A:[[0,1],[0,3]], x:[1,0] },
+  { A:[[1,0,1],[0,1,1],[1,1,2]], x:[1,1,-1] }
+];
+(function lostQuiz28(){
+  var host = document.getElementById('lostQuiz28');
+  var rows = LOSTQ28.map(function(q, qi){
+    return { label:'<span class="math">第 ' + (qi+1) + ' 題　A = ' + matBracket26(q.A) +
+      '，x = (' + q.x.map(function(_, j){ return '{' + j + '}'; }).join(', ') + ')</span>',
+      blanks:q.x };
+  });
+  host.innerHTML = blankRowsHTML9(rows, 'lost_28_') +
+    '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+    '<div class="feedback" id="lost_28_fb"></div>';
+  function read(id){
+    var s = String(document.getElementById(id).value).trim()
+      .replace(/−/g, '-').replace(/\s+/g, '');
+    if (!s) return NaN;
+    var m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    return parseFloat(s);
+  }
+  host.querySelector('button').addEventListener('click', function(){
+    var bad = [];
+    LOSTQ28.forEach(function(q, qi){
+      var v = q.x.map(function(_, j){ return read('lost_28_' + qi + '_' + j); });
+      var ok = v.some(function(t){ return Math.abs(t) > 1e-9; }) &&
+        q.A.every(function(r){
+          return Math.abs(r.reduce(function(s2, a, j){ return s2 + a * v[j]; }, 0)) < 1e-9;
+        });
+      if (!ok) bad.push(qi);
+    });
+    var fb = document.getElementById('lost_28_fb');
+    fb.className = 'feedback show ' + (bad.length ? 'no' : 'ok');
+    fb.innerHTML = bad.length
+      ? '還不對。' + bad.map(function(qi){
+          return '第 ' + (qi+1) + ' 題：' + (LOSTQ28[qi].x.length === 3
+            ? '找一行是其他行的混合：第 3 行 = 第 1 行 + 第 2 行。'
+            : '看第 2 行和第 1 行的關係，取那個混合再加負號。');
+        }).join(' ')
+      : '答對了 ✓ ' + LOSTQ28.map(function(q, qi){
+          return '第 ' + (qi+1) + ' 題例如 x = ' + pt28(q.x) + '，A 的每一列乘以 x 都得 0。';
+        }).join(' ');
+  });
+})();
+
+/* ---- 章末練習第 3 組：乘積的反矩陣（原站 PRODQ） ---- */
+var PRODQ28 = [
+  { Ai:[[1,1],[0,1]], Bi:[[2,0],[0,1]] },
+  { Ai:[[0,1],[1,0]], Bi:[[1,0],[2,1]] }
+];
+(function prodQuiz28(){
+  var rows = [];
+  PRODQ28.forEach(function(q, qi){
+    var C = prod23(q.Bi, q.Ai);
+    rows.push({
+      label:'<span class="math">第 ' + (qi+1) + ' 題　A⁻¹ = ' + matBracket26(q.Ai) +
+        '，B⁻¹ = ' + matBracket26(q.Bi) + '，求 (AB)⁻¹。</span><br>' +
+        '<span class="math">第 1 列：({0}, {1})</span>',
+      blanks:[C[0][0], C[0][1]],
+      why:'B⁻¹ 在左邊，A⁻¹ 在右邊。',
+      hint:'反序：(AB)⁻¹ = B⁻¹A⁻¹。B⁻¹ 的第 1 列乘以 A⁻¹ 的各行。'
+    });
+    rows.push({
+      label:'<span class="math">第 2 列：({0}, {1})</span>',
+      blanks:[C[1][0], C[1][1]],
+      why:'(AB)⁻¹ = ' + matBracket26(C) + '。',
+      hint:'B⁻¹ 的第 2 列乘以 A⁻¹ 的各行。'
+    });
+  });
+  blankQuiz13('prodQuiz28', rows, 'prod_28_');
+})();
+buildQuiz2(document.getElementById('prodChoice28'), [
+  { q:'三個動作：先 <span class="math">C</span>，再 <span class="math">B</span>，再 <span class="math">A</span>（也就是 <span class="math">ABC</span>）。什麼還原它們？',
+    opts:[['C⁻¹B⁻¹A⁻¹', true], ['A⁻¹B⁻¹C⁻¹', false], ['B⁻¹A⁻¹C⁻¹', false]],
+    ok:'先還原最後的動作：A⁻¹ 先作用，所以它站在右邊：C⁻¹B⁻¹A⁻¹。',
+    no:'先還原最後的動作：A⁻¹ 先作用（站在右邊），再 B⁻¹，C⁻¹ 最後：C⁻¹B⁻¹A⁻¹。' },
+  { q:'<span class="math">A</span> 沒有反矩陣（它把平面壓扁）。<span class="math">AB</span> 能有反矩陣嗎？',
+    opts:[['不能：B 之後，A 還是把平面壓扁', true], ['能，如果 B 有反矩陣', false]],
+    ok:'AB 是先 B、再 A；A 把 B 給它的任何東西壓扁，什麼都還原不了壓扁的平面。',
+    no:'B 先作用；A 最後作用，把平面壓扁。後面跟不上任何反矩陣。' }
+]);
+
+/* ---- 章末練習第 4 組：親手做（原站 final4 三題） ---- */
+var HANDQ28 = [
+  { task:'拖 <span class="math">M</span> 的第 2 行，讓平面壓扁，第 1 行保持 (2, 1)。',
+    hint:'第 2 行必須躺在穿過 (0, 0) 和 (2, 1) 的那條線上：(4, 2)、(−2, −1)、(0, 0)……',
+    setup:function(api){
+      api.set({ A:[[2,0],[1,1]], B:I26,
+        mats:[{name:'M（拖我）', mat:'A', editable:'A'}],
+        eq:'拖 M 的第 2 行，讓平面壓扁', note:'第 1 行保持 (2, 1)',
+        work:'', readoutHTML:'<p>兩行在同一條線上，平面就壓扁了。</p>',
+        plane:'A', planeLabel:'M 搬動的平面', override:null,
+        drag:'A', arrows:'A', points:[], lostLine:true,
+        xPt:null, dragX:false, xSnap:.5, onChange:null });
+    },
+    check:function(api){
+      var A = api.state.A;
+      return flat28(A) && A[0][0] === 2 && A[1][0] === 1;
+    },
+    why:function(api){
+      return '第 2 行在穿過 (2, 1) 的那條線上：平面壓扁了，M = ' +
+        matBracket26(api.state.A) + '。';
+    },
+    fail:function(api){
+      var A = api.state.A;
+      return '還沒壓扁（或第 1 行動了）。現在 M = ' + matBracket26(A) +
+        '，ad − bc = ' + fmtCoord(det26(A)) + '，要等於 0，第 1 行保持 (2, 1)。';
+    },
+    ans:function(api){
+      api.state.A = [[2,4],[1,2]]; api.state.override = null; api.render();
+    } },
+  { task:'現在 <span class="math">M</span> = [1 −1; 2 −2]。拖 <span class="math">x</span> 到一個點（不是 (0, 0)），讓 <span class="math">M</span> 把它送到 (0, 0)。',
+    hint:'Mx = (x − y, 2x − 2y)。x = y 時兩個都是 0：試 (1, 1)。',
+    setup:function(api){
+      api.set({ A:[[1,-1],[2,-2]], B:I26,
+        mats:[{name:'M', mat:'A'}],
+        eq:'拖 x（不是 (0, 0)），讓 Mx = (0, 0)', note:'M = [1 −1; 2 −2]',
+        work:'', readoutHTML:'<p>看著 <span class="math">Mx</span> 的落點。</p>',
+        plane:'A', planeLabel:'拖 x，看 Mx 落在哪裡', override:[[1,-1],[2,-2]],
+        drag:null, arrows:'A', points:[], lostLine:true,
+        xPt:[1,0], dragX:true, xSnap:.5, onChange:null });
+    },
+    check:function(api){
+      var x = api.state.xPt;
+      return (x[0] || x[1]) && x[0] === x[1];
+    },
+    why:function(api){
+      return 'x 在紅線上：Mx = (0, 0)，x = ' + pt28(api.state.xPt) + '。';
+    },
+    fail:function(api){
+      var x = api.state.xPt, mx = axOf28([[1,-1],[2,-2]], x);
+      return '還沒到。現在 x = ' + pt28(x) + '，Mx = ' + pt28(mx) + '，要等於 (0, 0)。';
+    },
+    ans:function(api){
+      api.state.xPt = [1,1]; api.state.override = null; api.render();
+    } },
+  { task:'平面先被 <span class="math">B</span> = 剪切搬走，再被 <span class="math">A</span> = 旋轉搬走（<span class="math">AB</span> = [0 −1; 1 1]）。拖 <span class="math">M</span> 的箭頭尖端，讓格線回家。',
+    hint:'(AB)⁻¹ = B⁻¹A⁻¹ = [1 −1; 0 1][0 1; −1 0]。第 1 行是 (1, −1)，第 2 行是 (1, 0)。',
+    setup:function(api){
+      api.set({ A:AB28, B:I26,
+        mats:[{name:'AB（已作用）', mat:'A'}, {name:'M（拖我）', mat:'B', editable:'B'}],
+        eq:'拖 M 的箭頭尖端，讓格線回家', note:'先 B 剪切，再 A 旋轉',
+        work:'', readoutHTML:'<p>格線回到淡淡的原格線上，就是成功。</p>',
+        plane:'total', planeLabel:'M 作用在被搬走的平面上', override:null,
+        drag:'B', arrows:'B', points:[], lostLine:false,
+        xPt:null, dragX:false, xSnap:.5, onChange:null });
+    },
+    check:function(api){ return matEq25(api.total(), I26); },
+    why:function(){
+      return 'M = (AB)⁻¹ = B⁻¹A⁻¹ = [1 1; −1 0]：先轉回去，再剪切回去。';
+    },
+    fail:function(api){
+      return '還沒回家。現在 M = ' + matBracket26(api.state.B) +
+        '，M(AB) = ' + matBracket26(api.total()) + '，要等於 I。';
+    },
+    ans:function(api){
+      api.state.B = copyM23(ABI28); api.state.override = null; api.render();
+    } }
+];
+var hands28Idx = 0;
+var handsInv28 = createInv26(document.getElementById('handsInv28'));
+function loadHands28(i){
+  hands28Idx = i;
+  var q = HANDQ28[i];
+  document.getElementById('hands28Task').innerHTML =
+    '<span class="big">第 ' + (i+1) + ' 題</span>　' + q.task;
+  document.getElementById('hands28Feedback').className = 'feedback';
+  document.getElementById('hands28Next').hidden = true;
+  q.setup(handsInv28);
+}
+function handsMsg28(){
+  var q = HANDQ28[hands28Idx];
+  var ok = q.check(handsInv28);
+  return { ok:ok, hint:q.hint,
+    html: ok ? '答對了 ✓ ' + q.why(handsInv28) +
+        (hands28Idx === HANDQ28.length - 1 ? '三題都做完了。' : '')
+      : '還沒好。' + q.fail(handsInv28) };
+}
+document.getElementById('hands28Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands28Feedback'), r = handsMsg28();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands28Idx < HANDQ28.length - 1)
+    document.getElementById('hands28Next').hidden = false;
+});
+document.getElementById('hands28HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands28Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = '提示：' + handsMsg28().hint;
+});
+document.getElementById('hands28Ans').addEventListener('click', function(){
+  var q = HANDQ28[hands28Idx], fb = document.getElementById('hands28Feedback');
+  q.ans(handsInv28);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + q.why(handsInv28) +
+    (hands28Idx === HANDQ28.length - 1 ? '三題都做完了。' : '');
+  if (hands28Idx < HANDQ28.length - 1)
+    document.getElementById('hands28Next').hidden = false;
+});
+document.getElementById('hands28Next').addEventListener('click', function(){
+  if (hands28Idx < HANDQ28.length - 1) loadHands28(hands28Idx + 1);
+});
+loadHands28(0);
+
+/* ---- 自由探索（原站 Playground：A、x、Ax 與 A⁻¹，即時連動） ---- */
+var playInv28 = createInv26(document.getElementById('playInv28'));
+function refreshPlay28(){
+  var A = playInv28.state.A, d = det26(A), v = inv26(A);
+  var x = playInv28.state.xPt || [1,1], ax = axOf28(A, x);
+  playInv28.state.eq = v ? 'A⁻¹ = ' + matBracket26(v) : '沒有反矩陣：ad − bc = 0';
+  playInv28.state.note = '試試看：讓平面壓扁 · 再把 x 拖到紅線上 · 看著 Ax';
+  playInv28.state.work = 'ad − bc = ' + fmtCoord(A[0][0]) + '·' + fmtCoord(A[1][1]) +
+    ' − ' + fmtCoord(A[0][1]) + '·' + fmtCoord(A[1][0]) + ' = ' + fmtCoord(d) +
+    '　　Ax = ' + pt28(ax);
+  playInv28.state.planeLabel = v ? 'A 搬走的平面' : '平面壓扁了：紅線上的點落在 (0, 0)';
+  playInv28.render();
+}
+function resetPlay28(){
+  playInv28.set({ A:[[2,1],[1,1]], B:I26,
+    mats:[{name:'A（可拖）', mat:'A', editable:'A'}, {name:'A⁻¹', mat:'inv'}],
+    eq:'', note:'', work:'',
+    readoutHTML:'<p><span class="math">A</span>、<span class="math">x</span>、<span class="math">Ax</span> 和 <span class="math">A⁻¹</span>，即時連動。拖行箭頭尖端、拖金色的點 <span class="math">x</span>，或改任何數字。這裡不判對錯。</p>',
+    plane:'A', planeLabel:'A 搬走的平面', override:null,
+    drag:'A', arrows:'A', points:[], lostLine:true,
+    xPt:[1,1], dragX:true, xSnap:.5,
+    onChange:function(){ refreshPlay28(); } });
+  refreshPlay28();
+}
+resetPlay28();
+document.getElementById('play28Reset').addEventListener('click', resetPlay28);
+goStep28(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -25880,7 +26818,10 @@ var CHAPTER_META = {
      eq:'<span>A⁻¹A = I</span><span class="arrow">⇄</span><span>把平面搬回來</span>', mins:'約 11 分鐘'},
   27:{title:'用 Gauss–Jordan 找反矩陣', sub:'中文互動線性代數 · 第三單元 第二十七章',
      lede:'第二十六章的公式只適用於 2 × 2 矩陣。這一章的方法任何大小都管用：你已經會的消去法，兩邊同時做——把 A 和 I 並排，向下、向上、除以主元，右半邊就是 A⁻¹。',
-     eq:'<span>[ A | I ]</span><span class="arrow">→</span><span>[ I | A⁻¹ ]</span>', mins:'約 11 分鐘'}
+     eq:'<span>[ A | I ]</span><span class="arrow">→</span><span>[ I | A⁻¹ ]</span>', mins:'約 11 分鐘'},
+  28:{title:'沒有反矩陣的矩陣', sub:'中文互動線性代數 · 第三單元 第二十八章',
+     lede:'不是每個矩陣都能還原。這一章給出分辨它們的檢驗——某個 x ≠ 0 卻 Ax = 0——再依序還原兩個矩陣：襪子和鞋子，反序脫下來。第三單元在這一章收尾。',
+     eq:'<span>x ≠ 0，Ax = 0</span><span class="arrow">→</span><span>沒有反矩陣</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -25910,6 +26851,7 @@ function showChapter(n, scroll){
   document.getElementById('ch25View').hidden = n !== 25;
   document.getElementById('ch26View').hidden = n !== 26;
   document.getElementById('ch27View').hidden = n !== 27;
+  document.getElementById('ch28View').hidden = n !== 28;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -25918,7 +26860,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -25960,6 +26902,7 @@ if (location.hash === '#ch24' || location.hash === '#chapter24') showChapter(24,
 if (location.hash === '#ch25' || location.hash === '#chapter25') showChapter(25, false);
 if (location.hash === '#ch26' || location.hash === '#chapter26') showChapter(26, false);
 if (location.hash === '#ch27' || location.hash === '#chapter27') showChapter(27, false);
+if (location.hash === '#ch28' || location.hash === '#chapter28') showChapter(28, false);
 
 </script>
 </body>
