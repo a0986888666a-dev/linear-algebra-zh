@@ -390,6 +390,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="7" aria-pressed="false">第七章 · 行向量圖像</button>
       <button type="button" data-chapter-btn="8" aria-pressed="false">第八章 · 矩陣與 Ax = b</button>
       <button type="button" data-chapter-btn="9" aria-pressed="false">第九章 · 矩陣乘向量，兩種看法</button>
+      <button type="button" data-chapter-btn="10" aria-pressed="false">第十章 · 一個矩陣移動整個平面</button>
     </div>
   </header>
 
@@ -1230,15 +1231,105 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play9Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章預告 · 第十章（製作中）</div>
+      <div class="k">下一章 · 第十章</div>
       <h3>一個矩陣移動整個平面</h3>
       <p>這一章算的是一個 A 乘以一個 x。下一章看 A 對平面上的每一個點同時做了什麼。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="8" style="color:#f6e7d2;border-color:#f6e7d2">← 回第八章〈矩陣與 Ax = b〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="10" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈一個矩陣移動整個平面〉→</button><button class="btn ghost" type="button" data-goto-chapter="8" style="color:#f6e7d2;border-color:#f6e7d2">← 回第八章〈矩陣與 Ax = b〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第十章 ================= -->
+  <div id="ch10View" hidden>
+  <section class="block" id="chapter10">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">第九章，<span class="math">A</span> 乘以一個向量 <span class="math">x</span>，得到一個新的向量。現在讓 <span class="math">A</span> 同時作用在平面上的<b>每一個點</b>，看整個格線怎麼移動。先把用詞說清楚，台灣的寫法照舊：橫的一排叫<b>列</b>，直的一排叫<b>行</b>（唸作「航」）。顏色整章固定：<span style="color:#35a05a;font-weight:900">第 1 行綠色</span>、<span style="color:#9b59c9;font-weight:900">第 2 行紫色</span>。圖上還有一個單位正方形（<span class="math">(0, 0)</span> 到 <span class="math">(1, 1)</span> 那一小格）和一面小旗，幫你看平面被搬成了什麼樣子。</p>
+    <div class="card">
+      <div class="step-layout" style="grid-template-columns:1fr">
+        <div style="max-width:780px">
+          <div class="step-kicker" id="step10Kicker"></div>
+          <h3 class="step-title" id="step10Title"></h3>
+          <div class="step-body" id="step10Body"></div>
+          <div class="preset-row" id="preset10Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainPlane10"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step10Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step10Dots"></div>
+        <button class="nav-btn primary" id="step10Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary10">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · A 移動每一個點</h3><p>矩陣移動平面上的<b>每一個點</b>：點 <span class="math">x</span> 去到 <span class="math">Ax</span>。</p></div>
+        <div class="sum-item"><h3>2 · 直線還是直線</h3><p>直線落在直線上；平行線保持平行，間距保持相等。</p></div>
+        <div class="sum-item"><h3>3 · 從圖讀矩陣</h3><p><b>第 1 行是 <span class="math">(1, 0)</span> 落下的地方，第 2 行是 <span class="math">(0, 1)</span> 落下的地方。</b>移動一行，矩陣就跟著變。</p></div>
+        <div class="sum-item"><h3>4 · 五種移動，與解方程式</h3><p>伸縮、翻轉、剪切、旋轉、壓扁，每一種都是一個矩陣。解 <span class="math">Ax = b</span>，就是找那個被搬到 <span class="math">b</span> 上的點。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice10">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先算點落在哪裡、再判斷矩陣做了什麼、再從圖讀矩陣、最後自己做出移動。答錯都有說明，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 每個點落在哪裡？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">A 把每個點送到哪裡？</p>
+      <div id="landQuiz10"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 這個矩陣做了什麼？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">每個矩陣對平面做了什麼？先看第 1 行、第 2 行落在哪裡。</p>
+      <div id="kindQuiz10"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 讀出矩陣</h3>
+      <p class="sec-intro" style="margin-bottom:6px">哪個矩陣把平面搬成這樣？第 1 行是綠色箭頭的尖端，第 2 行是紫色箭頭的尖端。</p>
+      <div id="readQuiz10"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 做出移動</h3>
+      <div class="two-col" style="grid-template-columns:1fr">
+        <div>
+          <div class="task-box" id="make10Task"></div>
+          <p style="color:var(--muted);margin:0">拖某一行的尖端，或上下拖矩陣裡的數字，也可以改下方數字。</p>
+          <div class="action-row">
+            <button class="btn" id="make10Check" type="button">檢查</button>
+            <button class="btn ghost" id="make10Reset" type="button">重來</button>
+            <button class="btn ghost" id="make10Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="make10Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="makePlane10"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground10">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">整個平面，即時跟著你動。拖某一行的尖端或改一個數字，看整個平面移動。這裡不判對錯。試試看：轉四分之一圈、翻轉一次、或把一行疊到另一行上面。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playPlane10"></div>
+      <div class="action-row"><button class="btn ghost" id="play10Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章預告 · 第十一章（製作中）</div>
+      <h3>三個未知數：空間中的平面</h3>
+      <p>這一章把整個平面搬來搬去。下一章多一個未知數、多一個方向——進入空間。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="9" style="color:#f6e7d2;border-color:#f6e7d2">← 回第九章〈矩陣乘向量，兩種看法〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至九章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -1702,7 +1793,7 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n === 1 || n === 2 || n === 3 || n === 4 || n === 5 || n === 6 || n === 7 || n === 8 || n === 9){
+      if (n >= 1 && n <= 10){
         html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
@@ -7961,6 +8052,1077 @@ document.getElementById('play9Reset').addEventListener('click', function(){
 goStep9(0);
 
 
+
+/* ================= 第十章：一個矩陣移動整個平面 =================
+   結構、步驟順序、範例數字與練習設計比照原站第十章
+   A Matrix Moves the Whole Plane，以繁體中文重講。
+   台灣用語：橫的一排叫「列」（row），直的一排叫「行」（column）。 */
+var A10 = [[2,-1],[1,1]];           /* 本章第一個矩陣 */
+var I10 = [[1,0],[0,1]];
+function mulPt10(A, p){
+  return [A[0][0]*p[0] + A[0][1]*p[1], A[1][0]*p[0] + A[1][1]*p[1]];
+}
+function ptStr10(p){ return '(' + fmt(p[0]) + ', ' + fmt(p[1]) + ')'; }
+
+/* 平面變形元件：矩陣 + 被搬動的格線（單位正方形、小旗、兩行箭頭），
+   拖行的尖端或改數字，整個格線同步變形，雙向連動。 */
+function createPlane10(root, opts){
+  opts = opts || {};
+  var state = {
+    A: (opts.A || A10).map(function(r){ return r.slice(); }),
+    showMat: true,            /* true / false（藏起來，顯示 ?） */
+    dragCols: false, entryDrag: false, controls: false,
+    ghostGrid: true, square: true, flag: false, colArrows: true,
+    points: [],               /* {p:[x,y], mode:'both'|'from'|'to', color, label} */
+    dotsGrid: false,          /* −2..2 的點陣被搬走，留下淡圈 */
+    walk: [],                 /* {from:[x,y], to:[x,y], color, dashed} 步伐箭頭 */
+    targetCols: null,         /* [[x,y],[x,y]] 兩行尖端的目標圈 */
+    ringPt: null,             /* {p:[x,y], color, label} 到不了的點 */
+    xPt: null,                /* {x:[x,y], dragX, b:[x,y]|null} 解 Ax=b */
+    pick: false,              /* 點格點作答 */
+    picked: null,
+    hlCol: null, note: '', readoutText: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="ax-eq" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<svg class="plane-svg ax-svg" viewBox="0 0 640 480" role="img" ' +
+    'aria-label="被矩陣搬動的平面：格線、單位正方形與兩行箭頭"></svg>' +
+    '<div class="drag-hint"></div><div class="controls"></div>' +
+    '<div class="readout"></div>';
+  var eqEl = root.querySelector('.ax-eq'), noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('.ax-svg'), hintEl = root.querySelector('.drag-hint');
+  var readoutEl = root.querySelector('.readout');
+  var view = { x0:-4, x1:4, y0:-3, y1:3, sc:50, ox:0, oy:0 };
+  var animToken = 0;
+
+  /* 控制列：A 的四個元素（＋需要時 x 的兩個數） */
+  var ctrlDefs = [
+    ['a00','第 1 列、第 1 行', COL1C], ['a01','第 1 列、第 2 行', COL2C],
+    ['a10','第 2 列、第 1 行', COL1C], ['a11','第 2 列、第 2 行', COL2C],
+    ['x0','x 的第一個數', 'inherit'], ['x1','x 的第二個數', 'inherit']
+  ];
+  var ctrlEls = {};
+  (function buildControls(){
+    var box = root.querySelector('.controls');
+    var head = document.createElement('div');
+    head.className = 'ctrl-head'; head.textContent = 'A（矩陣）';
+    box.appendChild(head);
+    ctrlDefs.forEach(function(cfg){
+      var id = cfg[0];
+      var row = document.createElement('div');
+      row.className = 'ctrl';
+      row.innerHTML = '<div class="lab">' + cfg[1] + '</div>' +
+        '<button type="button" class="pm" data-d="-1" aria-label="' + cfg[1] + '減少">−</button>' +
+        '<input type="range" min="-5" max="5" step="1" aria-label="調整 ' + cfg[1] + '">' +
+        '<button type="button" class="pm" data-d="1" aria-label="' + cfg[1] + '增加">＋</button>' +
+        '<div class="val"><span class="num-pill" style="color:' + cfg[2] +
+        '" title="上下拖動改數字"></span></div>';
+      box.appendChild(row);
+      var slider = row.querySelector('input'), pill = row.querySelector('.num-pill');
+      ctrlEls[id] = { slider:slider, pill:pill, row:row, head:head };
+      row.querySelectorAll('.pm').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          setEntry(id, entryValue(id) + parseInt(btn.dataset.d, 10));
+        });
+      });
+      slider.addEventListener('input', function(){
+        setEntry(id, parseFloat(slider.value));
+      });
+      pill.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = entryValue(id);
+        function move(e){
+          setEntry(id, startV + Math.round((startY - e.clientY) / 16));
+        }
+        function up(){
+          pill.removeEventListener('pointermove', move);
+          pill.removeEventListener('pointerup', up);
+          pill.removeEventListener('pointercancel', up);
+        }
+        pill.addEventListener('pointermove', move);
+        pill.addEventListener('pointerup', up);
+        pill.addEventListener('pointercancel', up);
+      });
+    });
+  })();
+
+  function entryValue(id){
+    if (id === 'x0') return state.xPt ? state.xPt.x[0] : 0;
+    if (id === 'x1') return state.xPt ? state.xPt.x[1] : 0;
+    return state.A[+id[1]][+id[2]];
+  }
+  function setEntry(id, val){
+    var v = clamp(Math.round(val), -5, 5);
+    if (entryValue(id) === v) return;
+    animToken++;
+    if (id === 'x0' || id === 'x1'){
+      if (!state.xPt) return;
+      state.xPt.x[id === 'x0' ? 0 : 1] = v;
+    } else state.A[+id[1]][+id[2]] = v;
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  function set(patch){
+    animToken++;
+    for (var k in patch){
+      if (k === 'A') state.A = patch.A.map(function(r){ return r.slice(); });
+      else state[k] = patch[k];
+    }
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  /* 把 A 平滑搬到目標矩陣，看格線跟著動 */
+  function animateTo(target, dur){
+    var from = state.A.map(function(r){ return r.slice(); });
+    var reduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !dur){
+      state.A = target.map(function(r){ return r.slice(); });
+      render(); return;
+    }
+    var token = ++animToken, t0 = null;
+    function frame(ts){
+      if (token !== animToken) return;
+      if (!t0) t0 = ts;
+      var q = Math.min(1, (ts - t0) / dur);
+      var e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2) / 2;
+      state.A = from.map(function(r, i){
+        return r.map(function(v, j){ return v + (target[i][j] - v) * e; });
+      });
+      render();
+      if (q < 1) requestAnimationFrame(frame);
+      else { state.A = target.map(function(r){ return r.slice(); }); render(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  /* 旋轉：角度平滑變化，矩陣跟著轉 */
+  function animateTurn(degFrom, degTo, dur){
+    var reduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function rot(d){
+      var t = d * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+      return [[c, -s], [s, c]];
+    }
+    if (reduced || !dur){ state.A = rot(degTo); render(); return; }
+    var token = ++animToken, t0 = null;
+    function frame(ts){
+      if (token !== animToken) return;
+      if (!t0) t0 = ts;
+      var q = Math.min(1, (ts - t0) / dur);
+      var e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2) / 2;
+      state.A = rot(degFrom + (degTo - degFrom) * e);
+      render();
+      if (q < 1) requestAnimationFrame(frame);
+      else { state.A = rot(degTo); render(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function formHTML10(){
+    var A = state.A;
+    function entry(id, val, color, label){
+      var j = +id[2];
+      var cls = 'entry' + (state.hlCol === j ? ' hlcol' + (j + 1) : '');
+      var shown = state.showMat ? fmt(val) : '?';
+      return '<span class="' + cls + '" data-entry="' + id + '" tabindex="0" ' +
+        'role="button" aria-label="' + label + '" title="' + label +
+        '；上下拖動改數字" style="color:' + color + '">' + shown + '</span>';
+    }
+    var aHTML = '<span class="matrix" style="grid-template-columns:repeat(2,minmax(1.7em,auto))">' +
+      entry('a00', A[0][0], COL1C, 'A 第 1 列第 1 行') +
+      entry('a01', A[0][1], COL2C, 'A 第 1 列第 2 行') +
+      entry('a10', A[1][0], COL1C, 'A 第 2 列第 1 行') +
+      entry('a11', A[1][1], COL2C, 'A 第 2 列第 2 行') + '</span>';
+    return '<div class="matform"><div class="matpart">' + aHTML +
+      '<span class="cap3">A · 矩陣</span></div></div>';
+  }
+  eqEl.addEventListener('pointerdown', function(ev){
+    if (!state.entryDrag || !state.showMat) return;
+    var t = ev.target.closest ? ev.target.closest('[data-entry]') : null;
+    if (!t) return;
+    ev.preventDefault();
+    var id = t.dataset.entry, startY = ev.clientY, startV = entryValue(id);
+    function move(e){
+      setEntry(id, startV + Math.round((startY - e.clientY) / 16));
+    }
+    function up(){
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    }
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  });
+  eqEl.addEventListener('keydown', function(ev){
+    if (!state.entryDrag || !state.showMat) return;
+    var t = ev.target.closest ? ev.target.closest('[data-entry]') : null;
+    if (!t) return;
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown'){
+      ev.preventDefault();
+      setEntry(t.dataset.entry,
+        entryValue(t.dataset.entry) + (ev.key === 'ArrowUp' ? 1 : -1));
+    }
+  });
+
+  function render(){
+    var A = state.A;
+    eqEl.innerHTML = formHTML10();
+    eqEl.classList.toggle('entry-live', !!state.entryDrag && state.showMat);
+    noteEl.textContent = state.note || '';
+    hintEl.textContent =
+      state.pick ? '點圖上的格點作答（手機直接點）' :
+      state.xPt && state.xPt.dragX ? '拖 x 的點，看 Ax 跟著走（吸附格點）' :
+      state.dragCols ? '拖某一行的尖端，或上下拖矩陣裡的數字（吸附格點）' :
+      state.entryDrag ? '上下拖矩陣裡的數字，或改下方數字，看整個平面移動' : '';
+    for (var id in ctrlEls){
+      var ctl = ctrlEls[id];
+      var isX = id[0] === 'x';
+      var vis = state.controls && (isX ? !!state.xPt : true);
+      ctl.row.style.display = vis ? '' : 'none';
+      ctl.head.style.display = state.controls ? '' : 'none';
+      if (vis){
+        ctl.slider.value = entryValue(id);
+        ctl.pill.textContent = fmt(entryValue(id));
+      }
+    }
+    if (state.readoutText != null){
+      readoutEl.style.display = state.readoutText === false ? 'none' : '';
+      if (state.readoutText !== false) readoutEl.innerHTML = state.readoutText;
+    } else {
+      readoutEl.style.display = '';
+      var c1 = [A[0][0], A[1][0]], c2 = [A[0][1], A[1][1]];
+      readoutEl.innerHTML =
+        '<p><b style="color:' + COL1C + '">第 1 行 = ' + ptStr10(c1) +
+        '</b>：(1, 0) 落在這裡。' +
+        '<b style="color:' + COL2C + '">第 2 行 = ' + ptStr10(c2) +
+        '</b>：(0, 1) 落在這裡。</p>' +
+        '<p>任何點 (x, y) 都落在 <span class="math">x·第 1 行 + y·第 2 行</span>。</p>';
+    }
+    drawPlane();
+  }
+
+  function drawPlane(){
+    var A = state.A;
+    var c1 = [A[0][0], A[1][0]], c2 = [A[0][1], A[1][1]];
+    var pts = [[0,0], c1, c2, mulPt10(A, [1,1]), [1,0], [0,1], [-3,-3], [3,3]];
+    state.points.forEach(function(q){
+      pts.push(q.p); pts.push(mulPt10(A, q.p));
+    });
+    state.walk.forEach(function(w){ pts.push(w.from); pts.push(w.to); });
+    if (state.targetCols) state.targetCols.forEach(function(p){ pts.push(p); });
+    if (state.ringPt) pts.push(state.ringPt.p);
+    if (state.xPt){
+      pts.push(state.xPt.x); pts.push(mulPt10(A, state.xPt.x));
+      if (state.xPt.b) pts.push(state.xPt.b);
+    }
+    if (state.picked) pts.push(state.picked);
+    var x0 = -3.4, x1 = 3.4, y0 = -2.6, y1 = 2.6;
+    pts.forEach(function(p){
+      x0 = Math.min(x0, p[0] - .8); x1 = Math.max(x1, p[0] + .8);
+      y0 = Math.min(y0, p[1] - .8); y1 = Math.max(y1, p[1] + .8);
+    });
+    x0 = Math.max(x0, -8.5); x1 = Math.min(x1, 8.5);
+    y0 = Math.max(y0, -8.5); y1 = Math.min(y1, 8.5);
+    var W = 640, H = 480, sc = Math.min(W / (x1 - x0), H / (y1 - y0));
+    var ox = (W - sc * (x1 - x0)) / 2, oy = (H - sc * (y1 - y0)) / 2;
+    view = { x0:x0, x1:x1, y0:y0, y1:y1, sc:sc, ox:ox, oy:oy };
+    function PX(v){ return ox + (v - x0) * sc; }
+    function PY(v){ return H - oy - (v - y0) * sc; }
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var g = el('g', {}, svg);
+    var K = 9; /* 格線畫到 ±9，超出畫面自動裁掉 */
+    /* 原來的格線（淡）：搬動前 */
+    if (state.ghostGrid){
+      for (var i = -K; i <= K; i++){
+        if (i) el('line', {x1:PX(i), y1:PY(-K), x2:PX(i), y2:PY(K),
+          stroke:'var(--grid)', 'stroke-width':1, opacity:.75}, g);
+        if (i) el('line', {x1:PX(-K), y1:PY(i), x2:PX(K), y2:PY(i),
+          stroke:'var(--grid)', 'stroke-width':1, opacity:.75}, g);
+      }
+    }
+    /* 被 A 搬動的格線：x = k 與 y = k 的像 */
+    for (var k = -K; k <= K; k++){
+      if (!k) continue;
+      var a = mulPt10(A, [k, -K]), b = mulPt10(A, [k, K]);
+      el('line', {x1:PX(a[0]), y1:PY(a[1]), x2:PX(b[0]), y2:PY(b[1]),
+        stroke:'var(--accent2)', 'stroke-width':1.6, opacity:.5}, g);
+      var c = mulPt10(A, [-K, k]), d = mulPt10(A, [K, k]);
+      el('line', {x1:PX(c[0]), y1:PY(c[1]), x2:PX(d[0]), y2:PY(d[1]),
+        stroke:'var(--accent2)', 'stroke-width':1.6, opacity:.5}, g);
+    }
+    /* 單位正方形的像：斜斜的盒子 */
+    if (state.square){
+      var sq = [[0,0],[1,0],[1,1],[0,1]].map(function(p){ return mulPt10(A, p); });
+      el('polygon', {points:sq.map(function(p){
+          return PX(p[0]) + ',' + PY(p[1]);
+        }).join(' '),
+        fill:'var(--accent2)', 'fill-opacity':.22,
+        stroke:'var(--accent2)', 'stroke-width':2.5, 'stroke-linejoin':'round'}, g);
+    }
+    /* 小旗的像：旗桿 (0,0)→(0,2)，旗面三角形 */
+    if (state.flag){
+      var pole = [mulPt10(A, [0,0]), mulPt10(A, [0,2])];
+      el('line', {x1:PX(pole[0][0]), y1:PY(pole[0][1]),
+        x2:PX(pole[1][0]), y2:PY(pole[1][1]),
+        stroke:'var(--coffee2)', 'stroke-width':3.5, 'stroke-linecap':'round'}, g);
+      var fl = [[0,2],[1.5,1.6],[0,1.2]].map(function(p){ return mulPt10(A, p); });
+      el('polygon', {points:fl.map(function(p){
+          return PX(p[0]) + ',' + PY(p[1]);
+        }).join(' '),
+        fill:AMBER, 'fill-opacity':.75,
+        stroke:AMBER, 'stroke-width':2, 'stroke-linejoin':'round'}, g);
+    }
+    /* 座標軸（原來的） */
+    el('line', {x1:PX(x0), y1:PY(0), x2:PX(x1)-8, y2:PY(0), 'class':'axis-l'}, g);
+    el('line', {x1:PX(0), y1:PY(y0), x2:PX(0), y2:PY(y1)+8, 'class':'axis-l'}, g);
+    el('polygon', {points:PX(x1)+','+PY(0)+' '+(PX(x1)-14)+','+(PY(0)-7)+' '+
+      (PX(x1)-14)+','+(PY(0)+7), 'class':'axis-arrow'}, g);
+    el('polygon', {points:PX(0)+','+PY(y1)+' '+(PX(0)-7)+','+(PY(y1)+14)+' '+
+      (PX(0)+7)+','+(PY(y1)+14), 'class':'axis-arrow'}, g);
+    var step = (x1 - x0 > 15 || y1 - y0 > 15) ? 2 : 1;
+    for (var t = Math.ceil(x0); t <= x1; t++){
+      if (!t || t % step) continue;
+      var tx = el('text', {x:PX(t), y:PY(0)+24, 'text-anchor':'middle',
+        'class':'tick-t'}, g);
+      tx.textContent = fmt(t);
+    }
+    for (var u = Math.ceil(y0); u <= y1; u++){
+      if (!u || u % step) continue;
+      var ty = el('text', {x:PX(0)-10, y:PY(u)+5, 'text-anchor':'end',
+        'class':'tick-t'}, g);
+      ty.textContent = fmt(u);
+    }
+    var t0 = el('text', {x:PX(0)-10, y:PY(0)+24, 'text-anchor':'end',
+      'class':'tick-t'}, g);
+    t0.textContent = '0';
+
+    function arrow(xa, ya, xb, yb, color, width, label, opacity, dashed){
+      var gg = el('g', opacity == null ? {} : {opacity:opacity}, g);
+      if (Math.abs(xa - xb) < 1e-9 && Math.abs(ya - yb) < 1e-9){
+        el('circle', {cx:PX(xb), cy:PY(yb), r:10, fill:color,
+          stroke:'var(--plane)', 'stroke-width':3}, gg);
+      } else {
+        var dx = PX(xb) - PX(xa), dy = PY(yb) - PY(ya), len = Math.hypot(dx, dy);
+        var ux = dx / len, uy = dy / len;
+        var attrs = {x1:PX(xa), y1:PY(ya), x2:PX(xb)-ux*13, y2:PY(yb)-uy*13,
+          stroke:color, 'stroke-width':width || 5.5, 'stroke-linecap':'round'};
+        if (dashed) attrs['stroke-dasharray'] = '10 8';
+        el('line', attrs, gg);
+        var hx = PX(xb), hy = PY(yb), s = 19, wdt = 8.5;
+        var bx = hx - ux * s, by = hy - uy * s;
+        el('polygon', {points:hx+','+hy+' '+(bx-uy*wdt)+','+(by+ux*wdt)+' '+
+          (bx+uy*wdt)+','+(by-ux*wdt), fill:color}, gg);
+      }
+      if (label){
+        var anchor = xb > (x0 + x1) / 2 ? 'end' : 'start';
+        var lt = el('text', {x:PX(xb)+(anchor === 'end' ? -16 : 16),
+          y:PY(yb)-14, 'text-anchor':anchor, 'class':'pt-label', fill:color}, gg);
+        lt.textContent = label;
+      }
+      return gg;
+    }
+    function dot(p, color, r, label, ringOnly){
+      if (ringOnly){
+        el('circle', {cx:PX(p[0]), cy:PY(p[1]), r:9, fill:'none',
+          stroke:color, 'stroke-width':2.5, opacity:.65}, g);
+      } else {
+        el('circle', {cx:PX(p[0]), cy:PY(p[1]), r:r || 9, fill:color,
+          stroke:'var(--plane)', 'stroke-width':3}, g);
+      }
+      if (label){
+        var anchor = p[0] > (x0 + x1) / 2 ? 'end' : 'start';
+        var lt = el('text', {x:PX(p[0])+(anchor === 'end' ? -16 : 16),
+          y:PY(p[1])-14, 'text-anchor':anchor, 'class':'pt-label', fill:color}, g);
+        lt.textContent = label;
+      }
+    }
+    /* 步伐箭頭（數行數） */
+    state.walk.forEach(function(w){
+      arrow(w.from[0], w.from[1], w.to[0], w.to[1],
+        w.color || 'var(--coffee2)', 6, w.label || null, 1, w.dashed);
+    });
+    /* 點陣：每個點被搬走，原地留淡圈 */
+    if (state.dotsGrid){
+      for (var gx = -2; gx <= 2; gx++) for (var gy = -2; gy <= 2; gy++){
+        dot([gx, gy], 'var(--muted)', 7, null, true);
+        dot(mulPt10(A, [gx, gy]), 'var(--coffee2)', 7, null);
+      }
+    }
+    /* 指定點：出發處淡圈 → 落點實心 */
+    state.points.forEach(function(q){
+      var col = q.color || 'var(--coffee2)';
+      if (q.mode !== 'to') dot(q.p, col, 9, q.fromLabel || null, q.mode === 'both');
+      if (q.mode !== 'from') dot(mulPt10(A, q.p), col, 10, q.label || null);
+    });
+    /* 到不了的點 */
+    if (state.ringPt){
+      el('circle', {cx:PX(state.ringPt.p[0]), cy:PY(state.ringPt.p[1]), r:17,
+        fill:'none', stroke:'#b3382e', 'stroke-width':3.5,
+        'stroke-dasharray':'5 5'}, g);
+      dot(state.ringPt.p, '#b3382e', 7, state.ringPt.label || null);
+    }
+    /* 兩行尖端的目標圈 */
+    if (state.targetCols){
+      state.targetCols.forEach(function(p, j){
+        var col = j ? COL2C : COL1C;
+        el('circle', {cx:PX(p[0]), cy:PY(p[1]), r:17, fill:'none',
+          stroke:col, 'stroke-width':3.5, 'stroke-dasharray':'5 5'}, g);
+        var lt = el('text', {x:PX(p[0])+20, y:PY(p[1])-14,
+          'class':'pt-label', fill:col}, g);
+        lt.textContent = '第 ' + (j+1) + ' 行到這裡 ' + ptStr10(p);
+      });
+    }
+    /* 解 Ax = b：x 的點、Ax 的點、b 的目標圈 */
+    if (state.xPt){
+      var xp = state.xPt, ax = mulPt10(A, xp.x);
+      if (xp.b){
+        el('circle', {cx:PX(xp.b[0]), cy:PY(xp.b[1]), r:17, fill:'none',
+          stroke:AMBER, 'stroke-width':3.5, 'stroke-dasharray':'5 5'}, g);
+        var bt = el('text', {x:PX(xp.b[0])+20, y:PY(xp.b[1])+34,
+          'class':'pt-label', fill:AMBER}, g);
+        bt.textContent = 'b = ' + ptStr10(xp.b);
+      }
+      arrow(0, 0, ax[0], ax[1], AMBER, 6,
+        'Ax ' + ptStr10(ax));
+      dot(xp.x, 'var(--coffee2)', 10, 'x ' + ptStr10(xp.x));
+    }
+    /* 點選作答的標記 */
+    if (state.picked) dot(state.picked, AMBER, 11,
+      ptStr10(state.picked));
+    /* 兩行箭頭 */
+    if (state.colArrows){
+      arrow(0, 0, c2[0], c2[1], COL2C, 6,
+        '行 2 ' + ptStr10(c2));
+      arrow(0, 0, c1[0], c1[1], COL1C, 6,
+        '行 1 ' + ptStr10(c1));
+    }
+    /* 拖曳熱區 */
+    function svgPoint(ev){
+      var r = svg.getBoundingClientRect();
+      return [clamp(Math.round(x0 + ((ev.clientX - r.left) / r.width * W - ox) / sc), -6, 6),
+              clamp(Math.round(y0 + (H - oy - (ev.clientY - r.top) / r.height * H) / sc), -6, 6)];
+    }
+    function hitCircle(pxv, pyv, label, apply){
+      var hit = el('g', {'class':'drag-pt', tabindex:'0', role:'slider',
+        'aria-label':label}, g);
+      el('circle', {cx:PX(pxv), cy:PY(pyv), r:28, fill:'transparent'}, hit);
+      el('circle', {cx:PX(pxv), cy:PY(pyv), r:16, 'class':'pt-ring',
+        stroke:'var(--gold)', 'stroke-width':2.5, opacity:.8}, hit);
+      hit.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        hit.setPointerCapture(ev.pointerId);
+        function move(e){ apply(svgPoint(e)); }
+        function up(){
+          hit.removeEventListener('pointermove', move);
+          hit.removeEventListener('pointerup', up);
+          hit.removeEventListener('pointercancel', up);
+        }
+        hit.addEventListener('pointermove', move);
+        hit.addEventListener('pointerup', up);
+        hit.addEventListener('pointercancel', up);
+        move(ev);
+      });
+      hit.addEventListener('keydown', function(ev){
+        var dx = ev.key === 'ArrowLeft' ? -1 : ev.key === 'ArrowRight' ? 1 : 0;
+        var dy = ev.key === 'ArrowUp' ? 1 : ev.key === 'ArrowDown' ? -1 : 0;
+        if (!dx && !dy) return;
+        ev.preventDefault();
+        apply([pxv + dx, pyv + dy]);
+      });
+    }
+    if (state.dragCols){
+      hitCircle(c1[0], c1[1], '拖動第 1 行的尖端', function(p){
+        animToken++;
+        state.A[0][0] = clamp(p[0], -5, 5); state.A[1][0] = clamp(p[1], -5, 5);
+        render(); if (opts.onChange) opts.onChange(state);
+      });
+      hitCircle(c2[0], c2[1], '拖動第 2 行的尖端', function(p){
+        animToken++;
+        state.A[0][1] = clamp(p[0], -5, 5); state.A[1][1] = clamp(p[1], -5, 5);
+        render(); if (opts.onChange) opts.onChange(state);
+      });
+    }
+    if (state.xPt && state.xPt.dragX){
+      hitCircle(state.xPt.x[0], state.xPt.x[1], '拖動 x 的點', function(p){
+        state.xPt.x = [clamp(p[0], -5, 5), clamp(p[1], -5, 5)];
+        render(); if (opts.onChange) opts.onChange(state);
+      });
+    }
+    if (state.pick){
+      var bg = el('rect', {x:0, y:0, width:W, height:H, fill:'transparent'}, g);
+      bg.addEventListener('pointerdown', function(ev){
+        var p = svgPoint(ev);
+        state.picked = p;
+        render();
+        if (opts.onPick) opts.onPick(p, state);
+      });
+    }
+  }
+  var api = { state:state, set:set, render:render,
+    animateTo:animateTo, animateTurn:animateTurn };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var mainPlane10 = createPlane10(document.getElementById('mainPlane10'), {
+  onPick: function(p){ pick10(p); }
+});
+function setStep10Plane(cfg){
+  var s = mainPlane10.state;
+  s.A = A10.map(function(r){ return r.slice(); });
+  s.showMat = true; s.dragCols = false; s.entryDrag = false; s.controls = false;
+  s.ghostGrid = true; s.square = true; s.flag = false; s.colArrows = true;
+  s.points = []; s.dotsGrid = false; s.walk = []; s.targetCols = null;
+  s.ringPt = null; s.xPt = null; s.pick = false; s.picked = null;
+  s.hlCol = null; s.note = ''; s.readoutText = null;
+  mainPlane10.set(cfg || {});
+}
+function pick10(p){
+  var ok = p[0] === 3 && p[1] === 1;
+  var msg;
+  if (ok){
+    mainPlane10.set({ pick:false,
+      points:[{p:[2,1], mode:'both', label:'(3, 1)'}],
+      walk:[{from:[0,0], to:[2,0], color:COL1C},
+            {from:[2,0], to:[3,1], color:COL2C}],
+      readoutText:'<p><b>答對了 ✓</b> 2·(1, 0) + 1·(1, 1) = (3, 1)。用列看：2 + 1 = 3，0 + 1 = 1。</p>' });
+    return;
+  }
+  msg = (p[0] === 2 && p[1] === 1)
+    ? '那是點出發的地方。A 把它送到哪裡？'
+    : '不是 ' + ptStr10(p) + '。走 2 步第 1 行 (1, 0)，再走 1 步第 2 行 (1, 1)。';
+  mainPlane10.set({ readoutText:'<p>' + msg + '</p>' });
+}
+
+var STEPS10 = [
+  { kicker:'第 1 步 · A 把點送到哪裡', title:'A 把每個點送到某個地方',
+    body:'<p>這裡有一個矩陣：<span class="math">A</span> 的第一列是 2、−1，第二列是 1、1。</p>' +
+      '<p>取點 <span class="math">x = (1, 1)</span>。用列看：2·1 − 1 = 1，1 + 1 = 2。所以 <b>A 把點 (1, 1) 送到點 (1, 2)</b>。</p>' +
+      '<p>再一個點：(2, 0)。2·2 − 0 = 4，2 + 0 = 2，<b>(2, 0) 去到 (4, 2)</b>。</p>' +
+      '<p>現在一次做很多個點：每個點都移到 A 把它送去的地方。淡圈是點出發的地方——(1, 1) 落在 (1, 2)，(2, 0) 落在 (4, 2)，跟剛才算的一模一樣。</p>',
+    presets:[
+      ['(1, 1) → (1, 2)', function(){
+        setStep10Plane({ square:false, colArrows:false,
+          points:[{p:[1,1], mode:'both', fromLabel:'(1, 1)', label:'(1, 2)'}],
+          note:'2·1 − 1 = 1，1 + 1 = 2' }); }],
+      ['(2, 0) → (4, 2)', function(){
+        setStep10Plane({ square:false, colArrows:false,
+          points:[{p:[2,0], mode:'both', fromLabel:'(2, 0)', label:'(4, 2)'}],
+          note:'2·2 − 0 = 4，2 + 0 = 2' }); }],
+      ['很多個點一起', function(){
+        setStep10Plane({ square:false, colArrows:false, dotsGrid:true,
+          note:'淡圈：點出發的地方' }); }]],
+    apply:function(){ setStep10Plane({ square:false, colArrows:false,
+      points:[{p:[1,1], mode:'both', fromLabel:'(1, 1)', label:'(1, 2)'}],
+      note:'2·1 − 1 = 1，1 + 1 = 2' }); } },
+  { kicker:'第 2 步 · 格線移動', title:'整個格線一起移動',
+    body:'<p>不只是點：格線的線也一起移動。這是原來的格線，現在讓 A 作用上去（按下方按鈕）。</p>' +
+      '<p><b>每一條直線都落在直線上。原本平行的線保持平行，線與線之間的步距保持相等。</b></p>' +
+      '<p>舊格線淡淡地留在後面，方便對照。而 (0, 0) 和 (1, 1) 之間那個小正方形，變成了一個<b>斜斜的盒子</b>。</p>',
+    presets:[
+      ['原來的格線', function(){
+        setStep10Plane({ A:I10, flag:true, note:'還沒作用：單位矩陣' }); }],
+      ['讓 A 作用上去', function(){
+        setStep10Plane({ A:I10, flag:true, note:'淡線：A 作用之前的平面' });
+        mainPlane10.animateTo(A10, 1600); }],
+      ['直線與平行線', function(){
+        setStep10Plane({ flag:true,
+          walk:[1,2,3].map(function(k){
+            return { from:mulPt10(A10,[0,k]), to:mulPt10(A10,[1,k]),
+              color:'var(--coffee2)' };
+          }),
+          note:'直線還是直線；平行線還是平行，間距相等' }); }]],
+    apply:function(){ setStep10Plane({ A:I10, flag:true,
+      note:'先看原來的格線，再按「讓 A 作用上去」' }); } },
+  { kicker:'第 3 步 · 關鍵想法', title:'從圖上讀出矩陣',
+    body:'<p>現在是關鍵想法。<b>點 (1, 0) 去到哪裡？</b>2·1 = 2，1·1 = 1：它落在 (2, 1)——<b>那正是 A 的第 1 行</b>。</p>' +
+      '<p>那 (0, 1) 呢？−1 和 1：<b>第 2 行</b>。</p>' +
+      '<p>這不是巧合。用行看，A·(1, 0) 是 1 份第 1 行加上 0 份第 2 行。任何其他點 (x, y)，是 x 步 (1, 0) 加 y 步 (0, 1)，所以它落在 <b>x 步第 1 行、y 步第 2 行</b>的地方。被搬動的格線就是這樣：一個方向走綠色的行，另一個方向走紫色的行。</p>' +
+      '<p>所以你可以<b>直接從圖上讀出矩陣：第 1 行是 (1, 0) 落下的地方，第 2 行是 (0, 1) 落下的地方。</b></p>',
+    presets:[
+      ['(1, 0) → 第 1 行', function(){
+        setStep10Plane({ hlCol:0,
+          points:[{p:[1,0], mode:'both', color:COL1C,
+            fromLabel:'(1, 0)', label:'(2, 1)'}],
+          note:'A·(1, 0) = (2, 1)，正是第 1 行' }); }],
+      ['(0, 1) → 第 2 行', function(){
+        setStep10Plane({ hlCol:1,
+          points:[{p:[0,1], mode:'both', color:COL2C,
+            fromLabel:'(0, 1)', label:'(−1, 1)'}],
+          note:'A·(0, 1) = (−1, 1)，正是第 2 行' }); }],
+      ['格線是行的步伐', function(){
+        setStep10Plane({
+          walk:[{from:[0,0], to:[2,1], color:COL1C},
+                {from:[2,1], to:[4,2], color:COL1C},
+                {from:[4,2], to:[3,3], color:COL2C}],
+          note:'(x, y) → x·第 1 行 + y·第 2 行' }); }]],
+    apply:function(){ setStep10Plane({ hlCol:0,
+      points:[{p:[1,0], mode:'both', color:COL1C,
+        fromLabel:'(1, 0)', label:'(2, 1)'}],
+      note:'A·(1, 0) = (2, 1)，正是第 1 行' }); } },
+  { kicker:'第 4 步 · 在搬動的格線上數', title:'數一數行的步伐',
+    body:'<p>來用用看。<b>(3, 1) 去到哪裡？</b>3 步第 1 行：3·(2, 1) = (6, 3)。再 1 步第 2 行：(−1, 1)。6 − 1 = 5，3 + 1 = 4：<b>落在 (5, 4)</b>。在搬動的格線上數得出來：3 步綠色，再 1 步紫色。用列檢查：2·3 − 1 = 5，3 + 1 = 4 ✓。</p>' +
+      '<p>再一個：(−1, 2)。−1 步第 1 行是 (−2, −1)，2 步第 2 行是 (−2, 2)，合起來 <b>(−4, 1)</b>——1 步綠色往回走，2 步紫色往前走。</p>',
+    presets:[
+      ['(3, 1) → (5, 4)', function(){
+        setStep10Plane({
+          points:[{p:[3,1], mode:'both', fromLabel:'(3, 1)', label:'(5, 4)'}],
+          walk:[{from:[0,0], to:[2,1], color:COL1C},
+                {from:[2,1], to:[4,2], color:COL1C},
+                {from:[4,2], to:[6,3], color:COL1C},
+                {from:[6,3], to:[5,4], color:COL2C}],
+          note:'3·(2, 1) + 1·(−1, 1) = (5, 4)' }); }],
+      ['(−1, 2) → (−4, 1)', function(){
+        setStep10Plane({
+          points:[{p:[-1,2], mode:'both', fromLabel:'(−1, 2)', label:'(−4, 1)'}],
+          walk:[{from:[0,0], to:[-2,-1], color:COL1C},
+                {from:[-2,-1], to:[-3,0], color:COL2C},
+                {from:[-3,0], to:[-4,1], color:COL2C}],
+          note:'−1·(2, 1) + 2·(−1, 1) = (−4, 1)' }); }]],
+    apply:function(){ setStep10Plane({
+      points:[{p:[3,1], mode:'both', fromLabel:'(3, 1)', label:'(5, 4)'}],
+      walk:[{from:[0,0], to:[2,1], color:COL1C},
+            {from:[2,1], to:[4,2], color:COL1C},
+            {from:[4,2], to:[6,3], color:COL1C},
+            {from:[6,3], to:[5,4], color:COL2C}],
+      note:'3·(2, 1) + 1·(−1, 1) = (5, 4)' }); } },
+  { kicker:'第 5 步 · 移動一行', title:'移動一行，矩陣跟著移動',
+    body:'<p>也就是說：<b>移動那些行，就移動了矩陣。</b>抓住第 1 行的尖端，把它拖到 (3, 0)：整個格線跟著走，A 的第 1 行變成 (3, 0)。</p>' +
+      '<p>再來第 2 行：拖到 (1, 2)，格線跟著走，第 2 行變成 (1, 2)。</p>' +
+      '<p>反過來也成立：把第 1 列第 1 行的數字從 3 改成 1，格線跟著動。<b>箭頭和數字是同一件事。</b>圖上每一行都可以拖，矩陣裡的數字也可以上下拖。</p>',
+    presets:[
+      ['回到 A', function(){
+        setStep10Plane({ flag:true, dragCols:true, entryDrag:true,
+          controls:true, note:'拖某一行的尖端試試' }); }],
+      ['第 1 行拖到 (3, 0)', function(){
+        setStep10Plane({ flag:true, dragCols:true, entryDrag:true,
+          controls:true, hlCol:0, note:'第 1 行變成 (3, 0)' });
+        mainPlane10.animateTo([[3,-1],[0,1]], 1200); }],
+      ['第 2 行拖到 (1, 2)', function(){
+        setStep10Plane({ A:[[3,-1],[0,1]], flag:true, dragCols:true,
+          entryDrag:true, controls:true, hlCol:1, note:'第 2 行變成 (1, 2)' });
+        mainPlane10.animateTo([[3,1],[0,2]], 1200); }],
+      ['改數字 3 → 1', function(){
+        setStep10Plane({ A:[[3,1],[0,2]], flag:true, dragCols:true,
+          entryDrag:true, controls:true, hlCol:0,
+          note:'移動箭頭：數字跟著動。移動數字：箭頭跟著動。' });
+        mainPlane10.animateTo([[1,1],[0,2]], 1200); }]],
+    apply:function(){ setStep10Plane({ flag:true, dragCols:true,
+      entryDrag:true, controls:true, note:'拖某一行的尖端試試' }); } },
+  { kicker:'第 6 步 · 換你試試', title:'換你試試',
+    body:'<p>把<span style="color:#35a05a;font-weight:900">綠色尖端</span>拖到 <b>(1, 2)</b>，<span style="color:#9b59c9;font-weight:900">紫色尖端</span>拖到 <b>(−2, 1)</b>。矩陣會說什麼？拖的時候看著矩陣——也可以直接把數字打進矩陣（上下拖數字，或改下方數字）。</p>',
+    presets:[
+      ['檢查', function(){
+        var A = mainPlane10.state.A;
+        var ok = A[0][0] === 1 && A[1][0] === 2 && A[0][1] === -2 && A[1][1] === 1;
+        mainPlane10.set({ readoutText: ok
+          ? '<p><b>答對了 ✓</b> 第 1 行是 (1, 2)，第 2 行是 (−2, 1)，所以 A 的兩列是 1, −2 和 2, 1。平面轉了，也變大了。</p>'
+          : '<p>還沒到。第 1 行是 (1, 0) 落下的地方：它的尖端要放在 (1, 2)。第 2 行放在 (−2, 1)。也可以把數字打進矩陣。</p>' });
+      }],
+      ['重來', function(){
+        setStep10Plane({ A:I10, flag:true, dragCols:true, entryDrag:true,
+          controls:true, targetCols:[[1,2],[-2,1]] }); }]],
+    apply:function(){ setStep10Plane({ A:I10, flag:true, dragCols:true,
+      entryDrag:true, controls:true, targetCols:[[1,2],[-2,1]] }); } },
+  { kicker:'第 7 步 · 有名字的移動', title:'伸縮',
+    body:'<p>現在看一些意義清楚的矩陣。A 的第一列是 2、0，第二列是 0、1。</p>' +
+      '<p>第 1 行是 (2, 0)：(1, 0) 去到兩倍遠的地方。第 2 行是 (0, 1)：它不動。所以<b>平面被橫向拉成兩倍寬，高度不變</b>。看那面小旗：它變成兩倍寬。</p>' +
+      '<p>而第一列 2、0，第二列 0、2，兩個方向都拉：<b>一切變成兩倍大</b>。</p>',
+    presets:[
+      ['原來的平面', function(){
+        setStep10Plane({ A:I10, flag:true, note:'還沒作用' }); }],
+      ['兩倍寬', function(){
+        setStep10Plane({ A:I10, flag:true, hlCol:0,
+          note:'兩倍寬，高度不變' });
+        mainPlane10.animateTo([[2,0],[0,1]], 1400); }],
+      ['兩個方向都兩倍', function(){
+        setStep10Plane({ A:[[2,0],[0,1]], flag:true,
+          note:'第一列 2, 0，第二列 0, 2：一切兩倍大' });
+        mainPlane10.animateTo([[2,0],[0,2]], 1400); }]],
+    apply:function(){ setStep10Plane({ A:I10, flag:true,
+      note:'先看原來的平面，再按「兩倍寬」' }); } },
+  { kicker:'第 8 步 · 有名字的移動', title:'翻轉',
+    body:'<p>第一列 −1、0，第二列 0、1。第 1 行是 (−1, 0)：(1, 0) 落在另一邊。<b>每個點都去到它以鉛直軸（y 軸）為鏡的鏡像</b>，小旗現在指向左邊。這叫<b>翻轉</b>。</p>' +
+      '<p>現在第一列 1、0，第二列 0、−1。(1, 0) 不動，(0, 1) 下去到 (0, −1)。這次<b>平面上下翻轉，以水平軸（x 軸）為鏡</b>，小旗垂在線的下面。</p>',
+    presets:[
+      ['以 y 軸為鏡', function(){
+        setStep10Plane({ A:I10, flag:true, hlCol:0,
+          note:'以 y 軸為鏡的鏡像；小旗指向左邊' });
+        mainPlane10.animateTo([[-1,0],[0,1]], 1600); }],
+      ['上下翻轉', function(){
+        setStep10Plane({ A:I10, flag:true, hlCol:1,
+          note:'上下翻轉：以 x 軸為鏡' });
+        mainPlane10.animateTo([[1,0],[0,-1]], 1600); }]],
+    apply:function(){ setStep10Plane({ A:I10, flag:true,
+      note:'先看原來的平面，再按「以 y 軸為鏡」' }); } },
+  { kicker:'第 9 步 · 有名字的移動', title:'剪切',
+    body:'<p>第一列 1、1，第二列 0、1。第 1 行留在 (1, 0)，第 2 行斜過去到 (1, 1)。<b>底線不動，上面每一條線都橫向滑動：越高，滑得越遠。</b>小旗斜了。這叫<b>剪切</b>。</p>' +
+      '<p>現在交換角色：第一列 1、0，第二列 1、1。(0, 1) 不動，(1, 0) 翹起來到 (1, 1)。<b>每一條鉛直線都向上滑：越右邊，升得越高。</b></p>',
+    presets:[
+      ['橫向滑動', function(){
+        setStep10Plane({ A:I10, flag:true, hlCol:1,
+          note:'越高，滑得越遠' });
+        mainPlane10.animateTo([[1,1],[0,1]], 1600); }],
+      ['向上滑動', function(){
+        setStep10Plane({ A:I10, flag:true, hlCol:0,
+          note:'越右邊，升得越高' });
+        mainPlane10.animateTo([[1,0],[1,1]], 1600); }]],
+    apply:function(){ setStep10Plane({ A:I10, flag:true,
+      note:'先看原來的平面，再按「橫向滑動」' }); } },
+  { kicker:'第 10 步 · 有名字的移動', title:'旋轉',
+    body:'<p>第一列 0、−1，第二列 1、0。(1, 0) 落在 (0, 1)：正上方。(0, 1) 落在 (−1, 0)：左邊。<b>兩支箭頭都逆時針轉了四分之一圈，整個平面跟著轉。</b>小旗站起來了。沒有拉長、沒有翻轉：這是<b>旋轉</b>。</p>' +
+      '<p>轉兩次，得到第一列 −1、0，第二列 0、−1：<b>半圈</b>，小旗上下顛倒。</p>' +
+      '<p>往另一邊轉，順時針：(1, 0) 下去到 (0, −1)，(0, 1) 右去到 (1, 0)。所以矩陣的第一列是 0、1，第二列是 −1、0。</p>',
+    presets:[
+      ['逆時針四分之一圈', function(){
+        setStep10Plane({ A:I10, flag:true,
+          note:'四分之一圈，逆時針' });
+        mainPlane10.animateTurn(0, 90, 1800); }],
+      ['半圈', function(){
+        setStep10Plane({ A:[[0,-1],[1,0]], flag:true,
+          note:'半圈：第一列 −1, 0，第二列 0, −1' });
+        mainPlane10.animateTurn(90, 180, 1800); }],
+      ['順時針四分之一圈', function(){
+        setStep10Plane({ A:I10, flag:true,
+          note:'順時針：第一列 0, 1，第二列 −1, 0' });
+        mainPlane10.animateTurn(0, -90, 1800); }]],
+    apply:function(){ setStep10Plane({ A:I10, flag:true,
+      note:'先看原來的平面，再按「逆時針四分之一圈」' }); } },
+  { kicker:'第 11 步 · 反過來', title:'讀出矩陣',
+    body:'<p>現在反過來：平面已經被搬動了，矩陣藏起來。<b>(1, 0) 落在哪裡？</b>沿著綠色箭頭到它的尖端：(1, −1)，那是第 1 行。紫色尖端在 (2, 1)，那是第 2 行。所以 A 的第一列是 1、2，第二列是 −1、1。</p>' +
+      '<p>檢查一個點：(1, 1) 落在第 1 行 + 第 2 行：1 + 2 = 3，−1 + 1 = 0，<b>(3, 0)</b>。在搬動的格線上，確實如此。</p>' +
+      '<p>再一個：綠色尖端在 (0, 2)，紫色尖端在 (−2, 0)。所以 A 的第一列是 0、−2，第二列是 2、0：<b>轉四分之一圈，同時一切變成兩倍大</b>。</p>',
+    presets:[
+      ['第一張圖（矩陣藏起來）', function(){
+        setStep10Plane({ A:[[1,2],[-1,1]], showMat:false, square:true,
+          note:'第 1 行 = ?　第 2 行 = ?' }); }],
+      ['揭曉', function(){
+        setStep10Plane({ A:[[1,2],[-1,1]], showMat:true,
+          note:'第 1 行 (1, −1)，第 2 行 (2, 1)' }); }],
+      ['檢查 (1, 1)', function(){
+        setStep10Plane({ A:[[1,2],[-1,1]],
+          points:[{p:[1,1], mode:'both', fromLabel:'(1, 1)', label:'(3, 0)'}],
+          walk:[{from:[0,0], to:[1,-1], color:COL1C},
+                {from:[1,-1], to:[3,0], color:COL2C}],
+          note:'(1, 1) → (1, −1) + (2, 1) = (3, 0)' }); }],
+      ['第二張圖', function(){
+        setStep10Plane({ A:[[0,-2],[2,0]], showMat:false,
+          note:'第 1 行 = (0, 2)，第 2 行 = (−2, 0)' }); }],
+      ['揭曉第二張', function(){
+        setStep10Plane({ A:I10, flag:true,
+          note:'轉四分之一圈，一切兩倍大' });
+        mainPlane10.animateTurn(0, 90, 1800);
+        setTimeout(function(){
+          if (curStep10 === 10)
+            mainPlane10.animateTo([[0,-2],[2,0]], 1200);
+        }, 1900); }]],
+    apply:function(){ setStep10Plane({ A:[[1,2],[-1,1]], showMat:false,
+      note:'第 1 行 = ?　第 2 行 = ?' }); } },
+  { kicker:'第 12 步 · 小測驗', title:'小測驗：從圖讀矩陣',
+    body:'<p>哪個矩陣把平面搬成這樣？從圖上讀出那兩行。</p>' +
+      '<div class="blankrow">第 1 行 = (<input class="blank" id="q10c1x" inputmode="numeric" aria-label="第 1 行第一個數">, <input class="blank" id="q10c1y" inputmode="numeric" aria-label="第 1 行第二個數">)</div>' +
+      '<div class="blankrow">第 2 行 = (<input class="blank" id="q10c2x" inputmode="numeric" aria-label="第 2 行第一個數">, <input class="blank" id="q10c2y" inputmode="numeric" aria-label="第 2 行第二個數">)</div>' +
+      '<div class="action-row"><button class="btn ghost" type="button" id="q10Check">檢查</button></div>' +
+      '<div class="feedback" id="q10Feedback"></div>',
+    apply:function(){
+      setStep10Plane({ A:[[2,1],[-1,1]], showMat:false, flag:true,
+        note:'矩陣藏起來了：讀兩支箭頭的尖端' });
+      document.getElementById('q10Check').addEventListener('click', function(){
+        var fb = document.getElementById('q10Feedback');
+        var c1ok = readBlank('q10c1x') === 2 && readBlank('q10c1y') === -1;
+        var c2ok = readBlank('q10c2x') === 1 && readBlank('q10c2y') === 1;
+        fb.className = 'feedback show ' + (c1ok && c2ok ? 'ok' : 'no');
+        if (c1ok && c2ok){
+          fb.innerHTML = '答對了 ✓ 綠色箭頭是 (1, 0) 落下的地方，紫色箭頭是 (0, 1) 落下的地方。所以 A 的兩列是 2, 1 和 −1, 1。';
+          mainPlane10.set({ showMat:true, note:'A 的兩列是 2, 1 和 −1, 1' });
+        } else if (!c1ok){
+          fb.innerHTML = '還不對。第 1 行是綠色箭頭：它的尖端在哪裡？';
+        } else {
+          fb.innerHTML = '第 1 行對了。第 2 行是紫色箭頭：它的尖端在哪裡？';
+        }
+      });
+    } },
+  { kicker:'第 13 步 · 壓扁', title:'壓扁：平面落到一條線上',
+    body:'<p>再一個，而且很奇怪。第一列 1、2，第二列 2、4。第 1 行是 (1, 2)，第 2 行是 (2, 4)：<b>正好是第 1 行的兩倍，兩行指向同一個方向。</b></p>' +
+      '<p>所以<b>整個平面被壓扁到一條線上</b>，通過 (1, 2) 的那條線。很多點落在同一個點上：(2, −1) 去到 (2 − 2, 4 − 4) = (0, 0)；(−2, 1) 和 (4, −2) 也是——通過 (2, −1) 的整條線都落到原點上。</p>' +
+      '<p>而線外的一個點，像 (1, 0)，<b>永遠到不了</b>：<span class="math">Ax = (1, 0)</span> 沒有解。對每個 b 都解得出來嗎？對這個矩陣，不行——那是第十四章的大問題。</p>' +
+      '<p>而全是零的矩陣，把一切壓扁成<b>一個點：原點</b>。</p>',
+    presets:[
+      ['壓扁到一條線', function(){
+        setStep10Plane({ A:I10, flag:true, dotsGrid:true,
+          note:'第 2 行 = 2 × 第 1 行；一切落在一條線上' });
+        mainPlane10.animateTo([[1,2],[2,4]], 2000); }],
+      ['很多點落到原點', function(){
+        setStep10Plane({ A:[[1,2],[2,4]], flag:true,
+          points:[{p:[2,-1], mode:'both', fromLabel:'(2, −1)', label:'(0, 0)'},
+                  {p:[-2,1], mode:'from', fromLabel:'(−2, 1)'},
+                  {p:[4,-2], mode:'from', fromLabel:'(4, −2)'}],
+          note:'(2, −1) → (2 − 2, 4 − 4) = (0, 0)' }); }],
+      ['(1, 0) 到不了', function(){
+        setStep10Plane({ A:[[1,2],[2,4]], flag:true,
+          ringPt:{p:[1,0], label:'(1, 0)：永遠到不了'},
+          note:'Ax = (1, 0)：沒有解' }); }],
+      ['全是零', function(){
+        setStep10Plane({ A:[[1,2],[2,4]], flag:true,
+          note:'全是零：一個點' });
+        mainPlane10.animateTo([[0,0],[0,0]], 1600); }]],
+    apply:function(){ setStep10Plane({ A:I10, flag:true, dotsGrid:true,
+      note:'先看原來的平面，再按「壓扁到一條線」' }); } },
+  { kicker:'第 14 步 · 解 Ax = b', title:'解 Ax = b：哪個點落在 b 上？',
+    body:'<p>那麼在這張圖裡，解 <span class="math">Ax = b</span> 是什麼意思？取我們那個聯立方程式的矩陣：第一列 2、−1，第二列 −1、2，而 <span class="math">b = (0, 3)</span>。我們要找那個被 A 送到 b 的點 x。</p>' +
+      '<p>試 x = (2, 1)：它落在 (3, 0)，還沒到。移動 x，Ax 跟著動。在 <b>x = (1, 2)</b>，Ax 正好落在 (0, 3)——(1, 2)：我們在第二章找到的解。</p>' +
+      '<p><b>解 Ax = b，就是找那個被搬到 b 上的點。</b>而剛才那次落空也不浪費：x = (2, 1) 是 b = (3, 0) 時的答案。圖上的 x 可以拖。</p>',
+    presets:[
+      ['試 x = (2, 1)', function(){
+        setStep10Plane({ A:[[2,-1],[-1,2]], square:true,
+          xPt:{x:[2,1], dragX:true, b:[0,3]}, controls:true,
+          note:'(2, 1) → (3, 0)：不是 b' }); }],
+      ['x = (1, 2) 落在 b 上', function(){
+        setStep10Plane({ A:[[2,-1],[-1,2]], square:true,
+          xPt:{x:[1,2], dragX:true, b:[0,3]}, controls:true,
+          note:'(1, 2) → (0, 3) = b' }); }],
+      ['b = (3, 0) 時', function(){
+        setStep10Plane({ A:[[2,-1],[-1,2]], square:true,
+          xPt:{x:[2,1], dragX:true, b:[3,0]}, controls:true,
+          note:'b = (3, 0) → x = (2, 1)' }); }]],
+    apply:function(){ setStep10Plane({ A:[[2,-1],[-1,2]], square:true,
+      xPt:{x:[0,0], dragX:true, b:[0,3]}, controls:true,
+      note:'想要：Ax = b = (0, 3)。拖 x 試試' }); } },
+  { kicker:'第 15 步 · 小測驗', title:'小測驗：點出落點',
+    body:'<p>A 把點 <b>(2, 1)</b> 送到哪裡？點圖上的格點作答。</p>',
+    presets:[
+      ['重來', function(){
+        setStep10Plane({ A:[[1,1],[0,1]], square:true, pick:true,
+          points:[{p:[2,1], mode:'from', fromLabel:'(2, 1) 出發前'}],
+          note:'A 把 (2, 1) 送到哪裡？' }); }]],
+    apply:function(){ setStep10Plane({ A:[[1,1],[0,1]], square:true,
+      pick:true,
+      points:[{p:[2,1], mode:'from', fromLabel:'(2, 1) 出發前'}],
+      note:'A 把 (2, 1) 送到哪裡？' }); } }
+];
+var curStep10 = 0;
+var step10Dots = document.getElementById('step10Dots');
+STEPS10.forEach(function(_, i){
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i+1) + ' 步');
+  b.addEventListener('click', function(){ goStep10(i); });
+  step10Dots.appendChild(b);
+});
+function goStep10(i){
+  curStep10 = clamp(i, 0, STEPS10.length - 1);
+  var s = STEPS10[curStep10];
+  document.getElementById('step10Kicker').textContent = s.kicker;
+  document.getElementById('step10Title').textContent = s.title;
+  document.getElementById('step10Body').innerHTML = s.body;
+  var row = document.getElementById('preset10Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step10Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep10);
+  });
+  document.getElementById('step10Prev').disabled = curStep10 === 0;
+  document.getElementById('step10Next').textContent =
+    curStep10 === STEPS10.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step10Prev').addEventListener('click', function(){ goStep10(curStep10 - 1); });
+document.getElementById('step10Next').addEventListener('click', function(){
+  if (curStep10 === STEPS10.length - 1)
+    document.getElementById('summary10').scrollIntoView({behavior:'smooth'});
+  else goStep10(curStep10 + 1);
+});
+
+/* ---- 章末練習第 1 組：每個點落在哪裡（原站 LANDQ） ---- */
+(function(){
+  var LANDQ10 = [
+    { A:[[2,0],[0,3]], pts:[[1,1],[-2,1],[0,-2]] },
+    { A:[[1,1],[0,1]], pts:[[1,2],[-1,1],[3,-1]] },
+    { A:[[0,-1],[1,0]], pts:[[1,0],[2,1],[-1,3]] }
+  ];
+  var host = document.getElementById('landQuiz10');
+  LANDQ10.forEach(function(q, qi){
+    var rows = q.pts.map(function(pt){
+      var res = mulPt10(q.A, pt);
+      return {
+        label: ptStr10(pt) + ' → ({0}, {1})',
+        blanks: res,
+        why: fmt(pt[0]) + '·第 1 行 + ' + parenN(pt[1]) + '·第 2 行 = ' +
+          ptStr10(res) + '。',
+        hint: '用列看：第一個數是 (' + q.A[0].map(fmt).join(', ') + ')·' +
+          ptStr10(pt) + '，第二個數是 (' + q.A[1].map(fmt).join(', ') +
+          ')·' + ptStr10(pt) + '。'
+      };
+    });
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext">第 ' + (qi+1) + ' 題：A = ' +
+      matHTML8(q.A) + ' 把每個點送到哪裡？</div>' +
+      blankRowsHTML9(rows, 'lq10_' + qi + '_') +
+      '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+      '<div class="feedback" id="lq10fb' + qi + '"></div>';
+    div.querySelector('button').addEventListener('click', function(){
+      checkBlankRows9(rows, 'lq10_' + qi + '_', 'lq10fb' + qi);
+    });
+    host.appendChild(div);
+  });
+})();
+
+/* ---- 章末練習第 2 組：這個矩陣做了什麼（原站 KINDQ） ---- */
+(function(){
+  var KINDS10 = [['st','伸縮'],['fl','翻轉'],['sh','剪切'],['tu','旋轉'],['sq','壓扁']];
+  var KINDQ10 = [
+    { A:[[3,0],[0,1]], ans:'st',
+      why:'(1, 0) 去到 3 倍遠，(0, 1) 不動：3 倍寬。' },
+    { A:[[1,0],[0,-1]], ans:'fl',
+      why:'(0, 1) 落在 (0, −1)：鏡像，上下顛倒。' },
+    { A:[[1,0],[2,1]], ans:'sh',
+      why:'(0, 1) 不動；(1, 0) 斜上去到 (1, 2)：平面滑動。' },
+    { A:[[0,1],[-1,0]], ans:'tu',
+      why:'(1, 0) 落在 (0, −1)，(0, 1) 落在 (1, 0)：順時針四分之一圈。' },
+    { A:[[2,4],[1,2]], ans:'sq',
+      why:'第 2 行 = 2 × 第 1 行：兩行指向同一個方向，平面塌到一條線上。' },
+    { A:[[2,0],[0,2]], ans:'st',
+      why:'兩行都變成兩倍長，方向不變：一切兩倍大。' }
+  ];
+  var host = document.getElementById('kindQuiz10');
+  var wrap = document.createElement('div'); wrap.className = 'fit9';
+  KINDQ10.forEach(function(q){
+    var row = document.createElement('div'); row.className = 'fitrow';
+    row.innerHTML = '<span class="q">A = ' + matHTML8(q.A) + '</span>' +
+      KINDS10.map(function(kd){
+        return '<button type="button" data-v="' + kd[0] + '">' + kd[1] + '</button>';
+      }).join('') +
+      '<span class="why9" hidden></span>';
+    row.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var ok = btn.dataset.v === q.ans;
+        row.querySelectorAll('button').forEach(function(b){
+          b.classList.remove('right', 'wrong');
+        });
+        btn.classList.add(ok ? 'right' : 'wrong');
+        var why = row.querySelector('.why9');
+        why.hidden = false;
+        why.textContent = (ok ? '答對了 ✓ ' : '還不對。') + q.why;
+      });
+    });
+    wrap.appendChild(row);
+  });
+  host.appendChild(wrap);
+})();
+
+/* ---- 章末練習第 3 組：讀出矩陣（原站 READQ） ---- */
+(function(){
+  var READQ10 = [[[1,2],[0,1]], [[0,2],[-1,0]], [[2,-1],[1,1]]];
+  var host = document.getElementById('readQuiz10');
+  READQ10.forEach(function(A, qi){
+    var rows = [
+      { label:'第 1 行 = ({0}, {1})', blanks:[A[0][0], A[1][0]],
+        why:'綠色箭頭：(1, 0) 落下的地方。',
+        hint:'第 1 行是綠色箭頭的尖端。' },
+      { label:'第 2 行 = ({0}, {1})', blanks:[A[0][1], A[1][1]],
+        why:'紫色箭頭。A 的兩列是 ' + A[0].map(fmt).join(', ') + ' 和 ' +
+          A[1].map(fmt).join(', ') + '。',
+        hint:'第 2 行是紫色箭頭的尖端。' }
+    ];
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext">第 ' + (qi+1) +
+      ' 題：哪個矩陣把平面搬成這樣？</div>' +
+      '<div class="plane-wrap" id="readPlane10_' + qi + '"></div>' +
+      blankRowsHTML9(rows, 'rq10_' + qi + '_') +
+      '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+      '<div class="feedback" id="rq10fb' + qi + '"></div>';
+    host.appendChild(div);
+    var plane = createPlane10(
+      document.getElementById('readPlane10_' + qi), { A:A });
+    plane.set({ showMat:false, flag:true, readoutText:false,
+      note:'矩陣藏起來了' });
+    div.querySelector('button').addEventListener('click', function(){
+      if (checkBlankRows9(rows, 'rq10_' + qi + '_', 'rq10fb' + qi))
+        plane.set({ showMat:true, note:'揭曉：A 在這裡' });
+    });
+  });
+})();
+
+/* ---- 章末練習第 4 組：做出移動（原站 final4） ---- */
+var MAKEQ10 = [
+  { task:'讓 <b>A</b> 把平面<b>順時針轉四分之一圈</b>。',
+    check:function(A){
+      return A[0][0] === 0 && A[0][1] === 1 && A[1][0] === -1 && A[1][1] === 0;
+    },
+    why:'A 的兩列是 0, 1 和 −1, 0：(1, 0) 下去到 (0, −1)，(0, 1) 右去到 (1, 0)。',
+    fail:'還沒到。順時針：(1, 0) 原本指向右邊，必須變成指向下方，落在 (0, −1)。(0, 1) 必須去到哪裡？' },
+  { task:'讓 <b>A</b> 把平面<b>拉成 3 倍高，寬度不變</b>。',
+    check:function(A){
+      return A[0][0] === 1 && A[0][1] === 0 && A[1][0] === 0 && A[1][1] === 3;
+    },
+    why:'A 的兩列是 1, 0 和 0, 3：(1, 0) 不動，(0, 1) 去到 3 倍高。',
+    fail:'還沒到。寬度不變：(1, 0) 留在原地。高度變 3 倍：(0, 1) 去到 (0, 3)。' },
+  { task:'讓 <b>A</b> 把整個平面<b>壓扁到通過 (1, 2) 的那條線上</b>。',
+    check:function(A){
+      return (A[0][0] || A[1][0] || A[0][1] || A[1][1]) &&
+        2 * A[0][0] === A[1][0] && 2 * A[0][1] === A[1][1];
+    },
+    why:'兩行都在通過 (1, 2) 的線上（是它的倍數，像 (1, 2) 和 (2, 4)）：每個點都落在那條線上。',
+    fail:'還沒到。把兩行的尖端都放在通過 (0, 0) 和 (1, 2) 的線上：像 (1, 2)、(2, 4)、(−1, −2) 這樣的點。不要兩個都在 (0, 0)。' }
+];
+var make10Idx = 0;
+var makePlane10 = createPlane10(document.getElementById('makePlane10'), {});
+function loadMake10(i){
+  make10Idx = i;
+  var q = MAKEQ10[i];
+  document.getElementById('make10Task').innerHTML =
+    '<div class="big">第 ' + (i+1) + ' 題（共 ' + MAKEQ10.length + ' 題）</div>' +
+    '<div>' + q.task + '</div>';
+  document.getElementById('make10Feedback').className = 'feedback';
+  document.getElementById('make10Next').hidden = true;
+  makePlane10.set({ A:I10, showMat:true, flag:true, dragCols:true,
+    entryDrag:true, controls:true, ghostGrid:true, square:true,
+    colArrows:true, points:[], dotsGrid:false, walk:[], targetCols:null,
+    ringPt:null, xPt:null, pick:false, picked:null, hlCol:null,
+    note:'', readoutText:null });
+}
+document.getElementById('make10Reset').addEventListener('click', function(){
+  loadMake10(make10Idx);
+});
+document.getElementById('make10Next').addEventListener('click', function(){
+  loadMake10(make10Idx + 1);
+});
+document.getElementById('make10Check').addEventListener('click', function(){
+  var q = MAKEQ10[make10Idx], A = makePlane10.state.A;
+  var ok = q.check(A);
+  var fb = document.getElementById('make10Feedback');
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  if (ok){
+    fb.innerHTML = '答對了 ✓ ' + q.why +
+      (make10Idx === MAKEQ10.length - 1 ? ' 三題全過 ☕' : '');
+    if (make10Idx < MAKEQ10.length - 1)
+      document.getElementById('make10Next').hidden = false;
+  } else {
+    fb.innerHTML = q.fail + '（你現在的第 1 行是 ' +
+      ptStr10([A[0][0], A[1][0]]) + '，第 2 行是 ' +
+      ptStr10([A[0][1], A[1][1]]) + '。）';
+  }
+});
+loadMake10(0);
+
+/* ---- 自由探索 ---- */
+var playPlane10 = createPlane10(document.getElementById('playPlane10'), {});
+playPlane10.set({ A:A10, flag:true, dragCols:true, entryDrag:true,
+  controls:true });
+document.getElementById('play10Reset').addEventListener('click', function(){
+  playPlane10.set({ A:A10, note:'' });
+});
+goStep10(0);
+
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -7989,7 +9151,10 @@ var CHAPTER_META = {
      eq:'<span>Ax = b</span><span class="arrow">⇄</span><span>聯立方程式的數字，裝進一張表</span>', mins:'約 10 分鐘'},
   9:{title:'矩陣乘向量，兩種看法', sub:'中文互動線性代數 · 第一單元 第九章',
      lede:'A 乘以 x 到底是什麼意思？有兩種看法：用行看，是 A 的各行的一個混合；用列看，每一個數都是一個內積。兩種看法用的是同樣的乘積，永遠給出同一個答案。',
-     eq:'<span>Ax</span><span class="arrow">=</span><span class="colvec sm" style="color:#eab54d"><span>12</span><span>7</span></span><span class="arrow">⇄</span><span>用行看 · 用列看</span>', mins:'約 10 分鐘'}
+     eq:'<span>Ax</span><span class="arrow">=</span><span class="colvec sm" style="color:#eab54d"><span>12</span><span>7</span></span><span class="arrow">⇄</span><span>用行看 · 用列看</span>', mins:'約 10 分鐘'},
+  10:{title:'一個矩陣移動整個平面', sub:'中文互動線性代數 · 第一單元 第十章',
+     lede:'第九章，A 乘以一個向量 x，得到一個新的向量。現在讓 A 同時作用在平面上的每一個點，看整個格線怎麼移動——拖動某一行，整個平面跟著變形。',
+     eq:'<span>A</span><span class="arrow">⇄</span><span>每一個點同時移動</span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -8001,6 +9166,7 @@ function showChapter(n, scroll){
   document.getElementById('ch7View').hidden = n !== 7;
   document.getElementById('ch8View').hidden = n !== 8;
   document.getElementById('ch9View').hidden = n !== 9;
+  document.getElementById('ch10View').hidden = n !== 10;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -8009,7 +9175,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -8033,6 +9199,7 @@ if (location.hash === '#ch6' || location.hash === '#chapter6') showChapter(6, fa
 if (location.hash === '#ch7' || location.hash === '#chapter7') showChapter(7, false);
 if (location.hash === '#ch8' || location.hash === '#chapter8') showChapter(8, false);
 if (location.hash === '#ch9' || location.hash === '#chapter9') showChapter(9, false);
+if (location.hash === '#ch10' || location.hash === '#chapter10') showChapter(10, false);
 
 </script>
 </body>
