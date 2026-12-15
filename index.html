@@ -656,6 +656,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="27" aria-pressed="false">第二十七章 · 用 Gauss–Jordan 找反矩陣</button>
       <button type="button" data-chapter-btn="28" aria-pressed="false">第二十八章 · 沒有反矩陣的矩陣</button>
       <button type="button" data-chapter-btn="29" aria-pressed="false">第二十九章 · 還原消去法</button>
+      <button type="button" data-chapter-btn="30" aria-pressed="false">第三十章 · A = LU</button>
     </div>
   </header>
 
@@ -3345,16 +3346,117 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play29Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第三十章（製作中）</div>
+      <div class="k">下一章 · 第四單元 第三十章</div>
       <h3>A = LU</h3>
       <p>做得好——這是第二十九章〈還原消去法〉的結尾。下一章把所有還原步驟合在一起，<span class="math">A</span> 就變成 <span class="math">L</span> 乘以 <span class="math">U</span>。</p>
       <div class="eqs">E⁻¹E = I&nbsp;&nbsp;→&nbsp;&nbsp;A = LU</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="28" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十八章〈沒有反矩陣的矩陣〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="30" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈A = LU〉→</button><button class="btn ghost" type="button" data-goto-chapter="28" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十八章〈沒有反矩陣的矩陣〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十章 ================= -->
+  <div id="ch30View" hidden>
+  <section class="block" id="chapter30">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">消去法把 <span class="math">A</span> 變成 <span class="math">U</span>；這一章把消去法倒著走，<span class="math">A</span> 就變成 <span class="math">L</span> 乘以 <span class="math">U</span>。先把符號說清楚：<span class="math">U</span> 是消去後的<b>上三角</b>矩陣（對角線下方都是 0），<span class="math">c</span> 是消去後等號右邊的那一欄；<span class="math">L</span> 是<b>下三角</b>矩陣（對角線上方都是 0），它把消去時拿走的東西放回去；乘數寫作 <span class="math">ℓ</span>。橫的一排叫<b>列</b>，直的一排叫<b>行</b>。框起來的數字可以上下拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step30Kicker"></div>
+          <h3 class="step-title" id="step30Title"></h3>
+          <div class="step-body" id="step30Body"></div>
+          <div class="preset-row" id="preset30Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainEmat30"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step30Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step30Dots"></div>
+        <button class="nav-btn primary" id="step30Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary30">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 倒著走</h3><p>消去法給出 <span class="math">EA = U</span>。把它還原：<span class="math">A = E⁻¹U</span>，寫作 <span class="math">A = LU</span>。</p></div>
+        <div class="sum-item"><h3>2 · L 的樣子</h3><p><span class="math">L</span> 是下三角：對角線上都是 1，每個乘數 <span class="math">ℓ</span> 在對角線下方、它被用到的那個位置。</p></div>
+        <div class="sum-item"><h3>3 · U 的樣子</h3><p><span class="math">U</span> 是上三角：對角線上坐著主元。</p></div>
+        <div class="sum-item"><h3>4 · 乘回去</h3><p><span class="math">LU</span> 給回 <span class="math">A</span>（線和平面轉回原位），<span class="math">Lc</span> 給回 <span class="math">b</span>。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b><span class="math">L</span> 是消去法的紀錄——每個乘數寫在它被用到的位置；<span class="math">U</span> 是消去法的成果。紀錄乘以成果，就是原來的 <span class="math">A</span>。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice30">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：找出 <span class="math">L</span> 和 <span class="math">U</span>，接著由乘數寫出 <span class="math">L</span>，再來乘 <span class="math">L</span> 乘以 <span class="math">U</span> 與是非題，最後親手把 <span class="math">L</span> 建出來。答錯都有提示，可以再試；分數可以寫成像 1/2 這樣。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 找出 L 和 U</h3>
+      <p class="sec-intro" style="margin-bottom:6px">對每個 <span class="math">A</span>：乘數、<span class="math">U</span> 的第 2 列、<span class="math">L</span> 的第 2 列。<span class="math">A</span> 的列寫成（第 1 列），（第 2 列）。</p>
+      <div id="luQuiz30"></div>
+      <h3 class="step-title" style="margin-top:26px">再來兩題</h3>
+      <p class="sec-intro" style="margin-bottom:6px">乘數可以是分數。</p>
+      <div id="luQuiz2_30"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 由乘數寫出 L</h3>
+      <p class="sec-intro" style="margin-bottom:6px">給乘數就直接放進位置；給 <span class="math">A</span> 的，先做消去。</p>
+      <div id="lfrom30"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 乘 L 乘以 U，與是非題</h3>
+      <p class="sec-intro" style="margin-bottom:6px">一次算一列：<span class="math">L</span> 的每一列，混合 <span class="math">U</span> 的各列。</p>
+      <div id="mul30"></div>
+      <div id="tf30" style="margin-top:18px"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手建 L</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands30Task"></div>
+          <p style="color:var(--muted);margin:0">上下拖 <span class="math">L</span> 裡框起來的數字，也可以拖圖轉動空間，直到平面回到原位。</p>
+          <div class="action-row">
+            <button class="btn" id="hands30Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands30HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands30Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands30Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands30Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsEmat30"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground30">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。改 <span class="math">L</span>、<span class="math">U</span> 或 <span class="math">c</span> 的任何數字，或拖動直線，看 <span class="math">A</span> 和圖即時跟著變。試試看：在 <span class="math">L</span> 放 0，<span class="math">A</span> 就變回 <span class="math">U</span>，磚紅色的線躺平；再改 <span class="math">U</span> 的主元 3，看 <span class="math">U</span> 和 <span class="math">A</span> 一起跟著走。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play30Zero">在 L 放 0：A 變回 U，線躺平</button>
+        <button type="button" id="play30Pivot">改 U 的主元 3 → 5</button>
+      </div>
+      <div class="plane-wrap" id="playEmat30"></div>
+      <div class="action-row"><button class="btn ghost" id="play30Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第三十一章（製作中）</div>
+      <h3>為什麼 L 乾淨、E 不乾淨</h3>
+      <p>做得好——這是第三十章〈A = LU〉的結尾。下一章回答這一章留下的問題：一步做完所有消去的 <span class="math">E</span> 為什麼會冒出沒用過的數字，而 <span class="math">L</span> 只裝乘數、乾乾淨淨。</p>
+      <div class="eqs">A = LU&nbsp;&nbsp;→&nbsp;&nbsp;為什麼 L 乾淨、E 不乾淨</div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="29" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十九章〈還原消去法〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十九章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -3818,8 +3920,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 29){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 30){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -27393,6 +27495,565 @@ document.getElementById('play29Undo').addEventListener('click', function(){
 document.getElementById('play29Reset').addEventListener('click', resetPlay29);
 goStep29(0);
 
+/* ================= 第三十章：A = LU =================
+   結構、步驟順序、範例數字與練習設計比照原站第三十章
+   A = LU，以繁體中文重講。第四單元第二章。
+   橫排叫「列」、直排叫「行」：L 下三角裝乘數，U 上三角裝主元。 */
+var LEC30 = { A: [[2,1],[8,7]], b: [3,15] };
+var U30 = { A: [[2,1],[0,3]], b: [3,3] };
+var OWN30 = { A: [[1,1,1],[2,3,1],[-1,1,2]], b: [3,6,2] };
+var OWNU30 = { A: [[1,1,1],[0,1,-1],[0,0,5]], b: [3,0,5] };
+var mainEmat30 = createEmat21(document.getElementById('mainEmat30'));
+function setStep30(cfg){
+  cfg = cfg || {};
+  var base = { n: cfg.n || 2, E: ident21(cfg.n || 2), A: LEC30.A, b: LEC30.b, noB: false,
+    plane: '2d', editableE: null, editableA: false, dragLines: false,
+    focusRow: null, ringE: null, upperTri: false, ghost: true, pin: false,
+    thickRow: null, workRow: null, nameE: 'E', nameA: 'A', nameP: 'EA',
+    capA: null, capP: null, hintText: null,
+    note: '', readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } };
+  mainEmat30.set(Object.assign(base, cfg || {}));
+}
+function animStep30(cfg, target){
+  setStep30(cfg);
+  mainEmat30.animateE(target);
+}
+function buildQ14_30(){
+  var host = document.getElementById('q14_30Host');
+  var opts = [
+    { label:'第 1 列 (1, 0)，第 2 列 (3, 1)', ok:true,
+      fb:'ℓ = 6 ÷ 2 = 3，L 把它放在第 2 列、第 1 行。檢查：3 × (2, 1) + (0, 5) = (6, 8)。' },
+    { label:'第 1 列 (1, 0)，第 2 列 (−3, 1)', ok:false,
+      fb:'那是 E₂₁：它拿走 3 × 第 1 列。L 把它放回去：+3。' },
+    { label:'第 1 列 (2, 0)，第 2 列 (6, 1)', ok:false,
+      fb:'L 的對角線上是 1；主元 2 留在 U 裡。' },
+    { label:'第 1 列 (1, 3)，第 2 列 (0, 1)', ok:false,
+      fb:'那是上三角。L 的數字在對角線下方：第 2 列、第 1 行。' }
+  ];
+  host.innerHTML = '<div class="opts"></div><div class="feedback" id="q14_30Fb"></div>';
+  var box = host.querySelector('.opts'), fb = host.querySelector('.feedback');
+  opts.forEach(function(opt){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = opt.label;
+    b.addEventListener('click', function(){
+      if (opt.ok){
+        box.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+        b.className = 'right';
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ ' + opt.fb;
+        animStep30({ A:[[2,1],[6,8]], b:[3,14], nameE:'E₂₁',
+          focusRow:1, workRow:1, pin:true, ringE:[1,0],
+          note:'ℓ = 6 ÷ 2 = 3：E 放 −3，L 放 +3',
+          readoutHTML:'<p>消去之後第 2 列是 <span class="math">(0, 5 | 5)</span>。把 3 放進 <span class="math">L</span> 的第 2 列、第 1 行，乘回去就得到 <span class="math">(6, 8 | 14)</span>。</p>' },
+          { e10:-3 });
+      } else {
+        b.className = 'wrong'; b.disabled = true;
+        fb.className = 'feedback show no';
+        fb.innerHTML = '再想想 ✗ ' + opt.fb;
+      }
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS30 = [
+  { kicker:'第 1 步 · A = LU', title:'消去法，倒著走',
+    body:'<p>第三十章：<span class="math">A = LU</span>。</p>' +
+      '<p>消去法把 <span class="math">A</span> 變成 <span class="math">U</span>。把消去法倒著走，<span class="math">A</span> 就變成 <span class="math">L</span> 乘以 <span class="math">U</span>：<span class="math">L</span> 把消去時拿走的東西放回去。</p>' +
+      '<p>先按下方按鈕看一眼：<span class="math">U</span> 在右邊，<span class="math">L</span> 的那個數字一放進去，答案就變回 <span class="math">A</span>。</p>',
+    presets:[
+      ['L 把拿走的放回去', function(){ animStep30({ A:U30.A, b:U30.b,
+        nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+        focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        note:'U 和 c 在右邊，L 在前面',
+        readoutHTML:'<p><span class="math">L</span> 第 2 列、第 1 行放 4：第 2 列變成 <span class="math">4 × (2, 1 | 3) + (0, 3 | 3) = (8, 7 | 15)</span>，那是 <span class="math">A</span> 的第 2 列。</p>' },
+        { e10:4 }); }]],
+    apply:function(){ setStep30({ A:U30.A, b:U30.b,
+      nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+      note:'消去法把 A 變成 U；倒著走，A = L × U',
+      readoutHTML:'<p>現在 <span class="math">L</span> 還是單位矩陣，答案就是 <span class="math">U</span> 本身。按左邊按鈕，把數字放進去。</p>' }); } },
+  { kicker:'第 2 步 · 從 A 到 U', title:'先回顧：從 A 到 U',
+    body:'<p>這是課堂上的例子：<span class="math">2x + y = 3</span>，<span class="math">8x + 7y = 15</span>，兩條線交於 <b>(1, 1)</b>。</p>' +
+      '<p>主元是 2，要拿掉的數是 8。<span class="math">8 ÷ 2 = 4</span>：那是乘數 <span class="math">ℓ = 4</span>。所以 <span class="math">E₂₁</span> 在第 2 列、第 1 行放 <span class="math">−4</span>。</p>' +
+      '<p>乘出來：第 2 列變成 <span class="math">−4 × 第 1 列 + 第 2 列 = (0, 3 | 3)</span>。磚紅色的線躺平了。</p>' +
+      '<p><span class="math">A</span> 剩下的部分，對角線下方有一個 0：<span class="math">(2, 1)</span> 和 <span class="math">(0, 3)</span>。這樣的矩陣叫<b>上三角</b>，我們叫它 <span class="math">U</span>。等號右邊也變了，變成 <span class="math">(3, 3)</span>，我們叫它 <span class="math">c</span>。</p>' +
+      '<div class="try"><b>用符號寫：</b><span class="math">EA = U</span>。</div>',
+    presets:[
+      ['主元 2，要拿掉 8', function(){ setStep30({ nameE:'E₂₁',
+        note:'2x + y = 3，　8x + 7y = 15', pin:true,
+        readoutHTML:'<p>主元是 2，要拿掉的數是 8：<span class="math">ℓ = 8 ÷ 2 = 4</span>。所以 <span class="math">E₂₁</span> 放 <span class="math">−4</span>。</p>' }); }],
+      ['乘出來，線躺平', function(){ animStep30({ nameE:'E₂₁', nameA:'A', nameP:'U', capP:'U | c',
+        focusRow:1, workRow:1, pin:true, ringE:[1,0], upperTri:true,
+        note:'第 2 列 − 4 × 第 1 列 = (0, 3 | 3)',
+        readoutHTML:'<p>磚紅色的線躺平了。剩下的 <span class="math">(2, 1)</span> 和 <span class="math">(0, 3)</span> 是上三角 <span class="math">U</span>，右邊變成 <span class="math">c = (3, 3)</span>：<span class="math">EA = U</span>。</p>' },
+        { e10:-4 }); }]],
+    apply:function(){ setStep30({ nameE:'E₂₁',
+      note:'2x + y = 3，　8x + 7y = 15', pin:true,
+      readoutHTML:'<p>課堂上的例子。先找主元和乘數，再乘出來。</p>' }); } },
+  { kicker:'第 3 步 · 轉過來', title:'轉過來：從 U 回到 A',
+    body:'<p>現在往回走，從 <span class="math">U</span> 回到 <span class="math">A</span>。從 <span class="math">EA = U</span> 出發。</p>' +
+      '<p>兩邊都乘以 <span class="math">E⁻¹</span>，乘在<b>左邊</b>：<span class="math">E⁻¹EA = E⁻¹U</span>。左邊，<span class="math">E⁻¹E</span> 是單位矩陣（第二十九章），單位矩陣乘以 <span class="math">A</span> 就是 <span class="math">A</span> 本身。右邊得到 <span class="math">E⁻¹U</span>。所以 <span class="math">A = E⁻¹U</span>。</p>' +
+      '<p>圖上看：<span class="math">E</span> 讓線躺平，<span class="math">E⁻¹</span> 把它轉回來。</p>' +
+      '<p>這個 <span class="math">E⁻¹</span> 有自己的名字：<span class="math">L</span>。</p>' +
+      '<div class="try"><b><span class="math">A = LU</span>。</b></div>' +
+      '<div class="warn"><b>易錯提醒：</b>兩邊乘 <span class="math">E⁻¹</span> 要乘在左邊，因為 <span class="math">E</span> 本來就站在 <span class="math">A</span> 的左邊。矩陣乘法順序不能隨便換（第二十五章）。</div>',
+    presets:[
+      ['E⁻¹ 把線轉回來', function(){ animStep30({ A:U30.A, b:U30.b,
+        nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+        focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        note:'EA = U → E⁻¹EA = E⁻¹U → A = E⁻¹U',
+        readoutHTML:'<p><span class="math">E⁻¹</span> 在第 2 列、第 1 行放 <span class="math">+4</span>：躺平的線繞著交點 (1, 1) 轉回原位。這個矩陣叫 <span class="math">L</span>。</p>' },
+        { e10:4 }); }]],
+    apply:function(){ setStep30({ A:U30.A, b:U30.b,
+      nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+      note:'消去之後：2x + y = 3，　3y = 3', pin:true,
+      readoutHTML:'<p>從 <span class="math">EA = U</span> 出發，兩邊左乘 <span class="math">E⁻¹</span>。</p>' }); } },
+  { kicker:'第 4 步 · 乘回去檢查', title:'L 乘以 U，檢查一次',
+    body:'<p>乘出來檢查。這裡是 <span class="math">U</span>，<span class="math">c</span> 在它旁邊，它們前面站著 <span class="math">L</span>。</p>' +
+      '<p><span class="math">L</span> 就是 <span class="math">E⁻¹</span>：單位矩陣，在第 2 列、第 1 行放 <span class="math">+4</span>。</p>' +
+      '<p><span class="math">L</span> 的第 1 列是 <span class="math">(1, 0)</span>，所以答案的第 1 列就是 <span class="math">U</span> 的第 1 列：<span class="math">(2, 1 | 3)</span>。</p>' +
+      '<p><span class="math">L</span> 的第 2 列是 <span class="math">(4, 1)</span>。<span class="math">4 × U 的第 1 列 = (8, 4 | 12)</span>，加上 <span class="math">U</span> 的第 2 列 <span class="math">(0, 3 | 3)</span>，得到 <span class="math">(8, 7 | 15)</span>。那是 <span class="math">A</span> 的第 2 列，也是 <span class="math">b</span> 的第 2 個數。線轉回出發的位置了。</p>' +
+      '<div class="try"><b><span class="math">LU = A</span>，而且 <span class="math">Lc = b</span>。</b></div>',
+    presets:[
+      ['第 1 列：複製', function(){ setStep30({ E:[[1,0],[4,1]], A:U30.A, b:U30.b,
+        nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+        focusRow:0, workRow:0, pin:true,
+        note:'L 的第 1 列 (1, 0)：複製 U 的第 1 列',
+        readoutHTML:'<p>答案的第 1 列是 <span class="math">(2, 1 | 3)</span>：<span class="math">U</span> 的第 1 列本身。</p>' }); }]],
+    apply:function(){ setStep30({ E:[[1,0],[4,1]], A:U30.A, b:U30.b,
+      nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+      focusRow:1, workRow:1, pin:true, ringE:[1,0],
+      note:'L 是 E⁻¹：第 2 列、第 1 行放 +4',
+      readoutHTML:'<p>逐列乘：<span class="math">L</span> 的每一列，混合 <span class="math">U | c</span> 的各列。</p>' }); } },
+  { kicker:'第 5 步 · 形狀', title:'下三角，乘以上三角',
+    body:'<p>看 <span class="math">L</span> 和 <span class="math">U</span> 的形狀。</p>' +
+      '<p><span class="math">U</span> 對角線下方是 0：它是<b>上三角</b>。它的對角線上坐著主元，2 和 3。</p>' +
+      '<p><span class="math">L</span> 對角線上方是 0：它是<b>下三角</b>。它的對角線上是 1：每一列保留一份自己。</p>' +
+      '<p>對角線下方坐著乘數 4，在第 2 列、第 1 行：正是它拿掉的那個 8 的位置。</p>' +
+      '<div class="try"><b><span class="math">A = LU</span> 的意思是：<span class="math">A</span> 等於一個下三角矩陣，乘以一個上三角矩陣。</b></div>' +
+      '<div class="warn"><b>易錯提醒：</b>1 在 <span class="math">L</span> 的對角線上，主元在 <span class="math">U</span> 的對角線上，不要放反。乘數 <span class="math">ℓ</span> 進 <span class="math">L</span> 的是它<b>本人</b>，不是 <span class="math">−ℓ</span>（那是 <span class="math">E</span> 的）。</div>',
+    presets:[
+      ['U：上三角，主元在對角線', function(){ setStep30({ E:[[1,0],[4,1]], A:U30.A, b:U30.b,
+        nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+        upperTri:true, pin:true,
+        note:'U：上三角，對角線下方是 0',
+        readoutHTML:'<p><span class="math">U</span> 的對角線上坐著主元 2 和 3。</p>' }); }]],
+    apply:function(){ setStep30({ E:[[1,0],[4,1]], A:U30.A, b:U30.b,
+      nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+      pin:true, ringE:[1,0],
+      note:'L：下三角；U：上三角',
+      readoutHTML:'<p><span class="math">L</span> 對角線上是 1，下方是乘數 4——正是它拿掉的那個 8 的位置。</p>' }); } },
+  { kicker:'第 6 步 · 小測驗', title:'小測驗：乘數、U 和 L',
+    body:'<p>把 <span class="math">x</span> 從第 2 列消掉。然後寫出 <span class="math">U</span> 和 <span class="math">L</span>。聯立方程式是 <span class="math">3x + y = 4</span>，<span class="math">6x + 5y = 11</span>。</p>' +
+      '<div id="q6_30Host"></div>' + dragBtns21('q6_30'),
+    apply:function(){
+      setStep30({ A:[[3,1],[6,5]], b:[4,11], nameE:'E₂₁',
+        focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        hintText:'填好左邊的空，按「檢查」看線躺平',
+        note:'3x + y = 4，　6x + 5y = 11',
+        readoutHTML:'<p>主元是 3，要拿掉的數是 6。先找乘數。</p>' });
+      blankStep21([
+        { label:'<span class="math">乘數 ℓ =　{0}</span>',
+          blanks:[2], why:'6 ÷ 3 = 2。',
+          hint:'要拿掉的數 ÷ 主元。' },
+        { label:'<span class="math">U = (3, 1)，({0}, {1})</span>',
+          blanks:[0,3], why:'(6, 5) − 2 × (3, 1) = (0, 3)。U 的第 1 列保持原樣。',
+          hint:'第 2 列 − 2 × 第 1 列。' },
+        { label:'<span class="math">L = (1, 0)，({0}, 1)</span>',
+          blanks:[2], why:'L 把乘數 2 放在第 2 列、第 1 行。檢查：2 × (3, 1) + (0, 3) = (6, 5)。',
+          hint:'L 放 ℓ 本人，在它被用到的位置。' }
+      ], 'q6_30', function(){ mainEmat30.animateE({ e10:-2 }); });
+      textInputs29('#q6_30Host input');
+    } },
+  { kicker:'第 7 步 · 第二個例子', title:'第十六章的矩陣',
+    body:'<p>第二個例子：第十六章的聯立方程式。<span class="math">x + 2y = 5</span>，<span class="math">3x + 4y = 11</span>。</p>' +
+      '<p>乘數是 <span class="math">3 ÷ 1 = 3</span>。消去法減去 <span class="math">3 × 第 1 列</span>，第 2 列變成 <span class="math">(0, −2 | −4)</span>。所以 <span class="math">U</span> 是 <span class="math">(1, 2)</span> 和 <span class="math">(0, −2)</span>。</p>' +
+      '<p>現在往回走。<span class="math">L</span> 在第 2 列、第 1 行放乘數 3。<span class="math">3 × U 的第 1 列 = (3, 6 | 15)</span>，加上 <span class="math">(0, −2 | −4)</span>，得到 <span class="math">(3, 4 | 11)</span>。線回到出發的位置，<span class="math">LU = A</span>。</p>',
+    presets:[
+      ['消去：ℓ = 3', function(){ animStep30({ A:[[1,2],[3,4]], b:[5,11],
+        nameE:'E₂₁', focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        note:'ℓ = 3 ÷ 1 = 3',
+        readoutHTML:'<p>第 2 列 − 3 × 第 1 列 = <span class="math">(0, −2 | −4)</span>。所以 <span class="math">U</span> 是 <span class="math">(1, 2)</span> 和 <span class="math">(0, −2)</span>。</p>' },
+        { e10:-3 }); }],
+      ['往回走：L 放 3', function(){ animStep30({ A:[[1,2],[0,-2]], b:[5,-4],
+        nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+        focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        note:'3 × U 的第 1 列 + U 的第 2 列 = (3, 4 | 11)',
+        readoutHTML:'<p>線回到出發的位置：<span class="math">LU = A</span>。</p>' },
+        { e10:3 }); }]],
+    apply:function(){ setStep30({ A:[[1,2],[0,-2]], b:[5,-4],
+      nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+      focusRow:1, workRow:1, pin:true, ringE:[1,0],
+      note:'消去之後：x + 2y = 5，　−2y = −4',
+      readoutHTML:'<p>往回走：<span class="math">L</span> 放乘數 3，乘回去就是 <span class="math">A</span>。按左邊按鈕先看消去那一步。</p>' }); } },
+  { kicker:'第 8 步 · 一個負號', title:'負的乘數',
+    body:'<p>再來一個，帶負號的：<span class="math">2x + y = 3</span>，<span class="math">−6x + y = −5</span>。</p>' +
+      '<p>乘數是 <span class="math">−6 ÷ 2 = −3</span>。第 2 列 − (−3) × 第 1 列，就是第 2 列 + 3 × 第 1 列：<span class="math">(0, 4 | 4)</span>。<span class="math">U</span> 是 <span class="math">(2, 1)</span> 和 <span class="math">(0, 4)</span>。</p>' +
+      '<p>現在往回走。<span class="math">L</span> 放乘數<b>本人</b>：<span class="math">−3</span>。這裡要小心：<span class="math">E</span> 放的是 <span class="math">+3</span>，<span class="math">L</span> 放的是 <span class="math">−3</span>。<span class="math">E</span> 拿走 <span class="math">ℓ × 一列</span>；<span class="math">L</span> 把它放回去。</p>' +
+      '<p><span class="math">−3 × U 的第 1 列</span>，加上 <span class="math">U</span> 的第 2 列，得到 <span class="math">(−6, 1 | −5)</span>。又是 <span class="math">A</span>。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>乘數是負數時，<span class="math">E</span> 和 <span class="math">L</span> 的正負號看起來「反過來」：<span class="math">ℓ = −3</span>，<span class="math">E</span> 放 <span class="math">−ℓ = +3</span>，<span class="math">L</span> 放 <span class="math">ℓ = −3</span>。記住分工就不會錯。</div>',
+    presets:[
+      ['消去：E 放 +3', function(){ animStep30({ A:[[2,1],[-6,1]], b:[3,-5],
+        nameE:'E₂₁', focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        note:'ℓ = −6 ÷ 2 = −3，所以 E 放 −ℓ = +3',
+        readoutHTML:'<p>第 2 列 + 3 × 第 1 列 = <span class="math">(0, 4 | 4)</span>，線躺平了。</p>' },
+        { e10:3 }); }],
+      ['往回走：L 放 −3', function(){ animStep30({ A:[[2,1],[0,4]], b:[3,4],
+        nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+        focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        note:'−3 × U 的第 1 列 + U 的第 2 列 = (−6, 1 | −5)',
+        readoutHTML:'<p>又是 <span class="math">A</span>。<span class="math">E</span> 放 <span class="math">+3</span>，<span class="math">L</span> 放 <span class="math">ℓ</span> 本人 <span class="math">−3</span>。</p>' },
+        { e10:-3 }); }]],
+    apply:function(){ setStep30({ A:[[2,1],[0,4]], b:[3,4],
+      nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+      focusRow:1, workRow:1, pin:true, ringE:[1,0],
+      note:'消去之後：2x + y = 3，　4y = 4',
+      readoutHTML:'<p><span class="math">L</span> 放 <span class="math">ℓ</span> 本人：<span class="math">−3</span>。按左邊按鈕看消去那一步，<span class="math">E</span> 放的是 <span class="math">+3</span>。</p>' }); } },
+  { kicker:'第 9 步 · 換你試試', title:'換你試試：讓線躺平',
+    body:'<p>換你試試。找出讓磚紅色的線躺平的乘數，看它落到哪裡去。</p>' +
+      '<p>聯立方程式是 <span class="math">x + y = 2</span>，<span class="math">4x + 6y = 10</span>。上下拖 <span class="math">E₂₁</span> 第 2 列、第 1 行的數字，直到磚紅色的線躺平——那個乘數，之後就坐在 <span class="math">L</span> 的同一個位置。</p>' +
+      dragBtns21('q9_30'),
+    apply:function(){
+      setStep30({ A:[[1,1],[4,6]], b:[2,10], editableE:['e10'],
+        nameE:'E₂₁', focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        hintText:'上下拖 E₂₁ 裡框起來的數字，看磚紅色的線怎麼轉',
+        note:'x + y = 2，　4x + 6y = 10',
+        readoutHTML:'<p>主元是 1，要拿掉的數是 4。拖到線躺平為止。</p>' });
+      dragStep21('q9_30',
+        function(){ return Math.abs(mainEmat30.product()[1][0]) < 1e-9; },
+        '答對了 ✓ ℓ = 4：第 2 列 − 4 × 第 1 列 = (0, 2 | 2)，所以 y = 1、x = 1。這個 4，現在坐在 L 的第 2 列、第 1 行。',
+        function(){
+          return '還沒躺平。現在第 2 列是 ' + rowStr21(mainEmat30.product()[1], true) +
+            '。ℓ = 4 ÷ 1，E₂₁ 要放 −ℓ。';
+        },
+        function(){ mainEmat30.animateE({ e10:-4 }); });
+    } },
+  { kicker:'第 10 步 · 三條方程式', title:'三條方程式：L 一格一格填',
+    body:'<p>現在三條方程式，來自第二十一章：<span class="math">x + y + z = 3</span>，<span class="math">2x + 3y + z = 6</span>，<span class="math">−x + y + 2z = 2</span>。表旁邊站著 <span class="math">L</span>，對角線下方還空著。</p>' +
+      '<p>第一步，第 2 列 − 2 × 第 1 列。第 2 列變成 <span class="math">(0, 1, −1 | 0)</span>。把 2 寫進 <span class="math">L</span> 的第 2 列、第 1 行：我們改的那一列，和我們用的那一列。</p>' +
+      '<p>接著，第 3 列 − (−1) × 第 1 列，就是第 3 列 + 第 1 列：<span class="math">(0, 2, 3 | 5)</span>。−1 進到第 3 列、第 1 行。</p>' +
+      '<p>最後，第 3 列 − 2 × 第 2 列：<span class="math">(0, 0, 5 | 5)</span>。2 進到第 3 列、第 2 行。</p>' +
+      '<p>表現在是 <span class="math">U</span> 和 <span class="math">c</span>。<span class="math">L</span> 也完成了：<span class="math">(1, 0, 0)</span>、<span class="math">(2, 1, 0)</span>、<span class="math">(−1, 2, 1)</span>。每個乘數都坐在它自己的位置，正如它被用到的樣子。</p>' +
+      '<div class="try"><b>和高中接起來：</b>加減消去法每一步都用了「第幾式減去第幾式的幾倍」。把那些倍數按位置記下來，就是 <span class="math">L</span>——消去法的完整紀錄，不用重算。</div>',
+    presets:[
+      ['第一步：ℓ₂₁ = 2', function(){ animStep30({ n:3, A:OWN30.A, b:OWN30.b, plane:'3d',
+        nameE:'E₂₁', focusRow:1, workRow:1, ringE:[1,0],
+        note:'第 2 列 − 2 × 第 1 列 = (0, 1, −1 | 0)',
+        readoutHTML:'<p>把 2 寫進 <span class="math">L</span> 的第 2 列、第 1 行。</p>' },
+        { e10:-2 }); }],
+      ['第二步：ℓ₃₁ = −1', function(){ animStep30({ n:3,
+        A:[[1,1,1],[0,1,-1],[-1,1,2]], b:[3,0,2], plane:'3d',
+        nameE:'E₃₁', focusRow:2, workRow:2, ringE:[2,0],
+        note:'第 3 列 + 第 1 列 = (0, 2, 3 | 5)',
+        readoutHTML:'<p>−1 進到 <span class="math">L</span> 的第 3 列、第 1 行。</p>' },
+        { e20:1 }); }],
+      ['第三步：ℓ₃₂ = 2', function(){ animStep30({ n:3,
+        A:[[1,1,1],[0,1,-1],[0,2,3]], b:[3,0,5], plane:'3d',
+        nameE:'E₃₂', focusRow:2, workRow:2, ringE:[2,1],
+        note:'第 3 列 − 2 × 第 2 列 = (0, 0, 5 | 5)',
+        readoutHTML:'<p>2 進到 <span class="math">L</span> 的第 3 列、第 2 行。表現在是 <span class="math">U | c</span>。</p>' },
+        { e21:-2 }); }]],
+    apply:function(){ setStep30({ n:3, A:OWN30.A, b:OWN30.b, plane:'3d',
+      nameE:'E', note:'x + y + z = 3，　2x + 3y + z = 6，　−x + y + 2z = 2',
+      readoutHTML:'<p>三步消去，三個乘數。按左邊按鈕，一步一步看它們進 <span class="math">L</span> 的位置。</p>' }); } },
+  { kicker:'第 11 步 · 三維裡乘回去', title:'L 乘以 U，回到 A',
+    body:'<p><span class="math">L</span> 乘以 <span class="math">U</span>，會給回 <span class="math">A</span> 嗎？把 <span class="math">L</span> 放在 <span class="math">U</span> 和 <span class="math">c</span> 前面。</p>' +
+      '<p>一開始 <span class="math">L</span> 是單位矩陣，平面是 <span class="math">U</span> 的。現在 <span class="math">L</span> 的三個數字滑進來，平面轉回去。</p>' +
+      '<p>答案的第 2 列：<span class="math">2 × U 的第 1 列 (1, 1, 1 | 3)</span>，加上 <span class="math">U</span> 的第 2 列 <span class="math">(0, 1, −1 | 0)</span>，得到 <span class="math">(2, 3, 1 | 6)</span>。</p>' +
+      '<p>第 3 列：<span class="math">−1 × 第 1 列 + 2 × 第 2 列 + 第 3 列</span>，就是 <span class="math">(−1, −1, −1 | −3) + (0, 2, −2 | 0) + (0, 0, 5 | 5)</span>，得到 <span class="math">(−1, 1, 2 | 2)</span>：<span class="math">A</span> 的第 3 列，也是 <span class="math">b</span> 的第 3 個數。</p>' +
+      '<div class="try"><b><span class="math">LU = A</span>。</b></div>',
+    presets:[
+      ['L 的三個數字滑進來', function(){ animStep30({ n:3, A:OWNU30.A, b:OWNU30.b, plane:'3d',
+        nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+        note:'L 放在 U 和 c 前面',
+        readoutHTML:'<p>平面轉回原位：答案就是原來的 <span class="math">A | b</span>。</p>' },
+        { e10:2, e20:-1, e21:2 }); }]],
+    apply:function(){ setStep30({ n:3, E:[[1,0,0],[2,1,0],[-1,2,1]],
+      A:OWNU30.A, b:OWNU30.b, plane:'3d',
+      nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+      focusRow:2, workRow:2,
+      note:'L = (1, 0, 0)，(2, 1, 0)，(−1, 2, 1)',
+      readoutHTML:'<p>逐列乘檢查：第 3 列是 <span class="math">−1 × 第 1 列 + 2 × 第 2 列 + 第 3 列</span>。</p>' }); } },
+  { kicker:'第 12 步 · 小測驗', title:'小測驗：由乘數寫 L',
+    body:'<p>消去法用了 <span class="math">ℓ₂₁ = 3</span>、<span class="math">ℓ₃₁ = −2</span> 和 <span class="math">ℓ₃₂ = 4</span>。把 <span class="math">L</span> 填好。</p>' +
+      '<div id="q12_30Host"></div>' + dragBtns21('q12_30'),
+    apply:function(){
+      setStep30({ n:3, A:[[1,1,1],[0,1,2],[0,0,1]], b:[3,3,1], plane:'3d',
+        nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+        hintText:'填好左邊的空，按「檢查」看平面回來',
+        note:'U 和 c 在右邊，L 還空著',
+        readoutHTML:'<p>每個 <span class="math">ℓᵢⱼ</span> 坐在第 <span class="math">i</span> 列、第 <span class="math">j</span> 行。</p>' });
+      blankStep21([
+        { label:'<span class="math">L 的第 2 列 = ({0}, 1, 0)</span>',
+          blanks:[3], why:'ℓ₂₁ = 3 進到第 2 列、第 1 行。',
+          hint:'ℓᵢⱼ 坐在第 i 列、第 j 行。' },
+        { label:'<span class="math">L 的第 3 列 = ({0}, {1}, 1)</span>',
+          blanks:[-2,4], why:'ℓ₃₁ = −2 在第 1 行，ℓ₃₂ = 4 在第 2 行。平面回到 A。',
+          hint:'第 3 列裝 ℓ₃₁，然後 ℓ₃₂。' }
+      ], 'q12_30', function(){ mainEmat30.animateE({ e10:3, e20:-2, e21:4 }); });
+      textInputs29('#q12_30Host input');
+    } },
+  { kicker:'第 13 步 · 消去法的紀錄', title:'為什麼寫成 A = LU？',
+    body:'<p>為什麼把 <span class="math">A</span> 寫成 <span class="math">L</span> 乘以 <span class="math">U</span>？因為 <span class="math">L</span> 是消去法的紀錄：每個乘數，在做工的同時，寫在它自己的位置。</p>' +
+      '<p>這裡有件出人意料的事。一步做完三步消去的那個矩陣 <span class="math">E</span>，比較亂。對這個例子，<span class="math">E</span> 在第 3 列、第 1 行有一個 5——一個消去法從來沒用過的數字。</p>' +
+      '<p><span class="math">L</span> 沒有這種東西：只有乘數 2、−1、2。為什麼 <span class="math">L</span> 乾淨、<span class="math">E</span> 不乾淨，是下一章。</p>',
+    presets:[
+      ['E：一個沒用過的 5', function(){ setStep30({ n:3,
+        E:[[1,0,0],[-2,1,0],[5,-2,1]], A:OWN30.A, b:OWN30.b, plane:'3d',
+        nameE:'E', nameA:'A', nameP:'U', capP:'U | c',
+        focusRow:2, workRow:2, ringE:[2,0],
+        note:'E = E₃₂E₃₁E₂₁：第 3 列、第 1 行有一個 5',
+        readoutHTML:'<p>這個 5，消去法從來沒用過。<span class="math">L</span> 裡只有乘數 2、−1、2。</p>' }); }]],
+    apply:function(){ setStep30({ n:3, E:[[1,0,0],[2,1,0],[-1,2,1]],
+      A:OWNU30.A, b:OWNU30.b, plane:'3d',
+      nameE:'L', nameA:'U', nameP:'A', capA:'U | c', capP:'A | b',
+      note:'L：只有乘數 2、−1、2',
+      readoutHTML:'<p><span class="math">L</span> 是消去法的紀錄。按左邊按鈕，看一步做完的 <span class="math">E</span> 長什麼樣。</p>' }); } },
+  { kicker:'第 14 步 · 小測驗', title:'小測驗：哪個矩陣是 L？',
+    body:'<p><span class="math">A</span> 的列是 <span class="math">(2, 1)</span> 和 <span class="math">(6, 8)</span>，聯立方程式是 <span class="math">2x + y = 3</span>，<span class="math">6x + 8y = 14</span>。哪個矩陣是 <span class="math">L</span>？</p>' +
+      '<div id="q14_30Host"></div>',
+    apply:function(){
+      setStep30({ A:[[2,1],[6,8]], b:[3,14], nameE:'E₂₁',
+        focusRow:1, workRow:1, pin:true, ringE:[1,0],
+        note:'2x + y = 3，　6x + 8y = 14',
+        readoutHTML:'<p>先找乘數：要拿掉的數 ÷ 主元。</p>' });
+      buildQ14_30();
+    } }
+];
+var curStep30 = 0;
+var step30Dots = document.getElementById('step30Dots');
+STEPS30.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep30(i); });
+  step30Dots.appendChild(b);
+});
+function goStep30(i){
+  curStep30 = clamp(i, 0, STEPS30.length - 1);
+  var s = STEPS30[curStep30];
+  document.getElementById('step30Kicker').textContent = s.kicker;
+  document.getElementById('step30Title').textContent = s.title;
+  document.getElementById('step30Body').innerHTML = s.body;
+  var row = document.getElementById('preset30Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step30Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep30);
+  });
+  document.getElementById('step30Prev').disabled = curStep30 === 0;
+  document.getElementById('step30Next').textContent =
+    curStep30 === STEPS30.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step30Prev').addEventListener('click', function(){ goStep30(curStep30 - 1); });
+document.getElementById('step30Next').addEventListener('click', function(){
+  if (curStep30 === STEPS30.length - 1)
+    document.getElementById('summary30').scrollIntoView({ behavior:'smooth' });
+  else goStep30(curStep30 + 1);
+});
+
+/* ---- 章末練習第 1 組：找出 L 和 U ---- */
+blankQuiz13('luQuiz30', [
+  { label:'<span class="math">A = (1, 2)，(4, 9)：　ℓ = {0}，　U 的第 2 列 = (0, {1})，　L 的第 2 列 = ({2}, 1)</span>',
+    blanks:[4,1,4], why:'4 ÷ 1 = 4；9 − 4 × 2 = 1。L 留著這個 4。',
+    hint:'ℓ = 要拿掉的數 ÷ 主元。然後第 2 列 − ℓ × 第 1 列。' },
+  { label:'<span class="math">A = (2, 4)，(6, 13)：　ℓ = {0}，　U 的第 2 列 = (0, {1})，　L 的第 2 列 = ({2}, 1)</span>',
+    blanks:[3,1,3], why:'6 ÷ 2 = 3；13 − 3 × 4 = 1。',
+    hint:'主元是 2。' },
+  { label:'<span class="math">A = (3, 1)，(−6, 2)：　ℓ = {0}，　U 的第 2 列 = (0, {1})，　L 的第 2 列 = ({2}, 1)</span>',
+    blanks:[-2,4,-2], why:'−6 ÷ 3 = −2；2 − (−2) × 1 = 4。L 放 ℓ 本人：−2。',
+    hint:'要拿掉的數是負的，ℓ 就是負的。' }
+], 'lu_30_');
+blankQuiz13('luQuiz2_30', [
+  { label:'<span class="math">A = (2, 1)，(1, 3)：　ℓ = {0}，　U 的第 2 列 = (0, {1})，　L 的第 2 列 = ({2}, 1)</span>',
+    blanks:[0.5,2.5,0.5], why:'1 ÷ 2 = 1/2；3 − (1/2) × 1 = 5/2。可以填 1/2 和 5/2。',
+    hint:'ℓ 可以是分數：1 ÷ 2。' },
+  { label:'<span class="math">A = (1, −1)，(5, −2)：　ℓ = {0}，　U 的第 2 列 = (0, {1})，　L 的第 2 列 = ({2}, 1)</span>',
+    blanks:[5,3,5], why:'5 ÷ 1 = 5；−2 − 5 × (−1) = 3。',
+    hint:'小心正負號：−2 − 5 × (−1)。' }
+], 'lu2_30_');
+textInputs29('#luQuiz30 input, #luQuiz2_30 input');
+
+/* ---- 章末練習第 2 組：由乘數寫出 L ---- */
+blankQuiz13('lfrom30', [
+  { label:'<span class="math">ℓ₂₁ = 2，ℓ₃₁ = 3，ℓ₃₂ = −1：　L 的第 2 列 = ({0}, 1, 0)，　L 的第 3 列 = ({1}, {2}, 1)</span>',
+    blanks:[2,3,-1], why:'每個 ℓᵢⱼ 進到第 i 列、第 j 行。',
+    hint:'ℓ₃₁ 坐在第 3 列、第 1 行。' },
+  { label:'<span class="math">A = (1, 2, 0)，(3, 7, 1)，(0, 2, 5)：　L 的第 2 列 = ({0}, 1, 0)，　L 的第 3 列 = ({1}, {2}, 1)，　U 的第 3 列 = (0, 0, {3})</span>',
+    blanks:[3,0,2,3], why:'ℓ₂₁ = 3 → 第 2 列變 (0, 1, 1)；第 3 列本來就以 0 開頭，所以 ℓ₃₁ = 0；ℓ₃₂ = 2 ÷ 1 = 2 → (0, 0, 3)。',
+    hint:'一步一步做：先第 2 列 − 3 × 第 1 列。第 3 列在第 1 行不用做。' },
+  { label:'<span class="math">A = (2, 1, 1)，(4, 1, 0)，(−2, 2, 1)：　L 的第 3 列 = ({0}, {1}, 1)，　U 的主元：2、{2}、{3}</span>',
+    blanks:[-1,-3,-1,-4], why:'ℓ₂₁ = 2 → (0, −1, −2)；ℓ₃₁ = −1 → (0, 3, 2)；ℓ₃₂ = 3 ÷ (−1) = −3 → (0, 0, −4)。',
+    hint:'先清第 1 行（ℓ₂₁ = 4 ÷ 2，ℓ₃₁ = −2 ÷ 2），再用新的列清第 2 行。' }
+], 'lfrom_30_');
+textInputs29('#lfrom30 input');
+
+/* ---- 章末練習第 3 組：乘 L 乘以 U，與是非題 ---- */
+blankQuiz13('mul30', [
+  { label:'<span class="math">L = (1, 0)，(4, 1)；　U = (2, 1)，(0, 3)：　LU 的第 2 列 = ({0}, {1})</span>',
+    blanks:[8,7], why:'4 × (2, 1) + (0, 3) = (8, 7)：課堂上的 A。',
+    hint:'L 的第 2 列：拿 4 份 U 的第 1 列，再拿 U 的第 2 列。' },
+  { label:'<span class="math">L = (1, 0)，(−2, 1)；　U = (3, 1)，(0, 4)：　LU 的第 2 列 = ({0}, {1})</span>',
+    blanks:[-6,2], why:'−2 × (3, 1) + (0, 4) = (−6, 2)。',
+    hint:'−2 × U 的第 1 列是 (−6, −2)。' },
+  { label:'<span class="math">L 的第 3 列 = (−1, 2, 1)；　U = (1, 1, 1)，(0, 1, −1)，(0, 0, 5)：　LU 的第 3 列 = ({0}, {1}, {2})</span>',
+    blanks:[-1,1,2], why:'(−1, −1, −1) + (0, 2, −2) + (0, 0, 5) = (−1, 1, 2)。',
+    hint:'拿 −1 份第 1 列、2 份第 2 列、1 份第 3 列（都是 U 的列）。' },
+  { label:'<span class="math">L 的第 3 列 = (0, 5, 1)；　U 的第 2、3 列 = (0, 1, 1)，(0, 0, 2)：　LU 的第 3 列 = ({0}, {1}, {2})</span>',
+    blanks:[0,5,7], why:'5 × (0, 1, 1) + (0, 0, 2) = (0, 5, 7)。',
+    hint:'U 的第 1 列不用（份量 0）。' }
+], 'mul_30_');
+textInputs29('#mul30 input');
+buildQuiz2(document.getElementById('tf30'), [
+  { q:'第 1 題：<span class="math">L</span> 是下三角：對角線上方都是 0。',
+    opts:[['真', true], ['假', false]],
+    ok:'每一步只把上面一列的倍數，加到下面一列。',
+    no:'每一步只把上面一列的倍數，加到下面一列，所以是真。' },
+  { q:'第 2 題：<span class="math">U</span> 的對角線上都是 1。',
+    opts:[['真', false], ['假', true]],
+    ok:'U 的對角線上是主元；1 在 L 的對角線上。',
+    no:'U 的對角線上是主元；1 在 L 的對角線上，所以是假。' },
+  { q:'第 3 題：<span class="math">L</span> 放的是 <span class="math">−ℓ</span>，也就是 <span class="math">E</span> 的數字。',
+    opts:[['真', false], ['假', true]],
+    ok:'E 放 −ℓ；L = E⁻¹，放 ℓ 本人。',
+    no:'E 放 −ℓ；L = E⁻¹，放 ℓ 本人，所以是假。' },
+  { q:'第 4 題：<span class="math">L = E⁻¹</span>',
+    opts:[['真', true], ['假', false]],
+    ok:'由 EA = U 得 A = E⁻¹U，E⁻¹ 就叫 L。',
+    no:'由 EA = U 得 A = E⁻¹U，E⁻¹ 就叫 L，所以是真。' },
+  { q:'第 5 題：<span class="math">Lc = b</span>',
+    opts:[['真', true], ['假', false]],
+    ok:'消去把 b 變成 c = Eb。乘以 L = E⁻¹：Lc = b。',
+    no:'消去把 b 變成 c = Eb。乘以 L = E⁻¹：Lc = b，所以是真。' },
+  { q:'第 6 題：<span class="math">LU = UL</span>',
+    opts:[['真', false], ['假', true]],
+    ok:'順序有關係（第二十五章）：L 在左邊，混合 U 的列。',
+    no:'順序有關係（第二十五章）：L 在左邊，混合 U 的列，所以是假。' }
+]);
+
+/* ---- 章末練習第 4 組：親手建 L ---- */
+var HANDS30 = [
+  { from:OWNU30, to:OWN30, answer:{ e10:2, e20:-1, e21:2 },
+    why:'L 的列是 (1, 0, 0)、(2, 1, 0)、(−1, 2, 1)：乘數各就各位。' },
+  { from:{ A:[[1,2,1],[0,2,-2],[0,0,5]], b:[2,6,-10] },
+    to:{ A:[[1,2,1],[3,8,1],[0,4,1]], b:[2,12,2] },
+    answer:{ e10:3, e20:0, e21:2 },
+    why:'L 的列是 (1, 0, 0)、(3, 1, 0)、(0, 2, 1)：乘數各就各位。' },
+  { from:{ A:[[2,1,0],[0,1,1],[0,0,3]], b:[3,2,3] },
+    to:{ A:[[2,1,0],[2,2,1],[4,1,2]], b:[3,5,7] },
+    answer:{ e10:1, e20:2, e21:-1 },
+    why:'L 的列是 (1, 0, 0)、(1, 1, 0)、(2, −1, 1)：乘數各就各位。' }
+];
+var hands30Idx = 0;
+var handsEmat30 = createEmat21(document.getElementById('handsEmat30'));
+function loadHands30(i){
+  hands30Idx = i;
+  var h = HANDS30[i];
+  document.getElementById('hands30Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　改 <span class="math">L</span> 對角線下方的數字，直到 <span class="math">LU | Lc</span> 是 <span class="math">A | b</span>：' +
+    h.to.A.map(function(r, k){ return '(' + r.join(', ') + ' | ' + h.to.b[k] + ')'; }).join('，') + '。';
+  document.getElementById('hands30Feedback').className = 'feedback';
+  document.getElementById('hands30Next').hidden = true;
+  handsEmat30.set({ n:3, E:ident21(3), A:h.from.A, b:h.from.b, noB:false,
+    plane:'3d', editableE:['e10','e20','e21'], editableA:false, dragLines:false,
+    focusRow:2, ringE:null, upperTri:false, ghost:true, pin:false,
+    thickRow:null, workRow:2, nameE:'L', nameA:'U', nameP:'LU',
+    capA:'U | c', capP:'LU | Lc',
+    hintText:'拖圖轉動空間；上下拖 L 裡框起來的數字',
+    note:'改 L 對角線下方的數字，直到平面回來',
+    readoutHTML:'<p>上下拖框起來的數字。答案的每一列和平面會即時跟著變。</p>',
+    onChange:null, view:{ yaw:32, pitch:24 } });
+}
+function handsMsg30(){
+  var h = HANDS30[hands30Idx], P = handsEmat30.product();
+  var ok = Object.keys(h.answer).every(function(k){
+    return handsEmat30.state.E[+k[1]][+k[2]] === h.answer[k];
+  });
+  var bad = [1, 2].find(function(i){
+    return rowStr21(P[i], true) !== rowStr21(h.to.A[i].concat([h.to.b[i]]), true);
+  });
+  if (bad === undefined) bad = 1;
+  var hint = '現在第 ' + (bad + 1) + ' 列是 ' + rowStr21(P[bad], true) +
+    '，還不是 ' + rowStr21(h.to.A[bad].concat([h.to.b[bad]]), true) +
+    '。L 的第 ' + (bad + 1) + ' 列說要拿 U 的每一列多少。';
+  return { ok:ok, hint:hint,
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands30Idx === HANDS30.length - 1 ? '三題都做完了。' : '')
+      : '還沒到。' + hint };
+}
+document.getElementById('hands30Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands30Feedback');
+  var r = handsMsg30();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands30Idx < HANDS30.length - 1)
+    document.getElementById('hands30Next').hidden = false;
+});
+document.getElementById('hands30HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands30Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg30().hint;
+});
+document.getElementById('hands30Ans').addEventListener('click', function(){
+  var h = HANDS30[hands30Idx], fb = document.getElementById('hands30Feedback');
+  handsEmat30.animateE(h.answer);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands30Idx === HANDS30.length - 1 ? '三題都做完了。' : '');
+  if (hands30Idx < HANDS30.length - 1)
+    document.getElementById('hands30Next').hidden = false;
+});
+document.getElementById('hands30Next').addEventListener('click', function(){
+  if (hands30Idx < HANDS30.length - 1) loadHands30(hands30Idx + 1);
+});
+loadHands30(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playEmat30 = createEmat21(document.getElementById('playEmat30'));
+function playButtons30(activeId){
+  ['play30Zero', 'play30Pivot'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function resetPlay30(){
+  playButtons30(null);
+  playEmat30.set({ n:2, E:[[1,0],[4,1]], A:U30.A, b:U30.b, noB:false,
+    plane:'2d', editableE:'all', editableA:true, dragLines:true,
+    focusRow:1, ringE:null, upperTri:false, ghost:true, pin:true,
+    thickRow:null, workRow:1, nameE:'L', nameA:'U', nameP:'A',
+    capA:'U | c', capP:'A | b',
+    hintText:'上下拖 L、U 或 c 的任何數字，或拖任何一條線',
+    note:'試試看：在 L 放 0，A 變回 U、線躺平；改 U 的主元 3，或拖一條線',
+    readoutHTML:null, onChange:null, view:{ yaw:32, pitch:24 } });
+}
+resetPlay30();
+document.getElementById('play30Zero').addEventListener('click', function(){
+  resetPlay30();
+  playButtons30('play30Zero');
+  playEmat30.animateE({ e10:0 });
+});
+document.getElementById('play30Pivot').addEventListener('click', function(){
+  playButtons30('play30Pivot');
+  playEmat30.set({ n:2, E:[[1,0],[4,1]], A:[[2,1],[0,5]], b:[3,5], noB:false,
+    plane:'2d', editableE:'all', editableA:true, dragLines:true,
+    focusRow:1, ringE:null, upperTri:false, ghost:true, pin:false,
+    thickRow:null, workRow:1, nameE:'L', nameA:'U', nameP:'A',
+    capA:'U | c', capP:'A | b',
+    hintText:'上下拖 L、U 或 c 的任何數字，或拖任何一條線',
+    note:'U 的主元改成 5：A 的第 2 列跟著變',
+    readoutHTML:'<p>主元從 3 變 5，<span class="math">A</span> 的第 2 列從 <span class="math">(8, 7 | 15)</span> 變成 <span class="math">(8, 9 | 17)</span>。繼續拖任何數字或線，這裡不判對錯。</p>',
+    onChange:null, view:{ yaw:32, pitch:24 } });
+});
+document.getElementById('play30Reset').addEventListener('click', resetPlay30);
+goStep30(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -27481,7 +28142,10 @@ var CHAPTER_META = {
      eq:'<span>x ≠ 0，Ax = 0</span><span class="arrow">→</span><span>沒有反矩陣</span>', mins:'約 11 分鐘'},
   29:{title:'還原消去法', sub:'中文互動線性代數 · 第四單元 第二十九章',
      lede:'第四單元開始。消去的每一步都能還原：把拿走的加回去。E 的反矩陣不用重算——同一個位置，只把那一個數字的正負號改掉，線和平面就繞著同一個點轉回家。',
-     eq:'<span>E⁻¹E = I</span><span class="arrow">⇄</span><span>拿走多少，加回多少</span>', mins:'約 10 分鐘'}
+     eq:'<span>E⁻¹E = I</span><span class="arrow">⇄</span><span>拿走多少，加回多少</span>', mins:'約 10 分鐘'},
+  30:{title:'A = LU', sub:'中文互動線性代數 · 第四單元 第三十章',
+     lede:'消去法把 A 變成 U；這一章把消去法倒著走，A 就變成 L 乘以 U。L 是消去法的紀錄——每個乘數寫在它被用到的位置；U 是消去法的成果，主元坐在對角線上。',
+     eq:'<span>A = LU</span><span class="arrow">⇄</span><span>下三角 × 上三角</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -27513,6 +28177,7 @@ function showChapter(n, scroll){
   document.getElementById('ch27View').hidden = n !== 27;
   document.getElementById('ch28View').hidden = n !== 28;
   document.getElementById('ch29View').hidden = n !== 29;
+  document.getElementById('ch30View').hidden = n !== 30;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -27521,7 +28186,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -27565,6 +28230,7 @@ if (location.hash === '#ch26' || location.hash === '#chapter26') showChapter(26,
 if (location.hash === '#ch27' || location.hash === '#chapter27') showChapter(27, false);
 if (location.hash === '#ch28' || location.hash === '#chapter28') showChapter(28, false);
 if (location.hash === '#ch29' || location.hash === '#chapter29') showChapter(29, false);
+if (location.hash === '#ch30' || location.hash === '#chapter30') showChapter(30, false);
 
 </script>
 </body>
