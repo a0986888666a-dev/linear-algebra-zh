@@ -643,6 +643,17 @@ footer p{margin:4px 0}
   .cost33-ctrl .pm{width:40px;height:40px}
   .keep33-table th,.keep33-table td{padding:7px 8px;font-size:.92rem}
 }
+/* 第三十六章：對稱矩陣 Sᵀ = S（鏡像圈、小矩陣、判斷列） */
+.emat21 .cell21.pair36ok{box-shadow:inset 0 0 0 3px var(--good);border-radius:50%}
+.emat21 .cell21.pair36bad{box-shadow:inset 0 0 0 3px var(--bad);border-radius:50%}
+.mini36{display:inline-grid;gap:1px 12px;vertical-align:middle;margin:2px 6px;padding:4px 12px;
+  border-left:3px solid var(--coffee);border-right:3px solid var(--coffee);border-radius:8px;
+  font-family:"Noto Serif TC",serif;font-weight:700;color:var(--coffee2);text-align:center;line-height:1.5}
+.sym36-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.sym36-btns{display:flex;gap:8px;margin-left:auto}
+.sym36-btns button{min-height:44px;padding:8px 22px;border-radius:999px;border:2px solid var(--coffee);
+  background:var(--card);color:var(--coffee);font-weight:700}
+.sym36-btns button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
 /* 第三十五章：轉置矩陣 A → Aᵀ */
 .emat21 .cell21.diag35{background:rgba(201,138,44,.30)}
 .drag-pt35{cursor:grab;touch-action:none;outline:none}
@@ -705,6 +716,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="33" aria-pressed="false">第三十三章 · 消去法要多少運算？</button>
       <button type="button" data-chapter-btn="34" aria-pressed="false">第三十四章 · PA = LU</button>
       <button type="button" data-chapter-btn="35" aria-pressed="false">第三十五章 · 轉置矩陣</button>
+      <button type="button" data-chapter-btn="36" aria-pressed="false">第三十六章 · 對稱矩陣</button>
     </div>
   </header>
 
@@ -4000,16 +4012,120 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play35Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第五單元 第三十六章（製作中）</div>
+      <div class="k">下一章 · 第五單元 第三十六章</div>
       <h3>對稱矩陣</h3>
       <p>做得好——這是第三十五章〈轉置矩陣〉的結尾。下一章看一種特別的矩陣：翻過來和自己一模一樣，<span class="math">Aᵀ = A</span>，就是剛才虛線疊上實線的那種。</p>
       <div class="eqs">Aᵀ&nbsp;&nbsp;→&nbsp;&nbsp;Aᵀ = A</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="34" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十四章〈PA = LU〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="36" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈對稱矩陣〉→</button><button class="btn ghost" type="button" data-goto-chapter="34" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十四章〈PA = LU〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十六章 ================= -->
+  <div id="ch36View" hidden>
+  <section class="block" id="chapter36">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">上一章把矩陣沿對角線翻過來。這一章看翻過來之後<b>完全不變</b>的矩陣：<span class="math">Sᵀ = S</span>，叫<b>對稱矩陣</b>（symmetric matrix）。先把符號說清楚：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；第 i 列第 j 行的鏡像位置，是第 j 列第 i 行。框起來的數字可以上下拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step36Kicker"></div>
+          <h3 class="step-title" id="step36Title"></h3>
+          <div class="step-body" id="step36Body"></div>
+          <div class="preset-row" id="preset36Row"></div>
+        </div>
+        <div class="plane-wrap">
+          <div id="mainTmat36"></div>
+          <div id="mainMm36" hidden></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step36Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step36Dots"></div>
+        <button class="nav-btn primary" id="step36Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary36">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 翻過來還是自己</h3><p>對稱矩陣就是等於自己轉置的矩陣：<span class="math">Sᵀ = S</span>，翻過來什麼都沒變。</p></div>
+        <div class="sum-item"><h3>2 · 一對一對檢查</h3><p>每個數字都要等於它隔著對角線的鏡像數字；<b>對角線本身是自由的</b>，放什麼都可以。</p></div>
+        <div class="sum-item"><h3>3 · 一定是方陣</h3><p>對稱矩陣一定是方陣；在平面上，它的列箭頭（虛線）正好疊在行箭頭（實線）上。</p></div>
+        <div class="sum-item"><h3>4 · RᵀR 永遠對稱</h3><p>不管 <span class="math">R</span> 是什麼，<span class="math">RᵀR</span> 都對稱：<span class="math">(RᵀR)ᵀ = Rᵀ(Rᵀ)ᵀ = RᵀR</span>。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b>對稱就是「鏡子裡的自己和自己一模一樣」——鏡像成對相等，對角線隨意；想要一個對稱矩陣，隨便拿個 R，算 RᵀR 就有。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice36">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先判斷對稱不對稱，再填空格讓矩陣對稱，接著用 R 造對稱矩陣，最後親手做。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 對稱還是不對稱？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">一對一對檢查對角線兩邊的鏡像數字。先做四個，再做三個。</p>
+      <div id="sym36a"></div>
+      <div id="sym36b" style="margin-top:18px"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 填空格，讓它對稱</h3>
+      <p class="sec-intro" style="margin-bottom:6px">每個空格抄它鏡像位置的數字；對角線那一題，填什麼都可以。</p>
+      <div id="fill36"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 用 R 造對稱矩陣</h3>
+      <p class="sec-intro" style="margin-bottom:6px"><span class="math">RᵀR</span> 的每個數字是 R 的一行乘一行；<span class="math">RRᵀ</span> 則是列乘列。每一列寫成（第一個數、第二個數、…）。</p>
+      <div id="rtr36"></div>
+      <p style="font-weight:700;margin:18px 0 8px"><span class="math">R</span> 是 4 × 2。<span class="math">RᵀR</span> 是什麼？</p>
+      <div id="sq36Host"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手做：讓它對稱</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands36Task"></div>
+          <p style="color:var(--muted);margin:0">拖箭頭尖端，或上下拖框起來的數字。鏡像數字相等時，圈會變綠，虛線箭頭會疊在實線上。</p>
+          <div class="action-row">
+            <button class="btn" id="hands36Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands36HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands36Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands36Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands36Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsTmat36"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground36">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。你的矩陣和它的轉置：圈把鏡像數字連起來，相等時變綠、不相等時變紅。試試看：把它打破再修好；改成 3 × 3 並且對稱；把一支虛線箭頭拖離實線，再拖回去。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play36Break">打破它</button>
+        <button type="button" id="play36Mend">修好它</button>
+        <button type="button" id="play36Three">3 × 3 對稱</button>
+      </div>
+      <div class="plane-wrap" id="playTmat36"></div>
+      <div class="action-row"><button class="btn ghost" id="play36Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第五單元 第三十七章（製作中）</div>
+      <h3>什麼是向量空間？</h3>
+      <p>做得好——這是第三十六章〈對稱矩陣〉的結尾。下一章是一個新想法：向量空間，一個可以把向量相加、伸縮、卻永遠離不開的世界。</p>
+      <div class="eqs">Sᵀ = S&nbsp;&nbsp;→&nbsp;&nbsp;向量空間</div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="35" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十五章〈轉置矩陣〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十五章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十六章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -4473,8 +4589,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 35){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : n === 35 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 36){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : n === 35 ? 11 : n === 36 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -22015,7 +22131,7 @@ function createMm23(root){
     nameA: 'A', nameB: 'B', nameC: 'AB',
     editable: 'none', focusCol: 0, focusEntry: null, hideCols: [],
     plane: true, target: null, sizes: false, sizeCtl: false,
-    note: '', readoutHTML: null, onChange: null
+    note: '', readoutHTML: null, onChange: null, symC: false
   };
   root.innerHTML =
     '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
@@ -22094,6 +22210,8 @@ function createMm23(root){
         if (kind === 'c' && state.focusCol !== null && ci === state.focusCol) cls += ' focus21';
         if (kind === 'c' && state.focusEntry && ri === state.focusEntry[0] && ci === state.focusEntry[1]) cls += ' ring21';
         if (kind === 'c' && state.hideCols.indexOf(ci) >= 0) cls += ' hide23';
+        if (kind === 'c' && state.symC && rows.length === cols && ri !== ci)
+          cls += rows[ri][ci] === rows[ci][ri] ? ' pair36ok' : ' pair36bad';
         var shown = (kind === 'c' && state.hideCols.indexOf(ci) >= 0)
           ? '?' : fmtCoord(Math.round(v * 100) / 100);
         html += '<span class="' + cls + '"' + (key ? ' data-key="' + key + '"' : '') +
@@ -31473,7 +31591,8 @@ function createTmat35(root){
     hlRowA: null, hlColA: null, hlRowT: null, hlColT: null,
     cellA: null, cellT: null, diag: false,
     plane: false, target: null, sizes: true, sizeCtl: false,
-    note: '', readoutHTML: null, onChange: null
+    note: '', readoutHTML: null, onChange: null,
+    only: null, symPairs: false, eqText: null
   };
   root.innerHTML =
     '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
@@ -31512,7 +31631,9 @@ function createTmat35(root){
   var gDyn = el('g', {}, svg);
   var rafId = null;
   function cancelAnim(){ if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
-  function canEdit(side){
+  function canEdit(side, r, c){
+    if (state.only)
+      return state.only.indexOf((side === 'a' ? 'a' : 't') + r + c) >= 0;
     if (state.editable === 'both') return true;
     if (state.editable === 'A') return side === 'a';
     return false;
@@ -31540,7 +31661,9 @@ function createTmat35(root){
           if (state.cellT && state.cellT[0] === ri && state.cellT[1] === ci) cls += ' ring21';
         }
         if (state.diag && ri === ci) cls += ' diag35';
-        var ed = canEdit(side);
+        if (state.symPairs && rows.length === cols && ri !== ci)
+          cls += rows[ri][ci] === rows[ci][ri] ? ' pair36ok' : ' pair36bad';
+        var ed = canEdit(side, ri, ci);
         if (ed) cls += ' editable';
         html += '<div class="' + cls + '" style="color:' + color + '"' +
           (ed ? ' tabindex="0" role="button" aria-label="' +
@@ -31678,9 +31801,11 @@ function createTmat35(root){
     });
     if (state.editable !== 'none'){
       [0, 1].forEach(function(j){
+        if (state.only && !(canEdit('a', 0, j) && canEdit('a', 1, j))) return;
         dragTip(A[0][j], A[1][j], COL23[j], function(x, y){ setA(0, j, x); setA(1, j, y); });
       });
       [0, 1].forEach(function(i){
+        if (state.only && !(canEdit('a', i, 0) && canEdit('a', i, 1))) return;
         dragTip(A[i][0], A[i][1], ROW35[i], function(x, y){ setA(i, 0, x); setA(i, 1, y); });
       });
       hintEl.textContent = '實線是 ' + state.nameA + ' 的行，虛線是 ' + state.nameA + ' 的列（也就是 ' +
@@ -31691,8 +31816,8 @@ function createTmat35(root){
     }
   }
   function render(){
-    eqsEl.innerHTML = '<div class="emat21-eq">' + state.nameA + ' → ' + state.nameT +
-      '：列變成行</div>';
+    eqsEl.innerHTML = '<div class="emat21-eq">' + (state.eqText ||
+      (state.nameA + ' → ' + state.nameT + '：列變成行')) + '</div>';
     noteEl.textContent = state.note || '';
     renderPlane();
     renderMats();
@@ -32390,6 +32515,778 @@ document.getElementById('play35Flip').addEventListener('click', function(){
 document.getElementById('play35Reset').addEventListener('click', resetPlay35);
 resetPlay35();
 
+/* ================= 第三十六章：對稱矩陣 =================
+   結構、步驟順序、範例數字與練習設計比照原站第三十六章〈Symmetric Matrices〉：
+   S = (2,5)，(5,3)；3×3 (1,4,0)，(4,2,−3)，(0,−3,6)；平面 S = (3,1)，(1,2)；
+   R = (1,3)，(2,3)，(4,1) 的 RᵀR = (21,13)，(13,19)；R = (1,2)，(0,1) 兩種順序。
+   在原站骨架上加入自家補充：高中內積與二階矩陣的橋接、易錯提醒、一句話小結。 */
+var S2_36 = [[2,5],[5,3]];
+var S3_36 = [[1,4,0],[4,2,-3],[0,-3,6]];
+var PS36 = [[3,1],[1,2]];
+var R1_36 = [[1,3],[2,3],[4,1]];
+var R2_36 = [[1,2],[0,1]];
+function isSym36(M){
+  if (M.length !== M[0].length) return false;
+  for (var i = 0; i < M.length; i++)
+    for (var j = 0; j < M.length; j++)
+      if (M[i][j] !== M[j][i]) return false;
+  return true;
+}
+function symRead36(name){
+  return function(state){
+    var A = state.A;
+    if (A.length !== A[0].length)
+      return '<p><span class="math">' + name + '</span> 是 ' + A.length + ' × ' + A[0].length +
+        '，不是方陣：翻過來形狀不同，<b style="color:var(--bad)">不對稱 ✗</b>。</p>';
+    var bad = [];
+    for (var i = 0; i < A.length; i++)
+      for (var j = i + 1; j < A.length; j++)
+        if (A[i][j] !== A[j][i])
+          bad.push('第 ' + (i + 1) + ' 列第 ' + (j + 1) + ' 行的 ' + fmt(A[i][j]) +
+            ' ≠ 鏡像的 ' + fmt(A[j][i]));
+    return bad.length
+      ? '<p><b style="color:var(--bad)">不對稱 ✗</b> ' + bad.join('；') + '。紅圈那一對不相等。</p>'
+      : '<p><b style="color:var(--good)">對稱 ✓</b> 每一對鏡像數字都相等（綠圈），所以 <span class="math">' +
+        name + 'ᵀ = ' + name + '</span>。</p>';
+  };
+}
+function mini36(M){
+  var cols = M[0].length;
+  var html = '<span class="mini36" style="grid-template-columns:repeat(' + cols + ',auto)">';
+  M.forEach(function(row){ row.forEach(function(v){
+    html += '<span>' + fmt(v) + '</span>';
+  }); });
+  return html + '</span>';
+}
+
+/* ---- 對稱還是不對稱（原站 grid Y/N） ---- */
+function symGrid36(hostId, items, prefix){
+  var host = document.getElementById(hostId);
+  var picked = items.map(function(){ return null; });
+  host.innerHTML = items.map(function(item, i){
+    return '<div class="sym36-row">' + mini36(item.M) +
+      '<div class="sym36-btns">' +
+      '<button type="button" data-' + prefix + '="' + i + '" data-val="1" aria-pressed="false">對稱</button>' +
+      '<button type="button" data-' + prefix + '="' + i + '" data-val="0" aria-pressed="false">不對稱</button>' +
+      '</div></div>';
+  }).join('') +
+    '<div class="action-row"><button class="btn ghost" type="button" id="' + prefix + 'Check">檢查</button></div>' +
+    '<div class="feedback" id="' + prefix + 'Fb"></div>';
+  host.querySelectorAll('[data-' + prefix + ']').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = +b.dataset[prefix];
+      picked[i] = b.dataset.val === '1';
+      host.querySelectorAll('[data-' + prefix + '="' + i + '"]').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
+    });
+  });
+  document.getElementById(prefix + 'Check').addEventListener('click', function(){
+    var fb = document.getElementById(prefix + 'Fb');
+    var bad = [];
+    items.forEach(function(item, i){ if (picked[i] !== item.ans) bad.push(i); });
+    fb.className = 'feedback show ' + (bad.length ? 'no' : 'ok');
+    fb.innerHTML = bad.length
+      ? '還不對。' + bad.map(function(i){
+          return '第 ' + (i + 1) + ' 個' + (picked[i] === null ? '還沒選' : '答錯了') +
+            '：' + items[i].why;
+        }).join(' ')
+      : '答對了 ✓ ' + items.map(function(item){ return item.why; }).join(' ');
+  });
+}
+
+/* ---- 填空格（支援「填什麼都可以」的一列） ---- */
+function fillQuiz36(hostId, rows, prefix){
+  var host = document.getElementById(hostId);
+  host.innerHTML = blankRowsHTML9(rows, prefix) +
+    '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+    '<div class="feedback" id="' + prefix + 'fb"></div>';
+  host.querySelector('button').addEventListener('click', function(){
+    var fb = document.getElementById(prefix + 'fb'), bad = [];
+    rows.forEach(function(r, i){
+      var vals = r.blanks.map(function(w, j){
+        var s = String(document.getElementById(prefix + i + '_' + j).value)
+          .trim().replace(/−/g, '-');
+        return s === '' ? NaN : parseFloat(s);
+      });
+      var ok = r.test ? r.test(vals)
+        : r.blanks.every(function(w, j){ return Math.abs(vals[j] - w) < 1e-9; });
+      if (!ok) bad.push(i);
+    });
+    fb.className = 'feedback show ' + (bad.length ? 'no' : 'ok');
+    fb.innerHTML = bad.length
+      ? '還不對。' + bad.map(function(i){ return rows[i].hint; }).join(' ')
+      : '答對了 ✓ ' + rows.map(function(r){ return r.why; }).join(' ');
+  });
+}
+
+var mainTmat36 = createTmat35(document.getElementById('mainTmat36'));
+var mainMm36 = createMm23(document.getElementById('mainMm36'));
+function showTmat36(){
+  document.getElementById('mainTmat36').hidden = false;
+  document.getElementById('mainMm36').hidden = true;
+}
+function showMm36(){
+  document.getElementById('mainTmat36').hidden = true;
+  document.getElementById('mainMm36').hidden = false;
+}
+function setStep36(cfg){
+  showTmat36();
+  var base = { A: S2_36, nameA: 'S', nameT: 'Sᵀ', editable: 'none', hideT: false,
+    hlRowA: null, hlColA: null, hlRowT: null, hlColT: null,
+    cellA: null, cellT: null, diag: false, plane: false, target: null,
+    sizes: true, sizeCtl: false, note: '', readoutHTML: null, onChange: null,
+    only: null, symPairs: false, eqText: null };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainTmat36.set(base);
+}
+function setStepMm36(cfg){
+  showMm36();
+  var base = { A: tr35(R1_36), B: R1_36, nameA: 'Rᵀ', nameB: 'R', nameC: 'RᵀR',
+    editable: 'none', focusCol: null, focusEntry: null, hideCols: [],
+    plane: false, target: null, sizes: true, sizeCtl: false,
+    note: '', readoutHTML: null, onChange: null, symC: false };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainMm36.set(base);
+}
+/* Rᵀ 跟著 R 走（原站 rtrLink）：改哪一邊，另一邊是它的轉置 */
+var syncing36 = false;
+function rtrLink36(state){
+  if (syncing36) return;
+  syncing36 = true;
+  var aIsTr = state.A.length === state.B[0].length &&
+    state.A[0].length === state.B.length;
+  if (aIsTr){
+    var want = tr35(state.B);
+    var same = want.every(function(r, i){
+      return r.every(function(v, j){ return state.A[i][j] === v; });
+    });
+    if (!same){ state.A = want; mainMm36.render(); }
+  }
+  syncing36 = false;
+}
+function rtrRead36(){
+  var C = prod23(mainMm36.state.A, mainMm36.state.B);
+  if (!C) return '<p>大小接不上，乘不起來。</p>';
+  return '<p><span class="math">RᵀR = ' + matStr35(C) + '</span>，鏡像位置的 ' +
+    fmt(C[0][1]) + ' 和 ' + fmt(C[1][0]) +
+    ' <b style="color:var(--good)">永遠相等 ✓</b>，不管 R 怎麼改。</p>';
+}
+function buildQ1_36(){
+  symGrid36('q1_36Host', [
+    { M:[[1,7],[7,1]], ans:true, why:'唯一的一對是 7 和 7。' },
+    { M:[[0,3],[-3,0]], ans:false, why:'3 和 −3 正負號不同，不相等。' },
+    { M:[[1,2,3],[2,1,2]], ans:false, why:'不是方陣：2 × 3 翻過來是 3 × 2。' },
+    { M:[[4,1,2],[1,0,5],[2,6,3]], ans:false,
+      why:'第 2 列第 3 行是 5，它的鏡像是 6。' }
+  ], 'q1s36');
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS36 = [
+  { kicker:'第 1 步 · 回顧上一章', title:'翻過來，大多數矩陣都變了',
+    body:'<p>上一章是轉置。拿 <span class="math">A = (1, 2)，(3, 4)</span>，沿對角線翻過來：列變成行，<span class="math">Aᵀ = (1, 3)，(2, 4)</span>。</p>' +
+      '<p>2 和 3 交換了位置，所以 <span class="math">Aᵀ ≠ A</span>，是一個不同的矩陣。</p>' +
+      '<p>大多數矩陣翻過來都會變。這一章看例外：<b>翻過來完全不變</b>的矩陣。</p>',
+    presets:[
+      ['A = (1, 2)，(3, 4)', function(){ setStep36({ A:[[1,2],[3,4]], nameA:'A', nameT:'Aᵀ',
+        hideT:true, note:'上一章的 A', readoutHTML:'<p>先看它本來的樣子。</p>' }); }],
+      ['翻過來：Aᵀ', function(){ setStep36({ A:[[1,2],[3,4]], nameA:'A', nameT:'Aᵀ',
+        diag:true, symPairs:true, cellA:[0,1], cellT:[0,1],
+        note:'Aᵀ = (1, 3)，(2, 4)：2 和 3 交換了',
+        readoutHTML:'<p>紅圈那一對 2 和 3 不相等，所以 <span class="math">Aᵀ ≠ A</span>。大多數矩陣都是這樣。</p>' }); }]],
+    apply:function(){ setStep36({ A:[[1,2],[3,4]], nameA:'A', nameT:'Aᵀ', hideT:true,
+      note:'A = (1, 2)，(3, 4)', readoutHTML:'<p>按按鈕，把它翻過來。</p>' }); } },
+  { kicker:'第 2 步 · 對稱矩陣', title:'翻過來，什麼都沒變',
+    body:'<p>但不是全部。拿 <span class="math">S = (2, 5)，(5, 3)</span>，翻過來：第 1 列 (2, 5) 站起來變成第 1 行，第 2 列 (5, 3) 變成第 2 行。</p>' +
+      '<p><span class="math">Sᵀ = (2, 5)，(5, 3)</span>——正好就是 <span class="math">S</span> 本人。</p>' +
+      '<div class="try"><b>定義：</b>轉置等於自己的矩陣，叫<b>對稱矩陣</b>（symmetric matrix）：<span class="math">Sᵀ = S</span>。課本常用 <span class="math">S</span> 這個字母暗示它對稱。</div>' +
+      '<div class="try"><b>和高中接起來：</b>高中二階矩陣裡 <span class="math">(a, b)，(b, d)</span> 這種「左下等於右上」的，就是對稱矩陣。高中只算它的運算，這一章看它為什麼特別。</div>',
+    presets:[
+      ['S = (2, 5)，(5, 3)', function(){ setStep36({ hideT:true,
+        note:'S = (2, 5)，(5, 3)', readoutHTML:'<p>注意兩個 5 的位置。</p>' }); }],
+      ['第 1 列站起來', function(){ setStep36({ hlRowA:0, hlColT:0,
+        note:'第 1 列 (2, 5) → Sᵀ 第 1 行',
+        readoutHTML:'<p>站起來之後，還是 (2, 5)。</p>' }); }],
+      ['第 2 列站起來', function(){ setStep36({ hlRowA:1, hlColT:1,
+        note:'第 2 列 (5, 3) → Sᵀ 第 2 行',
+        readoutHTML:'<p><span class="math">Sᵀ = (2, 5)，(5, 3)</span>，和 <span class="math">S</span> 一模一樣。</p>' }); }],
+      ['Sᵀ = S：對稱', function(){ setStep36({ diag:true, symPairs:true,
+        eqText:'Sᵀ = S：翻過來還是自己',
+        note:'對稱矩陣：它的轉置就是它自己',
+        readoutHTML:'<p>綠圈那一對 5 和 5 相等，所以翻過來什麼都沒變。</p>' }); }]],
+    apply:function(){ setStep36({ hideT:true, note:'S = (2, 5)，(5, 3)',
+      readoutHTML:'<p>按按鈕，一列一列翻過來。</p>' }); } },
+  { kicker:'第 3 步 · 鏡像成對', title:'為什麼沒變：鏡像數字相等',
+    body:'<p>為什麼什麼都沒變？對角線在翻轉時不動：這裡它放著 2 和 3。</p>' +
+      '<p>會動的只有對角線外的兩個數字，它們交換位置。而它們都是 5——拿 5 換 5，當然什麼都沒變。</p>' +
+      '<div class="try"><b>檢查方法：</b>每個數字都要等於它隔著對角線的<b>鏡像數字</b>。第 i 列第 j 行，要等於第 j 列第 i 行。</div>' +
+      '<p>對角線本身放什麼都可以——它不跟任何人交換，所以<b>對角線是自由的</b>。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>對角線上的數字<b>不需要</b>彼此相等。2 和 3 不同，<span class="math">S</span> 照樣對稱；要相等的是對角線<b>兩邊</b>成對的位置。</div>',
+    presets:[
+      ['對角線不動：2 和 3', function(){ setStep36({ diag:true, cellA:[0,0], cellT:[0,0],
+        note:'對角線：2、3，翻轉時留在原地',
+        readoutHTML:'<p>地址 (1, 1) 和 (2, 2) 交換之後還是自己。</p>' }); }],
+      ['會動的一對：5 和 5', function(){ setStep36({ diag:true, symPairs:true,
+        cellA:[0,1], cellT:[1,0],
+        note:'第 1 列第 2 行的 5 ↔ 第 2 列第 1 行的 5',
+        readoutHTML:'<p>它們交換位置，但都是 5，換了等於沒換。</p>' }); }],
+      ['規則：等於鏡像', function(){ setStep36({ diag:true, symPairs:true,
+        eqText:'每個數字 = 它的鏡像數字',
+        note:'對角線自由，鏡像成對相等',
+        readoutHTML:'<p>這就是對稱的全部檢查方法。</p>' }); }]],
+    apply:function(){ setStep36({ diag:true, note:'為什麼翻過來沒變？',
+      readoutHTML:'<p>金色底是對角線。按按鈕看誰動、誰不動。</p>' }); } },
+  { kicker:'第 4 步 · 三乘三', title:'大一點：3 × 3，檢查三對',
+    body:'<p>再大一點，3 × 3：<span class="math">S = (1, 4, 0)，(4, 2, −3)，(0, −3, 6)</span>。</p>' +
+      '<p>對角線 1、2、6 是自由的。現在檢查三對鏡像：</p>' +
+      '<p>第 1 列第 2 行是 4，鏡像第 2 列第 1 行也是 4。相等。</p>' +
+      '<p>第 1 列第 3 行是 0，鏡像也是 0。相等。</p>' +
+      '<p>第 2 列第 3 行是 −3，鏡像也是 −3。相等，連正負號都一樣。</p>' +
+      '<p>三對全部相等：這個矩陣是對稱的。翻過來驗證，每個數字都落在自己的複製品上。</p>',
+    presets:[
+      ['對角線：1、2、6 自由', function(){ setStep36({ A:S3_36, diag:true,
+        note:'S = (1, 4, 0)，(4, 2, −3)，(0, −3, 6)',
+        readoutHTML:'<p>對角線 1、2、6 不用檢查。</p>' }); }],
+      ['第一對：4 和 4', function(){ setStep36({ A:S3_36, diag:true, symPairs:true,
+        cellA:[0,1], cellT:[0,1], note:'第 1 列第 2 行 4 ↔ 第 2 列第 1 行 4',
+        readoutHTML:'<p>相等 ✓</p>' }); }],
+      ['第二對：0 和 0', function(){ setStep36({ A:S3_36, diag:true, symPairs:true,
+        cellA:[0,2], cellT:[0,2], note:'第 1 列第 3 行 0 ↔ 第 3 列第 1 行 0',
+        readoutHTML:'<p>相等 ✓</p>' }); }],
+      ['第三對：−3 和 −3', function(){ setStep36({ A:S3_36, diag:true, symPairs:true,
+        cellA:[1,2], cellT:[1,2], note:'第 2 列第 3 行 −3 ↔ 第 3 列第 2 行 −3',
+        readoutHTML:'<p>相等，連正負號都一樣 ✓ 三對全等：對稱。</p>' }); }],
+      ['翻過來驗證', function(){ setStep36({ A:S3_36, diag:true, symPairs:true,
+        eqText:'Sᵀ = S：每個數字落在自己的複製品上',
+        note:'Sᵀ 和 S 一模一樣',
+        readoutHTML:'<p>左右對照，每個位置都相同。</p>' }); }]],
+    apply:function(){ setStep36({ A:S3_36, diag:true,
+      note:'3 × 3：檢查三對鏡像',
+      readoutHTML:'<p>按按鈕，一對一對檢查。</p>' }); } },
+  { kicker:'第 5 步 · 兩個失敗的例子', title:'兩個不對稱的例子',
+    body:'<p>看兩個失敗的。第一個：<span class="math">A = (1, 2)，(−2, 1)</span>。鏡像那一對是 2 和 −2，正負號不同，不相等，翻過來就變了。不對稱。</p>' +
+      '<p>第二個：<span class="math">B = (1, 0, 2)，(0, 3, 1)</span>，2 列 3 行。它的轉置是 3 列 2 行——形狀不同，永遠不可能是同一個矩陣。</p>' +
+      '<div class="try"><b>結論：對稱 ⇒ 方陣。</b>不是方陣，先不用檢查數字就出局了。</div>' +
+      '<div class="warn"><b>易錯提醒：</b>2 和 −2「數字一樣」不算相等——正負號也是數字的一部分，鏡像必須<b>完全</b>相等。</div>',
+    presets:[
+      ['第一個：2 ≠ −2', function(){ setStep36({ A:[[1,2],[-2,1]], nameA:'A', nameT:'Aᵀ',
+        diag:true, symPairs:true, cellA:[0,1], cellT:[0,1],
+        eqText:'Aᵀ ≠ A：2 ≠ −2',
+        note:'鏡像那一對正負號不同',
+        readoutHTML:'<p>紅圈：2 和 −2 不相等，不對稱。</p>' }); }],
+      ['第二個：2 × 3 → 3 × 2', function(){ setStep36({ A:[[1,0,2],[0,3,1]],
+        nameA:'B', nameT:'Bᵀ', eqText:'2 × 3 → 3 × 2：形狀不同',
+        note:'B 是 2 × 3，Bᵀ 是 3 × 2',
+        readoutHTML:'<p>形狀不同，永遠不可能相等。對稱矩陣一定是方陣。</p>' }); }]],
+    apply:function(){ setStep36({ A:[[1,2],[-2,1]], nameA:'A', nameT:'Aᵀ', hideT:true,
+      note:'兩個失敗的例子',
+      readoutHTML:'<p>按按鈕，一個一個看為什麼失敗。</p>' }); } },
+  { kicker:'第 6 步 · 小測驗', title:'小測驗：對稱還是不對稱？',
+    body:'<p>換你了。逐一檢查對角線兩邊的每一對鏡像數字，判斷下面四個矩陣對稱不對稱。</p>' +
+      '<div id="q1_36Host"></div>',
+    presets:[
+      ['檢查訣竅', function(){ setStep36({ A:S3_36, diag:true, symPairs:true,
+        note:'先看是不是方陣，再一對一對比',
+        readoutHTML:'<p>不是方陣直接出局；是方陣就比鏡像，連正負號一起比。</p>' }); }]],
+    apply:function(){ setStep36({ A:S2_36, diag:true, symPairs:true,
+      note:'檢查每一對鏡像數字',
+      readoutHTML:'<p>右邊是範例：綠圈代表那一對相等。</p>' });
+      buildQ1_36(); } },
+  { kicker:'第 7 步 · 箭頭', title:'對稱：列箭頭疊在行箭頭上',
+    body:'<p>回到上一章的平面圖。拿 <span class="math">S = (3, 1)，(1, 2)</span>：它的<b>行</b>是實線箭頭（綠色、紫色），<b>列</b>是虛線箭頭（藍色、珊瑚色）。</p>' +
+      '<p>對稱矩陣的第 1 行就是第 1 列、第 2 行就是第 2 列——所以每一支虛線箭頭正好疊在一支實線箭頭上。</p>' +
+      '<p>現在打破對稱：把第 1 列第 2 行的數字從 1 改成 −2。第 2 行和第 1 列一起動，箭頭分開了。</p>' +
+      '<p>修好它：給鏡像位置同樣的數字，第 2 列第 1 行也改成 −2。箭頭在新的位置重新疊上——又對稱了。</p>' +
+      '<p>右邊可以拖：改任何數字，看虛線和實線疊上還是分開。</p>',
+    presets:[
+      ['行的箭頭（實線）', function(){ setStep36({ A:PS36, plane:true, hlColA:0,
+        note:'第 1 行 (3, 1)，第 2 行 (1, 2)',
+        readoutHTML:'<p>實線：第七章的老朋友。</p>' }); }],
+      ['列的箭頭（虛線）疊上去', function(){ setStep36({ A:PS36, plane:true,
+        hlRowA:0, symPairs:true, editable:'both',
+        note:'第 1 列 = 第 1 行，第 2 列 = 第 2 行',
+        readoutHTML:'<p>虛線正好疊在實線上，因為列和行是同一組數字。</p>' }); }],
+      ['打破它：1 → −2', function(){ setStep36({ A:[[3,-2],[1,2]], plane:true,
+        editable:'both', symPairs:true, cellA:[0,1],
+        note:'第 1 列第 2 行改成 −2',
+        readoutHTML:'<p>第 2 行和第 1 列動了，箭頭分開：不對稱了。</p>' }); }],
+      ['修好它：鏡像也 −2', function(){ setStep36({ A:[[3,-2],[-2,2]], plane:true,
+        editable:'both', symPairs:true, cellA:[1,0],
+        note:'第 2 列第 1 行也改成 −2',
+        readoutHTML:'<p>箭頭在新的位置重新疊上。對稱回來了。</p>' }); }],
+      ['自己拖拖看', function(){ setStep36({ A:PS36, plane:true, editable:'both',
+        symPairs:true, note:'拖箭頭或數字，看疊上還是分開',
+        readoutHTML:symRead36('S') }); }]],
+    apply:function(){ setStep36({ A:PS36, plane:true, symPairs:true,
+      note:'S = (3, 1)，(1, 2)：虛線疊在實線上',
+      readoutHTML:'<p>按按鈕：先看箭頭，再打破、修好。</p>' }); } },
+  { kicker:'第 8 步 · 換你試試', title:'換你試試：讓 A 對稱',
+    body:'<p><span class="math">A = (3, 1)，(−2, 1)</span>。改數字，讓 <span class="math">A</span> 對稱：每一支虛線箭頭疊在實線上，圈變綠。拖箭頭，或上下拖數字。</p>' +
+      '<div class="action-row"><button class="btn" id="q2_36Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q2_36Hint" type="button">提示</button>' +
+      '<button class="btn ghost" id="q2_36Ans" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q2_36Fb"></div>',
+    presets:[],
+    apply:function(){
+      setStep36({ A:[[3,1],[-2,1]], plane:true, editable:'both', symPairs:true,
+        note:'讓每一支虛線箭頭疊在實線上',
+        readoutHTML:function(state){
+          var A = state.A;
+          return '<p>第 1 列第 2 行是 ' + fmt(A[0][1]) + '，它的鏡像第 2 列第 1 行是 ' +
+            fmt(A[1][0]) + '。讓它們相等。</p>';
+        } });
+      var fb = document.getElementById('q2_36Fb');
+      function msg(){
+        var A = mainTmat36.state.A;
+        if (isSym36(A))
+          return { ok:true, html:'答對了 ✓ 鏡像數字相等了，所以 <span class="math">Aᵀ = A</span>：每一列都疊在它那一行上。' };
+        return { ok:false, html:'第 1 列第 2 行放著 ' + fmt(A[0][1]) +
+          '；它的鏡像第 2 列第 1 行放著 ' + fmt(A[1][0]) + '。讓它們相等。' };
+      }
+      document.getElementById('q2_36Check').addEventListener('click', function(){
+        var r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = (r.ok ? '' : '還沒到。') + r.html;
+      });
+      document.getElementById('q2_36Hint').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = msg().html;
+      });
+      document.getElementById('q2_36Ans').addEventListener('click', function(){
+        mainTmat36.animateTo({ a10:1 });
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ 鏡像數字相等了，所以 <span class="math">Aᵀ = A</span>：每一列都疊在它那一行上。';
+      });
+    } },
+  { kicker:'第 9 步 · 對稱矩陣從哪來', title:'RᵀR：對稱矩陣的工廠',
+    body:'<p>對稱矩陣從哪裡來？拿<b>任何</b>矩陣 <span class="math">R</span>，就算不是方陣也行。這個 <span class="math">R = (1, 3)，(2, 3)，(4, 1)</span> 是 3 × 2。</p>' +
+      '<p>它的轉置 <span class="math">Rᵀ</span> 是 2 × 3。把 <span class="math">Rᵀ</span> 乘以 <span class="math">R</span>：(2 × 3)(3 × 2)，裡面的 3 對上，答案是 2 × 2。</p>' +
+      '<p>一個數字一個數字算。左上：<span class="math">Rᵀ</span> 第 1 列乘 <span class="math">R</span> 第 1 行，1·1 + 2·2 + 4·4 = 1 + 4 + 16 = 21。</p>' +
+      '<p>右上：1·3 + 2·3 + 4·1 = 3 + 6 + 4 = 13。左下：3·1 + 3·2 + 1·4 = 13，又是 13。右下：9 + 9 + 1 = 19。</p>' +
+      '<p>看那兩個 13，坐在鏡像位置：<span class="math">RᵀR</span> 是對稱的。</p>',
+    presets:[
+      ['R 是 3 × 2，Rᵀ 是 2 × 3', function(){ setStepMm36({ focusCol:null,
+        note:'R = (1, 3)，(2, 3)，(4, 1)',
+        readoutHTML:'<p><span class="math">Rᵀ</span> 第 1 列是 <span class="math">R</span> 第 1 行；第 2 列是第 2 行。</p>' }); }],
+      ['大小：(2 × 3)(3 × 2) = 2 × 2', function(){ setStepMm36({
+        note:'裡面的 3 對上，答案 2 × 2',
+        readoutHTML:'<p>外面的數字給出答案大小：2 × 2，方陣。</p>' }); }],
+      ['左上：21', function(){ setStepMm36({ focusEntry:[0,0],
+        note:'Rᵀ 第 1 列 · R 第 1 行',
+        readoutHTML:'<p>1·1 + 2·2 + 4·4 = 1 + 4 + 16 = <b>21</b>。</p>' }); }],
+      ['右上：13', function(){ setStepMm36({ focusEntry:[0,1],
+        note:'Rᵀ 第 1 列 · R 第 2 行',
+        readoutHTML:'<p>1·3 + 2·3 + 4·1 = 3 + 6 + 4 = <b>13</b>。</p>' }); }],
+      ['左下：又是 13', function(){ setStepMm36({ focusEntry:[1,0],
+        note:'Rᵀ 第 2 列 · R 第 1 行',
+        readoutHTML:'<p>3·1 + 3·2 + 1·4 = <b>13</b>，和右上那個一樣。</p>' }); }],
+      ['右下：19，RᵀR 對稱', function(){ setStepMm36({ focusEntry:[1,1], symC:true,
+        note:'RᵀR = (21, 13)，(13, 19)',
+        readoutHTML:'<p>9 + 9 + 1 = 19。兩個 13 在鏡像位置：<span class="math">RᵀR</span> 對稱 ✓</p>' }); }]],
+    apply:function(){ setStepMm36({ note:'Rᵀ 乘以 R',
+      readoutHTML:'<p>按按鈕，一個數字一個數字算。</p>' }); } },
+  { kicker:'第 10 步 · 另一種順序', title:'換一個 R，另一種順序也對稱',
+    body:'<p>再來一個，確認一下。<span class="math">R = (1, 2)，(0, 1)</span>，<span class="math">RᵀR = (1, 2)，(2, 5)</span>。兩個 2 坐在鏡像位置：又對稱。</p>' +
+      '<p>現在另一種順序：<span class="math">R</span> 乘以 <span class="math">Rᵀ</span>。這裡每個數字是 <span class="math">R</span> 的一列乘一列。</p>' +
+      '<p>第 1 列乘自己：1·1 + 2·2 = 5。第 1 列乘第 2 列：1·0 + 2·1 = 2。第 2 列乘自己：1。</p>' +
+      '<p>所以 <span class="math">RRᵀ = (5, 2)，(2, 1)</span>。和 <span class="math">RᵀR</span> 是不同的矩陣，但一樣對稱。</p>' +
+      '<div class="warn"><b>易錯提醒：</b><span class="math">RᵀR</span> 和 <span class="math">RRᵀ</span> 通常<b>不相等</b>，大小也可能不同（一個 2 × 2、一個 3 × 3 的例子馬上就到）。相同的是：兩個都對稱。</div>',
+    presets:[
+      ['RᵀR = (1, 2)，(2, 5)', function(){ setStepMm36({ A:tr35(R2_36), B:R2_36,
+        symC:true, note:'R = (1, 2)，(0, 1)',
+        readoutHTML:'<p>兩個 2 在鏡像位置：對稱 ✓</p>' }); }],
+      ['另一種順序：RRᵀ', function(){ setStepMm36({ A:R2_36, B:tr35(R2_36),
+        nameA:'R', nameB:'Rᵀ', nameC:'RRᵀ', symC:true,
+        note:'RRᵀ：列乘列',
+        readoutHTML:'<p>每個數字是 <span class="math">R</span> 的一列乘一列。</p>' }); }],
+      ['左上：5', function(){ setStepMm36({ A:R2_36, B:tr35(R2_36),
+        nameA:'R', nameB:'Rᵀ', nameC:'RRᵀ', focusEntry:[0,0],
+        note:'第 1 列乘自己',
+        readoutHTML:'<p>1·1 + 2·2 = <b>5</b>。</p>' }); }],
+      ['右上與左下：2 和 2', function(){ setStepMm36({ A:R2_36, B:tr35(R2_36),
+        nameA:'R', nameB:'Rᵀ', nameC:'RRᵀ', focusEntry:[0,1], symC:true,
+        note:'第 1 列乘第 2 列',
+        readoutHTML:'<p>1·0 + 2·1 = <b>2</b>；鏡像位置同樣是 2。</p>' }); }],
+      ['RRᵀ = (5, 2)，(2, 1)', function(){ setStepMm36({ A:R2_36, B:tr35(R2_36),
+        nameA:'R', nameB:'Rᵀ', nameC:'RRᵀ', symC:true,
+        note:'RᵀR ≠ RRᵀ，但兩個都對稱',
+        readoutHTML:'<p><span class="math">RᵀR = (1, 2)，(2, 5)</span>，<span class="math">RRᵀ = (5, 2)，(2, 1)</span>：不同，但都對稱。</p>' }); }]],
+    apply:function(){ setStepMm36({ A:tr35(R2_36), B:R2_36, symC:true,
+      note:'換一個 R，再確認一次',
+      readoutHTML:'<p>按按鈕，兩種順序都看。</p>' }); } },
+  { kicker:'第 11 步 · 為什麼', title:'為什麼一定對稱：行乘行',
+    body:'<p>為什麼這件事一定發生？看 <span class="math">RᵀR</span> 的一個數字：第 1 列第 2 行，是 <span class="math">Rᵀ</span> 第 1 列乘 <span class="math">R</span> 第 2 行。</p>' +
+      '<p>而 <span class="math">Rᵀ</span> 第 1 列就是 <span class="math">R</span> 第 1 行。所以這個數字是把 <span class="math">R</span> 第 1 行和第 2 行逐個相乘再相加：1·3 + 2·3 + 4·1 = 13。</p>' +
+      '<p>它的鏡像，第 2 列第 1 行，是第 2 行乘第 1 行：同樣的配對，順序相反，3·1 + 3·2 + 1·4 = 13。</p>' +
+      '<p>哪一行先寫，總和都不變，所以鏡像數字永遠相等。</p>' +
+      '<div class="try"><b>和高中接起來：</b>「逐個相乘再相加」就是高中向量<b>內積</b>的算法。高中學過內積交換順序不變（<span class="math">u·v = v·u</span>）——<span class="math">RᵀR</span> 對稱，靠的正是這件事。</div>',
+    presets:[
+      ['第 1 列第 2 行：13', function(){ setStepMm36({ focusEntry:[0,1],
+        note:'Rᵀ 第 1 列 = R 第 1 行 (1, 2, 4)',
+        readoutHTML:'<p>第 1 行乘第 2 行：1·3 + 2·3 + 4·1 = <b>13</b>。</p>' }); }],
+      ['鏡像：第 2 列第 1 行', function(){ setStepMm36({ focusEntry:[1,0],
+        note:'Rᵀ 第 2 列 = R 第 2 行 (3, 3, 1)',
+        readoutHTML:'<p>第 2 行乘第 1 行：3·1 + 3·2 + 1·4 = <b>13</b>。同樣的配對，順序相反。</p>' }); }],
+      ['哪一行先寫都一樣', function(){ setStepMm36({ symC:true,
+        note:'行乘行，交換順序總和不變',
+        readoutHTML:'<p>所以鏡像數字永遠相等：<span class="math">RᵀR</span> 永遠對稱。</p>' }); }]],
+    apply:function(){ setStepMm36({ focusEntry:[0,1],
+      note:'看 RᵀR 的一個數字',
+      readoutHTML:'<p>按按鈕，看它和它的鏡像。</p>' }); } },
+  { kicker:'第 12 步 · 一行證明', title:'用上一章的規則，一行說完',
+    body:'<p>上一章的規則一句話就說完了。把 <span class="math">RᵀR</span> 轉置：</p>' +
+      '<p><span class="math">(RᵀR)ᵀ</span>——順序顛倒、每個都翻，得到 <span class="math">Rᵀ(Rᵀ)ᵀ</span>。</p>' +
+      '<p>而翻兩次回到原樣：<span class="math">(Rᵀ)ᵀ = R</span>。所以 <span class="math">(RᵀR)ᵀ = RᵀR</span>，正是對稱的定義。</p>' +
+      '<div class="try"><b>一句話：</b><span class="math">(RᵀR)ᵀ = Rᵀ(Rᵀ)ᵀ = RᵀR</span>，對<b>每一個</b> <span class="math">R</span> 都成立。想造對稱矩陣，隨便拿個 R 來乘就好。</div>',
+    presets:[
+      ['(RᵀR)ᵀ：順序顛倒', function(){ setStepMm36({ symC:true,
+        note:'(RᵀR)ᵀ = Rᵀ(Rᵀ)ᵀ',
+        readoutHTML:'<p>上一章的規則：各翻一次，順序顛倒。</p>' }); }],
+      ['翻兩次回到 R', function(){ setStep36({ A:R1_36, nameA:'R', nameT:'Rᵀ',
+        note:'(Rᵀ)ᵀ = R',
+        readoutHTML:'<p><span class="math">R</span> 是 3 × 2，<span class="math">Rᵀ</span> 是 2 × 3；再翻一次，回到 <span class="math">R</span>。</p>' }); }],
+      ['所以 (RᵀR)ᵀ = RᵀR', function(){ setStepMm36({ symC:true,
+        note:'對稱，對每一個 R 都成立',
+        readoutHTML:'<p><span class="math">(RᵀR)ᵀ = RᵀR</span>：這正是對稱的意思。</p>' }); }]],
+    apply:function(){ setStepMm36({ symC:true, note:'用規則證明',
+      readoutHTML:'<p>按按鈕，一步一步把證明走完。</p>' }); } },
+  { kicker:'第 13 步 · 小測驗', title:'小測驗：算出 RᵀR',
+    body:'<p><span class="math">R = (1, 1)，(0, 2)</span>。算出 <span class="math">RᵀR</span>：每個數字是 <span class="math">R</span> 的一行乘一行。一列一列寫出來。</p>' +
+      '<div id="q3_36Host"></div>',
+    presets:[
+      ['先想 R 的兩行', function(){ setStepMm36({ A:tr35([[1,1],[0,2]]), B:[[1,1],[0,2]],
+        hideCols:[0,1], note:'R 的第 1 行 (1, 0)，第 2 行 (1, 2)',
+        readoutHTML:'<p>左上是第 1 行乘自己；右上是第 1 行乘第 2 行。</p>' }); }]],
+    apply:function(){
+      setStepMm36({ A:tr35([[1,1],[0,2]]), B:[[1,1],[0,2]], hideCols:[0,1],
+        note:'R = (1, 1)，(0, 2)，算 RᵀR',
+        readoutHTML:'<p>答案先藏起來，填完按檢查就會揭曉。</p>' });
+      blankQuiz13('q3_36Host', [
+        { label:'<span class="math">RᵀR 第 1 列 = ({0}, {1})</span>', blanks:[1,1],
+          why:'第 1 行 (1, 0) 乘自己：1。乘第 2 行 (1, 2)：1·1 + 0·2 = 1。',
+          hint:'第 1 列第 2 行是 R 第 1 行乘第 2 行：1·1 + 0·2。' },
+        { label:'<span class="math">RᵀR 第 2 列 = ({0}, {1})</span>', blanks:[1,5],
+          why:'第一個 1 是上面那個 1 的鏡像；第 2 行乘自己：1·1 + 2·2 = 5。',
+          hint:'第 2 列第 1 行是第 1 列第 2 行的鏡像。第 2 列第 2 行是第 2 行乘自己。' }
+      ], 'q3_36_');
+      textInputs29('#q3_36Host input');
+      var host = document.getElementById('q3_36Host');
+      host.querySelector('button').addEventListener('click', function(){
+        mainMm36.state.hideCols = [];
+        mainMm36.state.symC = true;
+        mainMm36.render();
+      });
+    } },
+  { kicker:'第 14 步 · 數字動起來', title:'任何 R 都行：改數字看',
+    body:'<p>讓數字動起來。改 <span class="math">R</span> 的一個數字：<span class="math">Rᵀ</span> 跟著它，<span class="math">RᵀR</span> 也變——但它那兩個鏡像數字一起變，永遠相等。</p>' +
+      '<p>再改一個。還是一樣對稱，不管 <span class="math">R</span> 是什麼。</p>' +
+      '<p>右邊上下拖 <span class="math">R</span> 或 <span class="math">Rᵀ</span> 的數字，親手驗證。</p>',
+    presets:[
+      ['改 R 左上：1 → −2', function(){
+        var R = [[-2,3],[2,3],[4,1]];
+        setStepMm36({ A:tr35(R), B:R, editable:'both', symC:true,
+          note:'R 左上改成 −2',
+          readoutHTML:'<p><span class="math">RᵀR = (24, 4)，(4, 19)</span>：鏡像的 4 和 4 一起變，還是相等。</p>',
+          onChange:function(state){ rtrLink36(state);
+            var h = document.querySelector('#mainMm36 .readout');
+            if (h) h.innerHTML = rtrRead36(); } }); }],
+      ['再改一個：右下 1 → 5', function(){
+        var R = [[-2,3],[2,3],[4,5]];
+        setStepMm36({ A:tr35(R), B:R, editable:'both', symC:true,
+          note:'R 右下改成 5',
+          readoutHTML:'<p><span class="math">RᵀR = (24, 20)，(20, 43)</span>：還是對稱，不管 R 是什麼。</p>',
+          onChange:function(state){ rtrLink36(state);
+            var h = document.querySelector('#mainMm36 .readout');
+            if (h) h.innerHTML = rtrRead36(); } }); }],
+      ['自己改改看', function(){
+        setStepMm36({ editable:'both', symC:true,
+          note:'上下拖 R 或 Rᵀ 的數字',
+          readoutHTML:rtrRead36(),
+          onChange:function(state){ rtrLink36(state);
+            var h = document.querySelector('#mainMm36 .readout');
+            if (h) h.innerHTML = rtrRead36(); } }); }]],
+    apply:function(){
+      setStepMm36({ editable:'both', symC:true,
+        note:'改 R 的數字，Rᵀ 跟著走',
+        readoutHTML:rtrRead36(),
+        onChange:function(state){ rtrLink36(state);
+          var h = document.querySelector('#mainMm36 .readout');
+          if (h) h.innerHTML = rtrRead36(); } });
+    } },
+  { kicker:'第 15 步 · 換你試試', title:'換你試試：讓右上變成 0',
+    body:'<p>改 <span class="math">R</span> 的數字，讓 <span class="math">RᵀR</span> 右上角那個數字變成 <b>0</b>。盯著它的鏡像看——它會跟著一起變成 0。</p>' +
+      '<div class="action-row"><button class="btn" id="q4_36Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q4_36Hint" type="button">提示</button>' +
+      '<button class="btn ghost" id="q4_36Ans" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q4_36Fb"></div>',
+    presets:[],
+    apply:function(){
+      setStepMm36({ editable:'both', symC:true,
+        note:'讓 RᵀR 右上角變成 0',
+        readoutHTML:rtrRead36(),
+        onChange:function(state){ rtrLink36(state);
+          var h = document.querySelector('#mainMm36 .readout');
+          if (h) h.innerHTML = rtrRead36(); } });
+      var fb = document.getElementById('q4_36Fb');
+      function msg(){
+        var C = prod23(mainMm36.state.A, mainMm36.state.B);
+        if (C && C[0][1] === 0)
+          return { ok:true, html:'答對了 ✓ R 第 1 行乘第 2 行現在是 0，它的鏡像也跟著是 0：<span class="math">RᵀR</span> 還是對稱的。' };
+        return { ok:false, html:'第 1 列第 2 行是 R 第 1 行乘第 2 行：現在是 ' +
+          fmt(C ? C[0][1] : 0) + '。改 R 的第 2 行，讓三個乘積互相抵消。' };
+      }
+      document.getElementById('q4_36Check').addEventListener('click', function(){
+        var r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = (r.ok ? '' : '還沒到。') + r.html;
+      });
+      document.getElementById('q4_36Hint').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = msg().html;
+      });
+      document.getElementById('q4_36Ans').addEventListener('click', function(){
+        var R = [[1,2],[2,-1],[4,0]];
+        mainMm36.set({ A:tr35(R), B:R });
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ R 第 2 行改成 (2, −1, 0)：1·2 + 2·(−1) + 4·0 = 0，鏡像也跟著是 0，<span class="math">RᵀR</span> 還是對稱的。';
+      });
+    } }
+];
+var curStep36 = 0;
+var step36Dots = document.getElementById('step36Dots');
+STEPS36.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep36(i); });
+  step36Dots.appendChild(b);
+});
+function goStep36(i){
+  curStep36 = clamp(i, 0, STEPS36.length - 1);
+  var s = STEPS36[curStep36];
+  document.getElementById('step36Kicker').textContent = s.kicker;
+  document.getElementById('step36Title').textContent = s.title;
+  document.getElementById('step36Body').innerHTML = s.body;
+  var row = document.getElementById('preset36Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step36Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep36);
+  });
+  document.getElementById('step36Prev').disabled = curStep36 === 0;
+  document.getElementById('step36Next').textContent =
+    curStep36 === STEPS36.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step36Prev').addEventListener('click', function(){ goStep36(curStep36 - 1); });
+document.getElementById('step36Next').addEventListener('click', function(){
+  if (curStep36 === STEPS36.length - 1)
+    document.getElementById('summary36').scrollIntoView({ behavior:'smooth' });
+  else goStep36(curStep36 + 1);
+});
+goStep36(0);
+
+/* ---- 章末練習第 1 組：對稱還是不對稱（原站 SYMQ） ---- */
+symGrid36('sym36a', [
+  { M:[[2,-1],[-1,2]], ans:true, why:'−1 和 −1：相等。' },
+  { M:[[0,1],[1,0]], ans:true, why:'交換排列矩陣：對角線兩邊 1 和 1。' },
+  { M:[[1,2],[3,1]], ans:false, why:'2 和 3 不同。' },
+  { M:[[3,0],[0,-3]], ans:true, why:'那一對是 0 和 0；對角線 (3, −3) 是自由的。' }
+], 'sym36a');
+symGrid36('sym36b', [
+  { M:[[1,0,1],[0,1,0],[1,0,1]], ans:true, why:'三對：0 和 0、1 和 1、0 和 0。' },
+  { M:[[1,2,0],[2,1,0],[0,1,1]], ans:false,
+    why:'第 2 列第 3 行是 0；它的鏡像第 3 列第 2 行是 1。' },
+  { M:[[1,1]], ans:false, why:'1 × 2 不是方陣：它的轉置是 2 × 1。' }
+], 'sym36b');
+
+/* ---- 章末練習第 2 組：填空格（原站 FILLQ） ---- */
+fillQuiz36('fill36', [
+  { label: mini36([[4,0],[-3,1]]) +
+      '<span class="math">　第 1 列第 2 行必須是 {0}</span>', blanks:[-3],
+    why:'它的鏡像第 2 列第 1 行是 −3。',
+    hint:'看對角線另一邊：鏡像數字在第 2 列第 1 行。' },
+  { label: mini36([[3,2,0],[0,5,6],[7,0,1]]) +
+      '<span class="math">　（對角線外的 0 是空格）　第 1 列第 3 行 = {0}，第 2 列第 1 行 = {1}，第 3 列第 2 行 = {2}</span>',
+    blanks:[7,2,6],
+    why:'每個空格抄它的鏡像：第 3 列第 1 行的 7、第 1 列第 2 行的 2、第 2 列第 3 行的 6。',
+    hint:'把每個空格的地址交換，抄你在那裡找到的數字。' },
+  { label:'<span class="math">三對都給了，對角線歸你：</span>' +
+      mini36([[0,1,2],[1,0,3],[2,3,0]]) +
+      '<span class="math">　對角線 = ({0}, {1}, {2})</span>', blanks:[0,0,0],
+    test:function(vals){ return vals.every(function(v){ return !isNaN(v); }); },
+    why:'填什麼都可以：對角線翻轉時不動，所以是自由的。',
+    hint:'對角線翻轉時留在原地。它需要跟誰相等嗎？' },
+  { label: mini36([[1,-4],[0,0]]) +
+      '<span class="math">　第 2 列第 1 行必須是 {0}</span>', blanks:[-4],
+    why:'抄它的鏡像 −4，連正負號一起。',
+    hint:'第 2 列第 1 行的鏡像是第 1 列第 2 行。' }
+], 'fill36_');
+textInputs29('#fill36 input');
+
+/* ---- 章末練習第 3 組：用 R 造對稱矩陣（原站 RTRQ） ---- */
+blankQuiz13('rtr36', [
+  { label:'<span class="math">R = (1, 0)，(2, 1)：　RᵀR 第 1 列 = ({0}, {1})，第 2 列 = ({2}, {3})</span>',
+    blanks:[5,2,2,1],
+    why:'R 的兩行是 (1, 2) 和 (0, 1)。1·1 + 2·2 = 5，1·0 + 2·1 = 2，0·0 + 1·1 = 1。',
+    hint:'RᵀR 的每個數字是 R 的一行乘一行：逐個相乘再相加。' },
+  { label:'<span class="math">R = (1, 2, 3)（一列）：　RᵀR 是 {0} × {1}；它的第 2 列 = ({2}, {3}, {4})</span>',
+    blanks:[3,3,2,4,6],
+    why:'Rᵀ 是 3 × 1，R 是 1 × 3：RᵀR 是 3 × 3。第 2 列是 2 乘以 (1, 2, 3)。',
+    hint:'Rᵀ 是那一行 (1, 2, 3)；乘以那一列 (1, 2, 3)，第 k 列是第 k 個數字乘以那一列。' },
+  { label:'<span class="math">R = (1, 1)，(1, −1)，(0, 2)：　RᵀR 第 1 列 = ({0}, {1})，第 2 列 = ({2}, {3})</span>',
+    blanks:[2,0,0,6],
+    why:'兩行 (1, 1, 0) 和 (1, −1, 2)：1 + 1 + 0 = 2，1 − 1 + 0 = 0，1 + 1 + 4 = 6。',
+    hint:'第 1 行乘第 2 行：1·1 + 1·(−1) + 0·2。' },
+  { label:'<span class="math">R = (1, 3)，(0, 2)：　RRᵀ（另一種順序）第 1 列 = ({0}, {1})，第 2 列 = ({2}, {3})</span>',
+    blanks:[10,6,6,4],
+    why:'RRᵀ 是列乘列：(1, 3)·(1, 3) = 10，(1, 3)·(0, 2) = 6，(0, 2)·(0, 2) = 4。一樣對稱。',
+    hint:'在 RRᵀ 裡，每個數字是 R 的一列乘一列。' }
+], 'rtr36_');
+textInputs29('#rtr36 input');
+
+(function sqQuiz36(){
+  var host = document.getElementById('sq36Host');
+  var opts = [
+    { label:'2 × 2，而且對稱', ok:true,
+      fb:'Rᵀ 是 2 × 4，所以 RᵀR = (2 × 4)(4 × 2) = 2 × 2；而且 RᵀR 永遠對稱。' },
+    { label:'4 × 4，而且對稱', ok:false,
+      fb:'那是 RRᵀ：(4 × 2)(2 × 4) = 4 × 4。RᵀR 裡面的數字是 4 和 4，外面是 2 和 2。' },
+    { label:'2 × 2，碰巧才對稱', ok:false,
+      fb:'從來不是碰巧：(RᵀR)ᵀ = RᵀR，對每一個 R 都成立。' },
+    { label:'乘不起來', ok:false,
+      fb:'Rᵀ 是 2 × 4，R 是 4 × 2：裡面的 4 和 4 對得上。' }
+  ];
+  host.innerHTML = '<div class="opts"></div><div class="feedback" id="sq36Fb"></div>';
+  var box = host.querySelector('.opts'), fb = host.querySelector('.feedback');
+  opts.forEach(function(opt){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = opt.label;
+    b.addEventListener('click', function(){
+      if (opt.ok){
+        box.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+        b.className = 'right';
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ ' + opt.fb;
+      } else {
+        b.className = 'wrong'; b.disabled = true;
+        fb.className = 'feedback show no';
+        fb.innerHTML = '再想想 ✗ ' + opt.fb;
+      }
+    });
+    box.appendChild(b);
+  });
+})();
+
+/* ---- 章末練習第 4 組：親手做（原站 HANDQ） ---- */
+var HANDS36 = [
+  { task:'只改第 2 列第 1 行那個數字，讓 <span class="math">A</span> 對稱。',
+    start:[[2,3],[-1,1]], only:['a10','t01'],
+    test:function(A){ return isSym36(A); },
+    why:'第 2 列第 1 行必須抄它的鏡像 3。現在第 1 行是 (2, 3)，等於第 1 列。',
+    hint:function(){ return '它的鏡像是第 1 列第 2 行。抄那個數字。'; },
+    ans:{ a10:3 } },
+  { task:'讓 <span class="math">A</span> 對稱，而且第 1 行等於 <span class="math">(1, 4)</span>。那時藍色虛線箭頭必須疊在綠色實線上。',
+    start:[[1,0],[0,1]], only:null,
+    test:function(A){ return A[0][0] === 1 && A[1][0] === 4 && isSym36(A); },
+    why:'第 1 行 = (1, 4)，所以第 2 列第 1 行是 4；對稱，所以第 1 列第 2 行也是 4。第 2 列第 2 行自由。',
+    hint:function(A){ return (A[0][0] === 1 && A[1][0] === 4)
+      ? '第 1 行對了。現在它的鏡像：第 1 列也必須是 (1, 4)。'
+      : '第 1 行是 A 左邊那一行：上面 1，下面 4。'; },
+    ans:{ a00:1, a10:4, a01:4 } }
+];
+var hands36Idx = 0;
+var handsTmat36 = createTmat35(document.getElementById('handsTmat36'));
+function loadHands36(i){
+  hands36Idx = i;
+  var h = HANDS36[i];
+  document.getElementById('hands36Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands36Feedback').className = 'feedback';
+  document.getElementById('hands36Next').hidden = true;
+  handsTmat36.set({ A:h.start, nameA:'A', nameT:'Aᵀ', editable:'both',
+    hideT:false, hlRowA:null, hlColA:null, hlRowT:null, hlColT:null,
+    cellA:null, cellT:null, diag:false, plane:true, target:null,
+    sizes:true, sizeCtl:false, only:h.only, symPairs:true, eqText:null,
+    note:'讓 A 對稱：圈變綠',
+    readoutHTML:symRead36('A'), onChange:null });
+}
+function handsMsg36(){
+  var h = HANDS36[hands36Idx], A = handsTmat36.state.A;
+  var ok = h.test(A);
+  return { ok:ok, hint:h.hint(A),
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands36Idx === HANDS36.length - 1 ? '兩題都做完了。' : '')
+      : '還沒到。' + h.hint(A) };
+}
+document.getElementById('hands36Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands36Feedback');
+  var r = handsMsg36();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands36Idx < HANDS36.length - 1)
+    document.getElementById('hands36Next').hidden = false;
+});
+document.getElementById('hands36HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands36Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg36().hint;
+});
+document.getElementById('hands36Ans').addEventListener('click', function(){
+  var h = HANDS36[hands36Idx], fb = document.getElementById('hands36Feedback');
+  handsTmat36.animateTo(h.ans);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands36Idx === HANDS36.length - 1 ? '兩題都做完了。' : '');
+  if (hands36Idx < HANDS36.length - 1)
+    document.getElementById('hands36Next').hidden = false;
+});
+document.getElementById('hands36Next').addEventListener('click', function(){
+  if (hands36Idx < HANDS36.length - 1) loadHands36(hands36Idx + 1);
+});
+loadHands36(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playTmat36 = createTmat35(document.getElementById('playTmat36'));
+function playButtons36(activeId){
+  ['play36Break', 'play36Mend', 'play36Three'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function setPlay36(A, note){
+  playTmat36.set({ A:A, nameA:'S', nameT:'Sᵀ', editable:'both',
+    hideT:false, hlRowA:null, hlColA:null, hlRowT:null, hlColT:null,
+    cellA:null, cellT:null, diag:true, plane:true, target:null,
+    sizes:true, sizeCtl:true, only:null, symPairs:true, eqText:null,
+    note:note, readoutHTML:symRead36('S'), onChange:null });
+}
+function resetPlay36(){
+  playButtons36(null);
+  setPlay36(PS36, '你的矩陣和它的轉置：圈綠就是對稱');
+}
+document.getElementById('play36Break').addEventListener('click', function(){
+  playButtons36('play36Break');
+  setPlay36([[3,-2],[1,2]], '打破了：第 1 列第 2 行改成 −2');
+});
+document.getElementById('play36Mend').addEventListener('click', function(){
+  playButtons36('play36Mend');
+  setPlay36([[3,-2],[-2,2]], '修好了：鏡像也改成 −2');
+});
+document.getElementById('play36Three').addEventListener('click', function(){
+  playButtons36('play36Three');
+  setPlay36(S3_36, '3 × 3 而且對稱：三對鏡像全等');
+});
+document.getElementById('play36Reset').addEventListener('click', resetPlay36);
+resetPlay36();
+
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
      lede:'先點一杯咖啡，慢慢來。線性代數的起點其實很樸素：一條寫在紙上的方程式，畫出來就是一條直線。改一個數字，直線就跟著動；拖動直線，數字也跟著改。兩邊永遠說著同一件事。',
@@ -32495,7 +33392,10 @@ var CHAPTER_META = {
      eq:'<span>PA = LU</span><span class="arrow">⇄</span><span>先排好順序，再消去</span>', mins:'約 11 分鐘'},
   35:{title:'轉置矩陣', sub:'中文互動線性代數 · 第五單元 第三十五章',
      lede:'第五單元開始。把矩陣沿對角線翻過來：列站起來變成行，行躺下來變成列。同一組數字，兩組箭頭；乘積翻過來時，順序還要顛倒——(AB)ᵀ = BᵀAᵀ。',
-     eq:'<span>A → Aᵀ</span><span class="arrow">⇄</span><span>列變成行</span>', mins:'約 11 分鐘'}
+     eq:'<span>A → Aᵀ</span><span class="arrow">⇄</span><span>列變成行</span>', mins:'約 11 分鐘'},
+  36:{title:'對稱矩陣', sub:'中文互動線性代數 · 第五單元 第三十六章',
+     lede:'有些矩陣翻過來完全不變：Sᵀ = S，叫對稱矩陣。鏡像數字成對相等、對角線自由；而且不管 R 是什麼，RᵀR 永遠對稱——對稱矩陣隨手可造。',
+     eq:'<span>Sᵀ = S</span><span class="arrow">⇄</span><span>翻過來還是自己</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -32533,6 +33433,7 @@ function showChapter(n, scroll){
   document.getElementById('ch33View').hidden = n !== 33;
   document.getElementById('ch34View').hidden = n !== 34;
   document.getElementById('ch35View').hidden = n !== 35;
+  document.getElementById('ch36View').hidden = n !== 36;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -32541,7 +33442,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -32591,6 +33492,7 @@ if (location.hash === '#ch32' || location.hash === '#chapter32') showChapter(32,
 if (location.hash === '#ch33' || location.hash === '#chapter33') showChapter(33, false);
 if (location.hash === '#ch34' || location.hash === '#chapter34') showChapter(34, false);
 if (location.hash === '#ch35' || location.hash === '#chapter35') showChapter(35, false);
+if (location.hash === '#ch36' || location.hash === '#chapter36') showChapter(36, false);
 
 </script>
 </body>
