@@ -501,6 +501,42 @@ footer p{margin:4px 0}
   .mat18 .cell18{font-size:1.2rem}
   .mat18 .rowbar18{left:-17px}
 }
+/* 第二十一章：消去矩陣 E · [A | b] = [EA | Eb] */
+.emat21-mats{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:10px 14px;margin-top:14px}
+.emat21-one{display:flex;flex-direction:column;align-items:center;gap:4px}
+.emat21-cap{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--muted);font-size:1.05rem;min-height:1.4em}
+.emat21-op{align-self:center;font-family:"Noto Serif TC",serif;font-size:1.6rem;font-weight:900;color:var(--coffee2);padding-top:26px}
+.emat21{display:grid;gap:4px;align-items:center;padding:10px 12px;
+  border-left:3.5px solid var(--coffee2);border-right:3.5px solid var(--coffee2);
+  border-radius:10px;background:var(--card2)}
+.emat21 .cell21{position:relative;text-align:center;font-family:"Noto Serif TC",serif;
+  font-size:1.35rem;font-weight:700;line-height:1.5;padding:2px 0;border-radius:10px;min-height:44px;
+  display:grid;place-items:center}
+.emat21 .cell21.bcol{color:var(--gold)}
+.emat21 .cell21.editable{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:rgba(201,138,44,.16);box-shadow:inset 0 0 0 2px rgba(201,138,44,.55)}
+.emat21 .cell21.ring21{box-shadow:inset 0 0 0 3px var(--gold)}
+.emat21 .cell21.ring21dash{box-shadow:inset 0 0 0 3px var(--accent);border-radius:50%}
+.emat21 .cell21.tri21{background:rgba(201,138,27,.28)}
+.emat21 .cell21.focus21{background:rgba(201,138,44,.22)}
+.emat21 .cell21.dim21{opacity:.45}
+.emat21 .div21{width:0;height:100%;min-height:44px;border-left:3px dashed var(--muted);margin:0 auto}
+.emat21 .rowbar21{position:absolute;left:-20px;top:18%;width:8px;height:64%;border-radius:4px}
+.emat21-work{font-family:"Noto Serif TC",serif;font-size:clamp(1rem,3.6vw,1.25rem);font-weight:700;
+  line-height:1.9;text-align:center;margin:12px 0 0;color:var(--coffee2)}
+.emat21-work .lab21{font-family:"Noto Sans TC",sans-serif;font-size:.82em;font-weight:900}
+.emat21-eqs{display:grid;gap:2px;justify-items:center}
+.emat21-eq{font-family:"Noto Serif TC",serif;font-size:clamp(1.2rem,4.4vw,1.7rem);
+  font-weight:700;font-style:italic;line-height:1.45;white-space:nowrap}
+.emat21-eq .rowlab{font-family:"Noto Sans TC",sans-serif;font-style:normal;font-size:.62em;
+  font-weight:900;margin-right:.7em;vertical-align:.18em}
+.emat21-eq .zero{opacity:.38}
+@media (max-width:480px){
+  .emat21{padding:8px 8px}
+  .emat21 .cell21{font-size:1.12rem;min-height:40px}
+  .emat21 .rowbar21{left:-15px}
+  .emat21-op{font-size:1.25rem;padding-top:22px}
+}
 </style>
 </head>
 <body>
@@ -543,6 +579,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="18" aria-pressed="false">第十八章 · 消去法：三條方程式</button>
       <button type="button" data-chapter-btn="19" aria-pressed="false">第十九章 · 回代</button>
       <button type="button" data-chapter-btn="20" aria-pressed="false">第二十章 · 消去法卡住的時候</button>
+      <button type="button" data-chapter-btn="21" aria-pressed="false">第二十一章 · 消去矩陣</button>
     </div>
   </header>
 
@@ -2391,15 +2428,106 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play20Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第二十一章（製作中）</div>
+      <div class="k">下一章 · 第二十一章</div>
       <h3>消去矩陣</h3>
       <p>做得好——這是第二十章〈消去法卡住的時候〉的結尾。下一章，每一步消去都變成一個矩陣。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="19" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十九章〈回代〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="21" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈消去矩陣〉→</button><button class="btn ghost" type="button" data-goto-chapter="19" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十九章〈回代〉</button></div>
+    </div>
+  </section>
+  </div>
+    <!-- ================= 第二十一章 ================= -->
+  <div id="ch21View" hidden>
+  <section class="block" id="chapter21">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">每一步消去，都是一次乘法：一個矩陣乘在左邊。改那個矩陣的一個數字，那一步就發生了。用詞和前面一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；顏色也一樣：第 1 列<span style="color:#2f6fb2;font-weight:900">藍色</span>、第 2 列<span style="color:#b4552d;font-weight:900">磚紅色</span>、三條方程式時第 3 列<span style="color:#2e8b6e;font-weight:900">綠色</span>、右邊的數字 <span style="color:var(--gold);font-weight:900">琥珀色</span>。框起來的數字可以上下拖，圖也可以拖著轉，手機觸控也行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step21Kicker"></div>
+          <h3 class="step-title" id="step21Title"></h3>
+          <div class="step-body" id="step21Body"></div>
+          <div class="preset-row" id="preset21Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainEmat21"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step21Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step21Dots"></div>
+        <button class="nav-btn primary" id="step21Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary21">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 左邊的矩陣混「列」</h3><p><span class="math">EA</span> 的每一列，都是 <span class="math">A</span> 各列的一個混合：<span class="math">E</span> 的第 <span class="math">i</span> 列給出份量。</p></div>
+        <div class="sum-item"><h3>2 · 單位矩陣什麼都不改</h3><p>單位矩陣 <span class="math">I</span> 什麼都不改變：<span class="math">IA = A</span>。</p></div>
+        <div class="sum-item"><h3>3 · 一步消去就是一個 E</h3><p>第 <span class="math">i</span> 列 − <span class="math">ℓ</span> × 第 <span class="math">j</span> 列，就是矩陣 <span class="math">E</span>：單位矩陣在第 <span class="math">i</span> 列、第 <span class="math">j</span> 行放 <span class="math">−ℓ</span>。</p></div>
+        <div class="sum-item"><h3>4 · 步驟依序相乘</h3><p>好幾步依序相乘：<span class="math">E₃₂E₂₁A = U</span>；先做的那一步，站在 <span class="math">A</span> 旁邊。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice21">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：找出消去法放進單位矩陣的那個數字，接著算答案的一列，再乘消去矩陣，最後親手改 E 的數字把步驟做完。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 找出那個數字</h3>
+      <p class="sec-intro" style="margin-bottom:6px">找出消去法放進單位矩陣的那個數字。</p>
+      <div id="stepQuiz21"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 算答案的一列</h3>
+      <p class="sec-intro" style="margin-bottom:6px">答案的每一列，都混合 <span class="math">A | b</span> 的各列。各列寫成（<span class="math">A</span> 的數字 | 右邊）。</p>
+      <div id="rowQuiz21"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 乘消去矩陣</h3>
+      <p class="sec-intro" style="margin-bottom:6px">乘消去矩陣：左邊矩陣的每一列，混合右邊矩陣的各列。</p>
+      <div id="prodQuiz21"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手用 E 做步驟</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands21Task"></div>
+          <p style="color:var(--muted);margin:0">上下拖 E 裡框起來的數字（或點它用上下鍵），答案和平面會即時跟著變。拖圖可以轉動空間。</p>
+          <div class="action-row">
+            <button class="btn" id="hands21Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands21HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands21Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands21Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands21Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsEmat21"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground21">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的矩陣。這裡不判對錯。改 <span class="math">E</span> 或 <span class="math">A | b</span> 的任何數字、拖一條線，看答案的每一列怎麼混合 <span class="math">A</span> 的各列。試試看：讓磚紅色的線躺平；讓它站起來；把 0 放到 <span class="math">E</span> 的對角線上。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playEmat21"></div>
+      <div class="action-row"><button class="btn ghost" id="play21Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第二十二章（製作中）</div>
+      <h3>列交換也是矩陣</h3>
+      <p>做得好——這是第二十一章〈消去矩陣〉的結尾。下一章，列交換也變成矩陣。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="20" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十章〈消去法卡住的時候〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十一章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -2863,8 +2991,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 20){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 21){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -18544,6 +18672,847 @@ resetPlay20();
 document.getElementById('play20Reset').addEventListener('click', resetPlay20);
 goStep20(0);
 
+/* ================= 第二十一章：消去矩陣 =================
+   結構、步驟順序、範例數字與練習設計比照原站第二十一章
+   Elimination Matrices，以繁體中文重講。
+   橫排叫「列」、直排叫「行」：左邊的矩陣混「列」，
+   每一步消去都是單位矩陣改一個數字。 */
+var ROW21 = ['#2f6fb2', '#b4552d', '#2e8b6e'];
+function copy21(M){ return M.map(function(r){ return r.slice(); }); }
+function ident21(n){
+  var E = [];
+  for (var i = 0; i < n; i++){ E.push([]); for (var j = 0; j < n; j++) E[i].push(i === j ? 1 : 0); }
+  return E;
+}
+function prod21(E, A, b){
+  return E.map(function(er){
+    var row = A[0].map(function(_, j){
+      return er.reduce(function(s, e, k){ return s + e * A[k][j]; }, 0);
+    });
+    if (b) row.push(er.reduce(function(s, e, k){ return s + e * b[k]; }, 0));
+    return row;
+  });
+}
+function eqHTML21(row){
+  var syms = ['x', 'y', 'z'], n = row.length - 1, out = '';
+  for (var j = 0; j < n; j++){
+    var c = row[j], body;
+    if (Math.abs(c) < 1e-9) body = '<span class="zero">0' + syms[j] + '</span>';
+    else if (Math.abs(Math.abs(c) - 1) < 1e-9) body = syms[j];
+    else body = fmtCoord(Math.abs(c)) + syms[j];
+    out += j === 0 ? (c < -1e-9 ? '−' : '') + body
+                   : (c < -1e-9 ? ' − ' : ' + ') + body;
+  }
+  return out + ' = ' + fmtCoord(row[n]);
+}
+function rowStr21(row, hasB){
+  var a = row.slice(0, hasB ? row.length - 1 : row.length)
+             .map(function(v){ return fmtCoord(Math.round(v * 100) / 100); }).join(', ');
+  return '(' + a + (hasB ? ' | ' + fmtCoord(Math.round(row[row.length - 1] * 100) / 100) : '') + ')';
+}
+
+/* ---- 元件：E · [A | b] = [EA | Eb]，附平面／空間圖 ---- */
+function createEmat21(root){
+  var state = {
+    n: 2, E: ident21(2), A: [[1,2],[3,4]], b: [5,11], noB: false,
+    plane: '2d', editableE: null, editableA: false, dragLines: false,
+    focusRow: null, ringE: null, upperTri: false, ghost: true, pin: false,
+    thickRow: null, workRow: null,
+    nameE: 'E', nameA: 'A', nameP: 'EA',
+    note: '', readoutHTML: null, onChange: null,
+    view: { yaw: 32, pitch: 24 }
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<div class="emat21-plane"></div>' +
+    '<div class="emat21-space"></div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="emat21-mats"></div>' +
+    '<div class="emat21-work"></div>' +
+    '<div class="readout"></div>';
+  var eqsEl = root.querySelector('.emat21-eqs'), noteEl = root.querySelector('.eq-note');
+  var planeHost = root.querySelector('.emat21-plane');
+  var spaceHost = root.querySelector('.emat21-space');
+  var hintEl = root.querySelector('.drag-hint');
+  var matsEl = root.querySelector('.emat21-mats');
+  var workEl = root.querySelector('.emat21-work');
+  var readoutEl = root.querySelector('.readout');
+  var space = createSpace12(spaceHost, {});
+  ['.eqbar', '.drag-hint', '.readout'].forEach(function(sel){
+    var e = spaceHost.querySelector(sel); if (e) e.style.display = 'none';
+  });
+  planeHost.innerHTML =
+    '<svg class="plane-svg" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="座標平面與方程式的直線"></svg>';
+  var svg = planeHost.querySelector('svg');
+  var gStatic = el('g', {}, svg);
+  for (var i = -RANGE; i <= RANGE; i++) if (i !== 0){
+    el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, gStatic);
+    el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, gStatic);
+  }
+  el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, gStatic);
+  el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, gStatic);
+  el('polygon', {points:px(RANGE)+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, gStatic);
+  el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, gStatic);
+  for (var t = -RANGE; t <= RANGE; t++){
+    if (t === 0) continue;
+    var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, gStatic); tx.textContent = fmt(t);
+    var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, gStatic); ty.textContent = fmt(t);
+  }
+  var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, gStatic); t0.textContent = '0';
+  var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, gStatic); xn.textContent = 'x';
+  var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, gStatic); yn.textContent = 'y';
+  var gDyn = el('g', {}, svg);
+  var rafId = null;
+  function cancelAnim(){ if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function product(){ return prod21(state.E, state.A, state.noB ? null : state.b); }
+  function augA(){
+    return state.A.map(function(r, i){ return state.noB ? r.slice() : r.concat([state.b[i]]); });
+  }
+  function editableKey(key){
+    if (key[0] === 'e'){
+      if (!state.editableE) return false;
+      return state.editableE === 'all' || state.editableE.indexOf(key) >= 0;
+    }
+    return !!state.editableA;
+  }
+  function getKey(key){
+    var i = +key[1];
+    if (key[0] === 'e') return state.E[i][+key[2]];
+    if (key[0] === 'a') return state.A[i][+key[2]];
+    return state.b[i];
+  }
+  function setKey(key, v){
+    v = clamp(Math.round(v), -12, 12);
+    if (getKey(key) === v) return;
+    if (key[0] === 'e') state.E[+key[1]][+key[2]] = v;
+    else if (key[0] === 'a') state.A[+key[1]][+key[2]] = v;
+    else state.b[+key[1]] = v;
+    render();
+    if (state.onChange) state.onChange(state);
+  }
+  function matHTML(rows, kind, cap, hasB, rowBars){
+    var cols = rows[0].length, cw = state.n === 3 ? 46 : 54;
+    var tmpl = [];
+    for (var j = 0; j < cols; j++){
+      if (hasB && j === cols - 1) tmpl.push('12px');
+      tmpl.push(cw + 'px');
+    }
+    var html = '<div class="emat21-one"><div class="emat21-cap">' + cap + '</div>' +
+      '<div class="emat21" style="grid-template-columns:' + tmpl.join(' ') + '" role="group" aria-label="' + cap + '">';
+    rows.forEach(function(row, ri){
+      row.forEach(function(v, ci){
+        if (hasB && ci === cols - 1) html += '<div class="div21" aria-hidden="true"></div>';
+        var key = kind === 'e' ? 'e' + ri + ci
+                : kind === 'a' ? (hasB && ci === cols - 1 ? 'b' + ri : 'a' + ri + ci)
+                : '';
+        var ed = key && editableKey(key);
+        var cls = 'cell21' + (hasB && ci === cols - 1 ? ' bcol' : '') +
+          (ed ? ' editable' : '') +
+          (kind === 'e' && state.ringE && state.ringE[0] === ri && state.ringE[1] === ci ? ' ring21dash' : '') +
+          (kind === 'p' && state.upperTri && ci < state.n && ci >= ri ? ' tri21' : '') +
+          (state.focusRow !== null && (kind === 'e' || kind === 'p')
+            ? (ri === state.focusRow ? ' focus21' : ' dim21') : '');
+        html += '<span class="' + cls + '"' + (key ? ' data-key="' + key + '"' : '') +
+          (ed ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' + fmtCoord(v) + '，上下拖動或用上下鍵改"' : '') +
+          '>' + (ci === 0 && rowBars ? '<span class="rowbar21" style="background:' + ROW21[ri] + '"></span>' : '') +
+          fmtCoord(Math.round(v * 100) / 100) + '</span>';
+      });
+    });
+    return html + '</div></div>';
+  }
+  function renderMats(P){
+    matsEl.innerHTML =
+      matHTML(state.E, 'e', state.nameE, false, false) +
+      '<div class="emat21-op">·</div>' +
+      matHTML(augA(), 'a', state.nameA + (state.noB ? '' : ' | b'), !state.noB, true) +
+      '<div class="emat21-op">=</div>' +
+      matHTML(P, 'p', state.nameP + (state.noB ? '' : ' | Eb'), !state.noB, true);
+    matsEl.querySelectorAll('.cell21.editable').forEach(function(cellEl){
+      var key = cellEl.dataset.key;
+      cellEl.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); cellEl.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = getKey(key);
+        function move(e){ setKey(key, startV + Math.round((startY - e.clientY) / 16)); }
+        function up(){
+          cellEl.removeEventListener('pointermove', move);
+          cellEl.removeEventListener('pointerup', up);
+          cellEl.removeEventListener('pointercancel', up);
+        }
+        cellEl.addEventListener('pointermove', move);
+        cellEl.addEventListener('pointerup', up);
+        cellEl.addEventListener('pointercancel', up);
+      });
+      cellEl.addEventListener('keydown', function(ev){
+        if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        ev.preventDefault();
+        setKey(key, getKey(key) + (ev.key === 'ArrowUp' ? 1 : -1));
+      });
+    });
+  }
+  function renderWork(P){
+    if (state.workRow === null){ workEl.innerHTML = ''; return; }
+    var r = state.workRow, aug = augA(), terms = [];
+    state.E[r].forEach(function(e, k){
+      var scaled = aug[k].map(function(v){ return e * v; });
+      terms.push(fmtCoord(e) + ' × ' + rowStr21(aug[k], !state.noB) +
+                 ' = ' + rowStr21(scaled, !state.noB));
+    });
+    workEl.innerHTML = '<span class="lab21" style="color:' + ROW21[r] + '">答案第 ' + (r + 1) +
+      ' 列：</span>' + terms.join('<br>') +
+      '<br>加起來 = <b>' + rowStr21(P[r], !state.noB) + '</b>';
+  }
+  function svgPoint(ev){
+    var r = svg.getBoundingClientRect();
+    return { x: clamp(Math.round(((ev.clientX-r.left)/r.width*SIZE - CENTER)/SCALE), -RANGE, RANGE),
+             y: clamp(Math.round((CENTER - (ev.clientY-r.top)/r.height*SIZE)/SCALE), -RANGE, RANGE) };
+  }
+  function renderPlane(P){
+    while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+    if (state.ghost){
+      state.A.forEach(function(row, ri){
+        var seg = clipLine(row[0], row[1], state.b[ri]);
+        var same = P[ri] && Math.abs(P[ri][0] - row[0]) < 1e-9 &&
+                   Math.abs(P[ri][1] - row[1]) < 1e-9 && Math.abs(P[ri][2] - state.b[ri]) < 1e-9;
+        if (!seg || same) return;
+        el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+          stroke:ROW21[ri], 'stroke-width':3, 'stroke-dasharray':'10 10', opacity:.45,
+          'stroke-linecap':'round'}, gDyn);
+      });
+    }
+    P.forEach(function(row, ri){
+      var seg = clipLine(row[0], row[1], row[2]);
+      if (!seg) return;
+      if (state.dragLines){
+        var hit = el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+          stroke:'transparent', 'stroke-width':36, 'stroke-linecap':'round',
+          style:'cursor:grab;touch-action:none'}, gDyn);
+        hit.addEventListener('pointerdown', function(ev){
+          ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+          function move(e){
+            var p = svgPoint(e), cur = product()[ri];
+            var want = cur[0] * p.x + cur[1] * p.y;
+            var diag = state.E[ri][ri];
+            if (Math.abs(diag) < 1e-9) return;
+            var nb = Math.round(state.b[ri] + (want - cur[2]) / diag);
+            if (nb !== state.b[ri]) setKey('b' + ri, nb);
+          }
+          function up(){
+            hit.removeEventListener('pointermove', move);
+            hit.removeEventListener('pointerup', up);
+            hit.removeEventListener('pointercancel', up);
+          }
+          hit.addEventListener('pointermove', move);
+          hit.addEventListener('pointerup', up);
+          hit.addEventListener('pointercancel', up);
+          move(ev);
+        });
+      }
+      el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+        stroke:ROW21[ri], 'stroke-width': state.thickRow === ri ? 9 : 5,
+        'stroke-linecap':'round', 'pointer-events':'none'}, gDyn);
+    });
+    var m = meetOf({a:P[0][0], b:P[0][1], c:P[0][2]}, {a:P[1][0], b:P[1][1], c:P[1][2]});
+    if (m && Math.abs(m.x) <= RANGE && Math.abs(m.y) <= RANGE){
+      if (state.pin) el('circle', {cx:px(m.x), cy:py(m.y), r:22, fill:'none',
+        stroke:'var(--gold)', 'stroke-width':3.5, 'stroke-dasharray':'6 5'}, gDyn);
+      el('circle', {cx:px(m.x), cy:py(m.y), r:13, fill:'var(--ink)', stroke:'var(--plane)',
+        'stroke-width':3.5}, gDyn);
+      var lab = el('text', {x:px(m.x) + (m.x > 3.4 ? -16 : 16),
+        y:py(m.y) + (m.y > 4.6 ? 38 : -14),
+        'text-anchor': m.x > 3.4 ? 'end' : 'start',
+        'class':'pt-label', fill:'var(--ink)'}, gDyn);
+      lab.textContent = fmtMeet(m);
+    }
+    return m;
+  }
+  function render(){
+    var P = product();
+    eqsEl.innerHTML = state.noB ? '' : P.map(function(row, ri){
+      return '<div class="emat21-eq" style="color:' + ROW21[ri] + '">' +
+        '<span class="rowlab">第 ' + (ri + 1) + ' 列</span>' + eqHTML21(row) + '</div>';
+    }).join('');
+    noteEl.textContent = state.note || '';
+    hintEl.textContent = state.plane === '3d' ? '拖圖轉動空間；上下拖框起來的數字'
+      : state.dragLines ? '拖任何一條線平移、上下拖矩陣裡的數字'
+      : state.editableE ? '上下拖 E 裡框起來的數字，看答案和圖怎麼變'
+      : '按左邊按鈕，一步一步看';
+    planeHost.style.display = state.plane === '2d' ? '' : 'none';
+    spaceHost.style.display = state.plane === '3d' ? '' : 'none';
+    var meet = null;
+    if (state.plane === '2d') meet = renderPlane(P);
+    if (state.plane === '3d'){
+      space.set({ eqs: P, focus: state.focusRow, visible: [true, true, true],
+        showMeet: true, meetLabel: true, showLines: true, editable: null,
+        points: [], extraLines: [], note: '', readoutText: false, view: state.view });
+    }
+    renderMats(P);
+    renderWork(P);
+    if (state.readoutHTML !== null){ readoutEl.innerHTML = state.readoutHTML; return; }
+    var html = '';
+    if (!state.noB){
+      html += '<p>答案的每一列，都是 <span class="math">' + state.nameA +
+        ' | b</span> 各列的一個混合：<span class="math">' + state.nameE +
+        '</span> 的那一列給出份量。</p>';
+      if (state.plane === '2d' && meet)
+        html += '<p>交點 <b>' + fmtMeet(meet) + '</b> 一直都在那裡：每一步改的都是方程式，不是答案。</p>';
+      else if (state.plane === '2d' && !meet)
+        html += '<p>這兩條線<b>沒有交點</b>（平行或重合）。</p>';
+    }
+    readoutEl.innerHTML = html;
+  }
+  var api = {
+    state: state, render: render, product: product,
+    set: function(cfg){
+      cancelAnim(); cfg = cfg || {};
+      if (cfg.E) cfg.E = copy21(cfg.E);
+      if (cfg.A) cfg.A = copy21(cfg.A);
+      if (cfg.b) cfg.b = cfg.b.slice();
+      Object.assign(state, cfg);
+      render();
+    },
+    animateE: function(target, dur){
+      cancelAnim();
+      var from = copy21(state.E), keys = Object.keys(target);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        keys.forEach(function(k){ state.E[+k[1]][+k[2]] = target[k]; });
+        render(); return;
+      }
+      var t0 = null; dur = dur || 1500;
+      function frame(ts){
+        if (t0 === null) t0 = ts;
+        var q = clamp((ts - t0) / dur, 0, 1);
+        var e = 1 - Math.pow(1 - q, 3);
+        keys.forEach(function(k){
+          state.E[+k[1]][+k[2]] = from[+k[1]][+k[2]] + (target[k] - from[+k[1]][+k[2]]) * e;
+        });
+        render();
+        if (q < 1) rafId = requestAnimationFrame(frame);
+        else {
+          rafId = null;
+          keys.forEach(function(k){ state.E[+k[1]][+k[2]] = target[k]; });
+          render();
+          if (state.onChange) state.onChange(state);
+        }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var LEC21 = { A: [[1,2,1],[3,8,1],[0,4,1]], b: [2,12,2] };
+var AFTER1_21 = { A: [[1,2,1],[0,2,-2],[0,4,1]], b: [2,6,2] };
+var E21_21 = [[1,0,0],[-3,1,0],[0,0,1]];
+var E32_21 = [[1,0,0],[0,1,0],[0,-2,1]];
+var EE21 = [[1,0,0],[-3,1,0],[6,-2,1]];
+var mainEmat21 = createEmat21(document.getElementById('mainEmat21'));
+function setStep21(cfg){
+  var base = { n: 2, E: ident21(2), A: [[1,2],[3,4]], b: [5,11], noB: false,
+    plane: '2d', editableE: null, editableA: false, dragLines: false,
+    focusRow: null, ringE: null, upperTri: false, ghost: true, pin: false,
+    thickRow: null, workRow: null, nameE: 'E', nameA: 'A', nameP: 'EA',
+    note: '', readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } };
+  mainEmat21.set(Object.assign(base, cfg || {}));
+}
+function animStep21(cfg, target){
+  setStep21(cfg);
+  mainEmat21.animateE(target);
+}
+function blankStep21(rows, prefix, reveal){
+  document.getElementById(prefix + 'Host').innerHTML = blankRowsHTML9(rows, prefix + '_');
+  var fb = document.getElementById(prefix + 'Fb');
+  document.getElementById(prefix + 'Check').addEventListener('click', function(){
+    if (blankCheck13(rows, prefix + '_', prefix + 'Fb') && reveal) reveal();
+  });
+  document.getElementById(prefix + 'Hint').addEventListener('click', function(){
+    fb.className = 'feedback show no';
+    fb.innerHTML = rows.map(function(r){ return r.hint; }).join(' ');
+  });
+  document.getElementById(prefix + 'Ans').addEventListener('click', function(){
+    rows.forEach(function(r, i){
+      r.blanks.forEach(function(w, j){
+        document.getElementById(prefix + '_' + i + '_' + j).value = w;
+      });
+    });
+    fb.className = 'feedback show ok';
+    fb.innerHTML = '答對了 ✓ ' + rows.map(function(r){ return r.why; }).join(' ');
+    if (reveal) reveal();
+  });
+}
+function dragStep21(prefix, okFn, okHtml, hintFn, ansFn){
+  var fb = document.getElementById(prefix + 'Fb');
+  document.getElementById(prefix + 'Check').addEventListener('click', function(){
+    var ok = okFn();
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = ok ? okHtml : hintFn();
+  });
+  document.getElementById(prefix + 'Hint').addEventListener('click', function(){
+    fb.className = 'feedback show no';
+    fb.innerHTML = hintFn();
+  });
+  document.getElementById(prefix + 'Ans').addEventListener('click', function(){
+    ansFn();
+    fb.className = 'feedback show ok';
+    fb.innerHTML = okHtml;
+  });
+}
+var dragBtns21 = function(prefix){
+  return '<div class="action-row">' +
+    '<button class="btn" id="' + prefix + 'Check" type="button">檢查</button>' +
+    '<button class="btn ghost" id="' + prefix + 'Hint" type="button">提示</button>' +
+    '<button class="btn ghost" id="' + prefix + 'Ans" type="button">看答案</button></div>' +
+    '<div class="feedback" id="' + prefix + 'Fb"></div>';
+};
+
+var STEPS21 = [
+  { kicker:'第 1 步 · 左邊的數字', title:'左邊的數字，混「列」',
+    body:'<p>第九章，矩陣乘以一欄數字，取的是矩陣各<b>行</b>的一個混合。現在數字放在矩陣的<b>左邊</b>，它們混的是它的<b>列</b>。</p>' +
+      '<p>這是第十六章的聯立方程式：<span class="math">x + 2y = 5</span>，<span class="math">3x + 4y = 11</span>，寫成表 <span class="math">A | b</span>。它的左邊站著一個新矩陣 <span class="math">E</span>。</p>' +
+      '<p>看 <span class="math">E</span> 的第 2 列：<span class="math">(0, 1)</span>。它說：答案的第 2 列，要拿多少 <span class="math">A | b</span> 的每一列。<span class="math">0 × 第 1 列 + 1 × 第 2 列</span>，逐個數字加起來：<span class="math">(3, 4 | 11)</span>。那正是第 2 列本身。</p>' +
+      '<p>現在把它改成 <span class="math">(1, 1)</span>：<span class="math">1 × 第 1 列 + 1 × 第 2 列 = (4, 6 | 16)</span>。那是兩條方程式相加，圖上磚紅色的線繞著交點轉。</p>' +
+      '<p>再改成 <span class="math">(−3, 1)</span>：<span class="math">−3 × 第 1 列 = (−3, −6 | −15)</span>，加上第 2 列，得到 <span class="math">(0, −2 | −4)</span>。<span class="math">x</span> 不見了，線躺平了。</p>' +
+      '<p>那正是第十六章的那一步：第 2 列 − 3 × 第 1 列——寫成一次乘法。</p>',
+    presets:[
+      ['第九章 vs 現在', function(){ setStep21({ note:'x + 2y = 5，　3x + 4y = 11',
+        readoutHTML:'<p>第九章：<span class="math">A</span> 乘一欄數字，混 <span class="math">A</span> 的<b>行</b>。現在：數字在 <span class="math">A</span> 左邊，混它的<b>列</b>。</p>' }); }],
+      ['左邊站著 E', function(){ setStep21({ note:'x + 2y = 5，　3x + 4y = 11', focusRow:1, workRow:1,
+        readoutHTML:'<p><span class="math">E</span> 的第 2 列是 <span class="math">(0, 1)</span>：0 份第 1 列，加 1 份第 2 列。</p>' }); }],
+      ['改成 (1, 1)', function(){ animStep21({ note:'x + 2y = 5，　3x + 4y = 11', focusRow:1, workRow:1, pin:true,
+        readoutHTML:'<p>兩條方程式相加：<span class="math">(4, 6 | 16)</span>。磚紅色的線繞著交點 (1, 2) 轉。</p>' }, { e10: 1 }); }],
+      ['改成 (−3, 1)', function(){ animStep21({ E:[[1,0],[1,1]], note:'x + 2y = 5，　3x + 4y = 11', focusRow:1, workRow:1, pin:true,
+        readoutHTML:'<p><span class="math">−3 × 第 1 列 + 第 2 列 = (0, −2 | −4)</span>：<span class="math">x</span> 不見了，線躺平了。</p>' }, { e10: -3 }); }],
+      ['第十六章的那一步', function(){ setStep21({ E:[[1,0],[-3,1]], note:'第 2 列 − 3 × 第 1 列', thickRow:1, pin:true,
+        readoutHTML:'<p>第十六章的那一步，寫成一次乘法：<span class="math">E · [A | b] = [EA | Eb]</span>。</p>' }); }]],
+    apply:function(){ setStep21({ note:'x + 2y = 5，　3x + 4y = 11',
+      readoutHTML:'<p>每一步消去，都是一次乘法：一個矩陣乘在左邊。按左邊按鈕，一步一步看。</p>' }); } },
+  { kicker:'第 2 步 · 單位矩陣', title:'單位矩陣，和 E₂₁',
+    body:'<p>現在看 <span class="math">E</span> 的第 1 列。它是 <span class="math">(1, 0)</span>：<span class="math">1 × 第 1 列 + 0 × 第 2 列</span>。那是第 1 列本身，沒有改變。</p>' +
+      '<p>一個矩陣，對角線上下都是 1、其他地方都是 0，什麼都不改變：每一列只拿它自己。它叫<b>單位矩陣</b> <span class="math">I</span>。<span class="math">IA = A</span>，就像 1 乘以一個數字還是那個數字。3 × 3 的單位矩陣有三個 1。</p>' +
+      '<p>所以我們那一步的矩陣，就是單位矩陣在一個位置改了數字：第 2 列、第 1 行放 <span class="math">−3</span>。那正是它拿掉的那個數的位置，所以我們叫它 <span class="math">E₂₁</span>。</p>' +
+      '<div class="try"><b>規則：</b>第 <span class="math">i</span> 列 − <span class="math">ℓ</span> × 第 <span class="math">j</span> 列，就把 <span class="math">−ℓ</span> 放進單位矩陣的第 <span class="math">i</span> 列、第 <span class="math">j</span> 行。</div>',
+    presets:[
+      ['E 的第 1 列 (1, 0)', function(){ setStep21({ E:[[1,0],[-3,1]], nameE:'E₂₁', focusRow:0, workRow:0,
+        note:'x + 2y = 5，　3x + 4y = 11',
+        readoutHTML:'<p>1 份第 1 列、0 份第 2 列：第 1 列本身，沒有改變。</p>' }); }],
+      ['單位矩陣 I', function(){ setStep21({ nameE:'I', note:'IA = A',
+        readoutHTML:'<p>對角線都是 1、其他都是 0：每一列只拿它自己。單位矩陣 <span class="math">I</span>，<span class="math">IA = A</span>。</p>' }); }],
+      ['3 × 3 的 I', function(){ setStep21({ n:3, E:ident21(3), A:LEC21.A, b:LEC21.b, plane:'3d',
+        nameE:'I', note:'3 × 3 的單位矩陣有三個 1',
+        readoutHTML:'<p>3 × 3 的單位矩陣：對角線上三個 1，其他都是 0。</p>' }); }],
+      ['改一個位置：E₂₁', function(){ setStep21({ E:[[1,0],[-3,1]], nameE:'E₂₁', ringE:[1,0],
+        note:'第 2 列、第 1 行：E₂₁',
+        readoutHTML:'<p>單位矩陣在第 2 列、第 1 行放 <span class="math">−3</span>：那正是它拿掉的那個數的位置，所以叫 <span class="math">E₂₁</span>。</p>' }); }],
+      ['規則', function(){ setStep21({ E:[[1,0],[-3,1]], nameE:'E₂₁', ringE:[1,0], focusRow:1, workRow:1,
+        note:'第 i 列 − ℓ × 第 j 列：−ℓ 放在第 i 列、第 j 行',
+        readoutHTML:'<p>第 <span class="math">i</span> 列 − <span class="math">ℓ</span> × 第 <span class="math">j</span> 列：把 <span class="math">−ℓ</span> 放進單位矩陣的第 <span class="math">i</span> 列、第 <span class="math">j</span> 行。</p>' }); }]],
+    apply:function(){ setStep21({ E:[[1,0],[-3,1]], nameE:'E₂₁',
+      note:'x + 2y = 5，　3x + 4y = 11',
+      readoutHTML:'<p>先看 <span class="math">E</span> 的第 1 列，再看整個矩陣是什麼。</p>' }); } },
+  { kicker:'第 3 步 · 負的乘數', title:'一個正號',
+    body:'<p>再來一個，第十七章的：<span class="math">x + 2y = 3</span>，<span class="math">−2x + y = 4</span>。</p>' +
+      '<p>乘數是 <span class="math">ℓ = −2 ÷ 1 = −2</span>。所以 <span class="math">E₂₁</span> 在第 2 列、第 1 行放的是 <span class="math">−ℓ = −(−2) = +2</span>。</p>' +
+      '<p>看答案的第 2 列：<span class="math">2 × 第 1 列 = (2, 4 | 6)</span>，加上第 2 列 <span class="math">(−2, 1 | 4)</span>，得到 <span class="math">(0, 5 | 10)</span>。</p>' +
+      '<p><span class="math">5y = 10</span>：<span class="math">x</span> 不見了，<span class="math">y = 2</span>。交點還在 <span class="math">(−1, 2)</span>。</p>',
+    presets:[
+      ['第十七章的聯立方程式', function(){ setStep21({ A:[[1,2],[-2,1]], b:[3,4],
+        note:'x + 2y = 3，　−2x + y = 4',
+        readoutHTML:'<p><span class="math">x + 2y = 3</span>，<span class="math">−2x + y = 4</span>。</p>' }); }],
+      ['ℓ = −2 ÷ 1 = −2', function(){ setStep21({ A:[[1,2],[-2,1]], b:[3,4], ringE:[1,0],
+        note:'ℓ = −2 ÷ 1 = −2',
+        readoutHTML:'<p>乘數 <span class="math">ℓ = −2 ÷ 1 = −2</span>：要拿掉的數除以主元。</p>' }); }],
+      ['−ℓ = +2', function(){ animStep21({ A:[[1,2],[-2,1]], b:[3,4], nameE:'E₂₁', ringE:[1,0],
+        focusRow:1, workRow:1, note:'−ℓ = +2',
+        readoutHTML:'<p><span class="math">E₂₁</span> 放的是 <span class="math">−ℓ = +2</span>：第 2 列 + 2 × 第 1 列。</p>' }, { e10: 2 }); }],
+      ['5y = 10，y = 2', function(){ setStep21({ A:[[1,2],[-2,1]], b:[3,4], E:[[1,0],[2,1]],
+        nameE:'E₂₁', thickRow:1, pin:true, note:'5y = 10，　y = 2',
+        readoutHTML:'<p><span class="math">5y = 10</span>，<span class="math">y = 2</span>。交點還在 (−1, 2)。</p>' }); }]],
+    apply:function(){ setStep21({ A:[[1,2],[-2,1]], b:[3,4],
+      note:'x + 2y = 3，　−2x + y = 4',
+      readoutHTML:'<p>乘數是負數的時候，<span class="math">E</span> 裡放的數字是什麼號？</p>' }); } },
+  { kicker:'第 4 步 · 小測驗', title:'小測驗：寫出 E₂₁',
+    body:'<p>小測驗。為這個聯立方程式寫出 <span class="math">E₂₁</span>，再算出新的第 2 列：<span class="math">x + y = 3</span>，<span class="math">4x + 2y = 10</span>。第 2 列 − 4 × 第 1 列，寫成矩陣。</p>' +
+      '<div id="q1_21Host"></div>' + dragBtns21('q1_21'),
+    apply:function(){
+      setStep21({ A:[[1,1],[4,2]], b:[3,10], nameE:'E₂₁', ringE:[1,0],
+        note:'x + y = 3，　4x + 2y = 10',
+        readoutHTML:'<p>第 2 列 − 4 × 第 1 列，寫成矩陣。</p>' });
+      blankStep21([
+        { label:'<span class="math">E₂₁ 在第 2 列、第 1 行放　{0}</span>', blanks:[-4],
+          why:'ℓ = 4 ÷ 1 = 4：放的數字是 −4。', hint:'放的是 −ℓ，乘數的相反數。' },
+        { label:'<span class="math">EA | Eb 的第 2 列：({0}, {1} | {2})</span>', blanks:[0,-2,-2],
+          why:'−4 × (1, 1 | 3) + (4, 2 | 10) = (0, −2 | −2)。',
+          hint:'−4 × 第 1 列是 (−4, −4 | −12)。再加上第 2 列。' }
+      ], 'q1_21', function(){
+        animStep21({ A:[[1,1],[4,2]], b:[3,10], nameE:'E₂₁', focusRow:1, workRow:1,
+          note:'x + y = 3，　4x + 2y = 10',
+          readoutHTML:'<p>答案第 2 列 <span class="math">(0, −2 | −2)</span>：<span class="math">−2y = −2</span>，<span class="math">y = 1</span>。</p>' },
+          { e10: -4 });
+      });
+    } },
+  { kicker:'第 5 步 · 換你試試', title:'換你試試：讓磚紅色的線躺平',
+    body:'<p>換你試試。<span class="math">2x + y = 1</span>，<span class="math">6x + 4y = 2</span>。上下拖 <span class="math">E</span> 第 2 列、第 1 行的數字，直到磚紅色的線躺平。</p>' +
+      dragBtns21('q2_21'),
+    apply:function(){
+      setStep21({ A:[[2,1],[6,4]], b:[1,2], editableE:['e10'], focusRow:1, workRow:1,
+        note:'2x + y = 1，　6x + 4y = 2',
+        readoutHTML:'<p>上下拖 <span class="math">E</span> 裡框起來的數字，直到磚紅色的線躺平。</p>' });
+      dragStep21('q2_21',
+        function(){ return Math.abs(mainEmat21.product()[1][0]) < 1e-9; },
+        '答對了 ✓ −3：第 2 列 − 3 × 第 1 列 = (0, 1 | −1)，所以 y = −1，x = 1。',
+        function(){
+          return '答案第 2 列還剩 ' + fmtCoord(mainEmat21.product()[1][0]) +
+            'x。ℓ = 6 ÷ 2；E 的數字是 −ℓ。';
+        },
+        function(){ mainEmat21.animateE({ e10: -3 }); });
+    } },
+  { kicker:'第 6 步 · 課堂上的 E₂₁', title:'三條方程式：E₂₁',
+    body:'<p>現在是課堂上的三條方程式：<span class="math">x + 2y + z = 2</span>，<span class="math">3x + 8y + z = 12</span>，<span class="math">4y + z = 2</span>。</p>' +
+      '<p>第一步是第 2 列 − 3 × 第 1 列，所以 <span class="math">E₂₁</span> 是 3 × 3 單位矩陣，在第 2 列、第 1 行放 <span class="math">−3</span>。</p>' +
+      '<p><span class="math">E</span> 的第 1 列是 <span class="math">(1, 0, 0)</span>：第 1 列不變。第 2 列是 <span class="math">(−3, 1, 0)</span>：<span class="math">−3 × 第 1 列 = (−3, −6, −3 | −6)</span>，加上第 2 列 <span class="math">(3, 8, 1 | 12)</span>，得到 <span class="math">(0, 2, −2 | 6)</span>。第 3 列是 <span class="math">(0, 0, 1)</span>：第 3 列不變，它本來就沒有 <span class="math">x</span>。</p>' +
+      '<p>圖上，磚紅色的平面繞著門軸轉了，就像第十八章一樣。</p>',
+    presets:[
+      ['課堂上的三條方程式', function(){ setStep21({ n:3, E:ident21(3), A:LEC21.A, b:LEC21.b, plane:'3d',
+        note:'x + 2y + z = 2，　3x + 8y + z = 12，　4y + z = 2',
+        readoutHTML:'<p>課堂上的三條方程式（OCW 18.06 第二講）。拖圖轉動空間。</p>' }); }],
+      ['E₂₁：−3 在第 2 列第 1 行', function(){ animStep21({ n:3, E:ident21(3), A:LEC21.A, b:LEC21.b, plane:'3d',
+        nameE:'E₂₁', ringE:[1,0], note:'E₂₁：3 × 3 單位矩陣，−3 在第 2 列、第 1 行',
+        readoutHTML:'<p>第一步：第 2 列 − 3 × 第 1 列。所以 <span class="math">E₂₁</span> 在第 2 列、第 1 行放 <span class="math">−3</span>。</p>' },
+        { e10: -3 }); }],
+      ['第 1 列不變', function(){ setStep21({ n:3, E:E21_21, A:LEC21.A, b:LEC21.b, plane:'3d',
+        nameE:'E₂₁', focusRow:0, workRow:0, note:'E 的第 1 列 (1, 0, 0)：第 1 列不變',
+        readoutHTML:'<p><span class="math">(1, 0, 0)</span> 只拿第 1 列自己。</p>' }); }],
+      ['第 2 列 (−3, 1, 0)', function(){ setStep21({ n:3, E:E21_21, A:LEC21.A, b:LEC21.b, plane:'3d',
+        nameE:'E₂₁', focusRow:1, workRow:1, note:'−3 × 第 1 列 + 第 2 列 = (0, 2, −2 | 6)',
+        readoutHTML:'<p><span class="math">−3 × (1, 2, 1 | 2) + (3, 8, 1 | 12) = (0, 2, −2 | 6)</span>。</p>' }); }],
+      ['第 3 列不變', function(){ setStep21({ n:3, E:E21_21, A:LEC21.A, b:LEC21.b, plane:'3d',
+        nameE:'E₂₁', focusRow:2, workRow:2, note:'E 的第 3 列 (0, 0, 1)：第 3 列不變',
+        readoutHTML:'<p>第 3 列本來就沒有 <span class="math">x</span>，不用動。磚紅色的平面繞著門軸轉，交點不動。</p>' }); }]],
+    apply:function(){ setStep21({ n:3, E:ident21(3), A:LEC21.A, b:LEC21.b, plane:'3d',
+      note:'x + 2y + z = 2，　3x + 8y + z = 12，　4y + z = 2',
+      readoutHTML:'<p>三條方程式，第一步寫成矩陣。</p>' }); } },
+  { kicker:'第 7 步 · 課堂上的 E₃₂', title:'第二步：E₃₂',
+    body:'<p>第二步是第 3 列 − 2 × 第 2 列。它的矩陣是 <span class="math">E₃₂</span>：單位矩陣在第 3 列、第 2 行放 <span class="math">−2</span>。</p>' +
+      '<p>它乘的是 <span class="math">E₂₁</span> 留下來的表——清完第 1 行之後的那張表。</p>' +
+      '<p>答案的第 3 列是 <span class="math">−2 × 第 2 列 + 第 3 列</span>：<span class="math">−2 × 第 2 列 = (0, −4, 4 | −12)</span>，加上 <span class="math">(0, 4, 1 | 2)</span>，得到 <span class="math">(0, 0, 5 | −10)</span>。</p>' +
+      '<p>那就是 <span class="math">U</span> 和 <span class="math">c</span>，第十八章的那座三角形。綠色的平面躺平了。</p>',
+    presets:[
+      ['清完第 1 行的表', function(){ setStep21({ n:3, E:ident21(3), A:AFTER1_21.A, b:AFTER1_21.b, plane:'3d',
+        nameA:'E₂₁A', note:'清完第 1 行：x + 2y + z = 2，　2y − 2z = 6，　4y + z = 2',
+        readoutHTML:'<p><span class="math">E₃₂</span> 乘的是 <span class="math">E₂₁</span> 留下來的表。</p>' }); }],
+      ['E₃₂：−2 在第 3 列第 2 行', function(){ animStep21({ n:3, E:ident21(3), A:AFTER1_21.A, b:AFTER1_21.b, plane:'3d',
+        nameE:'E₃₂', nameA:'E₂₁A', nameP:'U', ringE:[2,1],
+        note:'E₃₂：單位矩陣，−2 在第 3 列、第 2 行',
+        readoutHTML:'<p>第二步：第 3 列 − 2 × 第 2 列。</p>' }, { e21: -2 }); }],
+      ['答案第 3 列', function(){ setStep21({ n:3, E:E32_21, A:AFTER1_21.A, b:AFTER1_21.b, plane:'3d',
+        nameE:'E₃₂', nameA:'E₂₁A', nameP:'U', focusRow:2, workRow:2,
+        note:'−2 × 第 2 列 + 第 3 列 = (0, 0, 5 | −10)',
+        readoutHTML:'<p><span class="math">(0, −4, 4 | −12) + (0, 4, 1 | 2) = (0, 0, 5 | −10)</span>。</p>' }); }],
+      ['三角形 U', function(){ setStep21({ n:3, E:E32_21, A:AFTER1_21.A, b:AFTER1_21.b, plane:'3d',
+        nameE:'E₃₂', nameA:'E₂₁A', nameP:'U', upperTri:true, focusRow:2,
+        note:'U 和 c：第十八章的那座三角形',
+        readoutHTML:'<p>那就是 <span class="math">U</span> 和 <span class="math">c</span>。綠色的平面躺平了：<span class="math">5z = −10</span>。</p>' }); }]],
+    apply:function(){ setStep21({ n:3, E:ident21(3), A:AFTER1_21.A, b:AFTER1_21.b, plane:'3d',
+      nameA:'E₂₁A', note:'清完第 1 行：x + 2y + z = 2，　2y − 2z = 6，　4y + z = 2',
+      readoutHTML:'<p>第二步，也是一個矩陣。</p>' }); } },
+  { kicker:'第 8 步 · 小測驗', title:'小測驗：寫出整個矩陣',
+    body:'<p>小測驗。把一步的整個矩陣寫出來：<span class="math">E₃₁</span>，第 3 列 − 2 × 第 1 列的那個矩陣，一列一列寫。聯立方程式是 <span class="math">x + y + z = 2</span>，<span class="math">y + 2z = 3</span>，<span class="math">2x + 3y + 4z = 8</span>。</p>' +
+      '<div id="q3_21Host"></div>' + dragBtns21('q3_21'),
+    apply:function(){
+      setStep21({ n:3, E:ident21(3), A:[[1,1,1],[0,1,2],[2,3,4]], b:[2,3,8], plane:'3d',
+        nameE:'E₃₁', ringE:[2,0], note:'x + y + z = 2，　y + 2z = 3，　2x + 3y + 4z = 8',
+        readoutHTML:'<p>寫出 <span class="math">E₃₁</span>，一列一列寫。</p>' });
+      blankStep21([
+        { label:'<span class="math">E₃₁ 的第 1、2 列：({0} {1} {2})，({3} {4} {5})</span>',
+          blanks:[1,0,0,0,1,0],
+          why:'第 1、2 列不改變：它們是單位矩陣的列。',
+          hint:'第 1、2 列保持原樣。哪種份量是「只拿自己」？' },
+        { label:'<span class="math">E₃₁ 的第 3 列：({0} {1} {2})</span>', blanks:[-2,0,1],
+          why:'−2 份第 1 列加 1 份第 3 列：第 3 列 − 2 × 第 1 列 = (0, 1, 2 | 4)。',
+          hint:'第 3 列 − 2 × 第 1 列：第 1 列拿多少？第 2 列呢？第 3 列呢？' }
+      ], 'q3_21', function(){
+        animStep21({ n:3, E:ident21(3), A:[[1,1,1],[0,1,2],[2,3,4]], b:[2,3,8], plane:'3d',
+          nameE:'E₃₁', focusRow:2, workRow:2,
+          note:'x + y + z = 2，　y + 2z = 3，　2x + 3y + 4z = 8',
+          readoutHTML:'<p>答案第 3 列 <span class="math">(0, 1, 2 | 4)</span>：<span class="math">x</span> 清掉了。</p>' },
+          { e20: -2 });
+      });
+    } },
+  { kicker:'第 9 步 · 兩步合一', title:'兩步，裝進一個矩陣',
+    body:'<p>兩步，兩個矩陣。用符號寫：<span class="math">E₃₂(E₂₁A) = U</span>。從右邊讀起：<span class="math">E₂₁</span> 先作用，所以它站在 <span class="math">A</span> 旁邊。</p>' +
+      '<p>我們也可以先把兩個矩陣乘起來，得到一個矩陣，一次做完兩步。<span class="math">E₃₂</span> 的每一列，混合 <span class="math">E₂₁</span> 的各列，和剛才一模一樣。</p>' +
+      '<p><span class="math">E₃₂</span> 的第 1、2 列是單位矩陣的列，所以它們複製 <span class="math">E₂₁</span> 的第 1、2 列。第 3 列是 <span class="math">−2 × 第 2 列 + 第 3 列</span>：<span class="math">−2 × (−3, 1, 0) = (6, −2, 0)</span>，加上 <span class="math">(0, 0, 1)</span>，得到 <span class="math">(6, −2, 1)</span>。</p>' +
+      '<p>這一個矩陣 <span class="math">E</span> 乘以 <span class="math">A</span>，一次就給出 <span class="math">U</span>。兩張平面一起轉，各繞各的門軸。答案第 3 列是 <span class="math">6 × 第 1 列 − 2 × 第 2 列 + 第 3 列 = (0, 0, 5 | −10)</span>。同一個 <span class="math">U</span>，一步到位。</p>',
+    presets:[
+      ['E₃₂(E₂₁A) = U', function(){ setStep21({ n:3, E:E32_21, A:AFTER1_21.A, b:AFTER1_21.b, plane:'3d',
+        nameE:'E₃₂', nameA:'E₂₁A', nameP:'U', upperTri:true,
+        note:'E₃₂(E₂₁A) = U：從右邊讀起，E₂₁ 先作用',
+        readoutHTML:'<p><span class="math">E₂₁</span> 先作用，所以它站在 <span class="math">A</span> 旁邊。</p>' }); }],
+      ['先乘 E₃₂E₂₁', function(){ setStep21({ n:3, E:E32_21, A:E21_21, b:null, noB:true, plane:'none',
+        nameE:'E₃₂', nameA:'E₂₁', nameP:'E₃₂E₂₁', focusRow:2, workRow:2,
+        note:'E₃₂ 的每一列，混合 E₂₁ 的各列',
+        readoutHTML:'<p>第 3 列：<span class="math">−2 × (−3, 1, 0) + (0, 0, 1) = (6, −2, 1)</span>。</p>' }); }],
+      ['一個矩陣做兩步', function(){ animStep21({ n:3, E:ident21(3), A:LEC21.A, b:LEC21.b, plane:'3d',
+        nameE:'E₃₂E₂₁', nameP:'U', upperTri:true, focusRow:2, workRow:2,
+        note:'E₃₂E₂₁ · A = U：兩步，一次做完',
+        readoutHTML:'<p>答案第 3 列：<span class="math">6 × 第 1 列 − 2 × 第 2 列 + 第 3 列 = (0, 0, 5 | −10)</span>。同一個 <span class="math">U</span>。</p>' },
+        { e10: -3, e20: 6, e21: -2 }); }]],
+    apply:function(){ setStep21({ n:3, E:E32_21, A:AFTER1_21.A, b:AFTER1_21.b, plane:'3d',
+      nameE:'E₃₂', nameA:'E₂₁A', nameP:'U', upperTri:true,
+      note:'E₃₂(E₂₁A) = U',
+      readoutHTML:'<p>兩步，兩個矩陣。能不能裝進一個？</p>' }); } },
+  { kicker:'第 10 步 · 順序', title:'反過來乘，行嗎？',
+    body:'<p>如果反過來乘，<span class="math">E₂₁E₃₂</span> 呢？</p>' +
+      '<p>第 2 列是 <span class="math">−3 × 第 1 列 + 第 2 列 = (−3, 1, 0)</span>。<span class="math">E₂₁</span> 的第 3 列是 <span class="math">(0, 0, 1)</span>，所以它複製 <span class="math">E₃₂</span> 的第 3 列：<span class="math">(0, −2, 1)</span>。</p>' +
+      '<p>沒有那個 6。那是<b>另一個矩陣</b>。<span class="math">E₃₂</span> 必須在第 2 列改變之後才作用在它身上，所以它必須排第二。</p>' +
+      '<div class="try"><b>步驟的順序，就是乘積的順序，從右往左讀。</b></div>',
+    presets:[
+      ['E₂₁E₃₂ = ?', function(){ setStep21({ n:3, E:ident21(3), A:E32_21, b:null, noB:true, plane:'none',
+        nameE:'E₂₁', nameA:'E₃₂', nameP:'E₂₁E₃₂', ringE:[1,0],
+        note:'E₂₁E₃₂ = ?',
+        readoutHTML:'<p>反過來乘，會得到同一個矩陣嗎？</p>' }); }],
+      ['第 2 列 (−3, 1, 0)', function(){ animStep21({ n:3, E:ident21(3), A:E32_21, b:null, noB:true, plane:'none',
+        nameE:'E₂₁', nameA:'E₃₂', nameP:'E₂₁E₃₂', focusRow:1, workRow:1,
+        note:'第 2 列：−3 × 第 1 列 + 第 2 列',
+        readoutHTML:'<p>第 2 列 <span class="math">(−3, 1, 0)</span>，和之前一樣。</p>' }, { e10: -3 }); }],
+      ['第 3 列：沒有 6', function(){ setStep21({ n:3, E:E21_21, A:E32_21, b:null, noB:true, plane:'none',
+        nameE:'E₂₁', nameA:'E₃₂', nameP:'E₂₁E₃₂', focusRow:2, workRow:2,
+        note:'第 3 列 (0, −2, 1)：那個 6 不見了，不同的矩陣',
+        readoutHTML:'<p><span class="math">E₂₁</span> 的第 3 列只複製 <span class="math">E₃₂</span> 的第 3 列。沒有 6：<b>不同的矩陣</b>。</p>' }); }],
+      ['順序就是乘積的順序', function(){ setStep21({ n:3, E:EE21, A:LEC21.A, b:LEC21.b, plane:'3d',
+        nameE:'E₃₂E₂₁', nameP:'U', upperTri:true, ringE:[2,0],
+        note:'E₃₂E₂₁ 有那個 6；E₂₁E₃₂ 沒有',
+        readoutHTML:'<p>步驟的順序，就是乘積的順序，從右往左讀。先做的那一步站在 <span class="math">A</span> 旁邊。</p>' }); }]],
+    apply:function(){ setStep21({ n:3, E:ident21(3), A:E32_21, b:null, noB:true, plane:'none',
+      nameE:'E₂₁', nameA:'E₃₂', nameP:'E₂₁E₃₂',
+      note:'E₂₁E₃₂ = ?',
+      readoutHTML:'<p>乘法換個順序，會怎樣？</p>' }); } },
+  { kicker:'第 11 步 · 換你試試', title:'換你試試：三維裡拖 E',
+    body:'<p>換你試試，在三維裡。這是清完第 1 行之後的表：<span class="math">2x + y + z = 3</span>，<span class="math">−y + z = −3</span>，<span class="math">3y + 2z = 4</span>。上下拖 <span class="math">E</span> 第 3 列、第 2 行的數字，直到綠色的平面躺平。</p>' +
+      dragBtns21('q4_21'),
+    apply:function(){
+      setStep21({ n:3, E:ident21(3), A:[[2,1,1],[0,-1,1],[0,3,2]], b:[3,-3,4], plane:'3d',
+        editableE:['e21'], focusRow:2, workRow:2,
+        note:'清完第 1 行：2x + y + z = 3，　−y + z = −3，　3y + 2z = 4',
+        readoutHTML:'<p>上下拖 <span class="math">E</span> 裡框起來的數字，直到綠色的平面躺平。</p>' });
+      dragStep21('q4_21',
+        function(){ return Math.abs(mainEmat21.product()[2][1]) < 1e-9; },
+        '答對了 ✓ 3：ℓ = 3 ÷ (−1) = −3，所以 −ℓ = 3。第 3 列 + 3 × 第 2 列 = (0, 0, 5 | −5)，z = −1。',
+        function(){
+          return '答案第 3 列還剩 ' + fmtCoord(mainEmat21.product()[2][1]) +
+            'y。第 2 列的主元是 −1。';
+        },
+        function(){ mainEmat21.animateE({ e21: 3 }); });
+    } },
+  { kicker:'第 12 步 · 總結', title:'總結：消去矩陣的四句話',
+    body:'<p>總結一下。</p>' +
+      '<p><b>1.</b> <span class="math">EA</span> 的每一列，都是 <span class="math">A</span> 各列的一個混合：<span class="math">E</span> 的第 <span class="math">i</span> 列給出份量。</p>' +
+      '<p><b>2.</b> 單位矩陣 <span class="math">I</span> 什麼都不改變：<span class="math">IA = A</span>。</p>' +
+      '<p><b>3.</b> 第 <span class="math">i</span> 列 − <span class="math">ℓ</span> × 第 <span class="math">j</span> 列，就是矩陣 <span class="math">E</span>：單位矩陣在第 <span class="math">i</span> 列、第 <span class="math">j</span> 行放 <span class="math">−ℓ</span>。</p>' +
+      '<p><b>4.</b> 好幾步依序相乘：<span class="math">E₃₂E₂₁A = U</span>，先做的那一步站在 <span class="math">A</span> 旁邊。</p>' +
+      '<p>現在來做章末練習。</p>',
+    presets:[
+      ['左邊混列', function(){ setStep21({ E:[[1,0],[-3,1]], nameE:'E₂₁', focusRow:1, workRow:1,
+        note:'EA 的每一列，混 A 的各列',
+        readoutHTML:'<p><span class="math">E</span> 的那一列給出份量。</p>' }); }],
+      ['IA = A', function(){ setStep21({ nameE:'I', note:'IA = A',
+        readoutHTML:'<p>單位矩陣什麼都不改變。</p>' }); }],
+      ['一步就是一個 E', function(){ setStep21({ E:[[1,0],[2,1]], A:[[1,2],[-2,1]], b:[3,4],
+        nameE:'E₂₁', ringE:[1,0], note:'第 i 列 − ℓ × 第 j 列：−ℓ 放在第 i 列、第 j 行',
+        readoutHTML:'<p>單位矩陣改一個數字，就是一步消去。</p>' }); }],
+      ['E₃₂E₂₁A = U', function(){ setStep21({ n:3, E:EE21, A:LEC21.A, b:LEC21.b, plane:'3d',
+        nameE:'E₃₂E₂₁', nameP:'U', upperTri:true, note:'E₃₂E₂₁A = U：先做的站在 A 旁邊',
+        readoutHTML:'<p>好幾步依序相乘，從右往左讀。</p>' }); }]],
+    apply:function(){ setStep21({ n:3, E:EE21, A:LEC21.A, b:LEC21.b, plane:'3d',
+      nameE:'E₃₂E₂₁', nameP:'U', upperTri:true, note:'E₃₂E₂₁A = U',
+      readoutHTML:'<p>每一步消去，都是一個矩陣。</p>' }); } }
+];
+var curStep21 = 0;
+var step21Dots = document.getElementById('step21Dots');
+STEPS21.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep21(i); });
+  step21Dots.appendChild(b);
+});
+function goStep21(i){
+  curStep21 = clamp(i, 0, STEPS21.length - 1);
+  var s = STEPS21[curStep21];
+  document.getElementById('step21Kicker').textContent = s.kicker;
+  document.getElementById('step21Title').textContent = s.title;
+  document.getElementById('step21Body').innerHTML = s.body;
+  var row = document.getElementById('preset21Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step21Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep21);
+  });
+  document.getElementById('step21Prev').disabled = curStep21 === 0;
+  document.getElementById('step21Next').textContent =
+    curStep21 === STEPS21.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step21Prev').addEventListener('click', function(){ goStep21(curStep21 - 1); });
+document.getElementById('step21Next').addEventListener('click', function(){
+  if (curStep21 === STEPS21.length - 1)
+    document.getElementById('summary21').scrollIntoView({ behavior: 'smooth' });
+  else goStep21(curStep21 + 1);
+});
+
+/* ---- 章末練習第 1 組：找出那個數字（原站 STEPQ） ---- */
+blankQuiz13('stepQuiz21', [
+  { label:'<span class="math">2 × 2，第 2 列 − 5 × 第 1 列：E₂₁ 在第 2 列、第 1 行放　{0}</span>',
+    blanks:[-5], why:'放的是乘數的相反數：−5。E 的第 2 列是 (−5, 1)：−5 × 第 1 列 + 第 2 列。',
+    hint:'放的數字是 −ℓ。' },
+  { label:'<span class="math">2 × 2，第 2 列 + 3 × 第 1 列：E₂₁ 在第 2 列、第 1 行放　{0}</span>',
+    blanks:[3], why:'加 3 × 第 1 列，就是減 −3 × 第 1 列：ℓ = −3，所以放 3。',
+    hint:'E 的第 2 列是（第 1 列拿多少，第 2 列拿多少）。' },
+  { label:'<span class="math">3 × 3，第 3 列 − 4 × 第 1 列：數字　{0}　放在第　{1}　列、第　{2}　行</span>',
+    blanks:[-4,3,1], why:'被改變的列（3）、被用的列（1），還有 −ℓ = −4。',
+    hint:'第 i 列 − ℓ × 第 j 列，把 −ℓ 放在第 i 列、第 j 行。' },
+  { label:'<span class="math">3 × 3，第 3 列 − ½ × 第 2 列：E₃₂ 在第 3 列、第 2 行放　{0}</span>',
+    blanks:[-0.5], why:'−ℓ = −½。可以填 -1/2 或 -0.5。',
+    hint:'乘數的相反數，這次是分數。' },
+  { label:'<span class="math">x + y = 2，　5x + 3y = 8：E₂₁ 在第 2 列、第 1 行放　{0}</span>',
+    blanks:[-5], why:'ℓ = 5 ÷ 1 = 5，所以放 −5。',
+    hint:'先找乘數：要拿掉的數 ÷ 主元。' },
+  { label:'<span class="math">2x + y = 1，　−6x + y = 5：E₂₁ 在第 2 列、第 1 行放　{0}</span>',
+    blanks:[3], why:'ℓ = −6 ÷ 2 = −3，所以 −ℓ = 3：加 3 × 第 1 列。',
+    hint:'ℓ = −6 ÷ 2。再把號改掉。' }
+], 'step_21_');
+
+/* ---- 章末練習第 2 組：算答案的一列（原站 ROWQ） ---- */
+blankQuiz13('rowQuiz21', [
+  { label:'<span class="math">E：(1, 0)，(−2, 1)；　A | b：(1, 3 | 4)，(2, 5 | 9)：　第 2 列 = ({0}, {1} | {2})</span>',
+    blanks:[0,-1,1], why:'−2 × (1, 3 | 4) + (2, 5 | 9) = (−2 + 2, −6 + 5 | −8 + 9)。',
+    hint:'E 的第 2 列說：−2 份第 1 列，加 1 份第 2 列。' },
+  { label:'<span class="math">E：(1, 0)，(3, 1)；　A | b：(1, −1 | 2)，(−3, 4 | 1)：　第 2 列 = ({0}, {1} | {2})</span>',
+    blanks:[0,1,7], why:'3 × (1, −1 | 2) = (3, −3 | 6)；再加上 (−3, 4 | 1)。',
+    hint:'3 × 第 1 列是 (3, −3 | 6)。' },
+  { label:'<span class="math">E：(1, 0)，(1, 1)；　A | b：(2, 1 | 3)，(−2, 3 | 5)：　第 2 列 = ({0}, {1} | {2})</span>',
+    blanks:[0,4,8], why:'第 1 列 + 第 2 列：(2 − 2, 1 + 3 | 3 + 5)。',
+    hint:'每一列各拿一份：加起來。' },
+  { label:'<span class="math">E 的第 3 列：(−2, 0, 1)；　A | b 的第 1、3 列：(1, 1, 1 | 3)，(2, 3, 4 | 9)：　第 3 列 = ({0}, {1}, {2} | {3})</span>',
+    blanks:[0,1,2,3], why:'−2 × (1, 1, 1 | 3) + (2, 3, 4 | 9) = (0, 1, 2 | 3)。第 2 列不用（份量 0）。',
+    hint:'E 的第 3 列：−2 份第 1 列、第 2 列不拿、1 份第 3 列。' },
+  { label:'<span class="math">E 的第 1 列：(1, 0, 0)；　A | b 的第 1 列：(1, 1, 1 | 3)：　第 1 列 = ({0}, {1}, {2} | {3})</span>',
+    blanks:[1,1,1,3], why:'E 的第 1 列是 (1, 0, 0)：第 1 列本身。',
+    hint:'(1, 0, 0) 拿的是哪幾列？' }
+], 'row_21_');
+
+/* ---- 章末練習第 3 組：乘消去矩陣（原站 PRODQ） ---- */
+blankQuiz13('prodQuiz21', [
+  { label:'<span class="math">E₂₁ 在第 2 列、第 1 行放 −2；　E₃₂ 在第 3 列、第 2 行放 −3：　E₃₂E₂₁ 的第 3 列 = ({0}, {1}, {2})</span>',
+    blanks:[6,-3,1], why:'−3 × (−2, 1, 0) + (0, 0, 1) = (6, −3, 1)。',
+    hint:'E₃₂ 的第 3 列是 (0, −3, 1)：−3 × E₂₁ 的第 2 列，加 E₂₁ 的第 3 列。' },
+  { label:'<span class="math">E₂₁：第 2 列、第 1 行放 −1；　E₃₂：第 3 列、第 2 行放 4：　E₃₂E₂₁ 的第 3 列 = ({0}, {1}, {2})</span>',
+    blanks:[-4,4,1], why:'4 × (−1, 1, 0) + (0, 0, 1) = (−4, 4, 1)。',
+    hint:'E₂₁ 的第 2 列是 (−1, 1, 0)。' },
+  { label:'<span class="math">反過來的順序，E₂₁E₃₂（−2 和 −3 同第一題）：　第 3 列 = ({0}, {1}, {2})</span>',
+    blanks:[0,-3,1], why:'E₂₁ 的第 3 列是 (0, 0, 1)：它複製 E₃₂ 的第 3 列。',
+    hint:'現在 E₂₁ 在左邊：它的各列混合 E₃₂ 的各列。' },
+  { label:'<span class="math">在 E₃₂E₂₁A 裡，先做的那一步是 E{0}</span>',
+    blanks:[21], why:'E₂₁ 站在 A 旁邊：它先作用。從右往左讀。',
+    hint:'哪個矩陣貼著 A？（填下標的兩個數字）' }
+], 'prod_21_');
+
+/* ---- 章末練習第 4 組：親手用 E 做步驟（原站 HANDS） ---- */
+var OWN21 = { A: [[1,1,1],[2,3,1],[-1,1,2]], b: [3,6,2] };
+var OWN1_21 = { A: [[1,1,1],[0,1,-1],[0,2,3]], b: [3,0,5] };
+var HANDS21 = [
+  { sys: LEC21, only: ['e10'], workRow: 1, answer: { e10: -3 },
+    task:'讓答案的第 2 列沒有 <span class="math">x</span>（課堂上的第一步）。',
+    test:function(P){ return Math.abs(P[1][0]) < 1e-9; },
+    why:'第 2 列、第 1 行放 −3：第 2 列 − 3 × 第 1 列 = (0, 2, −2 | 6)。',
+    hint:function(P){ return '第 2 列還剩 ' + fmtCoord(P[1][0]) + 'x。ℓ = 3 ÷ 1；放的數字是 −ℓ。'; } },
+  { sys: OWN21, only: ['e10', 'e20'], workRow: 2, answer: { e10: -2, e20: 1 },
+    task:'一個 <span class="math">E</span> 做完第 1 行的兩步：清掉第 2、3 列的 <span class="math">x</span>。',
+    test:function(P){ return Math.abs(P[1][0]) < 1e-9 && Math.abs(P[2][0]) < 1e-9; },
+    why:'−2 和 1：第 2 列 − 2 × 第 1 列、第 3 列 + 第 1 列。第 2、3 列變成 (0, 1, −1 | 0) 和 (0, 2, 3 | 5)。',
+    hint:function(P){
+      function xs(c){ return c === 1 ? 'x' : c === -1 ? '−x' : fmtCoord(c) + 'x'; }
+      return '第 2、3 列還剩 ' + xs(P[1][0]) + ' 和 ' + xs(P[2][0]) + '。主元是 1。';
+    } },
+  { sys: OWN1_21, only: ['e21'], workRow: 2, answer: { e21: -2 },
+    task:'第 2 行：讓綠色的平面躺平。',
+    test:function(P){ return Math.abs(P[2][1]) < 1e-9; },
+    why:'第 3 列、第 2 行放 −2：第 3 列 − 2 × 第 2 列 = (0, 0, 5 | 5)，所以 z = 1。',
+    hint:function(P){ return '第 3 列還剩 ' + fmtCoord(P[2][1]) + 'y。第 2 列的主元是 1，要拿掉的數是 2。'; } }
+];
+var hands21Idx = 0;
+var handsEmat21 = createEmat21(document.getElementById('handsEmat21'));
+function loadHands21(i){
+  hands21Idx = i;
+  var h = HANDS21[i];
+  document.getElementById('hands21Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands21Feedback').className = 'feedback';
+  document.getElementById('hands21Next').hidden = true;
+  handsEmat21.set({ n: 3, E: ident21(3), A: h.sys.A, b: h.sys.b, noB: false,
+    plane: '3d', editableE: h.only, editableA: false, dragLines: false,
+    focusRow: h.workRow, ringE: null, upperTri: false, ghost: true, pin: false,
+    thickRow: null, workRow: h.workRow, nameE: 'E', nameA: 'A', nameP: 'EA',
+    note: '', readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } });
+}
+function handsMsg21(){
+  var h = HANDS21[hands21Idx], P = handsEmat21.product();
+  var ok = h.test(P);
+  return { ok: ok,
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands21Idx === HANDS21.length - 1 ? '三題都做完了。' : '')
+      : '還沒到。' + h.hint(P),
+    hint: h.hint(P) };
+}
+document.getElementById('hands21Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands21Feedback');
+  var r = handsMsg21();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands21Idx < HANDS21.length - 1)
+    document.getElementById('hands21Next').hidden = false;
+});
+document.getElementById('hands21HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands21Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg21().hint;
+});
+document.getElementById('hands21Ans').addEventListener('click', function(){
+  var h = HANDS21[hands21Idx], fb = document.getElementById('hands21Feedback');
+  handsEmat21.animateE(h.answer);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands21Idx === HANDS21.length - 1 ? '三題都做完了。' : '');
+  if (hands21Idx < HANDS21.length - 1)
+    document.getElementById('hands21Next').hidden = false;
+});
+document.getElementById('hands21Next').addEventListener('click', function(){
+  if (hands21Idx < HANDS21.length - 1) loadHands21(hands21Idx + 1);
+});
+loadHands21(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playEmat21 = createEmat21(document.getElementById('playEmat21'));
+function resetPlay21(){
+  playEmat21.set({ n: 2, E: ident21(2), A: [[1,2],[3,4]], b: [5,11], noB: false,
+    plane: '2d', editableE: 'all', editableA: true, dragLines: true,
+    focusRow: 1, ringE: null, upperTri: false, ghost: true, pin: false,
+    thickRow: null, workRow: 1, nameE: 'E', nameA: 'A', nameP: 'EA',
+    note: '試試看：讓磚紅色的線躺平；讓它站起來；把 0 放到 E 的對角線上',
+    readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } });
+}
+resetPlay21();
+document.getElementById('play21Reset').addEventListener('click', resetPlay21);
+goStep21(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -18605,7 +19574,10 @@ var CHAPTER_META = {
      eq:'<span>z</span><span class="arrow">↗</span><span>y</span><span class="arrow">↗</span><span>x</span><span class="arrow">⇄</span><span>從最下面一列往上</span>', mins:'約 11 分鐘'},
   20:{title:'消去法卡住的時候', sub:'中文互動線性代數 · 第二單元 第二十章',
      lede:'到現在為止，消去法每次都成功。這一章看它出什麼問題，又在什麼時候，簡單交換兩列就修好了——主元位置有一個 0，有時是暫時的麻煩，有時是永久的。',
-     eq:'<span>主元位置的 0</span><span class="arrow">⇄</span><span>交換兩列，或 0 = 0、0 = 4</span>', mins:'約 11 分鐘'}
+     eq:'<span>主元位置的 0</span><span class="arrow">⇄</span><span>交換兩列，或 0 = 0、0 = 4</span>', mins:'約 11 分鐘'},
+  21:{title:'消去矩陣', sub:'中文互動線性代數 · 第二單元 第二十一章',
+     lede:'每一步消去，都是一次乘法：一個矩陣乘在左邊。改那個矩陣的一個數字，那一步就發生了——左邊的矩陣混「列」，兩步還能裝進一個矩陣。',
+     eq:'<span>E₃₂E₂₁A</span><span class="arrow">=</span><span>U</span><span class="arrow">⇄</span><span>每一步消去，都是一個矩陣</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -18628,6 +19600,7 @@ function showChapter(n, scroll){
   document.getElementById('ch18View').hidden = n !== 18;
   document.getElementById('ch19View').hidden = n !== 19;
   document.getElementById('ch20View').hidden = n !== 20;
+  document.getElementById('ch21View').hidden = n !== 21;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -18636,7 +19609,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -18671,6 +19644,7 @@ if (location.hash === '#ch17' || location.hash === '#chapter17') showChapter(17,
 if (location.hash === '#ch18' || location.hash === '#chapter18') showChapter(18, false);
 if (location.hash === '#ch19' || location.hash === '#chapter19') showChapter(19, false);
 if (location.hash === '#ch20' || location.hash === '#chapter20') showChapter(20, false);
+if (location.hash === '#ch21' || location.hash === '#chapter21') showChapter(21, false);
 
 </script>
 </body>
