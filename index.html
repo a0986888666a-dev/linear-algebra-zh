@@ -146,7 +146,8 @@ section.block{margin-top:52px}
 }
 .preset-row button.on{background:var(--accent2);color:#fff}
 .step-nav{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
-.step-dots{display:flex;gap:7px;flex:1;justify-content:center}
+.step-dots{display:flex;gap:7px;flex:1;justify-content:center;flex-wrap:wrap;min-width:0}
+@media (max-width:640px){.step-dots{order:3;flex-basis:100%}.step-nav{justify-content:space-between}}
 .step-dots button{width:36px;height:36px;min-height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card2);color:var(--muted);font-weight:900;padding:0}
 .step-dots button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .nav-btn{border:2px solid var(--coffee);background:transparent;color:var(--coffee);border-radius:999px;padding:8px 20px;font-weight:700;min-height:44px}
@@ -293,6 +294,7 @@ footer p{margin:4px 0}
 <div class="ch-switch" role="group" aria-label="章節切換">
       <button type="button" data-chapter-btn="1" class="on" aria-pressed="true">第一章 · 一條方程式，一條直線</button>
       <button type="button" data-chapter-btn="2" aria-pressed="false">第二章 · 兩條方程式，一個交點</button>
+      <button type="button" data-chapter-btn="3" aria-pressed="false">第三章 · 相交、平行，還是同一條線</button>
     </div>
   </header>
 
@@ -471,15 +473,106 @@ footer p{margin:4px 0}
     <p class="sec-intro">你的兩條直線。改任何數字、拖線上的點、或拖整條線平移，交點即時跟著變。試試看：先讓它們相交在 <span class="math">(0, 0)</span>，再相交在 <span class="math">(4, 1)</span>。</p>
     <div class="card"><div class="plane-wrap" id="playPlane2"></div></div>
     <div class="next-card">
-      <div class="k">下一章預告 · 第三章（製作中）</div>
+      <div class="k">下一章 · 第三章</div>
       <h3>相交、平行，還是同一條線</h3>
       <p>這一章兩條線總是交於一點。下一章把剩下的情形補齊：兩條線平行、永遠不相交時會怎樣？兩條線完全重合時又會怎樣？</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="1" style="color:#f6e7d2;border-color:#f6e7d2">← 回第一章〈一條方程式，一條直線〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="3" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈相交、平行，還是同一條線〉→</button><button class="btn ghost" type="button" data-goto-chapter="1" style="color:#f6e7d2;border-color:#f6e7d2">← 回第一章〈一條方程式，一條直線〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三章 ================= -->
+  <div id="ch3View" hidden>
+  <section class="block" id="chapter3">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">先把用詞說清楚：等號左邊叫<b>左邊</b>，等號右邊的數叫<b>右邊</b>。兩條線方向相同、永遠不相交，叫<b>平行</b>；兩條線完全疊在一起，叫<b>同一條線</b>（重合）。第一條方程式和它的直線用<span style="color:var(--accent2);font-weight:900">藍綠色</span>，第二條用<span style="color:var(--accent);font-weight:900">磚紅色</span>，整章都一樣。兩條線相遇的方式只有三種：相遇一次、永遠不相遇、處處相遇。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step3Kicker"></div>
+          <h3 class="step-title" id="step3Title"></h3>
+          <div class="step-body" id="step3Body"></div>
+          <div id="step3Quiz"></div>
+          <div class="preset-row" id="preset3Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainPlane3"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step3Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step3Dots"></div>
+        <button class="nav-btn primary" id="step3Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary3">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 三種情形</h3><p>兩條線相交一次、永遠不相交、或是同一條線——對應一組解、<b>無解</b>、<b>無限多組解</b>。</p></div>
+        <div class="sum-item"><h3>2 · 左邊不是倍數</h3><p>第二條的左邊<b>不是</b>第一條左邊的倍數，兩條線就相交於一點。</p></div>
+        <div class="sum-item"><h3>3 · 左邊是倍數，再看右邊</h3><p>左邊是倍數時，比較右邊：同一個倍數就是同一條線；不是同一個倍數，就是平行。</p></div>
+        <div class="sum-item"><h3>4 · 同乘一個數，線不動</h3><p>一條方程式兩邊同乘同一個<b>非零</b>的數，直線留在原地。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice3">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先判斷解的個數、再填數字、再想觀念、最後自己造聯立方程式。答錯都有說明，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 有幾組解？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先比較左邊，再比較右邊。</p>
+      <div id="classifyQuiz3"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 填數字</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先讓兩條線平行，再讓兩條方程式是同一條線，最後找一個讓它無解的數。</p>
+      <div id="blankQuiz3"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 想一想</h3>
+      <div id="conceptQuiz3"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 造聯立方程式</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="build3Task"></div>
+          <p style="color:var(--muted);margin:0" id="build3Hint"></p>
+          <div class="action-row">
+            <button class="btn" id="build3Check" type="button">檢查</button>
+            <button class="btn ghost" id="build3Reset" type="button">重來</button>
+            <button class="btn ghost" id="build3Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="build3Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="buildPlane3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground3">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的兩條直線。改任何數字、拖線上的點、或拖整條線平移，情形即時跟著變。試試看：先讓它們平行，再讓它們變成同一條線。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playPlane3"></div>
+      <div class="action-row"><button class="btn ghost" id="play3Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章預告 · 第四章（製作中）</div>
+      <h3>向量：箭頭與一欄數字</h3>
+      <p>一欄裡的兩個數字，和它們畫出的那支箭頭。下一章把眼光從直線移到向量。</p>
+      <div class="eqs">⎡ 3 ⎤<br>⎣ 2 ⎦</div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="2" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二章〈兩條方程式，一個交點〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一、二章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一、二、三章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -943,8 +1036,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n === 1 || n === 2){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 1 ? 10 : 11) + ' 分鐘</span></a>';
+      if (n === 1 || n === 2 || n === 3){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -1268,6 +1361,11 @@ function fmtCoord(v){
 }
 function fmtMeet(p){ return '(' + fmtCoord(p.x) + ', ' + fmtCoord(p.y) + ')'; }
 
+function classifyCoincident(eqs){
+  var e1 = eqs[0], e2 = eqs[1];
+  return e1.a * e2.b - e2.a * e1.b === 0 &&
+    e1.a * e2.c === e2.a * e1.c && e1.b * e2.c === e2.b * e1.c;
+}
 function createTwoPlane(root, opts){
   opts = opts || {};
   var state = {
@@ -1390,8 +1488,9 @@ function createTwoPlane(root, opts){
     }).join('');
     noteEl.textContent = state.note || '';
     hintEl.innerHTML = state.pickMode ? '點圖上的格點作答'
+      : (state.only && state.only.length === 0 ? '按左邊按鈕，一步一步看交點怎麼跑'
       : (state.only ? '拖整條線平移，或改下方沒有鎖住的數字（吸附整數格點）'
-                    : '拖線上的點轉動直線、拖整條線平移，方程式即時跟著變（吸附整數格點）');
+                    : '拖線上的點轉動直線、拖整條線平移，方程式即時跟著變（吸附整數格點）'));
     KEYS.forEach(function(k){
       var c = ctrlEls[k[0]]; if (!c) return;
       var locked = state.only && state.only.indexOf(k[0]) < 0;
@@ -1407,12 +1506,15 @@ function createTwoPlane(root, opts){
       el('line', {x1:px(gp.x), y1:py(0), x2:px(gp.x), y2:py(gp.y), 'class':'guide-l'}, gDyn);
       el('line', {x1:px(0), y1:py(gp.y), x2:px(gp.x), y2:py(gp.y), 'class':'guide-l'}, gDyn);
     }
+    var coincident = classifyCoincident(state.eqs);
     state.eqs.forEach(function(e, ei){
       var seg = clipLine(e.a, e.b, e.c); if (!seg) return;
       var hit = el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
         stroke:'transparent', 'stroke-width':34, 'stroke-linecap':'round', style:'cursor:grab;touch-action:none'}, gDyn);
-      el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
-        stroke:LINE_COLORS[ei], 'stroke-width':5, 'stroke-linecap':'round', 'pointer-events':'none'}, gDyn);
+      var lineAttrs = {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+        stroke:LINE_COLORS[ei], 'stroke-width':5, 'stroke-linecap':'round', 'pointer-events':'none'};
+      if (coincident && ei === 1) lineAttrs['stroke-dasharray'] = '12 10';
+      el('line', lineAttrs, gDyn);
       drag(hit, function(p){
         if (state.pickMode) return;
         var cKey = ei === 0 ? 'b0' : 'b1';
@@ -1854,6 +1956,354 @@ loadMake(0);
 /* ---- 自由探索 ---- */
 createTwoPlane(document.getElementById('playPlane2'), { eqs:[[2,-1,0],[-1,2,3]], controls:true });
 
+/* ================= 第三章：相交、平行，還是同一條線 =================
+   結構、步驟順序、範例數字與練習設計比照原站第三章
+   Crossing, Parallel or the Same Line，以繁體中文重講。 */
+function classify3(eqs){
+  var e1 = eqs[0], e2 = eqs[1];
+  if (e1.a * e2.b - e2.a * e1.b !== 0) return 'one';
+  var same = e1.a * e2.c === e2.a * e1.c && e1.b * e2.c === e2.b * e1.c;
+  return same ? 'many' : 'none';
+}
+var mainPlane3 = createTwoPlane(document.getElementById('mainPlane3'), {
+  eqs: [[1,1,2],[1,-1,0]], controls: true
+});
+function setStep3Plane(eqs, extra){
+  var s = mainPlane3.state;
+  s.showMeet = true; s.target = null; s.testPt = null; s.failPts = [];
+  s.guides = null; s.only = null; s.pickMode = false; s.dragPoints = true;
+  if (extra) extra(s);
+  mainPlane3.setEqs(eqs);
+}
+var your3Idx = 0;
+var STEPS3 = [
+  { kicker:'第 1 步 · 三種情形', title:'兩條線，只有三種放法',
+    body:'<p>第二章的聯立方程式，兩條線總是相交於一點。但兩條直線放在一起，其實只有三種情形：</p>' +
+      '<p>· <b>相交</b>：交於一點——<b>一組解</b>。<br>' +
+      '· <b>平行</b>：並排走、永遠不相交——<b>無解</b>。<br>' +
+      '· <b>同一條線</b>：完全疊在一起，例如通過 (−2, 2)、(0, 0)、(2, −2) 的那條線，線上的每一點都在兩條線上——<b>無限多組解</b>。</p>' +
+      '<p>所以一組兩條方程式的聯立方程式，只可能有一組解、無解、或無限多組解。這一章要學的是：<b>只看數字，就判斷出是哪一種。</b></p>' +
+      '<div class="try"><b>動手：</b>按下方按鈕，輪流看三種情形。</div>',
+    presets:[
+      ['相交：一組解', function(){ mainPlane3.setEqs([[1,1,2],[1,-1,0]]); }],
+      ['平行：無解', function(){ mainPlane3.setEqs([[1,1,2],[1,1,5]]); }],
+      ['同一條線：無限多組解', function(){ mainPlane3.setEqs([[1,1,0],[2,2,0]]); }]
+    ],
+    apply:function(){ setStep3Plane([[1,1,2],[1,-1,0]]); } },
+  { kicker:'第 2 步 · 平行', title:'永遠不相交的兩條線',
+    body:'<p>看 <span class="math">x + y = 2</span> 和 <span class="math">x + y = 5</span>。兩條能同時成立嗎？</p>' +
+      '<p>試一組數對 (1, 1)：1 + 1 = 2 ✓，但 1 + 1 ≠ 5 ✗。其實不管選哪一組，<span class="math">x + y</span> 都只是一個數——它不可能同時是 2 又是 5。</p>' +
+      '<p>圖上兩條線傾斜程度相同、間隔始終一樣：左邊完全相同、只改右邊，直線只是平移（第一章學過）。它們<b>平行、永遠不相交，無解</b>。</p>',
+    apply:function(){ setStep3Plane([[1,1,2],[1,1,5]], function(s){ s.failPts = [{x:1,y:1}]; }); } },
+  { kicker:'第 3 步 · 藏起來的平行', title:'左邊是兩倍',
+    body:'<p>平行有時會藏起來。看 <span class="math">2x + y = 1</span> 和 <span class="math">4x + 2y = 6</span>：第二條的左邊，每一項都是第一條的兩倍（4x = 2·2x、2y = 2·y）。</p>' +
+      '<p>把第二條兩邊同除以 2：<span class="math">2x + y = 3</span>。磚紅色線<b>沒有移動</b>——兩邊同乘同除，解不變，還是同一條線，只是寫得小一點。</p>' +
+      '<p>化簡後要 <span class="math">2x + y</span> 同時是 1 和 3，不可能。所以這兩條也是<b>平行，無解</b>。</p>',
+    presets:[
+      ['第二條 ÷ 2', function(){ mainPlane3.setEqs([[2,1,1],[2,1,3]]); }],
+      ['改回來', function(){ mainPlane3.setEqs([[2,1,1],[4,2,6]]); }]
+    ],
+    apply:function(){ setStep3Plane([[2,1,1],[4,2,6]]); } },
+  { kicker:'第 4 步 · 小測驗', title:'小測驗：相交還是平行？',
+    body:'<p>每一組的兩條線，是相交還是平行？<b>先比較左邊</b>：第二條的左邊是不是第一條左邊的倍數？</p>',
+    quiz:[
+      {q:'x + y = 3 和 x + y = 7', opts:[['相交',false],['平行',true]],
+       ok:'左邊相同（1 倍），右邊 3 和 7 不同：平行。', no:'左邊相同，x + y 不可能同時是 3 又是 7：平行。'},
+      {q:'x + 2y = 1 和 2x + 4y = 5', opts:[['相交',false],['平行',true]],
+       ok:'左邊是 2 倍，右邊 1 的 2 倍是 2，不是 5：平行。', no:'左邊是 2 倍（2x + 4y），右邊卻不是 2 倍：平行。'},
+      {q:'x + y = 3 和 x − y = 3', opts:[['相交',true],['平行',false]],
+       ok:'左邊不是倍數關係（y 前面 1 和 −1 不同向）：相交。', no:'左邊不是倍數關係：相交於一點。'},
+      {q:'3x − y = 2 和 6x − 2y = 1', opts:[['相交',false],['平行',true]],
+       ok:'左邊是 2 倍，右邊 2 的 2 倍是 4，不是 1：平行。', no:'左邊是 2 倍，右邊不是 2 倍：平行。'},
+      {q:'2x + y = 4 和 x + 2y = 4', opts:[['相交',true],['平行',false]],
+       ok:'左邊不是倍數關係：相交。', no:'左邊不是倍數關係（2、1 和 1、2）：相交於一點。'}
+    ],
+    apply:function(){ setStep3Plane([[1,1,3],[1,1,7]]); } },
+  { kicker:'第 5 步 · 同一條線', title:'同一條線，寫了兩次',
+    body:'<p>看 <span class="math">x + 2y = 3</span> 和 <span class="math">2x + 4y = 6</span>。這次第二條<b>整條</b>都是第一條的兩倍：2·(x + 2y) = 2x + 4y，而且 2·3 = 6，右邊也是兩倍。</p>' +
+      '<p>把第二條同除以 2，就變回 <span class="math">x + 2y = 3</span>，和第一條一模一樣。圖上磚紅色線正好疊在藍綠色線上（虛線就是重合的兩條）。</p>' +
+      '<p>驗算兩個點：(3, 0)：3 + 2·0 = 3 ✓、2·3 + 4·0 = 6 ✓；(1, 1)：1 + 2·1 = 3 ✓、2·1 + 4·1 = 6 ✓。線上的<b>每一點</b>都同時解兩條方程式：<b>無限多組解，整條線都是解</b>。</p>',
+    apply:function(){ setStep3Plane([[1,2,3],[2,4,6]]); } },
+  { kicker:'第 6 步 · 任何倍數', title:'乘以任何非零的數',
+    body:'<p>倍數可以是任何數，負的也可以。看 <span class="math">x − y = 1</span> 和 <span class="math">−2x + 2y = −2</span>：把第一條乘以 −2，−2·(x − y = 1) 展開正是 −2x + 2y = −2 ✓。</p>' +
+      '<div class="try"><b>規則：一條方程式兩邊同乘同一個數（不能是 0），直線不移動。</b>乘以 3，還是同一條線。</div>' +
+      '<p>所以這兩條也是同一條線，線上的每一點都是解。</p>',
+    presets:[
+      ['第一條 × 3：3x − 3y = 3', function(){ mainPlane3.setEqs([[3,-3,3],[-2,2,-2]]); }],
+      ['改回來', function(){ mainPlane3.setEqs([[1,-1,1],[-2,2,-2]]); }]
+    ],
+    apply:function(){ setStep3Plane([[1,-1,1],[-2,2,-2]]); } },
+  { kicker:'第 7 步 · 小測驗', title:'小測驗：有幾組解？',
+    body:'<p><span class="math">x − 3y = 2</span> 和 <span class="math">2x − 6y = 4</span>，這個聯立方程式有幾組解？先自己判斷，再看圖。</p>',
+    quiz:[
+      {q:'有幾組解？', opts:[['一組',false],['無解',false],['無限多組',true]],
+       ok:'第二條兩邊都是第一條的 2 倍（2·2 = 4 也對上）：同一條線，無限多組解。圖上虛線就是重合的兩條線，通過 (2, 0)。',
+       no:'比較右邊是不是同一個倍數：左邊是 2 倍，2·2 = 4，右邊也對上——是同一條線，不是平行。'}
+    ],
+    apply:function(){ setStep3Plane([[1,-3,2],[2,-6,4]]); } },
+  { kicker:'第 8 步 · 從數字判斷', title:'從數字讀出來',
+    body:'<p>判斷方法只有兩步。先看懂「左邊是倍數」：<span class="math">2x + 3y</span> 乘以 2 得 <span class="math">4x + 6y</span>——x、y 前面的數要<b>同乘同一個倍數</b>。</p>' +
+      '<p><b>第 1 步：</b>第二條的左邊，是第一條左邊的倍數嗎？<b>不是</b> → 相交，一組解。<br>' +
+      '<b>第 2 步：是</b> → 用同一個倍數比較右邊：右邊也是同一個倍數 → 同一條線，無限多組解；右邊不是 → 平行，無解。</p>' +
+      '<p>例：<span class="math">x + 2y = 4</span> 和 <span class="math">3x + 6y = 12</span>。左邊：1·3 = 3、2·3 = 6，是 3 倍；右邊：4·3 = 12，同一個倍數 → 同一條線。</p>' +
+      '<div class="try"><b>動手：</b>按下方按鈕換兩個變體：右邊 12 改成 10（4·3 = 12，不是 10 → 平行）；再把 6 改成 5（2·3 = 6，不是 5，左邊根本不是倍數 → 相交於 (4, 0)）。</div>',
+    presets:[
+      ['3x + 6y = 12：同一條線', function(){ mainPlane3.setEqs([[1,2,4],[3,6,12]]); }],
+      ['右邊改 10：平行', function(){ mainPlane3.setEqs([[1,2,4],[3,6,10]]); }],
+      ['6 改 5：相交於 (4, 0)', function(){ mainPlane3.setEqs([[1,2,4],[3,5,12]]); }]
+    ],
+    apply:function(){ setStep3Plane([[1,2,4],[3,6,12]]); } },
+  { kicker:'第 9 步 · 走向平行', title:'轉向平行時，交點跑掉',
+    body:'<p>看 <span class="math">x + y = 2</span> 和 <span class="math">2x + y = 5</span>，相交於 (3, −1)。把第二條 x 前面的數從 2 慢慢縮小、轉向和第一條同方向，按下方按鈕一步一步看：</p>' +
+      '<table><tr><th>x 前面的數</th><th>相交於</th></tr>' +
+      '<tr><td>2</td><td>(3, −1)</td></tr>' +
+      '<tr><td>1.5</td><td>(6, −4)</td></tr>' +
+      '<tr><td>1.2</td><td>(15, −13)，跑出畫面</td></tr>' +
+      '<tr><td>1.1</td><td>(30, −28)</td></tr>' +
+      '<tr><td>1</td><td>平行：永遠不相交</td></tr></table>' +
+      '<p>方向越接近，交點沿著藍綠色線跑得越遠；正好平行時（x + y = 2 和 x + y = 5），交點就不見了——無解。轉回來，交點就回家。</p>',
+    presets:[
+      ['2：交於 (3, −1)', function(){ mainPlane3.setEqs([[1,1,2],[2,1,5]]); }],
+      ['1.5：交於 (6, −4)', function(){ mainPlane3.setEqs([[1,1,2],[1.5,1,5]]); }],
+      ['1.2：交於 (15, −13)', function(){ mainPlane3.setEqs([[1,1,2],[1.2,1,5]]); }],
+      ['1.1：交於 (30, −28)', function(){ mainPlane3.setEqs([[1,1,2],[1.1,1,5]]); }],
+      ['1：平行', function(){ mainPlane3.setEqs([[1,1,2],[1,1,5]]); }]
+    ],
+    apply:function(){
+      setStep3Plane([[1,1,2],[2,1,5]], function(s){ s.only = []; s.dragPoints = false; });
+    } },
+  { kicker:'第 10 步 · 換你試試', title:'換你試試',
+    body:'<p id="your3Task"></p>' +
+      '<p>改任何數字都可以：拖滑桿、拖線上的點轉動、或拖整條線平移。起點是 <span class="math">x + y = 2</span> 和 <span class="math">x − y = 0</span>，相交於 (1, 1)。</p>' +
+      '<div class="action-row"><button class="btn" id="your3Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="your3Reset" type="button">重來</button>' +
+      '<button class="btn ghost" id="your3Next" type="button" hidden>下一題 →</button></div>' +
+      '<div class="feedback" id="your3Feedback"></div>',
+    apply:function(){
+      your3Idx = 0;
+      setStep3Plane([[1,1,2],[1,-1,0]]);
+      var task = document.getElementById('your3Task');
+      var fb = document.getElementById('your3Feedback');
+      var nextBtn = document.getElementById('your3Next');
+      function load(){
+        task.innerHTML = your3Idx === 0
+          ? '<b>第 1 題（共 2 題）：造出一個無解的聯立方程式。</b>'
+          : '<b>第 2 題（共 2 題）：造出一個有無限多組解的聯立方程式。</b>';
+        fb.className = 'feedback'; nextBtn.hidden = true;
+        mainPlane3.setEqs([[1,1,2],[1,-1,0]]);
+      }
+      load();
+      document.getElementById('your3Reset').addEventListener('click', load);
+      nextBtn.addEventListener('click', function(){ your3Idx = 1; load(); });
+      document.getElementById('your3Check').addEventListener('click', function(){
+        var kind = classify3(mainPlane3.state.eqs);
+        var want = your3Idx === 0 ? 'none' : 'many';
+        var ok = kind === want;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        if (ok && your3Idx === 0){
+          fb.innerHTML = '答對了 ✓ 無解：第二條的左邊是第一條左邊的倍數，右邊卻不是同一個倍數——兩條線平行。';
+          nextBtn.hidden = false;
+        } else if (ok){
+          fb.innerHTML = '答對了 ✓ 無限多組解：第二條整條（兩邊）都是第一條的倍數——同一條線，線上的每一點都是解。兩題全過 ☕';
+        } else if (your3Idx === 0){
+          fb.innerHTML = kind === 'many'
+            ? '這是同一條線（無限多組解），不是無解。讓左邊保持倍數關係，但把右邊改成不是同一個倍數，兩條線就平行了。'
+            : '兩條線還相交於一點。讓第二條的左邊變成第一條左邊的倍數，右邊卻不是同一個倍數。';
+        } else {
+          fb.innerHTML = kind === 'none'
+            ? '這是平行（無解），還差一步：把右邊也改成同一個倍數，兩條線就重合成同一條。'
+            : '兩條線還相交於一點。讓第二條整條（左邊和右邊）都是第一條的同一個倍數。';
+        }
+      });
+    } }
+];
+var curStep3 = 0;
+var step3Dots = document.getElementById('step3Dots');
+STEPS3.forEach(function(_, i){
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i+1) + ' 步');
+  b.addEventListener('click', function(){ goStep3(i); });
+  step3Dots.appendChild(b);
+});
+function goStep3(i){
+  curStep3 = clamp(i, 0, STEPS3.length - 1);
+  var s = STEPS3[curStep3];
+  document.getElementById('step3Kicker').textContent = s.kicker;
+  document.getElementById('step3Title').textContent = s.title;
+  document.getElementById('step3Body').innerHTML = s.body;
+  var qHost = document.getElementById('step3Quiz');
+  if (s.quiz) buildQuiz2(qHost, s.quiz); else qHost.innerHTML = '';
+  var row = document.getElementById('preset3Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step3Dots.querySelectorAll('button').forEach(function(b, idx){ b.classList.toggle('on', idx === curStep3); });
+  document.getElementById('step3Prev').disabled = curStep3 === 0;
+  document.getElementById('step3Next').textContent = curStep3 === STEPS3.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step3Prev').addEventListener('click', function(){ goStep3(curStep3 - 1); });
+document.getElementById('step3Next').addEventListener('click', function(){
+  if (curStep3 === STEPS3.length - 1) document.getElementById('summary3').scrollIntoView({behavior:'smooth'});
+  else goStep3(curStep3 + 1);
+});
+goStep3(0);
+
+/* ---- 章末練習第 1 組：判斷解的個數 ---- */
+buildQuiz2(document.getElementById('classifyQuiz3'), [
+  {q:'x + y = 4 和 x + y = 1', opts:[['一組',false],['無解',true],['無限多組',false]],
+   ok:'左邊相同，右邊 4 和 1 不同：平行，無解。', no:'左邊相同、右邊不同：平行，無解。'},
+  {q:'x − y = 2 和 3x − 3y = 6', opts:[['一組',false],['無解',false],['無限多組',true]],
+   ok:'第二條整條是第一條的 3 倍（2·3 = 6）：同一條線，無限多組。', no:'左邊 3 倍，右邊 2·3 = 6 也對上：同一條線，無限多組。'},
+  {q:'x + y = 4 和 x − y = 2', opts:[['一組',true],['無解',false],['無限多組',false]],
+   ok:'左邊不是倍數關係：相交，一組解。', no:'左邊不是倍數關係：相交，一組解。'},
+  {q:'2x + y = 3 和 6x + 3y = 3', opts:[['一組',false],['無解',true],['無限多組',false]],
+   ok:'左邊 3 倍，右邊 3·3 = 9，不是 3：平行，無解。', no:'左邊 3 倍，右邊不是 3 倍：平行，無解。'},
+  {q:'x + 3y = 2 和 2x + 5y = 4', opts:[['一組',true],['無解',false],['無限多組',false]],
+   ok:'x 前面 2 倍，但 3·2 = 6，不是 5，左邊不是倍數：相交，一組解。', no:'3·2 = 6，不是 5，左邊不是倍數：相交，一組解。'},
+  {q:'−x + 2y = 5 和 2x − 4y = −10', opts:[['一組',false],['無解',false],['無限多組',true]],
+   ok:'第二條是第一條的 −2 倍，5·(−2) = −10 也對上：同一條線，無限多組。', no:'倍數是 −2，右邊 5·(−2) = −10 對上：同一條線，無限多組。'},
+  {q:'y = 2 和 y = 5', opts:[['一組',false],['無解',true],['無限多組',false]],
+   ok:'兩條水平線，y 不可能同時是 2 又是 5：平行，無解。', no:'y 不可能同時是 2 又是 5：無解。'},
+  {q:'x = 1 和 y = 3', opts:[['一組',true],['無解',false],['無限多組',false]],
+   ok:'鉛直線和水平線相交於 (1, 3)：一組解。', no:'x = 1 和 y = 3 相交於 (1, 3)：一組解。'}
+]);
+
+/* ---- 章末練習第 2 組：填數字 ---- */
+(function(){
+  var host = document.getElementById('blankQuiz3');
+  var items = [
+    {head:'讓兩條線平行：',
+     html:'x + 2y = 3，&nbsp; 2x + <input class="blank" inputmode="numeric" aria-label="空格">y = 1',
+     ans:[4], why:'左邊要 2 倍：2·2 = 4，右邊 1 不是 2 倍，所以平行。',
+     hint:'x 前面從 1 變 2，是 2 倍；y 前面也要 2 倍。'},
+    {html:'3x − y = 2，&nbsp; <input class="blank" inputmode="numeric" aria-label="空格">x − 2y = 5',
+     ans:[6], why:'y 前面從 −1 變 −2，是 2 倍；x 前面 3·2 = 6，右邊 5 不是 2 倍，平行。',
+     hint:'先看 y 前面：−1 到 −2 是幾倍？x 前面用同一個倍數。'},
+    {head:'讓兩條方程式是同一條線：',
+     html:'x + y = 4，&nbsp; 5x + 5y = <input class="blank" inputmode="numeric" aria-label="空格">',
+     ans:[20], why:'左邊 5 倍，右邊也要 5 倍：4·5 = 20。',
+     hint:'左邊是幾倍，右邊就用同一個倍數。'},
+    {html:'2x − y = 1，&nbsp; −4x + <input class="blank" inputmode="numeric" aria-label="空格">y = −2',
+     ans:[2], why:'倍數是 −2：x 前面 2·(−2) = −4、右邊 1·(−2) = −2，y 前面 −1·(−2) = 2。',
+     hint:'先找倍數：2 到 −4 是乘以 −2。'},
+    {html:'4x + 2y = 6，&nbsp; 2x + y = <input class="blank" inputmode="numeric" aria-label="空格">',
+     ans:[3], why:'第二條是第一條的 1/2：6 的一半是 3。',
+     hint:'左邊從 4x + 2y 變 2x + y，是除以 2；右邊也除以 2。'},
+    {head:'找一個讓它無解的數：',
+     html:'x + 3y = 2，&nbsp; 2x + 6y = <input class="blank" inputmode="numeric" aria-label="空格">',
+     anyExcept:4, why:'左邊是 2 倍；填 4 會變成同一條線（2·2 = 4），填其他任何數都是平行、無解。',
+     hint:'左邊是 2 倍。想一想：填哪個數會變成同一條線？避開它。'}
+  ];
+  items.forEach(function(item){
+    if (item.head){
+      var h = document.createElement('p');
+      h.innerHTML = '<b>' + item.head + '</b>';
+      h.style.margin = '14px 0 0';
+      host.appendChild(h);
+    }
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext math" style="font-style:normal">' + item.html + '</div>' +
+      '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div><div class="feedback"></div>';
+    var fb = div.querySelector('.feedback');
+    div.querySelector('button').addEventListener('click', function(){
+      var vals = Array.prototype.map.call(div.querySelectorAll('.blank'), function(inp){
+        return parseFloat(String(inp.value).replace('−','-'));
+      });
+      var ok = item.anyExcept !== undefined
+        ? (isFinite(vals[0]) && vals[0] !== item.anyExcept)
+        : vals.every(function(v, k){ return v === item.ans[k]; });
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = ok ? '答對了 ✓ ' + item.why : '還不對。提示：' + item.hint;
+    });
+    host.appendChild(div);
+  });
+})();
+
+/* ---- 章末練習第 3 組：觀念 ---- */
+buildQuiz2(document.getElementById('conceptQuiz3'), [
+  {q:'一組數對 (x, y)，能同時讓 x + y = 3 和 x + y = 8 成立嗎？',
+   opts:[['能，恰好一組',false],['不能，永遠不能',true],['能，無限多組',false]],
+   ok:'x + y 只是一個數，不能同時是 3 又是 8：兩條線平行，無解。',
+   no:'x + y 只是一個數，不能同時是 3 又是 8：不能。'},
+  {q:'兩個不同的點，都解同一個兩條方程式的聯立方程式。它有幾組解？',
+   opts:[['恰好兩組',false],['無限多組',true],['無解',false]],
+   ok:'不同的兩條線最多共用一個點；共用兩個點，表示是同一條線，線上的每一點都是解：無限多組。',
+   no:'共用兩個點的，只能是同一條線：無限多組。'},
+  {q:'一組聯立方程式的兩條線相交於 (2, 1)。(5, 0) 也能同時解兩條方程式嗎？',
+   opts:[['能',false],['不能',true],['右邊是 0 時才能',false]],
+   ok:'相交的兩條線只相遇一次，就在 (2, 1)，其他數對不可能同時解兩條。',
+   no:'相交只相遇一次，在 (2, 1)：(5, 0) 不能。'},
+  {q:'把 x − 2y = 4 兩邊同乘以 3，它的直線會怎樣？',
+   opts:[['平行滑動',false],['轉動',false],['留在原地',true]],
+   ok:'得到 3x − 6y = 12，解完全相同，例如 (4, 0) 和 (0, −2) 都還在線上：同一條線，留在原地。',
+   no:'3x − 6y = 12 和原來同解，(4, 0)、(0, −2) 都還在：留在原地。'}
+]);
+
+/* ---- 章末練習第 4 組：造聯立方程式 ---- */
+var BUILD3Q = [
+  {start:[[1,-2,2],[1,1,1]], only:['a10','a11'], target:null,
+   prompt:'只能改<b>第二條方程式</b>裡 x、y 前面的數（右邊的 1 不動），讓兩條線<b>永遠不相交</b>。',
+   check:function(eqs){ return classify3(eqs) === 'none'; },
+   why:'例如 x − 2y = 1：和 x − 2y = 2 方向相同、右邊不同，平行，無解。',
+   hint:'讓第二條的左邊變成 x − 2y 的倍數（例如就改成 x − 2y），右邊的 1 不是同一個倍數，就平行了。'},
+  {start:[[1,2,3],[2,4,1]], only:['b1'], target:null,
+   prompt:'只能改<b>第二條方程式右邊的數</b>，讓兩條線變成<b>同一條線</b>。',
+   check:function(eqs){ return classify3(eqs) === 'many'; },
+   why:'2x + 4y = 6：整條是 x + 2y = 3 的 2 倍，同一條線。',
+   hint:'左邊已經是 2 倍了，右邊也要是 3 的 2 倍。'},
+  {start:[[1,1,1],[1,1,4]], only:['a10','a11'], target:{x:-1,y:2},
+   prompt:'只能改<b>第二條方程式</b>裡 x、y 前面的數（右邊的 4 不動），讓兩條線相交於 <b>(−1, 2)</b>（金色圈）。',
+   check:function(eqs){
+     var m = meetOf({a:eqs[0].a,b:eqs[0].b,c:eqs[0].c}, {a:eqs[1].a,b:eqs[1].b,c:eqs[1].c});
+     return m && Math.abs(m.x + 1) < 1e-9 && Math.abs(m.y - 2) < 1e-9;
+   },
+   why:'例如 2x + 3y = 4（−2 + 6 = 4），或 2y = 4。條件是：−1 乘以 x 前面的數，加 2 乘以 y 前面的數，要等於 4。',
+   hint:'(−1, 2) 已經在藍綠色線上了。把磚紅色線轉到也通過它：−1 乘以 x 前面的數，加 2 乘以 y 前面的數，必須等於 4。'}
+];
+var build3Idx = 0;
+var buildPlane3 = createTwoPlane(document.getElementById('buildPlane3'), {
+  eqs: BUILD3Q[0].start, controls:true
+});
+function loadBuild3(i){
+  build3Idx = i;
+  var q = BUILD3Q[i];
+  document.getElementById('build3Task').innerHTML =
+    '<div class="big">第 ' + (i+1) + ' 題（共 ' + BUILD3Q.length + ' 題）</div><div>' + q.prompt + '</div>';
+  document.getElementById('build3Hint').textContent = '提示：' + q.hint;
+  document.getElementById('build3Feedback').className = 'feedback';
+  document.getElementById('build3Next').hidden = true;
+  buildPlane3.state.target = q.target;
+  buildPlane3.state.only = q.only;
+  buildPlane3.state.dragPoints = true;
+  buildPlane3.setEqs(q.start);
+}
+document.getElementById('build3Reset').addEventListener('click', function(){ loadBuild3(build3Idx); });
+document.getElementById('build3Next').addEventListener('click', function(){ loadBuild3(build3Idx + 1); });
+document.getElementById('build3Check').addEventListener('click', function(){
+  var q = BUILD3Q[build3Idx], fb = document.getElementById('build3Feedback');
+  var ok = q.check(buildPlane3.state.eqs);
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok ? '答對了 ✓ ' + q.why + (build3Idx === BUILD3Q.length - 1 ? ' 三題全過 ☕' : '')
+                    : '還沒達成。' + q.hint;
+  if (ok && build3Idx < BUILD3Q.length - 1) document.getElementById('build3Next').hidden = false;
+});
+loadBuild3(0);
+
+/* ---- 自由探索 ---- */
+var playPlane3 = createTwoPlane(document.getElementById('playPlane3'), {
+  eqs:[[1,1,2],[2,1,5]], controls:true
+});
+document.getElementById('play3Reset').addEventListener('click', function(){
+  playPlane3.setEqs([[1,1,2],[2,1,5]]);
+});
+
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -1861,20 +2311,24 @@ var CHAPTER_META = {
      eq:'<span>2x − y = 0</span><span class="arrow">⇄</span><span>一條過原點的直線</span>', mins:'約 10 分鐘'},
   2:{title:'兩條方程式，一個交點', sub:'中文互動線性代數 · 第一單元 第二章',
      lede:'兩條直線，和它們共同的那一個點。兩條方程式同時成立的解，就是兩條線相交的地方——改一個數字，線就滑動或轉動，交點跟著走。',
-     eq:'<span>2x − y = 0</span><span class="arrow">＋</span><span>−x + 2y = 3</span><span class="arrow">→</span><span>交點 (1, 2)</span>', mins:'約 11 分鐘'}
+     eq:'<span>2x − y = 0</span><span class="arrow">＋</span><span>−x + 2y = 3</span><span class="arrow">→</span><span>交點 (1, 2)</span>', mins:'約 11 分鐘'},
+  3:{title:'相交、平行，還是同一條線', sub:'中文互動線性代數 · 第一單元 第三章',
+     lede:'兩條線相遇的方式只有三種：相遇一次、永遠不相遇、處處相遇。這一章學會只看數字，就判斷出是哪一種。',
+     eq:'<span>相交</span><span class="arrow">·</span><span>平行</span><span class="arrow">·</span><span>同一條線</span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
   document.getElementById('ch2View').hidden = n !== 2;
+  document.getElementById('ch3View').hidden = n !== 3;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
   document.getElementById('heroLede').textContent = meta.lede;
   document.getElementById('heroEq').innerHTML = meta.eq;
   document.getElementById('heroMins').textContent = meta.mins;
-  document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter2');
-  document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground2');
-  document.title = '中文互動線性代數｜第' + (n === 1 ? '一' : '二') + '章 ' + meta.title;
+  document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
+  document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
+  document.title = '中文互動線性代數｜第' + ['','一','二','三'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -1891,6 +2345,7 @@ document.addEventListener('click', function(ev){
   if (a){ ev.preventDefault(); showChapter(parseInt(a.dataset.tocChapter,10), true); }
 });
 if (location.hash === '#ch2' || location.hash === '#chapter2') showChapter(2, false);
+if (location.hash === '#ch3' || location.hash === '#chapter3') showChapter(3, false);
 
 </script>
 </body>
