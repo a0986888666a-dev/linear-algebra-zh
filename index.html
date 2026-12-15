@@ -346,6 +346,19 @@ footer p{margin:4px 0}
   .matform .eqsign{font-size:1.35rem}
   .matrix .entry{min-width:1.4em}
 }
+
+/* 第九章：矩陣乘向量 */
+.work9{font-family:"Noto Serif TC",serif;font-size:clamp(1.15rem,4vw,1.55rem);font-weight:700;color:var(--coffee2);line-height:2;text-align:center;margin:8px 0}
+.work9 .lab9{font-family:"Noto Sans TC",sans-serif;font-size:.92rem;font-weight:900}
+.prodtab9{border-collapse:collapse;margin:14px auto;font-family:"Noto Serif TC",serif;font-size:clamp(1.2rem,4.5vw,1.7rem);font-weight:700}
+.prodtab9 td{border:2px solid var(--line);padding:10px 22px;text-align:center;background:var(--card2)}
+.fit9{display:grid;gap:10px;margin-top:10px}
+.fit9 .fitrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.fit9 .fitrow .q{flex:1;min-width:220px;font-weight:700}
+.fit9 .fitrow button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 20px;font-weight:900;min-height:44px}
+.fit9 .fitrow button.right{border-color:var(--good);color:var(--good)}
+.fit9 .fitrow button.wrong{border-color:var(--bad);color:var(--bad)}
+.fit9 .why9{flex-basis:100%;color:var(--muted);font-size:.95rem}
 </style>
 </head>
 <body>
@@ -376,6 +389,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="6" aria-pressed="false">第六章 · 線性組合</button>
       <button type="button" data-chapter-btn="7" aria-pressed="false">第七章 · 行向量圖像</button>
       <button type="button" data-chapter-btn="8" aria-pressed="false">第八章 · 矩陣與 Ax = b</button>
+      <button type="button" data-chapter-btn="9" aria-pressed="false">第九章 · 矩陣乘向量，兩種看法</button>
     </div>
   </header>
 
@@ -1122,15 +1136,109 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play8Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章預告 · 第九章（製作中）</div>
+      <div class="k">下一章 · 第九章</div>
       <h3>矩陣乘向量，兩種看法</h3>
       <p>這一章把聯立方程式寫成 Ax = b。下一章看 A 乘以 x 到底是什麼意思——用兩種看法算出來。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="7" style="color:#f6e7d2;border-color:#f6e7d2">← 回第七章〈行向量圖像〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="9" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈矩陣乘向量，兩種看法〉→</button><button class="btn ghost" type="button" data-goto-chapter="7" style="color:#f6e7d2;border-color:#f6e7d2">← 回第七章〈行向量圖像〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第九章 ================= -->
+  <div id="ch9View" hidden>
+  <section class="block" id="chapter9">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">第八章我們寫了 <span class="math">Ax = b</span>，並答應要說清楚 <b>A 乘以 x 到底是什麼意思</b>。先把用詞說清楚，台灣的寫法照舊：橫的一排叫<b>列</b>，直的一排叫<b>行</b>（唸作「航」）。算 <span class="math">Ax</span> 有兩種看法：<b>用行看</b>，和<b>用列看</b>——而且它們永遠給出同一個答案。顏色整章固定：<span style="color:#35a05a;font-weight:900">第 1 行綠色</span>、<span style="color:#9b59c9;font-weight:900">第 2 行紫色</span>、<span style="color:#d65a8a;font-weight:900">第 3 行粉紅色</span>；<span style="color:#1f7a8c;font-weight:900">第 1 列藍綠色</span>、<span style="color:#b4552d;font-weight:900">第 2 列磚紅色</span>；<span style="color:#c98a1b;font-weight:900">算出來的 Ax 琥珀色</span>。</p>
+    <div class="card">
+      <div class="step-layout" style="grid-template-columns:1fr">
+        <div style="max-width:780px">
+          <div class="step-kicker" id="step9Kicker"></div>
+          <h3 class="step-title" id="step9Title"></h3>
+          <div class="step-body" id="step9Body"></div>
+          <div class="preset-row" id="preset9Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainPlane9"></div>
+        <div class="plane-wrap" id="mainTwin9" hidden></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step9Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step9Dots"></div>
+        <button class="nav-btn primary" id="step9Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary9">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 用行看</h3><p><span class="math">Ax</span> =（x 的第一個數）· 第 1 行 +（x 的第二個數）· 第 2 行 + …：<b>A 的各行的線性組合，量由 x 決定</b>。</p></div>
+        <div class="sum-item"><h3>2 · 用列看</h3><p><span class="math">Ax</span> 的每一個數，是一<b>列</b> A 乘以 x：乘一乘、再加起來，也就是一個<b>內積</b>。</p></div>
+        <div class="sum-item"><h3>3 · 同樣的乘積</h3><p>兩種看法用的是<b>同樣的乘積</b>，只是加的順序不同，所以永遠一致。</p></div>
+        <div class="sum-item"><h3>4 · 大小要合</h3><p><b>x：A 的每一行配一個數。Ax：A 的每一列給一個數。</b></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice9">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先用行看、再用列看、再檢查大小、最後讓 Ax 落在指定的地方。答錯都有說明，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 用行看</h3>
+      <p class="sec-intro" style="margin-bottom:6px">用行看，算出 Ax：先算每一行乘上 x 的那個數，再相加。</p>
+      <div id="colQuiz9"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 用列看</h3>
+      <p class="sec-intro" style="margin-bottom:6px">用列看，算出 Ax：一列一列，每一列乘以 x。</p>
+      <div id="rowQuiz9"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 大小合不合？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">A 能乘這個 x 嗎？先數行，再數 x 的數字個數。</p>
+      <div id="fitQuiz9"></div>
+      <h3 class="step-title" style="margin-top:22px">有幾個數？</h3>
+      <div id="outQuiz9"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 讓 Ax 落在指定的地方</h3>
+      <div class="two-col" style="grid-template-columns:1fr">
+        <div>
+          <div class="task-box" id="land9Task"></div>
+          <p style="color:var(--muted);margin:0" id="land9Hint"></p>
+          <div class="action-row">
+            <button class="btn" id="land9Check" type="button">檢查</button>
+            <button class="btn ghost" id="land9Reset" type="button">重來</button>
+            <button class="btn ghost" id="land9Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="land9Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="landPlane9"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground9">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">A 乘以 x，即時跟著你動。改 A 或 x、拖 x 的點或某一行的尖端，看 Ax 一步一行地跟著走。這裡不判對錯。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playPlane9"></div>
+      <p style="color:var(--muted);margin:14px 0 0">試試看：x = [1, 0]；x = [0, 1]；在 x 裡放一個負數。</p>
+      <div class="action-row"><button class="btn ghost" id="play9Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章預告 · 第十章（製作中）</div>
+      <h3>一個矩陣移動整個平面</h3>
+      <p>這一章算的是一個 A 乘以一個 x。下一章看 A 對平面上的每一個點同時做了什麼。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="8" style="color:#f6e7d2;border-color:#f6e7d2">← 回第八章〈矩陣與 Ax = b〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至八章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至九章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -1594,7 +1702,7 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n === 1 || n === 2 || n === 3 || n === 4 || n === 5 || n === 6 || n === 7 || n === 8){
+      if (n === 1 || n === 2 || n === 3 || n === 4 || n === 5 || n === 6 || n === 7 || n === 8 || n === 9){
         html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
@@ -6702,6 +6810,1157 @@ document.getElementById('play8Reset').addEventListener('click', function(){
 goStep8(0);
 
 
+/* ================= 第九章：矩陣乘向量，兩種看法 =================
+   結構、步驟順序、範例數字與練習設計比照原站第九章
+   Matrix Times Vector, Two Ways，以繁體中文重講。
+   台灣用語：橫的一排叫「列」（row），直的一排叫「行」（column）。 */
+var COLC9 = [COL1C, COL2C, COL3C];
+var ROWC9 = ['#1f7a8c', '#b4552d', '#7a5f49'];
+function mul9(A, x){
+  return A.map(function(r){
+    return r.reduce(function(s, v, j){ return s + v * x[j]; }, 0);
+  });
+}
+function colOf9(A, j){ return A.map(function(r){ return r[j]; }); }
+function vecStr9(v){ return '[' + v.map(fmt).join(', ') + ']'; }
+function colVec9(arr, color, sm){
+  return '<span class="colvec' + (sm ? ' sm' : '') + '"' +
+    (color ? ' style="color:' + color + '"' : '') + '>' +
+    arr.map(function(v){
+      return '<span>' + (typeof v === 'string' ? v : fmt(v)) + '</span>';
+    }).join('') + '</span>';
+}
+function prodForm9(A, x, res){
+  /* res: 陣列，或 '?'，或 null（不顯示結果） */
+  var s = '<span style="white-space:nowrap">A = ' + matHTML8(A) +
+    '&nbsp;&nbsp; x = ' + matHTML8(x.map(function(v){ return [v]; }), {colored:false});
+  if (res === '?')
+    s += ' &nbsp;=&nbsp; ' + matHTML8(A.map(function(){ return ['?']; }), {color:AMBER});
+  else if (res)
+    s += ' &nbsp;=&nbsp; ' + matHTML8(res.map(function(v){ return [v]; }), {color:AMBER});
+  return s + '</span>';
+}
+function colWork9(A, x){
+  var cols = x.map(function(k, j){ return colOf9(A, j); });
+  var prods = cols.map(function(c, j){
+    return c.map(function(v){ return v * x[j]; });
+  });
+  var s = x.map(function(k, j){
+    return (j ? ' + ' : '') + (j && k < 0 ? '(' + fmt(k) + ')' : fmt(k)) +
+      '·' + colVec9(cols[j], COLC9[j], true);
+  }).join('');
+  s += ' = ' + prods.map(function(c, j){
+    return (j ? ' + ' : '') + colVec9(c, COLC9[j], true);
+  }).join('');
+  s += ' = ' + colVec9(mul9(A, x), AMBER, true);
+  return s;
+}
+function rowWork9(row, x){
+  var prods = row.map(function(v, j){ return v * x[j]; });
+  var s = row.map(function(v, j){
+    return parenN(v) + '·' + parenN(x[j]);
+  }).join(' + ');
+  s += ' = ' + prods.map(function(v, j){
+    if (!j) return fmt(v);
+    return v < 0 ? ' − ' + fmt(-v) : ' + ' + fmt(v);
+  }).join('');
+  if (prods.length > 1)
+    s += ' = <span style="color:' + AMBER + '">' +
+      fmt(prods.reduce(function(a, b){ return a + b; }, 0)) + '</span>';
+  return s;
+}
+
+/* Ax 元件（2×2）：矩陣形式 + 平面（兩行箭頭、尖端接尾端的步伐、Ax），
+   改數字、拖 x 的點或行的尖端，全部即時連動。 */
+function createAxPlane9(root, opts){
+  opts = opts || {};
+  var state = {
+    A: (opts.A || [[2,5],[1,3]]).map(function(r){ return r.slice(); }),
+    x: (opts.x || [1,2]).slice(),
+    showPlane: true, hideResult: false, showX: false,
+    hlCol: null, hlRow: null, part: null, target: null,
+    dragX: false, dragCols: false, entryDrag: false,
+    controls: [], readoutMode: 'both', readoutText: null,
+    note: '', customHTML: '', axDashed: false
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="ax-eq" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<svg class="plane-svg ax-svg" viewBox="0 0 640 480" role="img" ' +
+    'aria-label="Ax 的圖：兩行箭頭一步一步接成 Ax"></svg>' +
+    '<div class="drag-hint"></div><div class="controls"></div>' +
+    '<div class="readout"></div>';
+  var eqEl = root.querySelector('.ax-eq'), noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('.ax-svg'), hintEl = root.querySelector('.drag-hint');
+  var readoutEl = root.querySelector('.readout');
+
+  /* 控制列：A 的四個元素與 x 的兩個數 */
+  var ctrlDefs = [
+    { grp:'A', head:'A（矩陣）', rows:[
+      ['a00','第 1 列、第 1 行', COL1C], ['a01','第 1 列、第 2 行', COL2C],
+      ['a10','第 2 列、第 1 行', COL1C], ['a11','第 2 列、第 2 行', COL2C]] },
+    { grp:'x', head:'x（向量）', rows:[
+      ['x0','x 的第一個數（第 1 行的量）', COL1C],
+      ['x1','x 的第二個數（第 2 行的量）', COL2C]] }
+  ];
+  var ctrlEls = {};
+  (function buildControls(){
+    var box = root.querySelector('.controls');
+    ctrlDefs.forEach(function(g){
+      var head = document.createElement('div');
+      head.className = 'ctrl-head'; head.textContent = g.head;
+      box.appendChild(head);
+      g.rows.forEach(function(cfg){
+        var id = cfg[0];
+        var row = document.createElement('div');
+        row.className = 'ctrl';
+        row.innerHTML = '<div class="lab">' + cfg[1] + '</div>' +
+          '<button type="button" class="pm" data-d="-1" aria-label="' + cfg[1] + '減少">−</button>' +
+          '<input type="range" min="-5" max="5" step="1" aria-label="調整 ' + cfg[1] + '">' +
+          '<button type="button" class="pm" data-d="1" aria-label="' + cfg[1] + '增加">＋</button>' +
+          '<div class="val"><span class="num-pill" style="color:' + cfg[2] +
+          '" title="上下拖動改數字"></span></div>';
+        box.appendChild(row);
+        var slider = row.querySelector('input'), pill = row.querySelector('.num-pill');
+        ctrlEls[id] = { slider:slider, pill:pill, row:row, head:head, grp:g.grp };
+        row.querySelectorAll('.pm').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            setEntry(id, entryValue(id) + parseInt(btn.dataset.d, 10));
+          });
+        });
+        slider.addEventListener('input', function(){
+          setEntry(id, parseFloat(slider.value));
+        });
+        pill.addEventListener('pointerdown', function(ev){
+          ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+          var startY = ev.clientY, startV = entryValue(id);
+          function move(e){
+            setEntry(id, startV + Math.round((startY - e.clientY) / 16));
+          }
+          function up(){
+            pill.removeEventListener('pointermove', move);
+            pill.removeEventListener('pointerup', up);
+            pill.removeEventListener('pointercancel', up);
+          }
+          pill.addEventListener('pointermove', move);
+          pill.addEventListener('pointerup', up);
+          pill.addEventListener('pointercancel', up);
+        });
+      });
+    });
+  })();
+
+  function entryValue(id){
+    if (id === 'x0') return state.x[0];
+    if (id === 'x1') return state.x[1];
+    return state.A[+id[1]][+id[2]];
+  }
+  function setEntry(id, val){
+    var v = clamp(Math.round(val), -5, 5);
+    if (entryValue(id) === v) return;
+    if (id === 'x0') state.x[0] = v;
+    else if (id === 'x1') state.x[1] = v;
+    else state.A[+id[1]][+id[2]] = v;
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  function set(patch){
+    for (var k in patch){
+      if (k === 'A') state.A = patch.A.map(function(r){ return r.slice(); });
+      else if (k === 'x') state.x = patch.x.slice();
+      else state[k] = patch[k];
+    }
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+
+  function entryHTML9(id, val, color, label){
+    var i = id[0] === 'a' ? +id[1] : null, j = id[0] === 'a' ? +id[2] : null;
+    var cls = 'entry' +
+      (i != null && state.hlRow === i ? ' hlrow' + (i + 1) : '') +
+      (j != null && state.hlCol === j ? ' hlcol' + (j + 1) : '');
+    return '<span class="' + cls + '" data-entry="' + id + '" tabindex="0" ' +
+      'role="button" aria-label="' + label + '，值 ' + fmt(val) + '" title="' +
+      label + '；上下拖動改數字" style="color:' + color + '">' + fmt(val) + '</span>';
+  }
+  function formHTML9(){
+    var A = state.A, x = state.x, res = mul9(A, x);
+    function part(name, cap, inner){
+      return '<div class="matpart' + (state.part === name ? ' framed' : '') + '">' +
+        inner + '<span class="cap3">' + cap + '</span></div>';
+    }
+    var aHTML = '<span class="matrix" style="grid-template-columns:repeat(2,minmax(1.7em,auto))">' +
+      entryHTML9('a00', A[0][0], COL1C, 'A 第 1 列第 1 行') +
+      entryHTML9('a01', A[0][1], COL2C, 'A 第 1 列第 2 行') +
+      entryHTML9('a10', A[1][0], COL1C, 'A 第 2 列第 1 行') +
+      entryHTML9('a11', A[1][1], COL2C, 'A 第 2 列第 2 行') + '</span>';
+    var xHTML = '<span class="matrix" style="grid-template-columns:minmax(1.7em,auto)">' +
+      entryHTML9('x0', x[0], 'inherit', 'x 的第一個數') +
+      entryHTML9('x1', x[1], 'inherit', 'x 的第二個數') + '</span>';
+    var rHTML = '<span class="matrix" style="grid-template-columns:minmax(1.7em,auto)">' +
+      [0,1].map(function(i){
+        return '<span class="entry" style="color:' + AMBER + '">' +
+          (state.hideResult ? '?' : fmt(res[i])) + '</span>';
+      }).join('') + '</span>';
+    return '<div class="matform">' + part('A', 'A · 矩陣', aHTML) +
+      part('x', 'x · 向量', xHTML) +
+      '<div class="matpart"><span class="eqsign">=</span><span class="cap3">&nbsp;</span></div>' +
+      part('Ax', 'Ax · 新向量', rHTML) + '</div>';
+  }
+  eqEl.addEventListener('pointerdown', function(ev){
+    if (!state.entryDrag) return;
+    var t = ev.target.closest ? ev.target.closest('[data-entry]') : null;
+    if (!t) return;
+    ev.preventDefault();
+    var id = t.dataset.entry, startY = ev.clientY, startV = entryValue(id);
+    function move(e){
+      setEntry(id, startV + Math.round((startY - e.clientY) / 16));
+    }
+    function up(){
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    }
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  });
+  eqEl.addEventListener('keydown', function(ev){
+    if (!state.entryDrag) return;
+    var t = ev.target.closest ? ev.target.closest('[data-entry]') : null;
+    if (!t) return;
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown'){
+      ev.preventDefault();
+      setEntry(t.dataset.entry,
+        entryValue(t.dataset.entry) + (ev.key === 'ArrowUp' ? 1 : -1));
+    }
+  });
+
+  function render(){
+    var A = state.A, x = state.x, res = mul9(A, x);
+    eqEl.innerHTML = state.customHTML || formHTML9();
+    eqEl.classList.toggle('entry-live', !!state.entryDrag && !state.customHTML);
+    noteEl.textContent = state.note || '';
+    svg.style.display = state.showPlane && !state.customHTML ? '' : 'none';
+    hintEl.textContent = state.customHTML ? '' :
+      state.dragX ? '拖 x 的點（或改 x 的數字），看 Ax 跟著走（吸附格點）' :
+      state.dragCols ? '拖某一行的尖端，或上下拖矩陣裡的數字（吸附格點）' :
+      state.entryDrag ? '上下拖 A 或 x 裡的數字，或改下方數字，看 Ax 跟著變' : '';
+    for (var id in ctrlEls){
+      var ctl = ctrlEls[id];
+      var vis = state.controls.indexOf(ctl.grp) >= 0 && !state.customHTML;
+      ctl.row.style.display = vis ? '' : 'none';
+      ctl.head.style.display = vis ? '' : 'none';
+      if (vis){
+        ctl.slider.value = entryValue(id);
+        ctl.pill.textContent = fmt(entryValue(id));
+      }
+    }
+    /* 讀數：用行看 / 用列看 */
+    if (state.readoutText != null){
+      readoutEl.style.display = state.readoutText === false ? 'none' : '';
+      if (state.readoutText !== false) readoutEl.innerHTML = state.readoutText;
+    } else {
+      readoutEl.style.display = '';
+      var html = '';
+      if (state.readoutMode === 'cols' || state.readoutMode === 'both')
+        html += '<p><b style="color:' + COL1C + '">用行看：</b> ' +
+          colWork9(A, x) + '</p>';
+      if (state.readoutMode === 'rows' || state.readoutMode === 'both')
+        html += A.map(function(r, i){
+          return '<p><b style="color:' + ROWC9[i] + '">用列看 · 第 ' + (i+1) +
+            ' 列：</b> ' + rowWork9(r, x) + '</p>';
+        }).join('');
+      readoutEl.innerHTML = html;
+      if (!html) readoutEl.style.display = 'none';
+    }
+    if (state.showPlane && !state.customHTML) drawPlane(res);
+  }
+
+  function drawPlane(res){
+    var A = state.A, x = state.x;
+    var col1 = colOf9(A, 0), col2 = colOf9(A, 1);
+    var mid = [x[0] * col1[0], x[0] * col1[1]];
+    var pts = [[0,0], col1, col2, mid, res];
+    if (state.showX || state.dragX) pts.push(x);
+    if (state.target) pts.push(state.target);
+    var x0 = -2, x1 = 2, y0 = -2, y1 = 2;
+    pts.forEach(function(p){
+      x0 = Math.min(x0, p[0] - 1); x1 = Math.max(x1, p[0] + 1);
+      y0 = Math.min(y0, p[1] - 1); y1 = Math.max(y1, p[1] + 1);
+    });
+    var W = 640, H = 480, sc = Math.min(W / (x1 - x0), H / (y1 - y0));
+    var ox = (W - sc * (x1 - x0)) / 2, oy = (H - sc * (y1 - y0)) / 2;
+    function PX(v){ return ox + (v - x0) * sc; }
+    function PY(v){ return H - oy - (v - y0) * sc; }
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var g = el('g', {}, svg);
+    var step = (x1 - x0 > 18 || y1 - y0 > 18) ? 2 : 1;
+    for (var i = Math.ceil(x0); i <= x1; i++)
+      if (i !== 0) el('line', {x1:PX(i), y1:PY(y0), x2:PX(i), y2:PY(y1), 'class':'grid-l'}, g);
+    for (var j = Math.ceil(y0); j <= y1; j++)
+      if (j !== 0) el('line', {x1:PX(x0), y1:PY(j), x2:PX(x1), y2:PY(j), 'class':'grid-l'}, g);
+    el('line', {x1:PX(x0), y1:PY(0), x2:PX(x1)-8, y2:PY(0), 'class':'axis-l'}, g);
+    el('line', {x1:PX(0), y1:PY(y0), x2:PX(0), y2:PY(y1)+8, 'class':'axis-l'}, g);
+    el('polygon', {points:PX(x1)+','+PY(0)+' '+(PX(x1)-14)+','+(PY(0)-7)+' '+
+      (PX(x1)-14)+','+(PY(0)+7), 'class':'axis-arrow'}, g);
+    el('polygon', {points:PX(0)+','+PY(y1)+' '+(PX(0)-7)+','+(PY(y1)+14)+' '+
+      (PX(0)+7)+','+(PY(y1)+14), 'class':'axis-arrow'}, g);
+    for (var t = Math.ceil(x0); t <= x1; t++){
+      if (t === 0 || t % step) continue;
+      var tx = el('text', {x:PX(t), y:PY(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, g);
+      tx.textContent = fmt(t);
+    }
+    for (var u = Math.ceil(y0); u <= y1; u++){
+      if (u === 0 || u % step) continue;
+      var ty = el('text', {x:PX(0)-10, y:PY(u)+5, 'text-anchor':'end', 'class':'tick-t'}, g);
+      ty.textContent = fmt(u);
+    }
+    var t0 = el('text', {x:PX(0)-10, y:PY(0)+24, 'text-anchor':'end', 'class':'tick-t'}, g);
+    t0.textContent = '0';
+
+    function arrow(xa, ya, xb, yb, color, width, label, opacity, dashed){
+      var gg = el('g', opacity == null ? {} : {opacity:opacity}, g);
+      if (Math.abs(xa - xb) < 1e-9 && Math.abs(ya - yb) < 1e-9){
+        el('circle', {cx:PX(xb), cy:PY(yb), r:10, fill:color,
+          stroke:'var(--plane)', 'stroke-width':3}, gg);
+      } else {
+        var dx = PX(xb) - PX(xa), dy = PY(yb) - PY(ya), len = Math.hypot(dx, dy);
+        var ux = dx / len, uy = dy / len;
+        var attrs = {x1:PX(xa), y1:PY(ya), x2:PX(xb)-ux*13, y2:PY(yb)-uy*13,
+          stroke:color, 'stroke-width':width || 5.5, 'stroke-linecap':'round'};
+        if (dashed) attrs['stroke-dasharray'] = '10 8';
+        el('line', attrs, gg);
+        var hx = PX(xb), hy = PY(yb), s = 19, wdt = 8.5;
+        var bx = hx - ux * s, by = hy - uy * s;
+        el('polygon', {points:hx+','+hy+' '+(bx-uy*wdt)+','+(by+ux*wdt)+' '+
+          (bx+uy*wdt)+','+(by-ux*wdt), fill:color}, gg);
+      }
+      if (label){
+        var anchor = xb > (x0 + x1) / 2 ? 'end' : 'start';
+        var lt = el('text', {x:PX(xb)+(anchor === 'end' ? -16 : 16),
+          y:PY(yb)-14, 'text-anchor':anchor, 'class':'pt-label', fill:color}, gg);
+        lt.textContent = label;
+      }
+      return gg;
+    }
+    /* 目標 */
+    if (state.target){
+      el('circle', {cx:PX(state.target[0]), cy:PY(state.target[1]), r:17,
+        fill:'none', stroke:AMBER, 'stroke-width':3.5, 'stroke-dasharray':'5 5'}, g);
+      var tg = el('text', {x:PX(state.target[0])+20, y:PY(state.target[1])+34,
+        'class':'pt-label', fill:AMBER}, g);
+      tg.textContent = '目標 (' + fmt(state.target[0]) + ', ' + fmt(state.target[1]) + ')';
+    }
+    /* 兩行本身（淡） */
+    arrow(0, 0, col2[0], col2[1], COL2C, 4.5,
+      '行 2 (' + fmt(col2[0]) + ', ' + fmt(col2[1]) + ')', .45);
+    arrow(0, 0, col1[0], col1[1], COL1C, 4.5,
+      '行 1 (' + fmt(col1[0]) + ', ' + fmt(col1[1]) + ')', .45);
+    /* 一步一行：x0 份行 1，再 x1 份行 2，尖端接尾端 */
+    function steps(from, col, k, color){
+      var cur = from.slice(), n = Math.abs(k);
+      if (!n){ return cur; }
+      for (var s2 = 0; s2 < n; s2++){
+        var nxt = [cur[0] + Math.sign(k) * col[0], cur[1] + Math.sign(k) * col[1]];
+        arrow(cur[0], cur[1], nxt[0], nxt[1], color, 6.5, null);
+        cur = nxt;
+      }
+      return cur;
+    }
+    if (!state.hideResult){
+      var after1 = steps([0,0], col1, x[0], COL1C);
+      steps(after1, col2, x[1], COL2C);
+      arrow(0, 0, res[0], res[1], AMBER, state.axDashed ? 3.5 : 6.5,
+        'Ax (' + fmt(res[0]) + ', ' + fmt(res[1]) + ')', 1, state.axDashed);
+    }
+    /* x 的點 */
+    if (state.showX || state.dragX){
+      el('circle', {cx:PX(x[0]), cy:PY(x[1]), r:10, fill:'var(--coffee2)',
+        stroke:'var(--plane)', 'stroke-width':3}, g);
+      var xl = el('text', {x:PX(x[0])+16, y:PY(x[1])-14, 'class':'pt-label',
+        fill:'var(--coffee2)'}, g);
+      xl.textContent = 'x (' + fmt(x[0]) + ', ' + fmt(x[1]) + ')';
+    }
+    /* 拖曳熱區 */
+    function svgPoint(ev){
+      var r = svg.getBoundingClientRect();
+      return [clamp(Math.round(x0 + (ev.clientX - r.left) / r.width * W / sc -
+                ox / sc), -6, 6),
+              clamp(Math.round(y0 + (H - oy - (ev.clientY - r.top) / r.height * H) / sc), -6, 6)];
+    }
+    function hitCircle(pxv, pyv, label, apply){
+      var hit = el('g', {'class':'drag-pt', tabindex:'0', role:'slider',
+        'aria-label':label}, g);
+      el('circle', {cx:PX(pxv), cy:PY(pyv), r:26, fill:'transparent'}, hit);
+      el('circle', {cx:PX(pxv), cy:PY(pyv), r:15, 'class':'pt-ring'}, hit);
+      hit.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+        function move(e){ apply(svgPoint(e)); }
+        function up(){
+          hit.removeEventListener('pointermove', move);
+          hit.removeEventListener('pointerup', up);
+          hit.removeEventListener('pointercancel', up);
+        }
+        hit.addEventListener('pointermove', move);
+        hit.addEventListener('pointerup', up);
+        hit.addEventListener('pointercancel', up);
+        move(ev);
+      });
+      hit.addEventListener('keydown', function(ev){
+        var dx = ev.key === 'ArrowLeft' ? -1 : ev.key === 'ArrowRight' ? 1 : 0;
+        var dy = ev.key === 'ArrowUp' ? 1 : ev.key === 'ArrowDown' ? -1 : 0;
+        if (!dx && !dy) return;
+        ev.preventDefault();
+        apply([pxv + dx, pyv + dy]);
+      });
+    }
+    if (state.dragX)
+      hitCircle(x[0], x[1], '拖動 x 的點', function(p){
+        state.x = [clamp(p[0], -5, 5), clamp(p[1], -5, 5)];
+        render(); if (opts.onChange) opts.onChange(state);
+      });
+    if (state.dragCols){
+      hitCircle(col1[0], col1[1], '拖動第 1 行的尖端', function(p){
+        state.A[0][0] = clamp(p[0], -5, 5); state.A[1][0] = clamp(p[1], -5, 5);
+        render(); if (opts.onChange) opts.onChange(state);
+      });
+      hitCircle(col2[0], col2[1], '拖動第 2 行的尖端', function(p){
+        state.A[0][1] = clamp(p[0], -5, 5); state.A[1][1] = clamp(p[1], -5, 5);
+        render(); if (opts.onChange) opts.onChange(state);
+      });
+    }
+  }
+  var api = { state:state, set:set, render:render };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var mainPlane9 = createAxPlane9(document.getElementById('mainPlane9'), {});
+var mainTwin9 = createTwinPlane(document.getElementById('mainTwin9'), { eqs: LA7 });
+function setStep9Plane(cfg){
+  document.getElementById('mainPlane9').hidden = false;
+  document.getElementById('mainTwin9').hidden = true;
+  var s = mainPlane9.state;
+  s.A = [[2,5],[1,3]]; s.x = [1,2];
+  s.showPlane = true; s.hideResult = false; s.showX = false;
+  s.hlCol = null; s.hlRow = null; s.part = null; s.target = null;
+  s.dragX = false; s.dragCols = false; s.entryDrag = false;
+  s.controls = []; s.readoutMode = 'both'; s.readoutText = null;
+  s.note = ''; s.customHTML = ''; s.axDashed = false;
+  mainPlane9.set(cfg || {});
+}
+function setStep9Twin(eqs, cfg){
+  document.getElementById('mainPlane9').hidden = true;
+  document.getElementById('mainTwin9').hidden = false;
+  var s = mainTwin9.state;
+  s.showRow = true; s.showCol = true; s.showMix = true; s.latticeLine = false;
+  s.eqBar = 'sysmat'; s.hl = null; s.focusRow = null;
+  s.dimRow = false; s.dimCol = false;
+  s.controls = []; s.drag = []; s.note = ''; s.readoutText = null;
+  s.targetMeet = null; s.hlEntry = null; s.hlRow = null; s.hlCol = null;
+  s.part = null; s.linkHover = true; s.pickEntry = false; s.entryDrag = false;
+  s.onEntryPick = null; s.ctrlMode = 'mat'; s.ghostLines = null; s.customHTML = '';
+  var patch = cfg || {}; patch.eqs = eqs;
+  mainTwin9.set(patch);
+}
+function blankRowsHTML9(rows, prefix){
+  return rows.map(function(r, i){
+    var inputs = r.blanks.map(function(w, j){
+      return '<input class="blank" id="' + prefix + i + '_' + j +
+        '" inputmode="numeric" aria-label="第 ' + (i+1) + ' 小題第 ' + (j+1) + ' 個空">';
+    });
+    var label = r.label;
+    inputs.forEach(function(inp, j){
+      label = label.replace('{' + j + '}', inp);
+    });
+    return '<div class="blankrow">' + label + '</div>';
+  }).join('');
+}
+function checkBlankRows9(rows, prefix, fbId){
+  var fb = document.getElementById(fbId), bad = [];
+  rows.forEach(function(r, i){
+    var ok = r.blanks.every(function(w, j){
+      return readBlank(prefix + i + '_' + j) === w;
+    });
+    if (!ok) bad.push(i);
+  });
+  fb.className = 'feedback show ' + (bad.length ? 'no' : 'ok');
+  fb.innerHTML = bad.length
+    ? '還不對。' + bad.map(function(i){ return rows[i].hint; }).join(' ')
+    : '答對了 ✓ ' + rows.map(function(r){ return r.why; }).join(' ');
+  return !bad.length;
+}
+function colRows9(A, x, note){
+  var c0 = colOf9(A, 0), c1 = colOf9(A, 1);
+  var p0 = c0.map(function(v){ return v * x[0]; });
+  var p1 = c1.map(function(v){ return v * x[1]; });
+  var ax = mul9(A, x);
+  return [
+    { label: fmt(x[0]) + ' · 第 1 行 = [{0}, {1}]', blanks: p0,
+      why: fmt(x[0]) + '·' + vecStr9(c0) + ' = ' + vecStr9(p0) + '。',
+      hint: '把第 1 行 ' + vecStr9(c0) + ' 的兩個數字都乘以 ' + fmt(x[0]) + '。' },
+    { label: fmt(x[1]) + ' · 第 2 行 = [{0}, {1}]', blanks: p1,
+      why: fmt(x[1]) + '·' + vecStr9(c1) + ' = ' + vecStr9(p1) + '。',
+      hint: '把第 2 行 ' + vecStr9(c1) + ' 的兩個數字都乘以 ' + fmt(x[1]) + '。' },
+    { label: 'Ax = [{0}, {1}]', blanks: ax,
+      why: note || (vecStr9(p0) + ' + ' + vecStr9(p1) + ' = ' + vecStr9(ax) + '。'),
+      hint: '把兩個向量相加：上面加上面，下面加下面。' }
+  ];
+}
+function rowRows9(A, x){
+  return A.map(function(r, i){
+    return { label: '第 ' + (i+1) + ' 列 · x = {0}', blanks: [mul9([r], x)[0]],
+      why: r.map(function(v, j){ return parenN(v) + '·' + parenN(x[j]); }).join(' + ') +
+        ' = ' + fmt(mul9([r], x)[0]) + '。',
+      hint: '第 ' + (i+1) + ' 列是 ' + r.map(fmt).join(', ') +
+        '。每一個乘以 x 對應的那個數，再加起來。' };
+  });
+}
+
+var STEPS9 = [
+  { kicker:'第 1 步 · 一個矩陣、一個向量', title:'A 乘以 x：兩個數要找',
+    body:'<p>這裡有一個矩陣。A 的第一列是 2、5，第二列是 1、3。</p>' +
+      '<p>這裡有一個向量 x：1、2。</p>' +
+      '<p><b>A 乘以 x 會是一個新的向量，有兩個數。</b>我們來找它們：先用行看，再用列看（按下方按鈕）。</p>',
+    presets:[
+      ['A：第一列 2、5，第二列 1、3', function(){
+        mainPlane9.set({ part:'A', note:'A 的第一列是 2、5，第二列是 1、3' }); }],
+      ['x：1、2', function(){
+        mainPlane9.set({ part:'x', note:'向量 x：1、2' }); }],
+      ['Ax：兩個數要找', function(){
+        mainPlane9.set({ part:'Ax', note:'Ax 是新的向量，有兩個數要找' }); }],
+      ['計畫：1. 用行看 2. 用列看', function(){
+        mainPlane9.set({ part:null, note:'先用行看，再用列看' }); }]
+    ],
+    apply:function(){ setStep9Plane({ showPlane:false, hideResult:true,
+      readoutText:'<p>1. <b style="color:' + COL1C + '">用行看</b>　2. <b style="color:' +
+        ROWC9[0] + '">用列看</b></p>', part:'A',
+      note:'A 的第一列是 2、5，第二列是 1、3' }); } },
+  { kicker:'第 2 步 · 用行看', title:'用行看：A 的各行的混合',
+    body:'<p>用行看，A 乘以 x 是 <b>A 的各行的一個混合</b>，而 x 說每一行要取多少（按下方按鈕，一行一行看；也可以上下拖 A 或 x 的數字）。</p>' +
+      '<p>x 的第一個數是 1。它乘以第 1 行：1·' + colVec9([2,1], COL1C, true) +
+      ' 就是 ' + colVec9([2,1], COL1C, true) + '。</p>' +
+      '<p>x 的第二個數是 2。它乘以第 2 行：2·' + colVec9([5,3], COL2C, true) +
+      ' 是 ' + colVec9([10,6], COL2C, true) + '。</p>' +
+      '<p>現在把兩個向量相加，上面加上面、下面加下面：2 + 10 = 12，1 + 6 = 7。所以 <b>Ax 是 [12, 7]</b>。</p>' +
+      '<p>在圖裡：一份綠色的行，再兩份紫色的行，尖端接尾端，我們落在 (12, 7)。</p>' +
+      '<div class="try">這正是第六章的<b>線性組合</b> c·v + d·w。x 的數字扮演 c 和 d 的角色：這裡 c = 1、d = 2。</div>',
+    presets:[
+      ['x 的第一個數 1，乘以第 1 行', function(){
+        mainPlane9.set({ hlCol:0, note:'1·第 1 行 = [2, 1]' }); }],
+      ['x 的第二個數 2，乘以第 2 行', function(){
+        mainPlane9.set({ hlCol:1, note:'2·第 2 行 = [10, 6]' }); }],
+      ['相加：Ax = [12, 7]', function(){
+        mainPlane9.set({ hlCol:null, note:'[2, 1] + [10, 6] = [12, 7]' }); }],
+      ['圖裡：尖端接尾端落在 (12, 7)', function(){
+        mainPlane9.set({ hlCol:null, note:'一份綠色的行，再兩份紫色的行' }); }],
+      ['第六章的 c·v + d·w，c = 1、d = 2', function(){
+        mainPlane9.set({ hlCol:null, note:'x 的數字就是 c 和 d：c = 1，d = 2' }); }]
+    ],
+    apply:function(){ setStep9Plane({ readoutMode:'cols', entryDrag:true,
+      controls:['x'], axDashed:true, hlCol:0, note:'1·第 1 行 = [2, 1]' }); } },
+  { kicker:'第 3 步 · 用行看，帶負號', title:'用行看：負號是往回走',
+    body:'<p>再來一個，帶負號。A 的第一列是 1、−1，第二列是 2、1。x 是 2、−1（按下方按鈕）。</p>' +
+      '<p>2 乘以第 1 行：2·' + colVec9([1,2], COL1C, true) + ' 是 ' +
+      colVec9([2,4], COL1C, true) + '。</p>' +
+      '<p>−1 乘以第 2 行：−1·' + colVec9([-1,1], COL2C, true) + ' 是 ' +
+      colVec9([1,-1], COL2C, true) + '。<b>負號的意思是：沿著那一行往回走。</b></p>' +
+      '<p>相加：2 + 1 = 3，4 − 1 = 3。<b>Ax 是 [3, 3]</b>。</p>' +
+      '<p>圖裡：兩份綠色往前，一份紫色往回，我們就到了 (3, 3)。</p>',
+    presets:[
+      ['A 與 x', function(){
+        mainPlane9.set({ hlCol:null, note:'A 的第一列 1、−1，第二列 2、1；x 是 2、−1' }); }],
+      ['2·第 1 行 = [2, 4]', function(){
+        mainPlane9.set({ hlCol:0, note:'2·[1, 2] = [2, 4]' }); }],
+      ['−1·第 2 行：沿著它往回走', function(){
+        mainPlane9.set({ hlCol:1, note:'−1·[−1, 1] = [1, −1]：負號是往回走' }); }],
+      ['相加：Ax = [3, 3]', function(){
+        mainPlane9.set({ hlCol:null, note:'[2, 4] + [1, −1] = [3, 3]' }); }]
+    ],
+    apply:function(){ setStep9Plane({ A:[[1,-1],[2,1]], x:[2,-1],
+      readoutMode:'cols', entryDrag:true, controls:['x'] }); } },
+  { kicker:'第 4 步 · 小測驗', title:'小測驗：用行看算 Ax',
+    body:'<p>用行看，算出 Ax：<b>2 · 第 1 行 + 1 · 第 2 行</b>。</p>' +
+      blankRowsHTML9(colRows9([[3,1],[1,2]], [2,1]), 'q9a') +
+      '<div class="action-row"><button class="btn" id="q9aCheck" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q9aFeedback"></div>',
+    apply:function(){
+      setStep9Plane({ A:[[3,1],[1,2]], x:[2,1], showPlane:false,
+        hideResult:true, readoutText:'<p>用行看：2 · 第 1 行 + 1 · 第 2 行</p>' });
+      document.getElementById('q9aCheck').addEventListener('click', function(){
+        if (checkBlankRows9(colRows9([[3,1],[1,2]], [2,1]), 'q9a', 'q9aFeedback'))
+          mainPlane9.set({ hideResult:false, showPlane:true, readoutMode:'cols',
+            readoutText:null, note:'Ax = [7, 4]' });
+      });
+    } },
+  { kicker:'第 5 步 · 用列看', title:'用列看：一列乘以 x',
+    body:'<p>現在第二種看法：用列看。回到 A 是 2、5、1、3，x 是 1、2（按下方按鈕，一列一列看）。</p>' +
+      '<p>Ax 的第一個數：拿 A 的第一列 2、5，放在 x（1、2）旁邊。一個一個乘：2·1 和 5·2。再加起來：2 + 10 = <b>12</b>。</p>' +
+      '<p>第二個數：拿第二列 1、3，配同一個 x。1·1 和 3·2。1 + 6 = <b>7</b>。</p>' +
+      '<p>[12, 7]——和用行看一模一樣的答案。</p>' +
+      '<div class="try">一列乘以一欄，一個一個乘、再加起來，叫作<b>內積</b>（dot product）。<b>Ax 的每一個數都是一個內積：一列 A，配上 x。</b><br>' +
+      '[2, 5] · [1, 2] = 12，[1, 3] · [1, 2] = 7。</div>',
+    presets:[
+      ['第 1 列與 x：2·1 + 5·2 = 12', function(){
+        mainPlane9.set({ hlRow:0, note:'第一列 2、5 配 x（1、2）：2 + 10 = 12' }); }],
+      ['第 2 列與 x：1·1 + 3·2 = 7', function(){
+        mainPlane9.set({ hlRow:1, note:'第二列 1、3 配同一個 x：1 + 6 = 7' }); }],
+      ['同樣的答案 [12, 7]', function(){
+        mainPlane9.set({ hlRow:null, note:'Ax = [12, 7]，和用行看一樣' }); }],
+      ['內積：[2, 5] · [1, 2] = 12', function(){
+        mainPlane9.set({ hlRow:0, note:'一列乘以一欄：乘一乘，再加起來' }); }],
+      ['內積：[1, 3] · [1, 2] = 7', function(){
+        mainPlane9.set({ hlRow:1, note:'Ax 的每一個數都是一個內積' }); }]
+    ],
+    apply:function(){ setStep9Plane({ readoutMode:'rows', entryDrag:true,
+      controls:['x'], hlRow:0, note:'第一列 2、5 配 x（1、2）：2 + 10 = 12' }); } },
+  { kicker:'第 6 步 · 用列看，帶負號', title:'用列看，再用行看檢查',
+    body:'<p>再來一個用列看，帶負號。A 的第一列是 3、−2，第二列是 1、2，x 是 2、1（按下方按鈕）。</p>' +
+      '<p>第 1 列配 x：3·2 = 6，−2·1 = −2。6 − 2 = <b>4</b>。</p>' +
+      '<p>第 2 列配 x：1·2 = 2，2·1 = 2。2 + 2 = <b>4</b>。所以 Ax 是 [4, 4]。</p>' +
+      '<p>用行看檢查它：兩份第 1 行是 [6, 2]。一份第 2 行是 [−2, 2]。6 − 2 = 4，2 + 2 = 4。又一次 [4, 4]。</p>',
+    presets:[
+      ['第 1 列：3·2 + (−2)·1 = 4', function(){
+        mainPlane9.set({ hlRow:0, hlCol:null, readoutMode:'rows',
+          note:'6 − 2 = 4' }); }],
+      ['第 2 列：1·2 + 2·1 = 4', function(){
+        mainPlane9.set({ hlRow:1, hlCol:null, readoutMode:'rows',
+          note:'2 + 2 = 4，Ax = [4, 4]' }); }],
+      ['用行看檢查：2·第 1 行 + 1·第 2 行', function(){
+        mainPlane9.set({ hlRow:null, readoutMode:'cols',
+          note:'[6, 2] + [−2, 2] = [4, 4]，又一次' }); }]
+    ],
+    apply:function(){ setStep9Plane({ A:[[3,-2],[1,2]], x:[2,1],
+      readoutMode:'rows', entryDrag:true, controls:['x'], hlRow:0,
+      note:'6 − 2 = 4' }); } },
+  { kicker:'第 7 步 · 為什麼一致', title:'同樣的四個乘積',
+    body:'<p>為什麼兩種看法永遠一致？看我們做出的四個乘積：2·1、5·2、1·1、3·2（按下方按鈕）。</p>' +
+      '<p>用行看，我們把它們<b>按行疊起來</b>：第 1 行的 2 和 1，第 2 行的 10 和 6，再把兩疊相加。</p>' +
+      '<p>用列看，我們把它們<b>沿著每一列加</b>：2 + 10，1 + 6。</p>' +
+      '<div class="try"><b>同樣的四個乘積，只是用不同的順序加起來。</b>所以答案不可能改變。</div>' +
+      '<p>所以挑容易的那種就好：<b>用手算，用列看常常比較快；要看懂發生什麼事，用行看常常比較清楚。</b></p>',
+    presets:[
+      ['四個乘積', function(){
+        mainPlane9.set({ customHTML: prodTable9('none'), note:'' }); }],
+      ['用行看：按行疊起來再相加', function(){
+        mainPlane9.set({ customHTML: prodTable9('cols'),
+          note:'第 1 行的 2、1 和第 2 行的 10、6，兩疊相加' }); }],
+      ['用列看：沿著每一列加', function(){
+        mainPlane9.set({ customHTML: prodTable9('rows'),
+          note:'2 + 10 = 12，1 + 6 = 7' }); }],
+      ['挑容易的那種', function(){
+        mainPlane9.set({ customHTML: prodTable9('both'),
+          note:'用手算：列常常比較快。要看懂：行常常比較清楚' }); }]
+    ],
+    apply:function(){ setStep9Plane({ showPlane:false, readoutText:false,
+      customHTML: prodTable9('none') }); } },
+  { kicker:'第 8 步 · Ax = b 兩種讀法', title:'Ax = b，讀兩遍',
+    body:'<p>現在 Ax = b 就說得通了。拿第七章那個聯立方程式：A 的第一列是 2、−1，第二列是 −1、2，這一次 x 是未知數 x 和 y（按下方按鈕）。</p>' +
+      '<p>第 1 列乘以 x：2·x 加上 −1·y，那就是 <b>2x − y</b>。第 2 列乘以 x：<b>−x + 2y</b>。</p>' +
+      '<p>所以 Ax = b 說的是：2x − y = 0，和 −x + 2y = 3。我們那兩條方程式——那是<b>列圖像</b>。</p>' +
+      '<p>用行看，Ax = b 說的是：x 乘以第 1 行，加上 y 乘以第 2 行，等於 b。那是<b>行向量圖像</b>。</p>' +
+      '<div class="try"><b>一個乘積，兩種讀法，兩張圖。</b></div>',
+    presets:[
+      ['A、未知數 x 與 y、b', function(){
+        mainTwin9.set({ eqBar:'mat', dimRow:true, dimCol:true, hlRow:null,
+          hlCol:null, note:'A 是 2、−1、−1、2；x 是未知數 x、y' }); }],
+      ['用列看：第 1 列給出 2x − y', function(){
+        mainTwin9.set({ eqBar:'sysmat', dimRow:false, dimCol:true, hlRow:0,
+          focusRow:0, note:'2·x + (−1)·y = 2x − y' }); }],
+      ['用列看：第 2 列給出 −x + 2y', function(){
+        mainTwin9.set({ eqBar:'sysmat', hlRow:1, focusRow:1,
+          note:'−1·x + 2·y = −x + 2y' }); }],
+      ['列圖像：兩條方程式、兩條線', function(){
+        mainTwin9.set({ eqBar:'sysmat', hlRow:null, focusRow:null,
+          dimRow:false, dimCol:true, note:'2x − y = 0，−x + 2y = 3' }); }],
+      ['行向量圖像：x·第 1 行 + y·第 2 行 = b', function(){
+        mainTwin9.set({ eqBar:'both', dimRow:true, dimCol:false,
+          note:'一個乘積，兩種讀法，兩張圖' }); }]
+    ],
+    apply:function(){ setStep9Twin(LA7, { eqBar:'mat', dimRow:true,
+      dimCol:true, note:'A 是 2、−1、−1、2；x 是未知數 x、y' }); } },
+  { kicker:'第 9 步 · 再來一個', title:'再來一個：列與行',
+    body:'<p>再來一個。A 的第一列是 1、1，第二列是 1、−1，b 是 5、1（按下方按鈕）。</p>' +
+      '<p>用列看，Ax 是 x + y 和 x − y。所以 Ax = b 說的是：<b>x + y = 5，和 x − y = 1</b>。兩條線，在 (3, 2) 相交。</p>' +
+      '<p>用行看，Ax 是 x 乘以第 1 行，加上 y 乘以第 2 行。三份 [1, 1] 是 [3, 3]。兩份 [1, −1] 是 [2, −2]。合起來：[5, 1]。那就是 b。</p>' +
+      '<div class="try"><b>列的交點 (3, 2)，正是行的混合。</b></div>',
+    presets:[
+      ['A 與 b', function(){
+        mainTwin9.set({ eqBar:'mat', dimRow:true, dimCol:true, hlRow:null,
+          note:'A 的第一列 1、1，第二列 1、−1；b 是 5、1' }); }],
+      ['用列看：x + y = 5，x − y = 1', function(){
+        mainTwin9.set({ eqBar:'sysmat', dimRow:false, dimCol:true,
+          note:'兩條線在 (3, 2) 相交' }); }],
+      ['用行看：3·第 1 行 + 2·第 2 行 = b', function(){
+        mainTwin9.set({ eqBar:'both', dimRow:true, dimCol:false,
+          note:'[3, 3] + [2, −2] = [5, 1]，那就是 b' }); }],
+      ['交點 (3, 2) 就是行的混合', function(){
+        mainTwin9.set({ eqBar:'both', dimRow:false, dimCol:false,
+          note:'列的交點，正是行的混合' }); }]
+    ],
+    apply:function(){ setStep9Twin([[1,1,5],[1,-1,1]], { eqBar:'mat',
+      dimRow:true, dimCol:true, note:'A 的第一列 1、1，第二列 1、−1；b 是 5、1' }); } },
+  { kicker:'第 10 步 · 換你試試', title:'換你試試：讓 Ax 落在目標上',
+    body:'<p>拖 x 的點（或改它的數字），讓 <b>Ax 落在琥珀色的目標 (4, 2)</b> 上，再按「檢查」。</p>' +
+      '<div class="action-row"><button class="btn" id="your9Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="your9Reset" type="button">重來</button></div>' +
+      '<div class="feedback" id="your9Feedback"></div>',
+    apply:function(){
+      setStep9Plane({ A:[[1,1],[1,-1]], x:[1,2], target:[4,2],
+        dragX:true, showX:true, entryDrag:true, controls:['x'],
+        readoutMode:'both' });
+      document.getElementById('your9Reset').addEventListener('click', function(){
+        mainPlane9.set({ x:[1,2] });
+        document.getElementById('your9Feedback').className = 'feedback';
+      });
+      document.getElementById('your9Check').addEventListener('click', function(){
+        var st = mainPlane9.state, fb = document.getElementById('your9Feedback');
+        var ok = st.x[0] + st.x[1] === 4 && st.x[0] - st.x[1] === 2;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ x = [3, 1]：3·[1, 1] + 1·[1, −1] = [4, 2]。用列看：3 + 1 = 4，3 − 1 = 2。'
+          : '還沒到。提示：用列看，第一個數加第二個數要等於 4，第一個數減第二個數要等於 2。哪兩個數相加是 4、相減是 2？';
+      });
+    } },
+  { kicker:'第 11 步 · 3×3', title:'三乘三：同樣的兩種看法',
+    body:'<p>同樣的兩種看法，對更大的矩陣也管用。這裡 A 是 3×3，x 有三個數：1、2、3（按下方按鈕）。</p>' +
+      '<p>用列看。第 1 列：1·1 + 0·2 + 2·3。1 + 0 + 6 = <b>7</b>。第 2 列：0 + 3·2 + 1·3。0 + 6 + 3 = <b>9</b>。第 3 列：2·1 + 1·2 + 0。2 + 2 = <b>4</b>。Ax 是 [7, 9, 4]。</p>' +
+      '<p>用行看：一份第 1 行，加上兩份第 2 行，再加上三份第 3 行。[1, 0, 2] + [0, 6, 2] + [6, 3, 0]。又一次 [7, 9, 4]。</p>',
+    presets:[
+      ['A 是 3×3，x 是 1、2、3', function(){
+        mainPlane9.set({ customHTML: bigHTML9('none'), note:'' }); }],
+      ['用列看：一列一列', function(){
+        mainPlane9.set({ customHTML: bigHTML9('rows'), note:'Ax = [7, 9, 4]' }); }],
+      ['用行看：一份、兩份、三份', function(){
+        mainPlane9.set({ customHTML: bigHTML9('cols'),
+          note:'[1, 0, 2] + [0, 6, 2] + [6, 3, 0] = [7, 9, 4]，又一次' }); }]
+    ],
+    apply:function(){ setStep9Plane({ showPlane:false, readoutText:false,
+      customHTML: bigHTML9('none') }); } },
+  { kicker:'第 12 步 · 不是方陣', title:'一個不是方形的矩陣',
+    body:'<p>現在一個不是方形的矩陣。這個 A 是 <b>3×2</b>：3 列、2 行。所以 x 有兩個數，每一行配一個：4 和 1（按下方按鈕）。</p>' +
+      '<p>用列看。第 1 列：1·4 + 2·1。4 + 2 = <b>6</b>。第 2 列：0·4 + 1·1，是 <b>1</b>。第 3 列：3·4 + (−1)·1。12 − 1 = <b>11</b>。</p>' +
+      '<p>用行看：4 乘以第 1 行，加上 1 乘以第 2 行，得到一樣的：[6, 1, 11]。</p>' +
+      '<div class="try">注意大小：<b>A 有 2 行，所以 x 有 2 個數。A 有 3 列，所以 Ax 有 3 個數。</b></div>',
+    presets:[
+      ['A 是 3×2，x 是 4、1', function(){
+        mainPlane9.set({ customHTML: tallHTML9('none'), note:'' }); }],
+      ['用列看：三列給出三個數', function(){
+        mainPlane9.set({ customHTML: tallHTML9('rows'), note:'Ax = [6, 1, 11]' }); }],
+      ['用行看：4·第 1 行 + 1·第 2 行', function(){
+        mainPlane9.set({ customHTML: tallHTML9('cols'),
+          note:'[4, 0, 12] + [2, 1, −1] = [6, 1, 11]' }); }],
+      ['大小：2 行 → x 有 2 個；3 列 → Ax 有 3 個', function(){
+        mainPlane9.set({ customHTML: tallHTML9('sizes'),
+          note:'2 行 → x 有 2 個數；3 列 → Ax 有 3 個數' }); }]
+    ],
+    apply:function(){ setStep9Plane({ showPlane:false, readoutText:false,
+      customHTML: tallHTML9('none') }); } },
+  { kicker:'第 13 步 · 大小要合', title:'大小不合的時候',
+    body:'<p>所以大小必須合。如果我們拿這個 3×2 的 A，去配一個有三個數的 x，會怎樣（按下方按鈕）？</p>' +
+      '<p>用行看：x 的第三個數需要第三行來乘，可是沒有第三行。</p>' +
+      '<p>用列看：每一列有兩個數，可是 x 有三個。最後一個數沒有夥伴。</p>' +
+      '<div class="warn"><b>A 乘以 x 沒有定義。</b></div>' +
+      '<div class="try">規則：<b>x 需要的數字個數，正好等於 A 的行數。而 Ax 出來的數字個數，等於 A 的列數。</b></div>',
+    presets:[
+      ['試試看：x 有三個數', function(){
+        mainPlane9.set({ customHTML: matchHTML9('try'), note:'' }); }],
+      ['用行看：沒有第 3 行', function(){
+        mainPlane9.set({ customHTML: matchHTML9('cols'),
+          note:'x 的第三個數沒有行可以乘' }); }],
+      ['用列看：最後一個數沒有夥伴', function(){
+        mainPlane9.set({ customHTML: matchHTML9('rows'),
+          note:'每一列兩個數，x 三個數' }); }],
+      ['Ax 沒有定義；記住規則', function(){
+        mainPlane9.set({ customHTML: matchHTML9('rule'),
+          note:'x：每一行配一個數。Ax：每一列給一個數' }); }]
+    ],
+    apply:function(){ setStep9Plane({ showPlane:false, readoutText:false,
+      customHTML: matchHTML9('try') }); } },
+  { kicker:'第 14 步 · 寬矩陣', title:'寬矩陣：三個進去，兩個出來',
+    body:'<p>再一種形狀：寬矩陣。這個 A 是 <b>2×3</b>：2 列、3 行。所以 x 需要三個數，每一行配一個：2、1、1（按下方按鈕）。</p>' +
+      '<p>用列看。第 1 列：1·2 + 2·1 + 0·1。2 + 2 + 0 = <b>4</b>。第 2 列：3·2 + (−1)·1 + 1·1。6 − 1 + 1 = <b>6</b>。Ax 是 [4, 6]：兩個數，每一列給一個。</p>' +
+      '<p>用行看：兩份第 1 行，加上一份第 2 行，再加上一份第 3 行。[2, 6] + [2, −1] + [0, 1]：又一次 [4, 6]。</p>' +
+      '<div class="try"><b>三個數進去，兩個數出來。</b>3 行 → x 有 3 個數；2 列 → Ax 有 2 個數。</div>',
+    presets:[
+      ['A 是 2×3，x 是 2、1、1', function(){
+        mainPlane9.set({ customHTML: wideHTML9('none'), note:'' }); }],
+      ['用列看：兩列給出兩個數', function(){
+        mainPlane9.set({ customHTML: wideHTML9('rows'), note:'Ax = [4, 6]' }); }],
+      ['用行看：2·第 1 行 + 1·第 2 行 + 1·第 3 行', function(){
+        mainPlane9.set({ customHTML: wideHTML9('cols'),
+          note:'[2, 6] + [2, −1] + [0, 1] = [4, 6]，又一次' }); }],
+      ['三個進去，兩個出來', function(){
+        mainPlane9.set({ customHTML: wideHTML9('sizes'),
+          note:'3 行 → x 有 3 個數；2 列 → Ax 有 2 個數' }); }]
+    ],
+    apply:function(){ setStep9Plane({ showPlane:false, readoutText:false,
+      customHTML: wideHTML9('none') }); } },
+  { kicker:'第 15 步 · 小測驗', title:'小測驗：用列看，再看大小',
+    body:'<p>先用列看，算出 Ax。</p>' +
+      '<p class="math" style="font-style:normal;font-size:1.1rem">' +
+      prodForm9([[2,0,1],[1,3,-1]], [1,2,4], null) + '</p>' +
+      blankRowsHTML9(rowRows9([[2,0,1],[1,3,-1]], [1,2,4]), 'q9b') +
+      '<p style="margin-top:18px">再看大小。這個 A 是 <b>3×2</b>：</p>' +
+      '<p class="math" style="font-style:normal;font-size:1.1rem">A = ' +
+      matHTML8([[5,1],[2,0],[-1,3]]) + '</p>' +
+      '<p>哪一個 x 它乘得了？</p>' +
+      '<div class="opts" id="q9cOpts">' +
+      '<button type="button" data-i="0">x 有 2 個數</button>' +
+      '<button type="button" data-i="1">x 有 3 個數</button>' +
+      '<button type="button" data-i="2">兩個都可以</button></div>' +
+      '<div class="feedback" id="q9cFeedback"></div>' +
+      '<div class="blankrow" style="margin-top:14px">Ax 有 <input class="blank" id="q9d0" inputmode="numeric" aria-label="Ax 的數字個數"> 個數</div>' +
+      '<div class="action-row"><button class="btn" id="q9bdCheck" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q9bdFeedback"></div>',
+    apply:function(){
+      setStep9Plane({ showPlane:false, readoutText:false,
+        customHTML:'<div class="work9"><span class="lab9">用列看算 Ax，再檢查大小合不合</span></div>' });
+      document.getElementById('q9cOpts').addEventListener('click', function(ev){
+        var btn = ev.target.closest ? ev.target.closest('button') : null;
+        if (!btn) return;
+        var i = +btn.dataset.i, fb = document.getElementById('q9cFeedback');
+        document.querySelectorAll('#q9cOpts button').forEach(function(b){
+          b.classList.remove('right', 'wrong');
+        });
+        btn.classList.add(i === 0 ? 'right' : 'wrong');
+        fb.className = 'feedback show ' + (i === 0 ? 'ok' : 'no');
+        fb.innerHTML = i === 0
+          ? '答對了 ✓ x 的每一個數配 A 的一行：2 行，2 個數。'
+          : i === 1
+            ? '還不對。數行，不要數列：A 有 2 行，所以 x 需要 2 個數。'
+            : '還不對。只有一個合：x 正好需要每一行配一個數。';
+      });
+      document.getElementById('q9bdCheck').addEventListener('click', function(){
+        var rowsOk = checkBlankRows9(rowRows9([[2,0,1],[1,3,-1]], [1,2,4]),
+          'q9b', 'q9bdFeedback');
+        var fb = document.getElementById('q9bdFeedback');
+        if (rowsOk && readBlank('q9d0') !== 3){
+          fb.className = 'feedback show no';
+          fb.innerHTML = '用列看算對了。再想 Ax 有幾個數：提示，A 的每一列給出 Ax 的一個數。';
+        } else if (rowsOk){
+          fb.innerHTML += ' Ax 有 3 個數：每一列給一個。';
+        }
+      });
+    } }
+];
+function prodTable9(mode){
+  var cell = function(txt, color, hl){
+    return '<td style="color:' + color + (hl ? ';box-shadow:inset 0 0 0 3px ' + color : '') +
+      '">' + txt + '</td>';
+  };
+  var s = '<div class="work9">' + prodForm9([[2,5],[1,3]], [1,2], [12,7]) + '</div>';
+  s += '<table class="prodtab9"><tr>' +
+    cell('2·1 = 2', COL1C, mode === 'cols' || mode === 'both') +
+    cell('5·2 = 10', COL2C, mode === 'cols' || mode === 'both') +
+    (mode === 'rows' || mode === 'both'
+      ? '<td style="border:none;background:none;color:' + AMBER + '">→ 2 + 10 = 12</td>' : '') +
+    '</tr><tr>' +
+    cell('1·1 = 1', COL1C, mode === 'cols' || mode === 'both') +
+    cell('3·2 = 6', COL2C, mode === 'cols' || mode === 'both') +
+    (mode === 'rows' || mode === 'both'
+      ? '<td style="border:none;background:none;color:' + AMBER + '">→ 1 + 6 = 7</td>' : '') +
+    '</tr></table>';
+  if (mode === 'cols' || mode === 'both')
+    s += '<div class="work9"><span class="lab9" style="color:' + COL1C +
+      '">用行看，先疊再加：</span> ' + colVec9([2,1], COL1C, true) + ' + ' +
+      colVec9([10,6], COL2C, true) + ' = ' + colVec9([12,7], AMBER, true) + '</div>';
+  if (mode === 'rows' || mode === 'both')
+    s += '<div class="work9"><span class="lab9" style="color:' + ROWC9[0] +
+      '">用列看，橫著加：</span> 2 + 10 = 12，1 + 6 = 7</div>';
+  return s;
+}
+function bigHTML9(mode){
+  var A = [[1,0,2],[0,3,1],[2,1,0]], x = [1,2,3];
+  var s = '<div class="work9">' + prodForm9(A, x, mode === 'none' ? '?' : [7,9,4]) + '</div>';
+  if (mode === 'rows')
+    s += A.map(function(r, i){
+      return '<div class="work9"><span class="lab9" style="color:' + ROWC9[i] +
+        '">用列看 · 第 ' + (i+1) + ' 列：</span> ' + rowWork9(r, x) + '</div>';
+    }).join('');
+  if (mode === 'cols')
+    s += '<div class="work9"><span class="lab9" style="color:' + COL1C +
+      '">用行看：</span> ' + colWork9(A, x) + '</div>';
+  return s;
+}
+function tallHTML9(mode){
+  var A = [[1,2],[0,1],[3,-1]], x = [4,1];
+  var s = '<div class="work9">' + prodForm9(A, x, mode === 'none' ? '?' : [6,1,11]) + '</div>';
+  if (mode === 'rows')
+    s += A.map(function(r, i){
+      return '<div class="work9"><span class="lab9" style="color:' + ROWC9[i] +
+        '">用列看 · 第 ' + (i+1) + ' 列：</span> ' + rowWork9(r, x) + '</div>';
+    }).join('');
+  if (mode === 'cols')
+    s += '<div class="work9"><span class="lab9" style="color:' + COL1C +
+      '">用行看：</span> ' + colWork9(A, x) + '</div>';
+  if (mode === 'sizes')
+    s += '<div class="work9"><span style="color:' + COL1C +
+      '">2 行 → x 有 2 個數</span><br><span style="color:' + ROWC9[0] +
+      '">3 列 → Ax 有 3 個數</span></div>';
+  return s;
+}
+function matchHTML9(mode){
+  var A = [[1,2],[0,1],[3,-1]];
+  var s = '<div class="work9">' + prodForm9(A, [4,1,2], null) + '</div>';
+  if (mode === 'cols')
+    s += '<div class="work9"><span class="lab9" style="color:' + COL1C +
+      '">用行看：</span><br>4 · 第 1 行<br>1 · 第 2 行<br>' +
+      '<span style="color:var(--bad)">2 · 第 3 行？（沒有第 3 行）</span></div>';
+  if (mode === 'rows')
+    s += '<div class="work9"><span class="lab9" style="color:' + ROWC9[0] +
+      '">用列看 · 第 1 列：</span> ' +
+      '<span style="color:' + COL1C + '">1</span>·4 + <span style="color:' + COL2C +
+      '">2</span>·1 + <span style="color:var(--bad)">?·2</span></div>';
+  if (mode === 'rule')
+    s += '<div class="work9"><span style="color:var(--bad)">Ax 沒有定義</span><br>' +
+      '<span style="color:' + COL1C + '">x：A 的每一行配一個數</span><br>' +
+      '<span style="color:' + ROWC9[0] + '">Ax：A 的每一列給一個數</span></div>';
+  return s;
+}
+function wideHTML9(mode){
+  var A = [[1,2,0],[3,-1,1]], x = [2,1,1];
+  var s = '<div class="work9">' + prodForm9(A, x, mode === 'none' ? '?' : [4,6]) + '</div>';
+  if (mode === 'rows')
+    s += A.map(function(r, i){
+      return '<div class="work9"><span class="lab9" style="color:' + ROWC9[i] +
+        '">用列看 · 第 ' + (i+1) + ' 列：</span> ' + rowWork9(r, x) + '</div>';
+    }).join('');
+  if (mode === 'cols')
+    s += '<div class="work9"><span class="lab9" style="color:' + COL1C +
+      '">用行看：</span> ' + colWork9(A, x) + '</div>';
+  if (mode === 'sizes')
+    s += '<div class="work9"><span style="color:' + COL1C +
+      '">3 行 → x 有 3 個數</span><br><span style="color:' + ROWC9[0] +
+      '">2 列 → Ax 有 2 個數</span></div>';
+  return s;
+}
+var curStep9 = 0;
+var step9Dots = document.getElementById('step9Dots');
+STEPS9.forEach(function(_, i){
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i+1) + ' 步');
+  b.addEventListener('click', function(){ goStep9(i); });
+  step9Dots.appendChild(b);
+});
+function goStep9(i){
+  curStep9 = clamp(i, 0, STEPS9.length - 1);
+  var s = STEPS9[curStep9];
+  document.getElementById('step9Kicker').textContent = s.kicker;
+  document.getElementById('step9Title').textContent = s.title;
+  document.getElementById('step9Body').innerHTML = s.body;
+  var row = document.getElementById('preset9Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step9Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep9);
+  });
+  document.getElementById('step9Prev').disabled = curStep9 === 0;
+  document.getElementById('step9Next').textContent =
+    curStep9 === STEPS9.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step9Prev').addEventListener('click', function(){ goStep9(curStep9 - 1); });
+document.getElementById('step9Next').addEventListener('click', function(){
+  if (curStep9 === STEPS9.length - 1)
+    document.getElementById('summary9').scrollIntoView({behavior:'smooth'});
+  else goStep9(curStep9 + 1);
+});
+
+/* ---- 章末練習第 1 組：用行看（原站 COLQ） ---- */
+(function(){
+  var COLQ = [
+    { A:[[1,2],[3,1]], x:[2,3] },
+    { A:[[4,-1],[0,2]], x:[1,-2],
+      note:'x 裡有負數：沿著那一行往回走。[4, 0] + [2, −4] = [6, −4]。' },
+    { A:[[2,0],[1,5]], x:[3,0],
+      note:'x = [3, 0] 取 3 份第 1 行、0 份第 2 行：[6, 3] + [0, 0] = [6, 3]。' },
+    { A:[[-1,3],[2,2]], x:[-2,1] }
+  ];
+  var host = document.getElementById('colQuiz9');
+  COLQ.forEach(function(q, qi){
+    var rows = colRows9(q.A, q.x, q.note);
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext">第 ' + (qi+1) + ' 題：用行看，' +
+      prodForm9(q.A, q.x, null) + '</div>' +
+      blankRowsHTML9(rows, 'cq9_' + qi + '_') +
+      '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+      '<div class="feedback" id="cq9fb' + qi + '"></div>';
+    div.querySelector('button').addEventListener('click', function(){
+      checkBlankRows9(rows, 'cq9_' + qi + '_', 'cq9fb' + qi);
+    });
+    host.appendChild(div);
+  });
+})();
+
+/* ---- 章末練習第 2 組：用列看（原站 ROWQ） ---- */
+(function(){
+  var ROWQ = [
+    { A:[[2,5],[1,3]], x:[3,1] },
+    { A:[[1,-2],[4,3]], x:[2,-1] },
+    { A:[[1,1,1],[2,0,-1],[0,3,1]], x:[2,1,4] },
+    { A:[[2,1],[0,-1],[5,2]], x:[1,3] }
+  ];
+  var host = document.getElementById('rowQuiz9');
+  ROWQ.forEach(function(q, qi){
+    var rows = rowRows9(q.A, q.x);
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext">第 ' + (qi+1) + ' 題：用列看，' +
+      prodForm9(q.A, q.x, null) + '</div>' +
+      blankRowsHTML9(rows, 'rq9_' + qi + '_') +
+      '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+      '<div class="feedback" id="rq9fb' + qi + '"></div>';
+    div.querySelector('button').addEventListener('click', function(){
+      checkBlankRows9(rows, 'rq9_' + qi + '_', 'rq9fb' + qi);
+    });
+    host.appendChild(div);
+  });
+})();
+
+/* ---- 章末練習第 3 組：大小合不合（原站 FITQ） ---- */
+(function(){
+  var FITQ = [
+    { q:'A 是 2×3，x 有 3 個數', ans:true,
+      why:'A 有 3 行，x 有 3 個數：合。Ax 有 2 個數。' },
+    { q:'A 是 3×2，x 有 3 個數', ans:false,
+      why:'A 只有 2 行，所以 x 正好需要 2 個數。' },
+    { q:'A 是 2×2，x 有 2 個數', ans:true,
+      why:'2 行、2 個數。Ax 有 2 個數。' },
+    { q:'A 是 1×4，x 有 4 個數', ans:true,
+      why:'4 行、4 個數：一列，所以 Ax 是一個數（一個內積）。' },
+    { q:'A 是 3×3，x 有 2 個數', ans:false,
+      why:'3 行需要 x 有 3 個數。' },
+    { q:'A 是 2×4，x 有 2 個數', ans:false,
+      why:'數行，不要數列：A 有 4 行，所以 x 需要 4 個數。' }
+  ];
+  var host = document.getElementById('fitQuiz9');
+  var wrap = document.createElement('div'); wrap.className = 'fit9';
+  FITQ.forEach(function(item){
+    var row = document.createElement('div'); row.className = 'fitrow';
+    row.innerHTML = '<span class="q">' + item.q + '</span>' +
+      '<button type="button" data-v="y">是</button>' +
+      '<button type="button" data-v="n">不是</button>' +
+      '<span class="why9" hidden></span>';
+    row.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var ok = (btn.dataset.v === 'y') === item.ans;
+        row.querySelectorAll('button').forEach(function(b){
+          b.classList.remove('right', 'wrong');
+        });
+        btn.classList.add(ok ? 'right' : 'wrong');
+        var why = row.querySelector('.why9');
+        why.hidden = false;
+        why.textContent = (ok ? '答對了 ✓ ' : '還不對。') + item.why;
+      });
+    });
+    wrap.appendChild(row);
+  });
+  host.appendChild(wrap);
+
+  var rows = [
+    { label:'A 是 3×5：x 有 {0} 個數，Ax 有 {1} 個數', blanks:[5,3],
+      why:'x：每一行配一個（5 個）。Ax：每一列給一個（3 個）。',
+      hint:'x 配的是行（第二個數字），Ax 配的是列（第一個數字）。' },
+    { label:'A 是 1×2：Ax 有 {0} 個數', blanks:[1],
+      why:'一列、一個數：一個內積。',
+      hint:'A 的每一列給出 Ax 的一個數。' },
+    { label:'A 是 4×4：Ax 有 {0} 個數', blanks:[4],
+      why:'四列、四個數。',
+      hint:'A 的每一列給出 Ax 的一個數。' }
+  ];
+  var host2 = document.getElementById('outQuiz9');
+  var div = document.createElement('div'); div.className = 'quiz-q';
+  div.innerHTML = blankRowsHTML9(rows, 'oq9_') +
+    '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+    '<div class="feedback" id="oq9fb"></div>';
+  div.querySelector('button').addEventListener('click', function(){
+    checkBlankRows9(rows, 'oq9_', 'oq9fb');
+  });
+  host2.appendChild(div);
+})();
+
+/* ---- 章末練習第 4 組：讓 Ax 落在指定的地方（原站 final4） ---- */
+var LANDQ9 = [
+  { A:[[2,1],[1,1]], x:[0,0], target:[5,3], dragX:true, dragCols:false,
+    controls:['x'],
+    task:'移動 <b>x</b>，讓 <b>Ax 落在目標 (5, 3)</b> 上。',
+    hint:'拖 x 的點，或改 x 的數字。',
+    why:'x = [2, 1]：2·[2, 1] + 1·[1, 1] = [5, 3]。',
+    fail:'還沒到。用列看：2·（第一個數）+（第二個數）= 5，而且（第一個數）+（第二個數）= 3。兩式相減就是第一個數：2。' },
+  { A:[[1,0],[0,1]], x:[1,1], target:[3,1], dragX:false, dragCols:true,
+    controls:['A'],
+    task:'現在 <b>x = [1, 1] 不動</b>。改 <b>A</b>（拖某一行，或改它的數字），讓 <b>Ax = [3, 1]</b>。',
+    hint:'拖第 1 行或第 2 行的尖端，或上下拖矩陣裡的數字。',
+    why:'x = [1, 1] 表示每一行各取一份：第 1 行 + 第 2 行 = [3, 1]。很多矩陣都做得到，例如兩行是 [2, 0] 和 [1, 1]。',
+    fail:'還沒到。x = [1, 1] 時，Ax 就是第 1 行 + 第 2 行。讓兩行加起來等於 [3, 1]。' },
+  { A:[[1,0],[0,1]], x:[0,2], target:[-2,4], dragX:false, dragCols:true,
+    controls:['A'],
+    task:'現在 <b>x = [0, 2]</b>。改 <b>A</b>，讓 <b>Ax = [−2, 4]</b>。',
+    hint:'拖第 1 行或第 2 行的尖端，或上下拖矩陣裡的數字。',
+    why:'x = [0, 2] 取 0 份第 1 行、2 份第 2 行：第 2 行必須是 [−1, 2]。第 1 行可以是任何東西。',
+    fail:'還沒到。x = [0, 2] 表示 0 份第 1 行加上 2 份第 2 行。所以 2 · 第 2 行 = [−2, 4]。' }
+];
+var land9Idx = 0;
+var landPlane9 = createAxPlane9(document.getElementById('landPlane9'), {});
+function loadLand9(i){
+  land9Idx = i;
+  var q = LANDQ9[i];
+  document.getElementById('land9Task').innerHTML =
+    '<div class="big">第 ' + (i+1) + ' 題（共 ' + LANDQ9.length + ' 題）</div>' +
+    '<div>' + q.task + '</div>';
+  document.getElementById('land9Hint').textContent = q.hint;
+  document.getElementById('land9Feedback').className = 'feedback';
+  document.getElementById('land9Next').hidden = true;
+  landPlane9.set({ A:q.A, x:q.x, target:q.target, showPlane:true,
+    hideResult:false, showX:q.dragX, hlCol:null, hlRow:null, part:null,
+    dragX:q.dragX, dragCols:q.dragCols, entryDrag:true,
+    controls:q.controls, readoutMode:'both', readoutText:null,
+    note:'', customHTML:'', axDashed:false });
+}
+document.getElementById('land9Reset').addEventListener('click', function(){
+  loadLand9(land9Idx);
+});
+document.getElementById('land9Next').addEventListener('click', function(){
+  loadLand9(land9Idx + 1);
+});
+document.getElementById('land9Check').addEventListener('click', function(){
+  var q = LANDQ9[land9Idx], st = landPlane9.state;
+  var res = mul9(st.A, st.x);
+  var ok = res[0] === q.target[0] && res[1] === q.target[1];
+  var fb = document.getElementById('land9Feedback');
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  if (ok){
+    fb.innerHTML = '答對了 ✓ ' + q.why +
+      (land9Idx === LANDQ9.length - 1 ? ' 三題全過 ☕' : '');
+    if (land9Idx < LANDQ9.length - 1)
+      document.getElementById('land9Next').hidden = false;
+  } else {
+    fb.innerHTML = q.fail + '（你現在的 Ax 是 [' + fmt(res[0]) + ', ' +
+      fmt(res[1]) + ']。）';
+  }
+});
+loadLand9(0);
+
+/* ---- 自由探索 ---- */
+var playPlane9 = createAxPlane9(document.getElementById('playPlane9'), {
+  A:[[2,1],[1,3]], x:[1,1]
+});
+playPlane9.set({ dragX:true, dragCols:true, showX:true, entryDrag:true,
+  controls:['A','x'], readoutMode:'both' });
+document.getElementById('play9Reset').addEventListener('click', function(){
+  playPlane9.set({ A:[[2,1],[1,3]], x:[1,1], note:'' });
+});
+goStep9(0);
+
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -6727,7 +7986,10 @@ var CHAPTER_META = {
      eq:'<span>x·</span><span class="colvec sm" style="color:#7fd6a4"><span>2</span><span>−1</span></span><span> + y·</span><span class="colvec sm" style="color:#d3a6e8"><span>−1</span><span>2</span></span><span class="arrow">=</span><span class="colvec sm" style="color:#eab54d"><span>0</span><span>3</span></span>', mins:'約 10 分鐘'},
   8:{title:'矩陣與 Ax = b', sub:'中文互動線性代數 · 第一單元 第八章',
      lede:'把聯立方程式的數字取出來，放進一張叫矩陣的表裡。同一個聯立方程式，寫起來更短，也更容易想——改矩陣裡的一個數字，方程式和圖跟著一起變。',
-     eq:'<span>Ax = b</span><span class="arrow">⇄</span><span>聯立方程式的數字，裝進一張表</span>', mins:'約 10 分鐘'}
+     eq:'<span>Ax = b</span><span class="arrow">⇄</span><span>聯立方程式的數字，裝進一張表</span>', mins:'約 10 分鐘'},
+  9:{title:'矩陣乘向量，兩種看法', sub:'中文互動線性代數 · 第一單元 第九章',
+     lede:'A 乘以 x 到底是什麼意思？有兩種看法：用行看，是 A 的各行的一個混合；用列看，每一個數都是一個內積。兩種看法用的是同樣的乘積，永遠給出同一個答案。',
+     eq:'<span>Ax</span><span class="arrow">=</span><span class="colvec sm" style="color:#eab54d"><span>12</span><span>7</span></span><span class="arrow">⇄</span><span>用行看 · 用列看</span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -6738,6 +8000,7 @@ function showChapter(n, scroll){
   document.getElementById('ch6View').hidden = n !== 6;
   document.getElementById('ch7View').hidden = n !== 7;
   document.getElementById('ch8View').hidden = n !== 8;
+  document.getElementById('ch9View').hidden = n !== 9;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -6746,7 +8009,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -6769,6 +8032,7 @@ if (location.hash === '#ch5' || location.hash === '#chapter5') showChapter(5, fa
 if (location.hash === '#ch6' || location.hash === '#chapter6') showChapter(6, false);
 if (location.hash === '#ch7' || location.hash === '#chapter7') showChapter(7, false);
 if (location.hash === '#ch8' || location.hash === '#chapter8') showChapter(8, false);
+if (location.hash === '#ch9' || location.hash === '#chapter9') showChapter(9, false);
 
 </script>
 </body>
