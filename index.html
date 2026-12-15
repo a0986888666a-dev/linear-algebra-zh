@@ -399,6 +399,28 @@ footer p{margin:4px 0}
 .colform14 .part14.hl14{box-shadow:inset 0 0 0 3px var(--gold);background:var(--card2)}
 .colform14 .centry14{padding:0 .18em;border-radius:8px}
 .colform14 .centry14.editable{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;background:rgba(201,138,44,.16)}
+/* 第十五章：數字比座標軸還多（長條圖） */
+.bars15-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.bars15-host{flex:1 1 420px;min-width:0}
+.arrow15-host{flex:0 1 340px;min-width:260px}
+.bars15-svg{width:100%;height:auto;display:block;background:var(--plane);
+  border:1.5px solid var(--line);border-radius:16px;touch-action:none}
+.bars15-svg text{font-family:"Noto Sans TC",sans-serif}
+.bars15-svg .bar15-lab{fill:var(--ink);font-weight:700}
+.bars15-svg .bar15-row{fill:var(--muted);font-weight:700}
+.bars15-svg .bar15-hit{fill:transparent;cursor:ns-resize}
+.bars15-svg .bar15-pill{cursor:ns-resize}
+.eq15{display:grid;gap:2px;justify-items:center;margin-bottom:6px}
+.eq15-line{font-family:"Noto Serif TC",serif;font-size:clamp(1.15rem,4vw,1.55rem);
+  font-weight:700;line-height:1.5;padding:0 14px;border-radius:10px}
+.eq15-line.hl{background:rgba(201,138,27,.18);box-shadow:inset 0 0 0 2px var(--gold)}
+.eq15-line .zero{opacity:.38}
+.amt15-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.amt15{display:inline-flex;align-items:center;gap:6px;background:var(--card2);
+  border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-weight:900}
+.amt15 button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);
+  background:var(--card);color:var(--coffee2);font-size:1.2rem;font-weight:900;padding:0}
+.amt15 .val15{min-width:34px;text-align:center;font-family:"Noto Serif TC",serif}
 </style>
 </head>
 <body>
@@ -435,6 +457,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="12" aria-pressed="false">第十二章 · 三個平面，一個交點</button>
       <button type="button" data-chapter-btn="13" aria-pressed="false">第十三章 · 空間中的三個行向量</button>
       <button type="button" data-chapter-btn="14" aria-pressed="false">第十四章 · 對每個 b 都解得出來嗎？</button>
+      <button type="button" data-chapter-btn="15" aria-pressed="false">第十五章 · 數字比座標軸還多</button>
     </div>
   </header>
 
@@ -1732,15 +1755,103 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play14Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章預告 · 第十五章（製作中）</div>
+      <div class="k">下一章 · 第十五章</div>
       <h3>數字比座標軸還多</h3>
       <p>下一章：b 有四個數字，或九個——那時候「到得了嗎」又是什麼意思？</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="13" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十三章〈空間中的三個行向量〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="15" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈數字比座標軸還多〉→</button><button class="btn ghost" type="button" data-goto-chapter="13" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十三章〈空間中的三個行向量〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第十五章 ================= -->
+  <div id="ch15View" hidden>
+  <section class="block" id="chapter15">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">上一章問：各<b>行</b>（直著讀的數字）到得了平面和空間中的每一個 <span class="math" style="color:var(--gold);font-weight:900">b</span> 嗎？這一章，b 有<b>四個數字</b>，接著<b>九個</b>。座標軸畫不出來了，但數字還畫得出來——畫成<b>長條</b>：正的向上、負的向下，長度就是數字大小。橫的一排叫<b>列</b>，直的一排叫<b>行</b>；每行前面選多少，叫它的<b>份量</b>。顏色整章固定：第 1 行<span style="color:#35a05a;font-weight:900">綠色</span>、第 2 行<span style="color:#9b59c9;font-weight:900">紫色</span>、第 3 行<span style="color:#2f6fb2;font-weight:900">藍色</span>、第 4 行<span style="color:#e07a2d;font-weight:900">橘色</span>、目標 b <span style="color:var(--gold);font-weight:900">琥珀色</span>。長條和份量都可以拖，手機觸控也行。</p>
+    <div class="card">
+      <div class="step-layout" style="grid-template-columns:1fr">
+        <div style="max-width:780px">
+          <div class="step-kicker" id="step15Kicker"></div>
+          <h3 class="step-title" id="step15Title"></h3>
+          <div class="step-body" id="step15Body"></div>
+          <div class="preset-row" id="preset15Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainBars15"></div>
+        <div class="plane-wrap" id="mainPlane15" hidden></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step15Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step15Dots"></div>
+        <button class="nav-btn primary" id="step15Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary15">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 數字畫成長條</h3><p>一行數字可以畫成<b>長條</b>：向上是正、向下是負。</p></div>
+        <div class="sum-item"><h3>2 · Ax 不變</h3><p><span class="math">Ax</span> 還是每個份量乘它的行、<b>逐列相加</b>；橫著讀一列，就回到它的方程式。</p></div>
+        <div class="sum-item"><h3>3 · 四個、九個數字</h3><p>座標軸畫不出來，<b>規則一樣，問題也一樣</b>：各行到得了每一個 b 嗎？</p></div>
+        <div class="sum-item"><h3>4 · 第一單元</h3><p><b>列圖像</b>、<b>行圖像</b>，和一個短名字：<span class="math">Ax = b</span>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice15">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共三組</span></div>
+    <p class="sec-intro">照原站的順序：先一個數字一個數字算混合，再反過來找份量，最後自己調長條配 b。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 算混合、算 Ax</h3>
+      <p class="sec-intro" style="margin-bottom:6px">一個數字一個數字，算出每個混合。</p>
+      <div id="combQuiz15"></div>
+      <p class="sec-intro" style="margin:18px 0 6px">用這一章的各行，<span class="math">Ax = (x₁, x₁ + x₂, x₂ + x₃, x₃ + x₄)</span>。算出 <span class="math">Ax</span>。</p>
+      <div id="axQuiz15"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 反過來找份量</h3>
+      <p class="sec-intro" style="margin-bottom:6px">同樣的各行，現在反過來：<span class="math">Ax = (x₁, x₁ + x₂, x₂ + x₃, x₃ + x₄)</span>。從最上面一列往下，找出每個 b 的份量。</p>
+      <div id="mixQuiz15"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 3 組 · 配長條</h3>
+      <div class="two-col" style="grid-template-columns:1fr">
+        <div>
+          <div class="task-box" id="match15Task"></div>
+          <p style="color:var(--muted);margin:0" id="match15Hint"></p>
+          <div class="action-row">
+            <button class="btn" id="match15Check" type="button">檢查</button>
+            <button class="btn ghost" id="match15HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="match15Reset" type="button">重來</button>
+            <button class="btn ghost" id="match15Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="match15Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="matchBars15"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground15">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">四行、它們的份量、<span class="math">Ax</span> 和 b。改任何數字或拖任何長條，看 <span class="math">Ax</span> 跟著走。這裡不判對錯。試試看：把第 2 行改得和第 1 行一樣，再試著配 b，看哪些 b 還配得到；也可以拖 b 的長條。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playBars15"></div>
+      <div class="action-row"><button class="btn ghost" id="play15Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">第二單元預告 · 第十六章（製作中）</div>
+      <h3>消去法：兩條方程式</h3>
+      <p>恭喜——這是第十五章〈數字比座標軸還多〉的結尾，也是第一單元的結尾。下一單元學消去法：一步一步，找出任何聯立方程式的混合。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="14" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十四章〈對每個 b 都解得出來嗎？〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十四章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十五章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -2204,8 +2315,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 14){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 15){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -13926,6 +14037,725 @@ document.getElementById('play14Reset').addEventListener('click', resetPlay14);
 goStep14(0);
 
 
+/* ================= 第十五章：數字比座標軸還多 =================
+   結構、步驟順序、範例數字與練習設計比照原站第十五章
+   More Numbers Than Axes，以繁體中文重講。
+   台灣用語：橫的一排叫「列」（row），直的一排叫「行」（column）。 */
+var BID15 = [[1,0,0,0],[1,1,0,0],[0,1,1,0],[0,0,1,1]];   /* x₁；x₁+x₂；x₂+x₃；x₃+x₄ */
+var LA15 = [[2,-1],[-1,2]];                              /* 第一講的 2×2（單元總結） */
+var COL15 = ['#35a05a','#9b59c9','#2f6fb2','#e07a2d','#c94f7c','#1f9e8f','#7a5fd0','#b8860b','#5b8c3e'];
+var SUB15 = ['₁','₂','₃','₄','₅','₆','₇','₈','₉'];
+function axOf15(A, x){
+  return A.map(function(r){
+    return r.reduce(function(s, a, j){ return s + a * x[j]; }, 0);
+  });
+}
+function vecStr15(v){ return '(' + v.map(fmt).join(', ') + ')'; }
+function rowHint15(b, x){
+  var ax = axOf15(BID15, x), i = -1;
+  for (var k = 0; k < 4; k++) if (ax[k] !== b[k]){ i = k; break; }
+  if (i <= 0) return '從最上面一列往下。第 1 列只有 x₁：它必須是 ' + fmt(b[0]) + '。';
+  var have = x[i - 1], need = b[i] - have;
+  return (i > 1 ? '第 1 到第 ' + i + ' 列都配上了' : '第 1 列配上了') +
+    '。第 ' + (i + 1) + ' 列是 x' + SUB15[i - 1] + ' + x' + SUB15[i] + ' = ' + fmt(b[i]) +
+    '，而 x' + SUB15[i - 1] + ' 是 ' + fmt(have) + '：所以 x' + SUB15[i] + ' = ' +
+    fmt(b[i]) + ' − ' + (have < 0 ? '(' + fmt(have) + ')' : fmt(have)) + ' = ' + fmt(need) + '。';
+}
+
+/* 長條圖元件：一行數字畫成一組長條（正向上、負向下）。
+   拖長條、拖份量牌、按 +/−，數字與圖同步，雙向連動。 */
+function createBars15(root){
+  var state = {
+    vec: null, vecName: 'b', rowNames: null, rowColors: null,
+    A: BID15, x: [0,0,0,0], b: [1,3,4,2], showEq: false, showCols: 99,
+    showAx: true, showB: true, hlRow: null, hlCol: null,
+    editableX: false, editableA: false, editableB: false, editableVec: false,
+    arrow2d: false, showNums: true, showVecNums: true,
+    note: '', readoutHTML: null, onChange: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="eq15"></div><div class="eq-note"></div></div>' +
+    '<div class="bars15-flex"><div class="arrow15-host" hidden></div>' +
+    '<div class="bars15-host"></div></div>' +
+    '<div class="amt15-row"></div>' +
+    '<div class="readout" aria-live="polite"></div>' +
+    '<div class="drag-hint"></div>';
+  var eqEl = root.querySelector('.eq15'), noteEl = root.querySelector('.eq-note');
+  var arrowHost = root.querySelector('.arrow15-host');
+  var barsHost = root.querySelector('.bars15-host');
+  var amtRow = root.querySelector('.amt15-row');
+  var readoutEl = root.querySelector('.readout');
+  var hintEl = root.querySelector('.drag-hint');
+  var lastUnit = 10, animTimer = null;
+
+  function eqHTML15(){
+    if (!state.showEq || !state.A) return '';
+    return state.A.map(function(row, i){
+      var parts = row.map(function(a, j){
+        var sym = 'x' + SUB15[j];
+        var body = a === 0 ? '<span class="zero">0' + sym + '</span>'
+          : (Math.abs(a) === 1 ? sym : fmt(Math.abs(a)) + sym);
+        var wrapped = '<span style="color:' + COL15[j] + '">' + body + '</span>';
+        if (j === 0) return (a < 0 ? '−' : '') + wrapped;
+        return (a < 0 ? ' − ' : ' + ') + wrapped;
+      }).join('');
+      return '<div class="eq15-line' + (state.hlRow === i ? ' hl' : '') + '">' + parts +
+        ' = <span style="color:var(--gold)">' + fmt(state.b[i]) + '</span></div>';
+    }).join('');
+  }
+
+  function arrowSVG15(){
+    var v = state.vec, S = 30, C = 180;
+    var X = C + v[0] * S, Y = C - v[1] * S;
+    var s = '<svg class="bars15-svg" viewBox="0 0 360 360" role="img" aria-label="平面上的箭頭 b">';
+    for (var g = -5; g <= 5; g++){
+      s += '<line x1="' + (C + g * S) + '" y1="15" x2="' + (C + g * S) + '" y2="345" stroke="var(--grid)" stroke-width="1"/>' +
+           '<line x1="15" y1="' + (C + g * S) + '" x2="345" y2="' + (C + g * S) + '" stroke="var(--grid)" stroke-width="1"/>';
+    }
+    s += '<line x1="15" y1="' + C + '" x2="345" y2="' + C + '" stroke="var(--axis)" stroke-width="3" stroke-linecap="round"/>' +
+         '<line x1="' + C + '" y1="345" x2="' + C + '" y2="15" stroke="var(--axis)" stroke-width="3" stroke-linecap="round"/>' +
+         '<text x="338" y="' + (C - 10) + '" font-size="20" font-style="italic" font-weight="700" fill="var(--axis)">x</text>' +
+         '<text x="' + (C + 10) + '" y="32" font-size="20" font-style="italic" font-weight="700" fill="var(--axis)">y</text>';
+    /* x、y 兩步的虛線 */
+    s += '<line x1="' + C + '" y1="' + C + '" x2="' + X + '" y2="' + C + '" stroke="' + COL15[0] + '" stroke-width="3.5" stroke-dasharray="7 6"/>' +
+         '<line x1="' + X + '" y1="' + C + '" x2="' + X + '" y2="' + Y + '" stroke="' + COL15[1] + '" stroke-width="3.5" stroke-dasharray="7 6"/>';
+    var L = Math.hypot(X - C, Y - C);
+    if (L > 4){
+      var ux = (X - C) / L, uy = (Y - C) / L;
+      s += '<line x1="' + C + '" y1="' + C + '" x2="' + (X - ux * 14) + '" y2="' + (Y - uy * 14) + '" stroke="var(--gold)" stroke-width="6" stroke-linecap="round"/>' +
+        '<path d="M' + (X - 20 * ux - 10 * uy) + ' ' + (Y - 20 * uy + 10 * ux) +
+        ' L' + X + ' ' + Y + ' L' + (X - 20 * ux + 10 * uy) + ' ' + (Y - 20 * uy - 10 * ux) +
+        ' Z" fill="var(--gold)"/>';
+    }
+    s += '<text x="' + (X + 14) + '" y="' + (Y - 10) + '" font-size="22" font-style="italic" font-weight="900" fill="var(--gold)">b</text>' +
+      '<circle cx="' + X + '" cy="' + Y + '" r="26" fill="transparent" data-drag15="arrow" style="cursor:grab;touch-action:none"/>' +
+      '<circle cx="' + X + '" cy="' + Y + '" r="9" fill="var(--plane)" stroke="var(--gold)" stroke-width="4" pointer-events="none"/>' +
+      '</svg>';
+    return s;
+  }
+
+  function barsSVG15(){
+    var vecMode = !!state.vec;
+    var n = vecMode ? state.vec.length : state.A.length;
+    var m = vecMode ? 0 : state.A[0].length;
+    var ax = vecMode ? null : axOf15(state.A, state.x);
+    var slots = [];
+    if (vecMode) slots.push({ t: 'vec', w: 1 });
+    else {
+      for (var j = 0; j < m; j++){
+        if (j) slots.push({ t: 'plus', w: 0.4 });
+        slots.push({ t: 'col', j: j, w: 1 });
+      }
+      slots.push({ t: 'eq', w: 0.42 });
+      slots.push({ t: 'ax', w: 1 });
+      slots.push({ t: 'b', w: 1 });
+    }
+    var W = 680, left = vecMode ? 88 : 72, right = 14;
+    var band = n <= 2 ? 96 : n === 3 ? 80 : n === 4 ? 68 : 47;
+    var top = 46, H = top + n * band + 44;
+    var unit = Math.min(13, (band / 2 - 5) / 4.2);
+    if (vecMode) unit = Math.min(16, (band / 2 - 5) / 4.2);
+    lastUnit = unit;
+    var sumW = slots.reduce(function(s, sl){ return s + sl.w; }, 0);
+    var slotW = (W - left - right) / sumW;
+    var cxOf = [], cur = left;
+    slots.forEach(function(sl){
+      cxOf.push(cur + slotW * sl.w / 2);
+      cur += slotW * sl.w;
+    });
+    function zeroY(i){ return top + i * band + band / 2; }
+    var s = '<svg class="bars15-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="長條圖">';
+    /* 列的底線與標籤 */
+    for (var i = 0; i < n; i++){
+      if (state.hlRow === i)
+        s += '<rect x="6" y="' + (top + i * band + 2) + '" width="' + (W - 12) + '" height="' + (band - 4) +
+          '" rx="10" fill="rgba(201,138,27,.14)" stroke="var(--gold)" stroke-width="2"/>';
+      s += '<line x1="' + (left - 8) + '" y1="' + zeroY(i) + '" x2="' + (W - right) + '" y2="' + zeroY(i) +
+        '" stroke="var(--grid)" stroke-width="2"/>';
+      var rn = state.rowNames && state.rowNames[i] ? state.rowNames[i] : ('第 ' + (i + 1) + ' 列');
+      var rc = state.rowColors && state.rowColors[i] ? state.rowColors[i] : 'var(--muted)';
+      s += '<text class="bar15-row" x="' + (left - 14) + '" y="' + (zeroY(i) + 6) +
+        '" font-size="' + (n > 4 ? 16 : 18) + '" text-anchor="end" fill="' + rc + '">' + rn + '</text>';
+    }
+    function bar(cx, i, v, color, opts){
+      opts = opts || {};
+      var bw = opts.bw || Math.min(34, slotW * 0.5);
+      var h = clamp(Math.abs(v) * unit, 0, band / 2 - 3);
+      var y = v >= 0 ? zeroY(i) - h : zeroY(i);
+      var out = '';
+      if (opts.dashed){
+        out += '<rect x="' + (cx - bw / 2 - 4) + '" y="' + (v >= 0 ? y - 3 : y - 3) + '" width="' + (bw + 8) +
+          '" height="' + Math.max(h + 6, 8) + '" rx="5" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="6 5"/>';
+        return out;
+      }
+      if (v === 0)
+        out += '<line x1="' + (cx - bw / 2) + '" y1="' + zeroY(i) + '" x2="' + (cx + bw / 2) + '" y2="' + zeroY(i) +
+          '" stroke="' + color + '" stroke-width="4" stroke-linecap="round"/>';
+      else
+        out += '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + h +
+          '" rx="5" fill="' + color + '"' + (opts.faded ? ' opacity="0.16"' : '') + '/>';
+      if (opts.label)
+        out += '<text class="bar15-lab" x="' + (cx + bw / 2 + 7) + '" y="' +
+          (v >= 0 ? zeroY(i) - h - 5 : zeroY(i) + h + 19) + '" font-size="' + (vecMode ? 22 : 18) +
+          '"' + (opts.faded ? ' opacity="0.3"' : '') + '>' + fmt(v) + '</text>';
+      return out;
+    }
+    slots.forEach(function(sl, si){
+      var cx = cxOf[si];
+      if (sl.t === 'plus' || sl.t === 'eq'){
+        s += '<text x="' + cx + '" y="' + (top + n * band / 2 + 10) + '" font-size="30" font-weight="700" ' +
+          'text-anchor="middle" fill="var(--muted)">' + (sl.t === 'plus' ? '+' : '=') + '</text>';
+        return;
+      }
+      var label, labelColor = 'var(--muted)';
+      if (sl.t === 'vec'){ label = state.vecName; labelColor = 'var(--gold)'; }
+      else if (sl.t === 'col'){ label = n > 4 ? (sl.j + 1) + '行' : '第 ' + (sl.j + 1) + ' 行'; labelColor = COL15[sl.j]; }
+      else if (sl.t === 'ax'){ label = 'Ax'; labelColor = 'var(--gold)'; }
+      else { label = n > 4 ? 'b' : 'b（目標）'; labelColor = 'var(--gold)'; }
+      s += '<text x="' + cx + '" y="' + (top + n * band + 30) + '" font-size="' + (n > 4 ? 16 : 18) +
+        '" font-weight="900" text-anchor="middle" fill="' + labelColor + '">' + label + '</text>';
+      if (sl.t === 'col'){
+        var pillW = Math.min(80, slotW - 4);
+        s += '<g' + (state.editableX ? ' class="bar15-pill" data-drag15="x:' + sl.j + '"' : '') + '>' +
+          '<rect x="' + (cx - pillW / 2) + '" y="6" width="' + pillW + '" height="32" rx="16" ' +
+          'fill="var(--card2)" stroke="' + COL15[sl.j] + '" stroke-width="2.5"/>' +
+          '<text x="' + cx + '" y="29" font-size="' + (pillW < 58 ? 14 : 17) + '" font-weight="900" ' +
+          'text-anchor="middle" fill="' + COL15[sl.j] + '" pointer-events="none">x' + SUB15[sl.j] +
+          ' = ' + fmt(state.x[sl.j]) + '</text></g>';
+        if (state.hlCol === sl.j)
+          s += '<rect x="' + (cx - slotW / 2 + 3) + '" y="' + (top - 2) + '" width="' + (slotW - 6) +
+            '" height="' + (n * band + 4) + '" rx="12" fill="none" stroke="' + COL15[sl.j] +
+            '" stroke-width="2.5" stroke-dasharray="7 6"/>';
+      }
+      var faded = (sl.t === 'col' && sl.j >= state.showCols) ||
+                  (sl.t === 'ax' && !state.showAx) || (sl.t === 'b' && !state.showB);
+      for (var i = 0; i < n; i++){
+        var v, color;
+        if (sl.t === 'vec'){ v = state.vec[i]; color = 'var(--gold)'; }
+        else if (sl.t === 'col'){ v = state.A[i][sl.j]; color = COL15[sl.j]; }
+        else if (sl.t === 'ax'){ v = ax[i]; color = 'var(--gold)'; }
+        else { v = state.b[i]; color = 'var(--gold)'; }
+        if (sl.t === 'ax' && state.showB && state.showAx)
+          s += bar(cx, i, state.b[i], 'var(--gold)', { dashed: true });
+        var showLab = vecMode ? state.showVecNums : state.showNums;
+        s += bar(cx, i, v, color, { faded: faded, label: showLab, bw: vecMode ? 56 : undefined });
+        var dragKind = null;
+        if (sl.t === 'vec' && state.editableVec) dragKind = 'vec:' + i;
+        else if (sl.t === 'col' && state.editableA) dragKind = 'a:' + i + ':' + sl.j;
+        else if (sl.t === 'b' && state.editableB) dragKind = 'b:' + i;
+        if (dragKind)
+          s += '<rect class="bar15-hit" x="' + (cx - slotW / 2) + '" y="' + (top + i * band) +
+            '" width="' + slotW + '" height="' + band + '" data-drag15="' + dragKind + '"/>';
+      }
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function render(){
+    eqEl.innerHTML = eqHTML15();
+    noteEl.textContent = state.note || '';
+    var showArrow = state.arrow2d && state.vec && state.vec.length === 2;
+    arrowHost.hidden = !showArrow;
+    if (showArrow) arrowHost.innerHTML = arrowSVG15();
+    barsHost.innerHTML = barsSVG15();
+    /* 份量 / 數字步進器 */
+    var ctrls = '';
+    if (state.A && state.editableX){
+      ctrls = state.x.map(function(v, j){
+        return '<span class="amt15"><b style="color:' + COL15[j] + '">x' + SUB15[j] + '</b>' +
+          '<button type="button" data-amt15="x:' + j + ':-1" aria-label="x' + SUB15[j] + ' 減 1">−</button>' +
+          '<span class="val15">' + fmt(v) + '</span>' +
+          '<button type="button" data-amt15="x:' + j + ':1" aria-label="x' + SUB15[j] + ' 加 1">+</button></span>';
+      }).join('');
+    } else if (state.vec && state.editableVec){
+      ctrls = state.vec.map(function(v, i){
+        var rn = state.rowNames && state.rowNames[i] ? state.rowNames[i] : ('第 ' + (i + 1) + ' 個');
+        return '<span class="amt15"><b>' + rn + '</b>' +
+          '<button type="button" data-amt15="vec:' + i + ':-1" aria-label="' + rn + ' 減 1">−</button>' +
+          '<span class="val15">' + fmt(v) + '</span>' +
+          '<button type="button" data-amt15="vec:' + i + ':1" aria-label="' + rn + ' 加 1">+</button></span>';
+      }).join('');
+    }
+    amtRow.innerHTML = ctrls;
+    amtRow.hidden = !ctrls;
+    /* 讀數 */
+    if (state.readoutHTML) readoutEl.innerHTML = state.readoutHTML;
+    else if (state.vec){
+      readoutEl.innerHTML = '<p><span class="math">' + state.vecName + ' = ' +
+        vecStr15(state.vec) + '</span></p>';
+    } else if (state.A && state.showAx){
+      var ax = axOf15(state.A, state.x);
+      var txt = '<p><span class="math">Ax = ' + vecStr15(ax) + '</span>';
+      if (state.showB){
+        var bad = [];
+        ax.forEach(function(v, i){ if (v !== state.b[i]) bad.push(i + 1); });
+        txt += '，<span class="math">b = ' + vecStr15(state.b) + '</span>：' +
+          (bad.length ? '第 ' + bad.join('、') + ' 列還沒配上。'
+                      : '<b style="color:var(--good)">每一列都配上了，Ax = b ✓</b>');
+      }
+      readoutEl.innerHTML = txt + '</p>';
+    } else readoutEl.innerHTML = '';
+    readoutEl.hidden = !readoutEl.innerHTML;
+    var hints = [];
+    if (state.arrow2d) hints.push('拖箭頭尖端');
+    if (state.editableVec) hints.push('上下拖長條');
+    if (state.editableX) hints.push('上下拖份量牌，或按 + / −');
+    if (state.editableA) hints.push('上下拖各行的長條改數字');
+    if (state.editableB) hints.push('上下拖 b 的長條');
+    hintEl.textContent = hints.length ? hints.join('；') + '，圖和數字一起變。' : '';
+  }
+
+  function changed(){ render(); if (state.onChange) state.onChange(state); }
+  function getVal(kind, a, b2){
+    if (kind === 'vec') return state.vec[a];
+    if (kind === 'b') return state.b[a];
+    if (kind === 'x') return state.x[a];
+    return state.A[a][b2];
+  }
+  function setVal(kind, a, b2, v){
+    v = clamp(Math.round(v), -6, 6);
+    if (kind === 'vec') state.vec[a] = v;
+    else if (kind === 'b') state.b[a] = v;
+    else if (kind === 'x') state.x[a] = v;
+    else state.A[a][b2] = v;
+  }
+
+  var drag = null;
+  root.addEventListener('pointerdown', function(ev){
+    var t = ev.target.closest ? ev.target.closest('[data-drag15]') : null;
+    if (!t) return;
+    var parts = t.dataset.drag15.split(':');
+    ev.preventDefault();
+    if (parts[0] === 'arrow'){
+      drag = { kind: 'arrow', svg: t.closest('svg') };
+      moveArrow(ev);
+    } else {
+      var svg = t.closest('svg'), rect = svg.getBoundingClientRect();
+      drag = { kind: parts[0], a: +parts[1], b: parts[2] !== undefined ? +parts[2] : 0,
+               startY: ev.clientY, startVal: getVal(parts[0], +parts[1], +parts[2] || 0),
+               pxPerUnit: lastUnit * rect.width / 680 };
+    }
+  });
+  function moveArrow(ev){
+    var rect = drag.svg.getBoundingClientRect();
+    var vx = (ev.clientX - rect.left) / rect.width * 360;
+    var vy = (ev.clientY - rect.top) / rect.height * 360;
+    state.vec[0] = clamp(Math.round((vx - 180) / 30), -5, 5);
+    state.vec[1] = clamp(Math.round((180 - vy) / 30), -5, 5);
+    changed();
+  }
+  window.addEventListener('pointermove', function(ev){
+    if (!drag) return;
+    if (drag.kind === 'arrow'){ moveArrow(ev); return; }
+    var v = drag.startVal + (drag.startY - ev.clientY) / drag.pxPerUnit;
+    if (Math.round(v) !== getVal(drag.kind, drag.a, drag.b)){
+      setVal(drag.kind, drag.a, drag.b, v);
+      changed();
+    }
+  });
+  window.addEventListener('pointerup', function(){ drag = null; });
+  root.addEventListener('click', function(ev){
+    var t = ev.target.closest ? ev.target.closest('[data-amt15]') : null;
+    if (!t) return;
+    var p = t.dataset.amt15.split(':');
+    setVal(p[0], +p[1], 0, getVal(p[0], +p[1], 0) + (+p[2]));
+    changed();
+  });
+
+  var api = {
+    state: state, render: render,
+    set: function(cfg){
+      if (animTimer){ clearInterval(animTimer); animTimer = null; }
+      Object.keys(cfg || {}).forEach(function(k){ state[k] = cfg[k]; });
+      if (state.A) state.A = state.A.map(function(r){ return r.slice(); });
+      if (state.x) state.x = state.x.slice();
+      if (state.b) state.b = state.b.slice();
+      if (state.vec) state.vec = state.vec.slice();
+      render();
+    },
+    animateX: function(target){
+      if (animTimer) clearInterval(animTimer);
+      var j = 0;
+      animTimer = setInterval(function(){
+        if (j >= target.length){ clearInterval(animTimer); animTimer = null; return; }
+        state.x[j] = target[j]; j++;
+        changed();
+      }, 320);
+    }
+  };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var mainBars15 = createBars15(document.getElementById('mainBars15'));
+var mainPlane15 = createPlane14(document.getElementById('mainPlane15'), {});
+function setStep15(cfg){
+  var s = mainBars15.state;
+  s.vec = null; s.vecName = 'b'; s.rowNames = null; s.rowColors = null;
+  s.A = BID15; s.x = [0,0,0,0]; s.b = [1,3,4,2]; s.showEq = false; s.showCols = 99;
+  s.showAx = true; s.showB = true; s.hlRow = null; s.hlCol = null;
+  s.editableX = false; s.editableA = false; s.editableB = false; s.editableVec = false;
+  s.arrow2d = false; s.showNums = true; s.showVecNums = true;
+  s.note = ''; s.readoutHTML = null; s.onChange = null;
+  mainBars15.set(cfg || {});
+}
+function setStep15Plane(cfg){
+  var s = mainPlane15.state;
+  s.view = 'col'; s.showEq = true; s.showColForm = true; s.showB = true;
+  s.showCols = true; s.showCombo = true; s.trips = null; s.lattice = null;
+  s.dragB = false; s.dragCols = false; s.editableA = false; s.editableB = false;
+  s.points = []; s.ring = null; s.hlCol = null; s.readoutText = null; s.note = '';
+  mainPlane15.set(cfg || {});
+}
+var A9_15 = [], X9_15 = [1,1,-1,2,0,-2,1,1,-1], B9_15;
+for (var i9 = 0; i9 < 9; i9++){
+  var row9 = [];
+  for (var j9 = 0; j9 < 9; j9++) row9.push(j9 === i9 || j9 === i9 - 1 ? 1 : 0);
+  A9_15.push(row9);
+}
+B9_15 = axOf15(A9_15, X9_15);   /* (1, 2, 0, 1, 2, −2, −1, 2, 0) */
+
+var STEPS15 = [
+  { kicker:'第 1 步 · 數字比座標軸還多', title:'兩個數字：箭頭，或兩根長條', mode:'bars',
+    body:'<p>上一章我們問：各行到得了平面和空間中的每一個 <span class="math">b</span> 嗎？現在 <span class="math">b</span> 有<b>四個數字</b>，接著<b>九個</b>。座標軸畫不出來了，但數字還畫得出來，問題也還是同一個。</p>' +
+      '<p>先看平面上的 <span class="math">b</span>：兩個數字，一支箭頭。現在把每個數字畫成一根<b>長條</b>：正的向上、負的向下，長度就是數字大小。</p>' +
+      '<p>拖箭頭尖端，長條跟著動；拖長條，箭頭跟著動。<b>同一組數字，兩種圖。</b></p>',
+    presets:[
+      ['b = (3, 2)', function(){ setStep15({ vec:[3,2], arrow2d:true, editableVec:true,
+        rowNames:['x','y'], rowColors:[COL15[0], COL15[1]], note:'兩個數字：箭頭與長條' }); }],
+      ['拖到 (−2, 4)', function(){ setStep15({ vec:[-2,4], arrow2d:true, editableVec:true,
+        rowNames:['x','y'], rowColors:[COL15[0], COL15[1]], note:'x 是 −2：那根長條向下' }); }],
+      ['拖到 (4, −3)', function(){ setStep15({ vec:[4,-3], arrow2d:true, editableVec:true,
+        rowNames:['x','y'], rowColors:[COL15[0], COL15[1]], note:'y 是 −3：下面那根向下' }); }],
+      ['回到 (3, 2)', function(){ setStep15({ vec:[3,2], arrow2d:true, editableVec:true,
+        rowNames:['x','y'], rowColors:[COL15[0], COL15[1]], note:'同一組數字，兩種圖' }); }]],
+    apply:function(){ setStep15({ vec:[3,2], arrow2d:true, editableVec:true,
+      rowNames:['x','y'], rowColors:[COL15[0], COL15[1]], note:'平面上的 b：兩個數字，一支箭頭' }); } },
+  { kicker:'第 2 步 · 數字當長條', title:'三個數字、三根長條；第四根軸沒地方放', mode:'bars',
+    body:'<p>空間裡三個數字：三根座標軸，或三根長條。</p>' +
+      '<p>四個數字需要<b>第四根軸</b>，和前三根都垂直——我們的空間沒有地方放它，所以那支箭頭畫不出來。</p>' +
+      '<p>但長條不在乎。<b>四個數字：四根長條。</b></p>',
+    presets:[
+      ['三個數字 (3, 2, 2)', function(){ setStep15({ vec:[3,2,2], editableVec:true,
+        rowNames:['x','y','z'], rowColors:[COL15[0], COL15[1], COL15[2]],
+        note:'空間裡：三根軸，或三根長條' }); }],
+      ['換一組 (−2, 1, 3)', function(){ setStep15({ vec:[-2,1,3], editableVec:true,
+        rowNames:['x','y','z'], rowColors:[COL15[0], COL15[1], COL15[2]],
+        note:'負的就向下' }); }],
+      ['四個數字 (3, −1, 2, 0)', function(){ setStep15({ vec:[3,-1,2,0], editableVec:true,
+        rowNames:['第 1 個','第 2 個','第 3 個','第 4 個'],
+        note:'第四根軸？沒地方放。長條不在乎' }); }],
+      ['再換一組 (1, 2, −2, 3)', function(){ setStep15({ vec:[1,2,-2,3], editableVec:true,
+        rowNames:['第 1 個','第 2 個','第 3 個','第 4 個'],
+        note:'四個數字，四根長條' }); }]],
+    apply:function(){ setStep15({ vec:[3,2,2], editableVec:true,
+      rowNames:['x','y','z'], rowColors:[COL15[0], COL15[1], COL15[2]],
+      note:'三個數字：三根長條' }); } },
+  { kicker:'第 3 步 · 快速檢查', title:'快速檢查：這四根長條是哪些數字？', mode:'bars',
+    body:'<p>這些長條畫的是一個有四個數字的 <span class="math">b</span>。是哪四個數字？</p>' +
+      '<div id="qa15Quiz"></div>',
+    apply:function(){
+      setStep15({ vec:[3,-1,0,2], showVecNums:false,
+        rowNames:['第 1 個','第 2 個','第 3 個','第 4 個'],
+        note:'讀長條：向上是正、向下是負',
+        readoutHTML:'<p>由上往下讀每一根：向上幾格、向下幾格、還是沒有？</p>' });
+      var host = document.getElementById('qa15Quiz');
+      var opts = [
+        { t:'b = (3, −1, 0, 2)', ok:true,
+          why:'由上往下：向上 3、向下 1、沒有、向上 2。b = (3, −1, 0, 2)。' },
+        { t:'b = (3, 1, 0, 2)', ok:false,
+          why:'第 2 根長條垂在它的線下面：那個數字是負的，−1。' },
+        { t:'b = (2, 0, −1, 3)', ok:false,
+          why:'那是由下往上讀。第 1 個數字是最上面那根。' },
+        { t:'b = (3, −1, 2, 0)', ok:false,
+          why:'第 3 根長條沒有高度：它是 0。是 2 的是第 4 根。' }];
+      host.innerHTML = '<div class="opts">' + opts.map(function(o, i){
+        return '<button type="button" data-i="' + i + '"><span class="math">' + o.t + '</span></button>';
+      }).join('') + '</div><div class="feedback" id="qa15Fb"></div>';
+      host.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var o = opts[+btn.dataset.i];
+          host.querySelectorAll('button').forEach(function(b){ b.classList.remove('right','wrong'); });
+          btn.classList.add(o.ok ? 'right' : 'wrong');
+          var fb = document.getElementById('qa15Fb');
+          fb.className = 'feedback show ' + (o.ok ? 'ok' : 'no');
+          fb.textContent = (o.ok ? '答對了 ✓ ' : '還不對。') + o.why;
+          if (o.ok){ mainBars15.state.showVecNums = true; mainBars15.render(); }
+        });
+      });
+    } },
+  { kicker:'第 4 步 · 四條方程式', title:'四條方程式、四個未知數', mode:'bars',
+    body:'<p>這是一個四條方程式、四個未知數的聯立方程式。字母用完了，所以把未知數編號：<span class="math">x₁、x₂、x₃、x₄</span>。</p>' +
+      '<p><span class="math">x₁ = 1</span>；<span class="math">x₁ + x₂ = 3</span>；<span class="math">x₂ + x₃ = 4</span>；<span class="math">x₃ + x₄ = 2</span>。</p>' +
+      '<p>照舊，直著讀每一<b>行</b>。第 1 行是 <span class="math">(1, 1, 0, 0)</span>，畫成長條；還有其他三行。右邊是 <span class="math">b = (1, 3, 4, 2)</span>。</p>' +
+      '<p>每行前面是它的份量：<span class="math">x₁</span> 到 <span class="math">x₄</span>。中間的長條是 <span class="math">Ax</span>，各行的混合；<b>虛線框是 b 的長條：目標</b>。</p>',
+    presets:[
+      ['先看方程式', function(){ setStep15({ showEq:true, showCols:0, showAx:false, showB:false,
+        note:'四條方程式，四個未知數' }); }],
+      ['第 1 行 (1, 1, 0, 0)', function(){ setStep15({ showEq:true, showCols:1, hlCol:0,
+        showAx:false, showB:false, note:'直著讀：第 1 行畫成長條' }); }],
+      ['四行與 b', function(){ setStep15({ showEq:true, showAx:false,
+        note:'其他三行；右邊 b = (1, 3, 4, 2)' }); }],
+      ['混合 Ax', function(){ setStep15({ showEq:true,
+        note:'份量全是 0：Ax 還沒有長條，虛線框是目標' }); }]],
+    apply:function(){ setStep15({ showEq:true, showCols:0, showAx:false, showB:false,
+      note:'四條方程式，四個未知數' }); } },
+  { kicker:'第 5 步 · 逐列配 b', title:'找混合：逐列配上 b', mode:'bars',
+    body:'<p>來找這個混合。份量全是 0 時，<span class="math">Ax</span> 全是 0：沒有長條。</p>' +
+      '<p>把 <span class="math">x₁</span> 調到 1：第 1 行在第 1 列和第 2 列各加 1。第 1 列配上了；第 2 列需要 3、只有 1。還差 2：所以 <span class="math">x₂ = 2</span>。第 2 行在第 2 列和第 3 列各加 2。</p>' +
+      '<p>第 2 列配上了。第 3 列需要 4、有 2：所以 <span class="math">x₃ = 2</span>。現在第 3 列和第 4 列都配上了。第 4 列需要 2、已經有 2，所以 <span class="math">x₄</span> 留在 0。</p>' +
+      '<p><b>每一根長條都配上了：<span class="math">Ax = b</span>，混合是 (1, 2, 2, 0)。</b>而橫著讀一列，就回到它的方程式：第 2 列說 <span class="math">x₁ + x₂ = 1 + 2 = 3</span>。</p>',
+    presets:[
+      ['份量全是 0', function(){ setStep15({ showEq:true, x:[0,0,0,0],
+        note:'Ax 全是 0：沒有長條' }); }],
+      ['x₁ 調到 1', function(){ setStep15({ showEq:true, x:[1,0,0,0], hlRow:1,
+        note:'第 1 列配上了；第 2 列需要 3、只有 1' }); }],
+      ['x₂ = 2', function(){ setStep15({ showEq:true, x:[1,2,0,0], hlRow:2,
+        note:'第 2 列配上了；第 3 列需要 4、有 2' }); }],
+      ['x₃ = 2，x₄ 留在 0', function(){ setStep15({ showEq:true, x:[1,2,2,0], hlRow:1,
+        note:'Ax = b，混合 (1, 2, 2, 0)；第 2 列：1 + 2 = 3' }); }],
+      ['換你調', function(){ setStep15({ showEq:true, x:[0,0,0,0], editableX:true,
+        note:'自己調份量，逐列配上 b = (1, 3, 4, 2)' }); }]],
+    apply:function(){ setStep15({ showEq:true, x:[0,0,0,0],
+      note:'份量全是 0：Ax 沒有長條' }); } },
+  { kicker:'第 6 步 · 快速檢查', title:'快速檢查：份量全是 1，Ax 是什麼？', mode:'bars',
+    body:'<p>每個份量都是 1。逐列算出 <span class="math">Ax</span>，填進去。<span class="math">Ax</span> 的長條先藏起來，答對就出現。</p>' +
+      '<div id="qb15Quiz"></div>',
+    apply:function(){
+      setStep15({ showEq:true, x:[1,1,1,1], b:[1,2,2,2], showAx:false,
+        note:'每個份量都是 1：Ax 的長條先藏起來',
+        readoutHTML:'<p>橫著讀每一列：第 1 列只有第 1 行，第 2 列有第 1、2 行，依此類推。每個份量都是 1。</p>' });
+      var rows = [{ label:'<span class="math">Ax = ({0}, {1}, {2}, {3})</span>',
+        blanks:[1,2,2,2],
+        why:'第 1 列：x₁ = 1。第 2 列：x₁ + x₂ = 1 + 1 = 2。第 3 列：x₂ + x₃ = 2。第 4 列：x₃ + x₄ = 2。',
+        hint:'橫著讀每一列：第 1 列只有第 1 行，第 2 列有第 1、2 行，依此類推。每個份量都是 1。' }];
+      var host = document.getElementById('qb15Quiz');
+      host.innerHTML = blankRowsHTML9(rows, 'qb15_') +
+        '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+        '<div class="feedback" id="qb15fb"></div>';
+      host.querySelector('button').addEventListener('click', function(){
+        if (blankCheck13(rows, 'qb15_', 'qb15fb')){
+          mainBars15.state.showAx = true;
+          mainBars15.state.readoutHTML = null;
+          mainBars15.state.note = 'Ax = (1, 2, 2, 2)：長條出現了';
+          mainBars15.render();
+        }
+      });
+    } },
+  { kicker:'第 7 步 · 換你試試', title:'換你試試：調份量，配上 b', mode:'bars',
+    body:'<p>調份量 <span class="math">x₁</span> 到 <span class="math">x₄</span>，直到 <span class="math">Ax</span> 的每一根長條都配上 <span class="math">b = (2, 1, 2, 4)</span>。</p>' +
+      '<div class="action-row">' +
+      '<button class="btn" id="q4Check15" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q4Hint15" type="button">提示</button>' +
+      '<button class="btn ghost" id="q4Ans15" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q4Fb15"></div>',
+    apply:function(){
+      setStep15({ showEq:true, x:[0,0,0,0], b:[2,1,2,4], editableX:true,
+        note:'配上 b = (2, 1, 2, 4)' });
+      var fb = document.getElementById('q4Fb15');
+      document.getElementById('q4Check15').addEventListener('click', function(){
+        var x = mainBars15.state.x, ax = axOf15(BID15, x);
+        var ok = ax.every(function(v, i){ return v === [2,1,2,4][i]; });
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ x₁ = 2、x₂ = −1、x₃ = 3、x₄ = 1：(2, 2 − 1, −1 + 3, 3 + 1) = (2, 1, 2, 4)。'
+          : '還沒配上。' + rowHint15([2,1,2,4], x);
+      });
+      document.getElementById('q4Hint15').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.textContent = rowHint15([2,1,2,4], mainBars15.state.x);
+      });
+      document.getElementById('q4Ans15').addEventListener('click', function(){
+        mainBars15.set({ x:[2,-1,3,1] });
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答案：x₁ = 2、x₂ = −1、x₃ = 3、x₄ = 1：(2, 2 − 1, −1 + 3, 3 + 1) = (2, 1, 2, 4)。';
+      });
+    } },
+  { kicker:'第 8 步 · 九條方程式', title:'九條方程式、九個未知數', mode:'bars',
+    body:'<p>九條方程式呢？九個未知數、九行、每行九個數字。規則一樣：每個份量乘它的行，逐列相加。調份量，長條就動，直到每一列都配上。</p>' +
+      '<p>九根座標軸，我們畫不出來；但九個數字，我們還是能算，還是能看它們動。</p>' +
+      '<p>大問題也一樣：各行到得了每一個 <span class="math">b</span> 嗎？<b>可以——當每一行都指向真正新的方向</b>，一個其他行的混合做不出來的方向。</p>',
+    presets:[
+      ['份量全是 0', function(){ setStep15({ A:A9_15, x:[0,0,0,0,0,0,0,0,0], b:B9_15,
+        showNums:false, note:'九行、每行九個數字' }); }],
+      ['逐個調到解', function(){
+        setStep15({ A:A9_15, x:[0,0,0,0,0,0,0,0,0], b:B9_15, showNums:false,
+          note:'調份量，長條就動，直到每一列都配上' });
+        mainBars15.animateX(X9_15); }],
+      ['全部歸零，再來一次', function(){ setStep15({ A:A9_15, x:[0,0,0,0,0,0,0,0,0], b:B9_15,
+        showNums:false, note:'九根軸畫不出來；九個數字算得出來' }); }],
+      ['換你調', function(){ setStep15({ A:A9_15, x:[0,0,0,0,0,0,0,0,0], b:B9_15,
+        showNums:false, editableX:true, note:'自己調九個份量，配上 b' }); }]],
+    apply:function(){ setStep15({ A:A9_15, x:[0,0,0,0,0,0,0,0,0], b:B9_15,
+      showNums:false, note:'九條方程式、九個未知數' }); } },
+  { kicker:'第 9 步 · 第一單元總結', title:'第一單元：一張圖看完', mode:'plane',
+    body:'<p>第一單元就到這裡。同一個聯立方程式，三種看法。</p>' +
+      '<p><b>列圖像</b>：每條方程式是一條直線（在空間中是一張平面），解是它們共同相交的地方。<b>行圖像</b>：每一行是一支箭頭，解是落在 <span class="math">b</span> 上的那個混合。一個短名字裝下兩者：<span class="math">Ax = b</span>。</p>' +
+      '<p>大問題：每個 <span class="math">b</span> 都解得出來嗎？各行指向不同方向、填滿整個空間時，可以；各行躺平在一條線或一張平面上時，不行——有些 <span class="math">b</span> 到不了，其餘的 <span class="math">b</span> 有無限多個混合。</p>' +
+      '<p>下一單元，我們學<b>消去法</b>：一步一步，找出任何聯立方程式的混合。</p>',
+    presets:[
+      ['列圖像：直線相交', function(){ setStep15Plane({ A:LA15, b:[0,3], view:'row',
+        showColForm:false, note:'列圖像：兩條直線相交於解 (1, 2)' }); }],
+      ['行圖像：混合落在 b', function(){ setStep15Plane({ A:LA15, b:[0,3], view:'col',
+        note:'行圖像：混合 (1, 2) 落在 b 上' }); }],
+      ['Ax = b', function(){ setStep15Plane({ A:LA15, b:[0,3], view:'col',
+        note:'一個短名字裝下兩種看法：Ax = b' }); }],
+      ['躺平：b 到不了', function(){ setStep15Plane({ A:[[2,4],[-1,-2]], b:[0,3], view:'col',
+        lattice:{ dots:true, span:true },
+        note:'第 2 行躺到第 1 行上：b = (0, 3) 到不了' }); }],
+      ['躺平：b 在線上', function(){ setStep15Plane({ A:[[2,4],[-1,-2]], b:[-4,2], view:'col',
+        lattice:{ dots:true, span:true },
+        note:'b 在那條線上：無限多個混合' }); }],
+      ['回到原來', function(){ setStep15Plane({ A:LA15, b:[0,3], view:'col',
+        note:'每個 b？可以：各行填滿空間。下一單元：消去法' }); }]],
+    apply:function(){ setStep15Plane({ A:LA15, b:[0,3], view:'row', showColForm:false,
+      note:'列圖像：每條方程式是一條直線，解是交點 (1, 2)' }); } }
+];
+var curStep15 = 0;
+var step15Dots = document.getElementById('step15Dots');
+STEPS15.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep15(i); });
+  step15Dots.appendChild(b);
+});
+function goStep15(i){
+  curStep15 = clamp(i, 0, STEPS15.length - 1);
+  var s = STEPS15[curStep15];
+  document.getElementById('step15Kicker').textContent = s.kicker;
+  document.getElementById('step15Title').textContent = s.title;
+  document.getElementById('step15Body').innerHTML = s.body;
+  document.getElementById('mainBars15').hidden = s.mode !== 'bars';
+  document.getElementById('mainPlane15').hidden = s.mode !== 'plane';
+  var row = document.getElementById('preset15Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step15Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep15);
+  });
+  document.getElementById('step15Prev').disabled = curStep15 === 0;
+  document.getElementById('step15Next').textContent =
+    curStep15 === STEPS15.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step15Prev').addEventListener('click', function(){ goStep15(curStep15 - 1); });
+document.getElementById('step15Next').addEventListener('click', function(){
+  if (curStep15 === STEPS15.length - 1)
+    document.getElementById('summary15').scrollIntoView({ behavior: 'smooth' });
+  else goStep15(curStep15 + 1);
+});
+
+/* ---- 章末練習第 1 組：算混合、算 Ax（原站 COMBQ / AXQ） ---- */
+blankQuiz13('combQuiz15', [
+  { label:'<span class="math">2·(1, 0, 3, −1) + (0, 2, −1, 4) = ({0}, {1}, {2}, {3})</span>',
+    blanks:[2,2,5,2], why:'(2, 0, 6, −2) + (0, 2, −1, 4) = (2, 2, 5, 2)。',
+    hint:'第一個先乘 2：(2, 0, 6, −2)。再一個數字一個數字相加。' },
+  { label:'<span class="math">3·(1, −1, 0, 2) − (2, 0, 1, 1) = ({0}, {1}, {2}, {3})</span>',
+    blanks:[1,-3,-1,5], why:'(3, −3, 0, 6) − (2, 0, 1, 1) = (1, −3, −1, 5)。',
+    hint:'第一個先乘 3：(3, −3, 0, 6)。再減去 (2, 0, 1, 1)。' },
+  { label:'<span class="math">−(1, 2, 3, 4) + (4, 3, 2, 1) = ({0}, {1}, {2}, {3})</span>',
+    blanks:[3,1,-1,-3], why:'(−1, −2, −3, −4) + (4, 3, 2, 1) = (3, 1, −1, −3)。',
+    hint:'負號把每個符號翻過來：(−1, −2, −3, −4)。' }
+], 'comb15_');
+blankQuiz13('axQuiz15', [
+  { label:'<span class="math">x = (2, 0, 1, 0)：Ax = ({0}, {1}, {2}, {3})</span>',
+    blanks:[2,2,1,1], why:'(2, 2 + 0, 0 + 1, 1 + 0) = (2, 2, 1, 1)。',
+    hint:'第 1 列是 x₁。第 2 列是 x₁ + x₂，第 3 列是 x₂ + x₃，第 4 列是 x₃ + x₄。' },
+  { label:'<span class="math">x = (0, 3, 0, −1)：Ax = ({0}, {1}, {2}, {3})</span>',
+    blanks:[0,3,3,-1], why:'(0, 0 + 3, 3 + 0, 0 − 1) = (0, 3, 3, −1)。',
+    hint:'第 3 列是 x₂ + x₃ = 3 + 0。第 4 列是 x₃ + x₄ = 0 + (−1)。' },
+  { label:'<span class="math">x = (1, −1, 1, −1)：Ax = ({0}, {1}, {2}, {3})</span>',
+    blanks:[1,0,0,0], why:'(1, 1 − 1, −1 + 1, 1 − 1) = (1, 0, 0, 0)。',
+    hint:'第 2 列是 x₁ + x₂ = 1 + (−1)。' }
+], 'ax15_');
+
+/* ---- 章末練習第 2 組：反過來找份量（原站 MIX4Q） ---- */
+blankQuiz13('mixQuiz15', [
+  { label:'<span class="math">b = (2, 5, 4, 1)：x₁, x₂, x₃, x₄ = {0}, {1}, {2}, {3}</span>',
+    blanks:[2,3,1,0],
+    why:'x₁ = 2；2 + x₂ = 5，x₂ = 3；3 + x₃ = 4，x₃ = 1；1 + x₄ = 1，x₄ = 0。',
+    hint:'從最上面開始：x₁ 是 b 的第一個數字。再來 x₁ + x₂ 必須是第二個。' },
+  { label:'<span class="math">b = (−1, 0, 2, 2)：x₁, x₂, x₃, x₄ = {0}, {1}, {2}, {3}</span>',
+    blanks:[-1,1,1,1],
+    why:'x₁ = −1；−1 + x₂ = 0，x₂ = 1；1 + x₃ = 2，x₃ = 1；1 + x₄ = 2，x₄ = 1。',
+    hint:'x₁ = −1。再來 −1 + x₂ = 0。' },
+  { label:'<span class="math">b = (3, 3, 3, 3)：x₁, x₂, x₃, x₄ = {0}, {1}, {2}, {3}</span>',
+    blanks:[3,0,3,0],
+    why:'x₁ = 3；3 + x₂ = 3，x₂ = 0；0 + x₃ = 3，x₃ = 3；3 + x₄ = 3，x₄ = 0。',
+    hint:'x₁ = 3，而 3 + x₂ = 3：所以 x₂ = 0。繼續往下。' },
+  { label:'<span class="math">b = (0, 1, 0, 1)：x₁, x₂, x₃, x₄ = {0}, {1}, {2}, {3}</span>',
+    blanks:[0,1,-1,2],
+    why:'x₁ = 0；x₂ = 1；1 + x₃ = 0，x₃ = −1；−1 + x₄ = 1，x₄ = 2。',
+    hint:'x₂ + x₃ = 0，而 x₂ = 1：x₃ 是負的。' }
+], 'mix15_');
+
+/* ---- 章末練習第 3 組：配長條（原站 final3） ---- */
+var MATCHQ15 = [
+  { b:[1,4,3,0], sol:[1,3,0,0],
+    why:'x = (1, 3, 0, 0)：(1, 1 + 3, 3 + 0, 0 + 0) = (1, 4, 3, 0)。' },
+  { b:[-2,0,1,3], sol:[-2,2,-1,4],
+    why:'x = (−2, 2, −1, 4)：(−2, −2 + 2, 2 − 1, −1 + 4) = (−2, 0, 1, 3)。' }
+];
+var match15Idx = 0;
+var matchBars15 = createBars15(document.getElementById('matchBars15'));
+function loadMatch15(i){
+  match15Idx = i;
+  var q = MATCHQ15[i];
+  document.getElementById('match15Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　調份量，直到 <span class="math">Ax</span> 的每一根長條都配上 <span class="math">b = ' + vecStr15(q.b) + '</span>。';
+  document.getElementById('match15Hint').textContent = '上下拖份量牌，或按 + / −。從最上面一列往下配。';
+  document.getElementById('match15Feedback').className = 'feedback';
+  document.getElementById('match15Next').hidden = true;
+  matchBars15.set({ vec:null, A:BID15, x:[0,0,0,0], b:q.b, showEq:true,
+    showCols:99, showAx:true, showB:true, hlRow:null, hlCol:null,
+    editableX:true, editableA:false, editableB:false, editableVec:false,
+    arrow2d:false, showNums:true, rowNames:null, rowColors:null,
+    note:'配上 b = ' + vecStr15(q.b), readoutHTML:null, onChange:null });
+}
+document.getElementById('match15Reset').addEventListener('click', function(){ loadMatch15(match15Idx); });
+document.getElementById('match15Next').addEventListener('click', function(){
+  if (match15Idx < MATCHQ15.length - 1) loadMatch15(match15Idx + 1);
+});
+document.getElementById('match15HintBtn').addEventListener('click', function(){
+  var q = MATCHQ15[match15Idx], fb = document.getElementById('match15Feedback');
+  fb.className = 'feedback show no';
+  fb.textContent = rowHint15(q.b, matchBars15.state.x);
+});
+document.getElementById('match15Check').addEventListener('click', function(){
+  var q = MATCHQ15[match15Idx], x = matchBars15.state.x;
+  var ax = axOf15(BID15, x);
+  var ok = ax.every(function(v, i){ return v === q.b[i]; });
+  var fb = document.getElementById('match15Feedback');
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok ? '答對了 ✓ ' + q.why : '還沒配上。' + rowHint15(q.b, x);
+  if (ok && match15Idx < MATCHQ15.length - 1)
+    document.getElementById('match15Next').hidden = false;
+});
+loadMatch15(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playBars15 = createBars15(document.getElementById('playBars15'));
+function resetPlay15(){
+  playBars15.set({ vec:null, A:BID15, x:[1,2,2,0], b:[1,3,4,2], showEq:true,
+    showCols:99, showAx:true, showB:true, hlRow:null, hlCol:null,
+    editableX:true, editableA:true, editableB:true, editableVec:false,
+    arrow2d:false, showNums:true, rowNames:null, rowColors:null,
+    note:'試試看：把第 2 行改得和第 1 行一樣，再試著配 b；也可以拖 b 的長條',
+    readoutHTML:null, onChange:null });
+}
+resetPlay15();
+document.getElementById('play15Reset').addEventListener('click', resetPlay15);
+goStep15(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -13969,7 +14799,10 @@ var CHAPTER_META = {
      eq:'<span>x·第 1 行 + y·第 2 行 + z·第 3 行</span><span class="arrow">=</span><span>b</span>', mins:'約 13 分鐘'},
   14:{title:'對每個 b 都解得出來嗎？', sub:'中文互動線性代數 · 第一單元 第十四章',
      lede:'第一講的大問題：把各行固定住，把目標 b 搬到任何地方——是不是永遠有一個混合到得了它？兩行指向不同方向時可以；排成一條線、或三行躺平時就不行。',
-     eq:'<span>Ax = b</span><span class="arrow">⇄</span><span>每個 b，都有混合嗎？</span>', mins:'約 10 分鐘'}
+     eq:'<span>Ax = b</span><span class="arrow">⇄</span><span>每個 b，都有混合嗎？</span>', mins:'約 10 分鐘'},
+  15:{title:'數字比座標軸還多', sub:'中文互動線性代數 · 第一單元 第十五章',
+     lede:'上一章問各行到得了每一個 b 嗎。現在 b 有四個數字，接著九個——座標軸畫不出來了，但數字還畫得出來，畫成長條；問題也還是同一個。第一單元在這一章收尾。',
+     eq:'<span>b = (3, −1, 0, 2)</span><span class="arrow">⇄</span><span>四根長條</span>', mins:'約 9 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -13986,6 +14819,7 @@ function showChapter(n, scroll){
   document.getElementById('ch12View').hidden = n !== 12;
   document.getElementById('ch13View').hidden = n !== 13;
   document.getElementById('ch14View').hidden = n !== 14;
+  document.getElementById('ch15View').hidden = n !== 15;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -13994,7 +14828,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -14023,6 +14857,7 @@ if (location.hash === '#ch11' || location.hash === '#chapter11') showChapter(11,
 if (location.hash === '#ch12' || location.hash === '#chapter12') showChapter(12, false);
 if (location.hash === '#ch13' || location.hash === '#chapter13') showChapter(13, false);
 if (location.hash === '#ch14' || location.hash === '#chapter14') showChapter(14, false);
+if (location.hash === '#ch15' || location.hash === '#chapter15') showChapter(15, false);
 
 </script>
 </body>
