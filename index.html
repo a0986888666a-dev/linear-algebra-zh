@@ -580,6 +580,11 @@ footer p{margin:4px 0}
 .plane25-cap{text-align:center;font-weight:900;color:var(--coffee2);margin-bottom:4px;font-size:.95rem}
 .mats25-line{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:10px 14px;margin-top:12px}
 .emat21 .cell21.bad25{color:#c0392b}
+/* 第二十六章：反矩陣 A⁻¹ */
+.mats26{margin-top:2px}
+.plane26-host .drag-pt{cursor:grab;touch-action:none;outline:none}
+.plane26-host .drag-pt:active{cursor:grabbing}
+.plane26-host .drag-pt:focus .pt-ring{stroke:var(--gold);stroke-width:4}
 </style>
 </head>
 <body>
@@ -627,6 +632,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="23" aria-pressed="false">第二十三章 · 矩陣乘矩陣</button>
       <button type="button" data-chapter-btn="24" aria-pressed="false">第二十四章 · 乘法的四種看法</button>
       <button type="button" data-chapter-btn="25" aria-pressed="false">第二十五章 · 矩陣運算規則</button>
+      <button type="button" data-chapter-btn="26" aria-pressed="false">第二十六章 · 反矩陣：把矩陣還原</button>
     </div>
   </header>
 
@@ -2933,15 +2939,107 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play25Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第二十六章（製作中）</div>
+      <div class="k">下一章 · 第二十六章</div>
       <h3>反矩陣：把矩陣還原</h3>
       <p>做得好——這是第二十五章〈矩陣運算規則〉的結尾。下一章：反矩陣，把一個動作還原的矩陣。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="24" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十四章〈乘法的四種看法〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="26" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈反矩陣：把矩陣還原〉→</button><button class="btn ghost" type="button" data-goto-chapter="24" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十四章〈乘法的四種看法〉</button></div>
+    </div>
+  </section>
+  </div>
+    <!-- ================= 第二十六章 ================= -->
+  <div id="ch26View" hidden>
+  <section class="block" id="chapter26">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">一個矩陣把平面搬走。這一章找把平面搬回來的矩陣：<span class="math">A</span> 的<b>反矩陣</b>，寫作 <span class="math">A⁻¹</span>，讀作「<span class="math">A</span> 的反矩陣」。用詞和前面一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；平面圖上有一面小旗，幫你看平面被搬成了什麼樣子。框起來的數字可以上下拖，箭頭尖端也可以拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step26Kicker"></div>
+          <h3 class="step-title" id="step26Title"></h3>
+          <div class="step-body" id="step26Body"></div>
+          <div class="preset-row" id="preset26Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainInv26"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step26Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step26Dots"></div>
+        <button class="nav-btn primary" id="step26Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary26">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · A⁻¹ 還原 A</h3><p>反矩陣 <span class="math">A⁻¹</span> 把平面搬回來：它還原 <span class="math">A</span> 做的事。</p></div>
+        <div class="sum-item"><h3>2 · 兩個順序都是 I</h3><p><span class="math">A⁻¹A = I</span>，而且 <span class="math">AA⁻¹ = I</span>。先做哪一個，最後都回到原樣。</p></div>
+        <div class="sum-item"><h3>3 · 2 × 2 公式</h3><p>交換 <span class="math">a</span> 和 <span class="math">d</span>，<span class="math">b</span> 和 <span class="math">c</span> 加負號，再除以 <span class="math">ad − bc</span>。</p></div>
+        <div class="sum-item"><h3>4 · ad − bc = 0 時沒有</h3><p><span class="math">ad − bc = 0</span>：平面被壓扁，沒有反矩陣。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice26">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：還原每一個動作，接著用公式，再判斷哪些矩陣可以還原並用反矩陣解題，最後親手拖箭頭把平面搬回家。答錯都有提示，可以再試；分數可以寫成像 1/3 這樣。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 還原每一個動作</h3>
+      <p class="sec-intro" style="margin-bottom:6px">找出還原 <span class="math">A</span> 的矩陣。</p>
+      <div id="undoQuiz26"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 用公式</h3>
+      <p class="sec-intro" style="margin-bottom:6px">交換 <span class="math">a</span> 和 <span class="math">d</span>，<span class="math">b</span> 和 <span class="math">c</span> 加負號，除以 <span class="math">ad − bc</span>。</p>
+      <div id="formQuiz26"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 哪些矩陣可以還原？用反矩陣解題</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先算 <span class="math">ad − bc</span> 判斷有沒有反矩陣，再用 <span class="math">x = A⁻¹b</span> 解 <span class="math">Ax = b</span>。</p>
+      <div id="whichQuiz26"></div>
+      <div id="solveQuiz26" style="margin-top:18px"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手把平面搬回家</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands26Task"></div>
+          <p style="color:var(--muted);margin:0">拖圖上兩支箭頭的尖端，或上下拖框起來的 <span class="math">B</span> 的數字，讓格線回到淡淡的原格線上。</p>
+          <div class="action-row">
+            <button class="btn" id="hands26Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands26HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands26Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands26Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands26Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsInv26"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground26">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。<span class="math">A</span>、它的反矩陣和平面，即時連動：拖某一行的箭頭尖端，或改任何數字，看 <span class="math">A⁻¹</span> 跟著變。試試看：讓 <span class="math">ad − bc</span> 變成 0；一個旋轉；一個自己就是自己反矩陣的矩陣。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playInv26"></div>
+      <div class="action-row"><button class="btn ghost" id="play26Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第二十七章（製作中）</div>
+      <h3>用 Gauss–Jordan 找反矩陣</h3>
+      <p>做得好——這是第二十六章〈反矩陣：把矩陣還原〉的結尾。下一章：用消去法找反矩陣，Gauss–Jordan 的方法。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="25" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十五章〈矩陣運算規則〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十五章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十六章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -3405,8 +3503,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 25){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 26){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -23602,6 +23700,1055 @@ resetPlay25();
 document.getElementById('play25Reset').addEventListener('click', resetPlay25);
 goStep25(0);
 
+/* ================= 第二十六章：反矩陣：把矩陣還原 =================
+   結構、步驟順序、範例數字與練習設計比照原站第二十六章
+   The Inverse: Undoing a Matrix，以繁體中文重講。第三單元第四章。
+   橫排叫「列」、直排叫「行」：A⁻¹A = AA⁻¹ = I。 */
+var I26 = [[1,0],[0,1]];
+function det26(M){ return M[0][0]*M[1][1] - M[0][1]*M[1][0]; }
+function inv26(M){
+  var d = det26(M);
+  if (Math.abs(d) < 1e-9) return null;
+  return [[M[1][1]/d, -M[0][1]/d], [-M[1][0]/d, M[0][0]/d]];
+}
+function swap26(M){ return [[M[1][1], -M[0][1]], [-M[1][0], M[0][0]]]; }
+function matBracket26(M){
+  if (!M) return '（沒有反矩陣）';
+  return '[' + M.map(function(r){
+    return r.map(function(v){ return fmtCoord(Math.round(v*1000)/1000); }).join(' ');
+  }).join('; ') + ']';
+}
+
+/* ---- 元件：A 與 A⁻¹（或 B）＋被搬動的平面；數字可上下拖、行箭頭尖端可拖，雙向連動 ---- */
+function createInv26(root){
+  var state = {
+    A: [[2,1],[1,1]], B: copyM23(I26), mats: [],
+    eq: '', note: '', work: '', readoutHTML: null,
+    plane: 'A', planeLabel: '', override: null,
+    drag: null, arrows: null, points: [], lostLine: false, onChange: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<div class="planes25 one"><div><div class="plane25-cap"></div><div class="plane26-host"></div></div></div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="mats26"></div>' +
+    '<div class="emat21-work"></div>' +
+    '<div class="readout"></div>';
+  var eqsEl = root.querySelector('.emat21-eqs'), noteEl = root.querySelector('.eq-note');
+  var capEl = root.querySelector('.plane25-cap'), hostEl = root.querySelector('.plane26-host');
+  var hintEl = root.querySelector('.drag-hint'), matsEl = root.querySelector('.mats26');
+  var workEl = root.querySelector('.emat21-work'), readoutEl = root.querySelector('.readout');
+  var rafId = null, animToken = 0, curSC = 34;
+  function cancelAnim(){ animToken++; if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function resolve(spec){
+    if (Array.isArray(spec)) return spec;
+    if (spec === 'A') return state.A;
+    if (spec === 'B') return state.B;
+    if (spec === 'I') return I26;
+    if (spec === 'inv') return inv26(state.A);
+    if (spec === 'swap') return swap26(state.A);
+    if (spec === 'prodBA') return prod23(state.B, state.A);
+    if (spec === 'prodAB') return prod23(state.A, state.B);
+    if (spec === 'prodInvA'){ var v = inv26(state.A); return v ? prod23(v, state.A) : null; }
+    if (spec === 'prodAInv'){ var w = inv26(state.A); return w ? prod23(state.A, w) : null; }
+    if (spec === 'prodSwapA') return prod23(swap26(state.A), state.A);
+    return null;
+  }
+  function planeMat(){
+    if (state.override) return state.override;
+    if (state.plane === 'none') return null;
+    if (state.plane === 'total') return prod23(state.B, state.A);
+    return resolve(state.plane);
+  }
+  function matHTML(item){
+    if (item.op) return '<div class="emat21-op">' + item.op + '</div>';
+    var M = resolve(item.mat);
+    var html = '<div class="emat21-one"><div class="emat21-cap">' + (item.name || '') + '</div>' +
+      '<div class="emat21" style="grid-template-columns:58px 58px" role="group" aria-label="' + (item.name || '矩陣') + '">';
+    for (var r = 0; r < 2; r++) for (var c = 0; c < 2; c++){
+      var v = M ? M[r][c] : null;
+      var ed = item.editable && !item.hide;
+      var cls = 'cell21 col23-' + c + (ed ? ' editable' : '');
+      if (item.hl === 'all') cls += ' focus21';
+      else if (Array.isArray(item.hl) && item.hl.some(function(h){ return h[0] === r && h[1] === c; })) cls += ' focus21';
+      if (item.hide) cls += ' hide23';
+      var shown = item.hide ? '?' : (v === null ? '—' : (typeof v === 'string' ? v : fmtCoord(Math.round(v*1000)/1000)));
+      html += '<span class="' + cls + '"' +
+        (ed ? ' data-ed="' + item.editable + '" data-r="' + r + '" data-c="' + c +
+          '" tabindex="0" role="slider" aria-label="矩陣數字 ' + shown + '，上下拖動或用上下鍵改"' : '') +
+        '>' + shown + '</span>';
+    }
+    return html + '</div></div>';
+  }
+  function renderMats(){
+    matsEl.innerHTML = state.mats.length
+      ? '<div class="mats25-line">' + state.mats.map(matHTML).join('') + '</div>' : '';
+    matsEl.querySelectorAll('.cell21.editable').forEach(function(cell){
+      var which = cell.dataset.ed, r = +cell.dataset.r, c = +cell.dataset.c;
+      function setV(v){
+        v = clamp(Math.round(v*2)/2, -8, 8);
+        if (state[which][r][c] === v) return;
+        state[which][r][c] = v; state.override = null; render();
+        if (state.onChange) state.onChange(state);
+      }
+      cell.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); cell.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = state[which][r][c];
+        function move(e){ setV(startV + Math.round((startY - e.clientY)/16)); }
+        function up(){
+          cell.removeEventListener('pointermove', move);
+          cell.removeEventListener('pointerup', up);
+          cell.removeEventListener('pointercancel', up);
+        }
+        cell.addEventListener('pointermove', move);
+        cell.addEventListener('pointerup', up);
+        cell.addEventListener('pointercancel', up);
+      });
+      cell.addEventListener('keydown', function(ev){
+        if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        ev.preventDefault();
+        setV(state[which][r][c] + (ev.key === 'ArrowUp' ? 1 : -1));
+      });
+    });
+  }
+  function planeSVG(M){
+    var S = 360, CTR = 180, R = 5;
+    var maxAbs = Math.max(Math.abs(M[0][0]), Math.abs(M[1][0]), Math.abs(M[0][1]), Math.abs(M[1][1]));
+    if (state.arrows){ var AM = resolve(state.arrows); if (AM) maxAbs = Math.max(maxAbs, Math.abs(AM[0][0]), Math.abs(AM[1][0]), Math.abs(AM[0][1]), Math.abs(AM[1][1])); }
+    (state.points || []).forEach(function(q){ maxAbs = Math.max(maxAbs, Math.abs(q.p[0]), Math.abs(q.p[1])); });
+    var SC = maxAbs > 4.6 ? Math.max(20, 160 / maxAbs) : 34;
+    curSC = SC;
+    function X(p){ return CTR + (M[0][0]*p[0] + M[0][1]*p[1]) * SC; }
+    function Y(p){ return CTR - (M[1][0]*p[0] + M[1][1]*p[1]) * SC; }
+    function X0(p){ return CTR + p[0]*SC; }
+    function Y0(p){ return CTR - p[1]*SC; }
+    var s = '<svg class="plane-svg" viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="' +
+      (state.planeLabel || '被搬動的平面與小旗') + '">' +
+      '<defs><clipPath id="clip26' + root.id + '"><rect x="2" y="2" width="' + (S-4) + '" height="' + (S-4) + '" rx="14"/></clipPath></defs>' +
+      '<g clip-path="url(#clip26' + root.id + ')">';
+    var k;
+    for (k = -R; k <= R; k++){
+      if (k === 0) continue;
+      s += '<line x1="' + X0([k,-R]) + '" y1="' + Y0([k,-R]) + '" x2="' + X0([k,R]) + '" y2="' + Y0([k,R]) + '" class="grid-l" opacity=".5"/>';
+      s += '<line x1="' + X0([-R,k]) + '" y1="' + Y0([-R,k]) + '" x2="' + X0([R,k]) + '" y2="' + Y0([R,k]) + '" class="grid-l" opacity=".5"/>';
+    }
+    s += '<line x1="' + X0([-R,0]) + '" y1="' + Y0([-R,0]) + '" x2="' + X0([R,0]) + '" y2="' + Y0([R,0]) + '" class="axis-l" opacity=".35"/>';
+    s += '<line x1="' + X0([0,-R]) + '" y1="' + Y0([0,-R]) + '" x2="' + X0([0,R]) + '" y2="' + Y0([0,R]) + '" class="axis-l" opacity=".35"/>';
+    for (k = -R; k <= R; k++){
+      var wdt = k === 0 ? 3 : 1.4, op = k === 0 ? .9 : .55;
+      s += '<line x1="' + X([k,-R]) + '" y1="' + Y([k,-R]) + '" x2="' + X([k,R]) + '" y2="' + Y([k,R]) +
+        '" stroke="var(--axis)" stroke-width="' + wdt + '" opacity="' + op + '"/>';
+      s += '<line x1="' + X([-R,k]) + '" y1="' + Y([-R,k]) + '" x2="' + X([R,k]) + '" y2="' + Y([R,k]) +
+        '" stroke="var(--axis)" stroke-width="' + wdt + '" opacity="' + op + '"/>';
+    }
+    if (state.lostLine){
+      /* 遺失的方向：輸入平面上整條紅線都落到原點 */
+      s += '<line x1="' + X0([-5,2.5]) + '" y1="' + Y0([-5,2.5]) + '" x2="' + X0([5,-2.5]) + '" y2="' + Y0([5,-2.5]) +
+        '" stroke="#c0392b" stroke-width="3.5" stroke-dasharray="8 6" opacity=".85"/>';
+      [-4,-2,2,4].forEach(function(a){
+        s += '<circle cx="' + X0([a,-a/2]) + '" cy="' + Y0([a,-a/2]) + '" r="6" fill="#c0392b" stroke="var(--plane)" stroke-width="2"/>';
+      });
+    }
+    var sq = [[0,0],[1,0],[1,1],[0,1]];
+    s += '<polygon points="' + sq.map(function(p){ return X(p) + ',' + Y(p); }).join(' ') +
+      '" fill="rgba(201,138,44,.20)" stroke="var(--gold)" stroke-width="2.5"/>';
+    s += '<line x1="' + X([0,0]) + '" y1="' + Y([0,0]) + '" x2="' + X([0,2]) + '" y2="' + Y([0,2]) +
+      '" stroke="var(--coffee2)" stroke-width="4" stroke-linecap="round"/>';
+    var fl = [[0,2],[1,1.7],[0,1.4]];
+    s += '<polygon points="' + fl.map(function(p){ return X(p) + ',' + Y(p); }).join(' ') +
+      '" fill="#c98a1b" stroke="var(--coffee2)" stroke-width="2"/>';
+    /* 行箭頭（輸出座標）：拖哪個矩陣，就畫哪個矩陣的兩行 */
+    var arrowM = state.arrows ? resolve(state.arrows) : null;
+    if (arrowM) [[arrowM[0][0],arrowM[1][0]],[arrowM[0][1],arrowM[1][1]]].forEach(function(p, j){
+      var x2 = X0(p), y2 = Y0(p), dx = x2-CTR, dy = y2-CTR, len = Math.hypot(dx, dy);
+      if (len < 1e-9) return;
+      var ux = dx/len, uy = dy/len, head = 14;
+      s += '<line x1="' + CTR + '" y1="' + CTR + '" x2="' + (x2-ux*head*.7) + '" y2="' + (y2-uy*head*.7) +
+        '" stroke="' + COL23[j] + '" stroke-width="5.5" stroke-linecap="round"/>';
+      var bx = x2-ux*head, by = y2-uy*head, nx = -uy*6.5, ny = -ux*6.5;
+      s += '<polygon points="' + x2 + ',' + y2 + ' ' + (bx+nx) + ',' + (by+ny) + ' ' +
+        (bx-nx) + ',' + (by-ny) + '" fill="' + COL23[j] + '"/>';
+      s += '<text x="' + (x2+12) + '" y="' + (y2-10) + '" class="pt-label" fill="' + COL23[j] + '">第 ' + (j+1) + ' 行</text>';
+    });
+    (state.points || []).forEach(function(q){
+      var p = q.transform ? [M[0][0]*q.p[0]+M[0][1]*q.p[1], M[1][0]*q.p[0]+M[1][1]*q.p[1]] : q.p;
+      var cx = X0(p), cy = Y0(p), col = q.color || 'var(--ink)';
+      if (q.ring) s += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="none" stroke="' + col + '" stroke-width="3.5" stroke-dasharray="5 5"/>';
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="' + col + '" stroke="var(--plane)" stroke-width="2.5"/>';
+      if (q.label) s += '<text x="' + (cx + (q.dx != null ? q.dx : 14)) + '" y="' + (cy + (q.dy != null ? q.dy : -14)) +
+        '" class="pt-label" fill="' + col + '">' + q.label + '</text>';
+    });
+    s += '<circle cx="' + CTR + '" cy="' + CTR + '" r="4.5" fill="var(--coffee2)"/>';
+    if (state.drag){
+      var DM = state[state.drag];
+      [[DM[0][0],DM[1][0]],[DM[0][1],DM[1][1]]].forEach(function(p, j){
+        s += '<g class="drag-pt" data-col="' + j + '" tabindex="0" role="slider" aria-label="拖動第 ' + (j+1) +
+          ' 行的箭頭尖端，目前 (' + fmtCoord(p[0]) + ', ' + fmtCoord(p[1]) + ')">' +
+          '<circle cx="' + X0(p) + '" cy="' + Y0(p) + '" r="26" fill="transparent"/>' +
+          '<circle class="pt-ring" cx="' + X0(p) + '" cy="' + Y0(p) + '" r="17" fill="none" stroke="' + COL23[j] +
+          '" stroke-width="3" stroke-dasharray="5 5"/></g>';
+      });
+    }
+    s += '</g></svg>';
+    return s;
+  }
+  function renderPlane(){
+    var M = planeMat();
+    capEl.textContent = state.planeLabel || '';
+    if (!M){ hostEl.innerHTML = ''; hintEl.textContent = ''; return; }
+    hostEl.innerHTML = planeSVG(M);
+    hintEl.textContent = state.drag
+      ? '拖兩支箭頭的尖端，或上下拖框起來的數字，兩邊即時連動。'
+      : (state.mats.some(function(m){ return m.editable; }) ? '上下拖框起來的數字，平面和反矩陣即時跟著變。' : '');
+    if (!state.drag) return;
+    var svg = hostEl.querySelector('svg');
+    svg.querySelectorAll('.drag-pt').forEach(function(g){
+      var col = +g.dataset.col;
+      function setCol(x, y){
+        x = clamp(Math.round(x*2)/2, -5, 5); y = clamp(Math.round(y*2)/2, -5, 5);
+        var DM = state[state.drag];
+        if (DM[0][col] === x && DM[1][col] === y) return;
+        DM[0][col] = x; DM[1][col] = y; state.override = null; render();
+        if (state.onChange) state.onChange(state);
+        var ng = hostEl.querySelector('.drag-pt[data-col="' + col + '"]');
+        if (ng && document.activeElement === g) ng.focus();
+      }
+      g.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); g.setPointerCapture(ev.pointerId);
+        function move(e){
+          var rect = svg.getBoundingClientRect();
+          var vx = (e.clientX - rect.left) / rect.width * 360;
+          var vy = (e.clientY - rect.top) / rect.height * 360;
+          setCol((vx-180)/curSC, (180-vy)/curSC);
+        }
+        function up(){
+          g.removeEventListener('pointermove', move);
+          g.removeEventListener('pointerup', up);
+          g.removeEventListener('pointercancel', up);
+        }
+        g.addEventListener('pointermove', move);
+        g.addEventListener('pointerup', up);
+        g.addEventListener('pointercancel', up);
+      });
+      g.addEventListener('keydown', function(ev){
+        var DM = state[state.drag], x = DM[0][col], y = DM[1][col];
+        if (ev.key === 'ArrowLeft') x -= .5;
+        else if (ev.key === 'ArrowRight') x += .5;
+        else if (ev.key === 'ArrowUp') y += .5;
+        else if (ev.key === 'ArrowDown') y -= .5;
+        else return;
+        ev.preventDefault(); setCol(x, y);
+      });
+    });
+  }
+  function render(){
+    eqsEl.innerHTML = state.eq ? '<div class="emat21-eq">' + state.eq + '</div>' : '';
+    noteEl.textContent = state.note || '';
+    renderPlane();
+    renderMats();
+    workEl.innerHTML = state.work || '';
+    readoutEl.innerHTML = state.readoutHTML || '';
+  }
+  var api = {
+    state: state, render: render, resolve: resolve,
+    total: function(){ return prod23(state.B, state.A); },
+    set: function(cfg){
+      cancelAnim();
+      Object.keys(cfg).forEach(function(k){ state[k] = cfg[k]; });
+      if (cfg.A) state.A = copyM23(cfg.A);
+      if (cfg.B) state.B = copyM23(cfg.B);
+      render();
+    },
+    /* 平面動畫：from 起點矩陣，seq 依序搬過去 */
+    play: function(from, seq){
+      cancelAnim();
+      var reduced = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced){ state.override = seq[seq.length-1]; render(); return; }
+      var token = animToken, idx = 0, cur = from;
+      function runSeg(){
+        if (token !== animToken || idx >= seq.length) return;
+        var target = seq[idx], dur = 1500, t0 = null, start = cur;
+        function frame(ts){
+          if (token !== animToken) return;
+          if (!t0) t0 = ts;
+          var q = Math.min(1, (ts-t0)/dur);
+          var e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q+2, 2)/2;
+          state.override = target.map(function(row, r){
+            return row.map(function(v, c){ return start[r][c] + (v-start[r][c])*e; });
+          });
+          render();
+          if (q < 1) rafId = requestAnimationFrame(frame);
+          else { cur = target; idx++; rafId = null; runSeg(); }
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      state.override = from; render();
+      runSeg();
+    },
+    /* 把某個數字一步一步推過去（第 12 步：b 從 1 推到 6） */
+    animateEntry: function(which, r, c, target, done){
+      cancelAnim();
+      var token = animToken, from = state[which][r][c], t0 = null, dur = 700;
+      function frame(ts){
+        if (token !== animToken) return;
+        if (!t0) t0 = ts;
+        var q = Math.min(1, (ts-t0)/dur);
+        state[which][r][c] = Math.round(from + (target-from)*q);
+        state.override = null; render();
+        if (q < 1) rafId = requestAnimationFrame(frame);
+        else { rafId = null; if (done) done(); }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+  render();
+  return api;
+}
+
+var mainInv26 = createInv26(document.getElementById('mainInv26'));
+function setStep26(cfg){
+  var base = { A: [[2,1],[1,1]], B: I26, mats: [], eq: '', note: '', work: '',
+    readoutHTML: null, plane: 'A', planeLabel: '', override: null,
+    drag: null, arrows: null, points: [], lostLine: false, onChange: null };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainInv26.set(base);
+}
+function matsAB26(nameB, extra){
+  var m = [{ name:'A', mat:'A' }, { name:nameB || 'A⁻¹', mat:'B' }];
+  return extra ? m.concat(extra) : m;
+}
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS26 = [
+  { kicker:'第 1 步 · 還原一個伸縮', title:'哪個矩陣把平面搬回來？',
+    body:'<p>這是原來的平面，有格線和一面小旗。</p>' +
+      '<p>取 <span class="math">A</span>：第 1 列 2、0，第 2 列 0、1。<span class="math">A</span> 把平面橫向拉開：一切都變成兩倍寬。</p>' +
+      '<p>現在是這一章的問題：<b>哪個矩陣把平面搬回來？</b></p>' +
+      '<p>要還原兩倍寬，就需要一半寬：第 1 列 1/2、0，第 2 列 0、1。看它作用在被拉開的平面上：每一條格線都滑回原來的位置，小旗也回家了。</p>' +
+      '<p>這個矩陣叫作 <span class="math">A</span> 的<b>反矩陣</b>。我們把 <span class="math">A</span> 右上角寫一個小小的 −1：<span class="math">A⁻¹</span>，讀作「<span class="math">A</span> 的反矩陣」。</p>' +
+      '<div class="try"><b>和數字一樣：3 · 1/3 = 1，1/3 還原 3。同樣地，<span class="math">A⁻¹</span> 還原 <span class="math">A</span>。</b></div>',
+    presets:[
+      ['A：兩倍寬', function(){
+        setStep26({ A:[[2,0],[0,1]], mats:[{name:'A', mat:'A'}],
+          planeLabel:'A 把平面拉成兩倍寬', override:copyM23(I26),
+          eq:'A：兩倍寬', note:'第 1 列 2、0；第 2 列 0、1',
+          readoutHTML:'<p>一切都變成兩倍寬。哪個矩陣把它搬回來？</p>' });
+        mainInv26.play(copyM23(I26), [[[2,0],[0,1]]]); }],
+      ['一半寬：搬回來', function(){
+        setStep26({ A:[[2,0],[0,1]], B:[[.5,0],[0,1]], mats:matsAB26(),
+          planeLabel:'A⁻¹ 作用在被拉開的平面上', override:[[2,0],[0,1]],
+          eq:'一半寬：每一條線都回家', note:'A⁻¹ 的第 1 列 1/2、0；第 2 列 0、1',
+          readoutHTML:'<p>每一條格線都滑回原來的位置，小旗也回家了。</p>' });
+        mainInv26.play([[2,0],[0,1]], [copyM23(I26)]); }],
+      ['名字：A⁻¹', function(){
+        setStep26({ A:[[2,0],[0,1]], B:[[.5,0],[0,1]], mats:matsAB26(),
+          planeLabel:'A⁻¹ 還原 A', override:copyM23(I26),
+          eq:'A⁻¹：「A 的反矩陣」', note:'3 · 1/3 = 1：1/3 還原 3',
+          readoutHTML:'<p>再看一次：先 <span class="math">A</span> 拉開，再 <span class="math">A⁻¹</span> 搬回來。</p>' });
+        mainInv26.play(copyM23(I26), [[[2,0],[0,1]], copyM23(I26)]); }]],
+    apply:function(){ setStep26({ A:[[2,0],[0,1]], mats:[{name:'A', mat:'A'}],
+      planeLabel:'原來的平面：格線和小旗', override:copyM23(I26),
+      eq:'哪個矩陣把平面搬回來？', note:'一個矩陣把平面搬走；找把平面搬回來的那個',
+      readoutHTML:'<p>按下方按鈕，一步一步看。</p>' }); } },
+  { kicker:'第 2 步 · A⁻¹A = I', title:'先 A，再 A⁻¹：每一點都回家',
+    body:'<p>做 <span class="math">A</span>，再做 <span class="math">A⁻¹</span>，每一點最後都停在出發的地方。</p>' +
+      '<p>跟著一個點走：(3, 1)。<span class="math">A</span> 把它送到 (6, 1)。接著 <span class="math">A⁻¹</span> 把 (6, 1) 送回 (3, 1)。</p>' +
+      '<p>做 <span class="math">A</span> 再做 <span class="math">A⁻¹</span>，就是乘積 <span class="math">A⁻¹A</span>。<span class="math">A</span> 先作用，所以它站在右邊，貼著 <span class="math">x</span>：<span class="math">A⁻¹(Ax)</span>。</p>' +
+      '<p>列乘以行：1/2 · 2 + 0 · 0 = 1；1/2 · 0 + 0 · 1 = 0；接著 0 和 1。</p>' +
+      '<p><span class="math">A⁻¹A</span> 是<b>單位矩陣 <span class="math">I</span></b>：讓每一點都留在原地的矩陣。</p>' +
+      '<div class="try"><b>另一個順序也成立：先擠窄，再拉開，一樣回家。<span class="math">AA⁻¹ = I</span>。</b></div>',
+    presets:[
+      ['跟著點 (3, 1) 走', function(){
+        setStep26({ A:[[2,0],[0,1]], B:[[.5,0],[0,1]], mats:matsAB26(),
+          planeLabel:'(3, 1) → (6, 1) → (3, 1)', override:copyM23(I26),
+          points:[{p:[3,1], label:'點', color:'#b4552d', transform:true}],
+          eq:'A：(3, 1) → (6, 1)；A⁻¹：(6, 1) → (3, 1)', note:'先 A，再 A⁻¹',
+          readoutHTML:'<p>每一點最後都停在出發的地方。</p>' });
+        mainInv26.play(copyM23(I26), [[[2,0],[0,1]], copyM23(I26)]); }],
+      ['乘出來：A⁻¹A = I', function(){
+        setStep26({ A:[[2,0],[0,1]], B:[[.5,0],[0,1]],
+          mats:[{name:'A⁻¹', mat:'B'}, {op:'·'}, {name:'A', mat:'A'}, {op:'='}, {name:'I', mat:'prodBA', hl:'all'}],
+          planeLabel:'I：每一點都留在原地', override:copyM23(I26),
+          work:'<span class="lab21">列乘以行</span>　1/2·2 + 0·0 = 1　·　1/2·0 + 0·1 = 0　·　0　·　1',
+          eq:'A⁻¹A = I', note:'A 先作用，所以站在右邊，貼著 x：A⁻¹(Ax)',
+          readoutHTML:'<p><span class="math">I</span>，單位矩陣：讓每一點都留在原地。</p>' }); }],
+      ['另一個順序：AA⁻¹ = I', function(){
+        setStep26({ A:[[2,0],[0,1]], B:[[.5,0],[0,1]],
+          mats:[{name:'A', mat:'A'}, {op:'·'}, {name:'A⁻¹', mat:'B'}, {op:'='}, {name:'I', mat:'prodAB', hl:'all'}],
+          planeLabel:'先擠窄，再拉開：回家', override:copyM23(I26),
+          eq:'AA⁻¹ = I', note:'另一個順序也成立',
+          readoutHTML:'<p>先擠窄……再拉開，一樣回家。</p>' });
+        mainInv26.play(copyM23(I26), [[[.5,0],[0,1]], copyM23(I26)]); }]],
+    apply:function(){ setStep26({ A:[[2,0],[0,1]], B:[[.5,0],[0,1]], mats:matsAB26(),
+      planeLabel:'先 A，再 A⁻¹', override:copyM23(I26),
+      points:[{p:[3,1], label:'(3, 1)', color:'#b4552d', transform:true}],
+      eq:'先 A，再 A⁻¹：每一點都回家', note:'跟著一個點走：(3, 1)',
+      readoutHTML:'<p>按下方按鈕，跟著點走，再乘出來檢查。</p>' }); } },
+  { kicker:'第 3 步 · 還原一個旋轉', title:'還原旋轉：轉回去',
+    body:'<p>第二個例子：一個旋轉。</p>' +
+      '<p><span class="math">A</span> 的第 1 列 0、−1，第 2 列 1、0：逆時針四分之一圈。小旗轉向上方。</p>' +
+      '<p>怎麼還原一個旋轉？用同樣的角度轉回去，順時針。第十章看過，順時針四分之一圈是第 1 列 0、1，第 2 列 −1、0。</p>' +
+      '<p>轉回去，平面就回家了。乘出來檢查：<span class="math">A⁻¹A</span>。</p>' +
+      '<p>第 1 列 (0, 1) 乘以第 1 行 (0, 1)：0 + 1 = 1。第 1 列乘以第 2 行 (−1, 0)：0。第 2 列 (−1, 0) 乘以第 1 行：0。乘以第 2 行：1。單位矩陣。</p>' +
+      '<div class="try"><b>順時針旋轉還原逆時針旋轉。</b></div>',
+    presets:[
+      ['A：逆時針四分之一圈', function(){
+        setStep26({ A:[[0,-1],[1,0]], mats:[{name:'A', mat:'A'}],
+          planeLabel:'逆時針四分之一圈', override:copyM23(I26),
+          eq:'A：逆時針四分之一圈', note:'第 1 列 0、−1；第 2 列 1、0',
+          readoutHTML:'<p>小旗轉向上方。怎麼還原？</p>' });
+        mainInv26.play(copyM23(I26), [[[0,-1],[1,0]]]); }],
+      ['轉回去：順時針', function(){
+        setStep26({ A:[[0,-1],[1,0]], B:[[0,1],[-1,0]], mats:matsAB26(),
+          planeLabel:'順時針轉回去：回家', override:[[0,-1],[1,0]],
+          eq:'A⁻¹：順時針四分之一圈', note:'第 1 列 0、1；第 2 列 −1、0（第十章）',
+          readoutHTML:'<p>用同樣的角度轉回去，平面就回家了。</p>' });
+        mainInv26.play([[0,-1],[1,0]], [copyM23(I26)]); }],
+      ['乘出來檢查', function(){
+        setStep26({ A:[[0,-1],[1,0]], B:[[0,1],[-1,0]],
+          mats:[{name:'A⁻¹', mat:'B'}, {op:'·'}, {name:'A', mat:'A'}, {op:'='}, {name:'I', mat:'prodBA', hl:'all'}],
+          planeLabel:'回家了', override:copyM23(I26),
+          work:'<span class="lab21">列乘以行</span>　0·0 + 1·1 = 1　·　0·(−1) + 1·0 = 0　·　(−1)·0 + 0·1 = 0　·　(−1)·(−1) + 0·0 = 1',
+          eq:'A⁻¹A = I', note:'單位矩陣',
+          readoutHTML:'<p>順時針旋轉還原逆時針旋轉。</p>' }); }]],
+    apply:function(){ setStep26({ A:[[0,-1],[1,0]], mats:[{name:'A', mat:'A'}],
+      planeLabel:'還沒作用的平面', override:copyM23(I26),
+      eq:'還原旋轉：轉回去', note:'第二個例子：一個旋轉',
+      readoutHTML:'<p>按下方按鈕，看它轉、再轉回來。</p>' }); } },
+  { kicker:'第 4 步 · 還原剪切與翻折', title:'還原剪切：滑回去；還原翻折：再翻一次',
+    body:'<p>第三個：一個剪切。第 1 列 1、1，第 2 列 0、1。每一條線都向右滑：越高，滑得越遠。</p>' +
+      '<p>要還原它，把每一條線用同樣的量向左滑回去：第 1 列 1、−1，第 2 列 0、1。回家了。</p>' +
+      '<p>注意：<span class="math">A</span> 有 1 的地方，反矩陣有 −1。先向右滑，再向左滑。</p>' +
+      '<p>再一個：翻折，−1、0 和 0、1。小旗指向左邊。再翻一次，就回來了。</p>' +
+      '<div class="try"><b>翻折是自己的反矩陣：<span class="math">A⁻¹ = A</span>。</b></div>',
+    presets:[
+      ['剪切：向右滑', function(){
+        setStep26({ A:[[1,1],[0,1]], mats:[{name:'A', mat:'A'}],
+          planeLabel:'每一條線向右滑，越高滑越遠', override:copyM23(I26),
+          eq:'A：剪切', note:'第 1 列 1、1；第 2 列 0、1',
+          readoutHTML:'<p>怎麼把它滑回去？</p>' });
+        mainInv26.play(copyM23(I26), [[[1,1],[0,1]]]); }],
+      ['向左滑回去', function(){
+        setStep26({ A:[[1,1],[0,1]], B:[[1,-1],[0,1]], mats:matsAB26(),
+          planeLabel:'向左滑回去：回家', override:[[1,1],[0,1]],
+          eq:'A⁻¹：向左滑', note:'A 有 1 的地方，反矩陣有 −1',
+          readoutHTML:'<p>先向右滑，再向左滑：回家了。</p>' });
+        mainInv26.play([[1,1],[0,1]], [copyM23(I26)]); }],
+      ['翻折：再翻一次', function(){
+        setStep26({ A:[[-1,0],[0,1]], B:[[-1,0],[0,1]], mats:matsAB26(),
+          planeLabel:'翻折，再翻一次：回家', override:copyM23(I26),
+          eq:'A⁻¹ = A：自己的反矩陣', note:'左右互換；再翻一次就回來',
+          readoutHTML:'<p>小旗指向左邊；再翻一次，就回來了。</p>' });
+        mainInv26.play(copyM23(I26), [[[-1,0],[0,1]], copyM23(I26)]); }]],
+    apply:function(){ setStep26({ A:[[1,1],[0,1]], mats:[{name:'A', mat:'A'}],
+      planeLabel:'還沒作用的平面', override:copyM23(I26),
+      eq:'還原剪切：滑回去', note:'第三個例子：一個剪切',
+      readoutHTML:'<p>按下方按鈕，看剪切和翻折怎麼還原。</p>' }); } },
+  { kicker:'第 5 步 · 小測驗', title:'小測驗：把格線搬回家',
+    body:'<p>換你了。平面被向上剪切了：<span class="math">A</span> 的各列是 (1, 0) 和 (2, 1)。</p>' +
+      '<p>拖 <span class="math">B</span> 兩支箭頭的尖端（或上下拖 <span class="math">B</span> 的數字），造出把整個格線搬回家、疊回淡淡原格線上的矩陣。</p>' +
+      '<div class="action-row"><button class="btn" id="q1Check26" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q1Hint26" type="button">提示</button>' +
+      '<button class="btn ghost" id="q1Ans26" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q1Fb26"></div>',
+    apply:function(){
+      setStep26({ A:[[1,0],[2,1]], B:I26,
+        mats:[{name:'A（已作用）', mat:'A'}, {name:'B（拖我）', mat:'B', editable:'B'}],
+        plane:'total', planeLabel:'B 作用在被剪切的平面上', drag:'B', arrows:'B',
+        eq:'拖 B 的箭頭尖端，把格線搬回家', note:'A 向上剪切：各列 (1, 0)、(2, 1)',
+        readoutHTML:'<p>格線回到淡淡的原格線上，就是成功。</p>' });
+      var fb = document.getElementById('q1Fb26');
+      document.getElementById('q1Check26').addEventListener('click', function(){
+        var ok = matEq25(mainInv26.total(), I26);
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ B = [1 0; −2 1]：它把每一點向下搬 2 倍的 x，還原向上的剪切。B = A⁻¹。'
+          : '還沒回家。現在 B = ' + matBracket26(mainInv26.state.B) + '，BA = ' + matBracket26(mainInv26.total()) + '，要等於 I。';
+      });
+      document.getElementById('q1Hint26').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = '提示：A 把每一點向上搬 2 倍的 x：(1, 0) 去了 (1, 2)。要搬回來，B 必須把 (1, 0) 向下送到 (1, −2)，並讓 (0, 1) 留在原地。';
+      });
+      document.getElementById('q1Ans26').addEventListener('click', function(){
+        mainInv26.state.B = [[1,0],[-2,1]]; mainInv26.state.override = null; mainInv26.render();
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ B = [1 0; −2 1] = A⁻¹：格線回到淡淡的原格線上了。';
+      });
+    } },
+  { kicker:'第 6 步 · 2 × 2 公式', title:'任何 2 × 2 矩陣的反矩陣',
+    body:'<p>伸縮、旋轉和剪切，用眼睛就能還原。對任何 2 × 2 矩陣，有一個公式。</p>' +
+      '<p>把數字叫作：第 1 列 <span class="math">a、b</span>，第 2 列 <span class="math">c、d</span>。</p>' +
+      '<p><b>第 1 步：</b>交換 <span class="math">a</span> 和 <span class="math">d</span>。<br>' +
+      '<b>第 2 步：</b>在 <span class="math">b</span> 和 <span class="math">c</span> 前面加負號。<br>' +
+      '<b>第 3 步：</b>全部除以 <span class="math">ad − bc</span>。</p>' +
+      '<div class="try"><b>交換、改兩個符號、相除。這就是全部的作法。</b></div>',
+    presets:[
+      ['第 1 步：交換 a 和 d', function(){
+        setStep26({ mats:[{name:'A', mat:[['a','b'],['c','d']]}, {op:'→'},
+            {name:'交換後', mat:[['d','b'],['c','a']], hl:[[0,0],[1,1]]}],
+          plane:'none', eq:'第 1 步：交換 a 和 d', note:'對角線上的兩個，互換位置',
+          readoutHTML:'<p><span class="math">d</span> 到左上角，<span class="math">a</span> 到右下角。</p>' }); }],
+      ['第 2 步：b、c 加負號', function(){
+        setStep26({ mats:[{name:'A', mat:[['a','b'],['c','d']]}, {op:'→'},
+            {name:'交換＋負號', mat:[['d','−b'],['−c','a']], hl:[[0,1],[1,0]]}],
+          plane:'none', eq:'第 2 步：b 和 c 加負號', note:'另外兩個角落，改符號',
+          readoutHTML:'<p>右上角變成 <span class="math">−b</span>，左下角變成 <span class="math">−c</span>。</p>' }); }],
+      ['第 3 步：除以 ad − bc', function(){
+        setStep26({ mats:[{name:'A', mat:[['a','b'],['c','d']]}, {op:'→'},
+            {name:'A⁻¹ = 1/(ad − bc) ·', mat:[['d','−b'],['−c','a']], hl:'all'}],
+          plane:'none', eq:'A⁻¹ = (1/(ad − bc)) · [d −b; −c a]', note:'交換、改兩個符號、相除',
+          readoutHTML:'<p>這就是全部的作法。接下來用兩次。</p>' }); }]],
+    apply:function(){ setStep26({
+      mats:[{name:'A', mat:[['a','b'],['c','d']]}],
+      plane:'none', eq:'2 × 2 的反矩陣公式', note:'第 1 列 a、b；第 2 列 c、d',
+      readoutHTML:'<p>按下方按鈕，一步一步做。</p>' }); } },
+  { kicker:'第 7 步 · 用公式', title:'用它：A = [2 1; 1 1]',
+    body:'<p>來用它。<span class="math">A</span> 的第 1 列 2、1，第 2 列 1、1。</p>' +
+      '<p><span class="math">ad − bc</span> 是 2 · 1 − 1 · 1 = 1。</p>' +
+      '<p>交換對角線上的 2 和 1。把另外兩個加負號：−1 和 −1。除以 1，什麼都不改變。</p>' +
+      '<p><span class="math">A⁻¹</span> 的第 1 列 1、−1，第 2 列 −1、2。</p>' +
+      '<p>現在讓 <span class="math">A⁻¹</span> 作用在被搬走的平面上：每一條格線都滑回去，平面回家了。</p>',
+    presets:[
+      ['ad − bc = 1', function(){
+        setStep26({ A:[[2,1],[1,1]], mats:[{name:'A', mat:'A', hl:[[0,0],[1,1]]}],
+          planeLabel:'A 搬走的平面', override:[[2,1],[1,1]],
+          work:'ad − bc = 2·1 − 1·1 = 1',
+          eq:'先算 ad − bc', note:'交換 a 和 d · b、c 加負號 · 除以 ad − bc',
+          readoutHTML:'<p>2 · 1 − 1 · 1 = 1。</p>' }); }],
+      ['交換、負號、除以 1', function(){
+        setStep26({ A:[[2,1],[1,1]],
+          mats:[{name:'A', mat:'A'}, {op:'→'}, {name:'交換＋負號', mat:'swap'},
+                {op:'÷1 ='}, {name:'A⁻¹', mat:'inv', hl:'all'}],
+          planeLabel:'A 搬走的平面', override:[[2,1],[1,1]],
+          eq:'A⁻¹ = [1 −1; −1 2]', note:'除以 1，什麼都不改變',
+          readoutHTML:'<p>第 1 列 1、−1；第 2 列 −1、2。</p>' }); }],
+      ['A⁻¹ 把平面搬回家', function(){
+        setStep26({ A:[[2,1],[1,1]],
+          mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv'}],
+          planeLabel:'A⁻¹ 把平面搬回家', override:[[2,1],[1,1]],
+          eq:'A⁻¹ 把平面搬回家', note:'',
+          readoutHTML:'<p>每一條格線都滑回去，平面回家了。</p>' });
+        mainInv26.play([[2,1],[1,1]], [copyM23(I26)]); }]],
+    apply:function(){ setStep26({ A:[[2,1],[1,1]], mats:[{name:'A', mat:'A'}],
+      planeLabel:'A 搬走的平面', override:[[2,1],[1,1]],
+      eq:'用它：A = [2 1; 1 1]', note:'交換 a 和 d · b、c 加負號 · 除以 ad − bc',
+      readoutHTML:'<p>按下方按鈕，一步一步算。</p>' }); } },
+  { kicker:'第 8 步 · 乘出來檢查', title:'檢查：A⁻¹ 乘以 A',
+    body:'<p>對嗎？乘出來檢查：<span class="math">A⁻¹A</span>。</p>' +
+      '<p>1 · 2 + (−1) · 1 = 1。1 · 1 + (−1) · 1 = 0。(−1) · 2 + 2 · 1 = 0。(−1) · 1 + 2 · 1 = 1。</p>' +
+      '<div class="try"><b>單位矩陣。公式管用。</b></div>',
+    presets:[
+      ['一個元素一個元素算', function(){
+        setStep26({ A:[[2,1],[1,1]], B:[[1,-1],[-1,2]],
+          mats:[{name:'A⁻¹', mat:'B'}, {op:'·'}, {name:'A', mat:'A'}, {op:'='}, {name:'I', mat:'prodBA', hl:'all'}],
+          plane:'none',
+          work:'1·2 + (−1)·1 = 1　·　1·1 + (−1)·1 = 0<br>(−1)·2 + 2·1 = 0　·　(−1)·1 + 2·1 = 1',
+          eq:'A⁻¹A = I：公式管用', note:'',
+          readoutHTML:'<p>單位矩陣。</p>' }); }]],
+    apply:function(){ setStep26({ A:[[2,1],[1,1]], B:[[1,-1],[-1,2]],
+      mats:[{name:'A⁻¹', mat:'B'}, {op:'·'}, {name:'A', mat:'A'}, {op:'='},
+            {name:'?', mat:'prodBA', hide:true}],
+      plane:'none', eq:'檢查：A⁻¹ 乘以 A', note:'對嗎？乘出來檢查',
+      readoutHTML:'<p>按下方按鈕，一個元素一個元素算。</p>' }); } },
+  { kicker:'第 9 步 · 有分數的例子', title:'第二個：A = [3 1; 4 2]',
+    body:'<p>第二個例子，帶分數。<span class="math">A</span> 的第 1 列 3、1，第 2 列 4、2。</p>' +
+      '<p><span class="math">ad − bc</span>：3 · 2 = 6，減 1 · 4 = 4。6 − 4 = 2。</p>' +
+      '<p>交換 3 和 2。1 和 4 加負號。現在把每個數字都除以 2：第 1 列 1、−1/2，第 2 列 −2、3/2。</p>' +
+      '<p>在平面上，<span class="math">A⁻¹</span> 把被搬走的平面搬回家。</p>',
+    presets:[
+      ['ad − bc = 2', function(){
+        setStep26({ A:[[3,1],[4,2]], mats:[{name:'A', mat:'A', hl:[[0,0],[1,1]]}],
+          planeLabel:'A 搬走的平面', override:[[3,1],[4,2]],
+          work:'ad − bc = 3·2 − 1·4 = 6 − 4 = 2',
+          eq:'先算 ad − bc', note:'交換 a 和 d · b、c 加負號 · 除以 ad − bc',
+          readoutHTML:'<p>6 − 4 = 2。</p>' }); }],
+      ['交換、負號、除以 2', function(){
+        setStep26({ A:[[3,1],[4,2]],
+          mats:[{name:'A', mat:'A'}, {op:'→'}, {name:'交換＋負號', mat:'swap'},
+                {op:'÷2 ='}, {name:'A⁻¹', mat:'inv', hl:'all'}],
+          planeLabel:'A 搬走的平面', override:[[3,1],[4,2]],
+          eq:'A⁻¹ = [1 −1/2; −2 3/2]', note:'每個數字都除以 2',
+          readoutHTML:'<p>第 1 列 1、−1/2；第 2 列 −2、3/2。</p>' }); }],
+      ['A⁻¹ 把平面搬回家', function(){
+        setStep26({ A:[[3,1],[4,2]],
+          mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv'}],
+          planeLabel:'A⁻¹ 把平面搬回家', override:[[3,1],[4,2]],
+          eq:'A⁻¹ 把平面搬回家', note:'',
+          readoutHTML:'<p>被搬走的平面，回家了。</p>' });
+        mainInv26.play([[3,1],[4,2]], [copyM23(I26)]); }]],
+    apply:function(){ setStep26({ A:[[3,1],[4,2]], mats:[{name:'A', mat:'A'}],
+      planeLabel:'A 搬走的平面', override:[[3,1],[4,2]],
+      eq:'第二個：A = [3 1; 4 2]', note:'交換 a 和 d · b、c 加負號 · 除以 ad − bc',
+      readoutHTML:'<p>按下方按鈕，一步一步算。</p>' }); } },
+  { kicker:'第 10 步 · 另一個順序檢查', title:'檢查，另一個順序：A 乘以 A⁻¹',
+    body:'<p>這次用另一個順序檢查：<span class="math">AA⁻¹</span>。</p>' +
+      '<p>第 1 列 (3, 1) 乘以第 1 行 (1, −2)：3 − 2 = 1。3 · (−1/2) + 1 · 3/2 = −3/2 + 3/2 = 0。</p>' +
+      '<p>第 2 列 (4, 2) 乘以第 1 行：4 − 4 = 0。乘以第 2 行：−2 + 3 = 1。</p>' +
+      '<div class="try"><b>又是單位矩陣。<span class="math">A⁻¹</span> 從任何一邊都能還原 <span class="math">A</span>。</b></div>',
+    presets:[
+      ['一個元素一個元素算', function(){
+        setStep26({ A:[[3,1],[4,2]],
+          mats:[{name:'A', mat:'A'}, {op:'·'}, {name:'A⁻¹', mat:'inv'}, {op:'='},
+                {name:'I', mat:'prodAInv', hl:'all'}],
+          plane:'none',
+          work:'3·1 + 1·(−2) = 1　·　3·(−1/2) + 1·3/2 = 0<br>4·1 + 2·(−2) = 0　·　4·(−1/2) + 2·3/2 = 1',
+          eq:'AA⁻¹ = I', note:'A⁻¹ 從任何一邊都能還原 A',
+          readoutHTML:'<p>又是單位矩陣。</p>' }); }]],
+    apply:function(){ setStep26({ A:[[3,1],[4,2]],
+      mats:[{name:'A', mat:'A'}, {op:'·'}, {name:'A⁻¹', mat:'inv'}, {op:'='},
+            {name:'?', mat:'prodAInv', hide:true}],
+      plane:'none', eq:'檢查，另一個順序：A 乘以 A⁻¹', note:'這次 A 在左邊',
+      readoutHTML:'<p>按下方按鈕，一個元素一個元素算。</p>' }); } },
+  { kicker:'第 11 步 · 公式為什麼管用', title:'為什麼要除以 ad − bc？',
+    body:'<p>公式為什麼管用？把交換過的矩陣 [d −b; −c a] 乘以 <span class="math">A</span>。</p>' +
+      '<p>左上角：<span class="math">d · a + (−b) · c</span>，那就是 <span class="math">ad − bc</span>。右上角：<span class="math">d · b + (−b) · d</span>，那是 0。</p>' +
+      '<p>左下角：<span class="math">(−c) · a + a · c</span>，又是 0。右下角：<span class="math">(−c) · b + a · d</span>，再一次 <span class="math">ad − bc</span>。</p>' +
+      '<p>所以乘積是 <span class="math">(ad − bc) · I</span>。除以 <span class="math">ad − bc</span>，就正好得到 <span class="math">I</span>。</p>' +
+      '<div class="try"><b>這就是為什麼要除。</b></div>',
+    presets:[
+      ['左上角與右上角', function(){
+        setStep26({ mats:[{name:'交換過的', mat:[['d','−b'],['−c','a']]}, {op:'·'},
+            {name:'A', mat:[['a','b'],['c','d']]}, {op:'='},
+            {name:'', mat:[['ad − bc','0'],['?','?']], hl:[[0,0],[0,1]]}],
+          plane:'none',
+          work:'d·a + (−b)·c = ad − bc　·　d·b + (−b)·d = 0',
+          eq:'交換過的矩陣乘以 A', note:'先看上面一列',
+          readoutHTML:'<p>左上角是 <span class="math">ad − bc</span>，右上角是 0。</p>' }); }],
+      ['左下角與右下角', function(){
+        setStep26({ mats:[{name:'交換過的', mat:[['d','−b'],['−c','a']]}, {op:'·'},
+            {name:'A', mat:[['a','b'],['c','d']]}, {op:'='},
+            {name:'', mat:[['ad − bc','0'],['0','ad − bc']], hl:[[1,0],[1,1]]}],
+          plane:'none',
+          work:'(−c)·a + a·c = 0　·　(−c)·b + a·d = ad − bc',
+          eq:'= (ad − bc) · I', note:'乘積是 ad − bc 倍的單位矩陣',
+          readoutHTML:'<p>左下角是 0，右下角再一次 <span class="math">ad − bc</span>。</p>' }); }],
+      ['除以 ad − bc', function(){
+        setStep26({ mats:[{name:'交換過的', mat:[['d','−b'],['−c','a']]}, {op:'·'},
+            {name:'A', mat:[['a','b'],['c','d']]}, {op:'='},
+            {name:'(ad − bc)I', mat:[['ad − bc','0'],['0','ad − bc']], hl:'all'}],
+          plane:'none',
+          work:'(1/(ad − bc)) · 交換過的 · A = I',
+          eq:'除以 ad − bc：正好得到 I', note:'這就是為什麼要除',
+          readoutHTML:'<p>交換、改符號，再除掉多出來的那個倍數。</p>' }); }]],
+    apply:function(){ setStep26({
+      mats:[{name:'交換過的', mat:[['d','−b'],['−c','a']]}, {op:'·'},
+            {name:'A', mat:[['a','b'],['c','d']]}],
+      plane:'none', eq:'為什麼要除以 ad − bc？', note:'把交換過的矩陣乘以 A',
+      readoutHTML:'<p>按下方按鈕，一個元素一個元素看。</p>' }); } },
+  { kicker:'第 12 步 · 改 A，看 A⁻¹ 跟著變', title:'改 A，A⁻¹ 跟著變',
+    body:'<p>現在來改 <span class="math">A</span>，看它的反矩陣跟著變。</p>' +
+      '<p>這是 <span class="math">A</span>：2、1、1、3，旁邊是它的反矩陣，用公式造的。<span class="math">ad − bc</span> 是 6 − 1 = 5，所以反矩陣裡有五分之幾。</p>' +
+      '<p>現在把右上角的數字往上推，一次一步。2：<span class="math">ad − bc</span> 是 4，反矩陣裡是四分之幾。3：<span class="math">ad − bc</span> 是 3，所以是三分之幾。4：是 2，所以是二分之幾。5：是 1，反矩陣是整數：3、−5、−1、2。</p>' +
+      '<p>反矩陣裡的數字越來越大。平面越來越薄，還原它就需要越大的伸縮。</p>' +
+      '<div class="warn"><b>到 6，<span class="math">ad − bc</span> 是 0。兩行躺在同一條線上，平面壓扁了，沒有反矩陣。</b></div>',
+    presets:[1,2,3,4,5,6].map(function(b){
+      return ['右上角 = ' + b, function(){
+        var A = [[2,b],[1,3]], d = det26(A), v = inv26(A);
+        setStep26({ A:A, mats:[{name:'A（右上角可拖）', mat:'A', editable:'A'},
+            {name:'A⁻¹', mat:'inv', hl: v ? null : 'all'}],
+          plane:'A', arrows:'A', drag:'A',
+          planeLabel: v ? 'A 搬走的平面' : '平面壓扁了：兩行在同一條線上',
+          work:'ad − bc = 2·3 − ' + b + '·1 = ' + d,
+          eq: v ? 'A⁻¹ = ' + matBracket26(v) : 'ad − bc = 0：沒有反矩陣',
+          note: b === 1 ? '反矩陣裡有五分之幾' : b === 2 ? '四分之幾' : b === 3 ? '三分之幾'
+              : b === 4 ? '二分之幾' : b === 5 ? '整數：平面越薄，還原的伸縮越大' : '壓扁了：沒有反矩陣',
+          readoutHTML: v
+            ? '<p>也可以直接拖右上角的數字，或拖行箭頭，看 <span class="math">A⁻¹</span> 即時跟著變。</p>'
+            : '<p>兩行躺在同一條線上，平面壓扁了。</p>' });
+      }];
+    }),
+    apply:function(){
+      setStep26({ A:[[2,1],[1,3]],
+        mats:[{name:'A（右上角可拖）', mat:'A', editable:'A'}, {name:'A⁻¹', mat:'inv'}],
+        plane:'A', arrows:'A', drag:'A', planeLabel:'A 搬走的平面',
+        work:'ad − bc = 6 − 1 = 5',
+        eq:'改 A，A⁻¹ 跟著變', note:'A 是 2、1、1、3；反矩陣裡有五分之幾',
+        readoutHTML:'<p>按下方按鈕，把右上角的數字一步一步往上推。</p>' });
+    } },
+  { kicker:'第 13 步 · 小測驗', title:'小測驗：用公式',
+    body:'<p>用公式求這個矩陣的反矩陣：<span class="math">A</span> 的各列是 (1, 3) 和 (2, 7)。</p>' +
+      '<div id="q2Quiz26"></div>',
+    apply:function(){
+      setStep26({ A:[[1,3],[2,7]], mats:[{name:'A', mat:'A'}],
+        plane:'A', arrows:'A', planeLabel:'A 搬走的平面',
+        eq:'小測驗：用公式求 A⁻¹', note:'A 的各列 (1, 3)、(2, 7)',
+        readoutHTML:'<p>填好按檢查，答案會揭曉。</p>' });
+      blankQuiz13('q2Quiz26', [
+        { label:'<span class="math">ad − bc = {0}</span>', blanks:[1],
+          why:'1 · 7 − 3 · 2 = 7 − 6 = 1。',
+          hint:'a · d − b · c：1 乘以 7，減 3 乘以 2。' },
+        { label:'<span class="math">A⁻¹ 第 1 列：({0}, {1})</span>', blanks:[7,-3],
+          why:'交換 1 和 7；b 變成 −3。',
+          hint:'交換 a 和 d：7 到左上角。b = 3 加負號。除以 1。' },
+        { label:'<span class="math">A⁻¹ 第 2 列：({0}, {1})</span>', blanks:[-2,1],
+          why:'A⁻¹ = [7 −3; −2 1]。檢查：1 · 7 + 3 · (−2) = 1。',
+          hint:'c = 2 加負號；a = 1 到右下角。' }
+      ], 'q2_26_');
+    } },
+  { kicker:'第 14 步 · ad − bc = 0 的時候', title:'ad − bc = 0：平面壓扁',
+    body:'<p><span class="math">ad − bc</span> 是 0 的時候，到底哪裡出問題？</p>' +
+      '<p>取第 1 列 1、2，第 2 列 2、4。<span class="math">ad − bc</span> 是 4 − 4 = 0。<span class="math">A</span> 把整個平面壓到一條線上。</p>' +
+      '<p>看兩個點：(0, 0) 和 (2, −1)。(2, −1) 去到 (2 − 2, 4 − 4) = (0, 0)。兩個點落在同一個位置。</p>' +
+      '<p>反矩陣必須把 (0, 0) 送回它來的地方。但哪一個？(0, 0)，還是 (2, −1)？它沒辦法兩個都做。</p>' +
+      '<p>事實上，整條紅線都落在 (0, 0) 上。那是遺失的方向。平面一旦壓扁，什麼都沒辦法把它再立起來。</p>' +
+      '<div class="warn"><b>沒有矩陣能還原 <span class="math">A</span>。第二十八章會仔細看這些矩陣。</b></div>',
+    presets:[
+      ['A 把平面壓到一條線上', function(){
+        setStep26({ A:[[1,2],[2,4]], mats:[{name:'A', mat:'A'}],
+          planeLabel:'整個平面壓到一條線上', override:copyM23(I26),
+          work:'ad − bc = 1·4 − 2·2 = 0',
+          eq:'ad − bc = 0：平面壓扁', note:'A 的各列 (1, 2)、(2, 4)',
+          readoutHTML:'<p>看兩個點：(0, 0) 和 (2, −1)。</p>' });
+        mainInv26.play(copyM23(I26), [[[1,2],[2,4]]]); }],
+      ['兩個點，落在同一個位置', function(){
+        setStep26({ A:[[1,2],[2,4]], mats:[{name:'A', mat:'A'}],
+          planeLabel:'(2, −1) 和 (0, 0) 落在同一個位置', override:[[1,2],[2,4]],
+          points:[{p:[0,0], label:'(0, 0)', color:'#b4552d'},
+                  {p:[2,-1], label:'(2, −1) 也來這裡', color:'#c0392b', dx:16, dy:26}],
+          work:'(2, −1) → (2 − 2, 4 − 4) = (0, 0)',
+          eq:'一個位置，兩個點', note:'反矩陣要把 (0, 0) 送回哪裡？',
+          readoutHTML:'<p>回到 (0, 0)，還是回到 (2, −1)？它沒辦法兩個都做。</p>' }); }],
+      ['整條紅線都落在 (0, 0)', function(){
+        setStep26({ A:[[1,2],[2,4]], mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv', hl:'all'}],
+          planeLabel:'紅線：遺失的方向', override:[[1,2],[2,4]], lostLine:true,
+          eq:'壓扁了，就回不來：沒有矩陣能還原 A', note:'第二十八章再仔細看這些矩陣',
+          readoutHTML:'<p>平面一旦壓扁，什麼都沒辦法把它再立起來。</p>' }); }]],
+    apply:function(){ setStep26({ A:[[1,2],[2,4]], mats:[{name:'A', mat:'A'}],
+      planeLabel:'還沒作用的平面', override:copyM23(I26),
+      work:'ad − bc = 1·4 − 2·2 = 0',
+      eq:'ad − bc = 0 的時候，哪裡出問題？', note:'A 的各列 (1, 2)、(2, 4)',
+      readoutHTML:'<p>按下方按鈕，看平面怎麼壓扁。</p>' }); } },
+  { kicker:'第 15 步 · 小測驗', title:'小測驗：哪些有反矩陣？',
+    body:'<p>這些矩陣，哪些有反矩陣？算出 <span class="math">ad − bc</span>。</p>' +
+      '<p style="color:var(--muted)"><span class="math">ad − bc = 0</span> → 平面壓扁，沒有反矩陣。</p>' +
+      '<div id="q3Quiz26"></div>',
+    apply:function(){
+      setStep26({ mats:[], plane:'none',
+        eq:'小測驗：哪些有反矩陣？', note:'算 ad − bc：只有 0 不行',
+        readoutHTML:'<p>一題一題判斷，說明會告訴你 <span class="math">ad − bc</span> 是多少。</p>' });
+      var items = [
+        { A:[[2,4],[1,2]], yes:false, why:'4 − 4 = 0：第 2 行是第 1 行的兩倍。' },
+        { A:[[3,1],[1,2]], yes:true,  why:'6 − 1 = 5，不是 0。' },
+        { A:[[0,1],[1,0]], yes:true,  why:'0 − 1 = −1：負的沒關係，只有 0 不行。' },
+        { A:[[2,6],[1,3]], yes:false, why:'6 − 6 = 0。' }
+      ];
+      buildQuiz2(document.getElementById('q3Quiz26'), items.map(function(it, i){
+        return {
+          q:'第 ' + (i+1) + ' 題：<span class="math">A = ' + matBracket26(it.A) + '</span>',
+          opts:[['有反矩陣', it.yes], ['沒有反矩陣', !it.yes]],
+          ok:it.why, no:(it.yes ? '它有反矩陣。' : '它沒有反矩陣。') + it.why
+        };
+      }));
+    } },
+  { kicker:'第 16 步 · 用反矩陣解題', title:'Ax = b，所以 x = A⁻¹b',
+    body:'<p>反矩陣的另一個用途。要解 <span class="math">Ax = b</span>，兩邊都乘以 <span class="math">A⁻¹</span>。</p>' +
+      '<p>左邊，<span class="math">A⁻¹A</span> 是 <span class="math">I</span>，而 <span class="math">Ix</span> 就是 <span class="math">x</span>。所以 <span class="math">x = A⁻¹b</span>。</p>' +
+      '<p>取 <span class="math">A</span> 的各列 (2, 1)、(1, 1)，<span class="math">b = (5, 3)</span>。<span class="math">A⁻¹</span> 是 [1 −1; −1 2]。乘以 (5, 3)：5 − 3 = 2，−5 + 6 = 1。所以 <span class="math">x = (2, 1)</span>。</p>' +
+      '<p>檢查：<span class="math">A · (2, 1) = (4 + 1, 2 + 1) = (5, 3)</span>，那就是 <span class="math">b</span>。</p>' +
+      '<div class="try"><b>圖裡：<span class="math">A</span> 把 <span class="math">x</span> 送到 <span class="math">b</span>，<span class="math">A⁻¹</span> 把 <span class="math">b</span> 直接送回 <span class="math">x</span>。而且對每一個 <span class="math">b</span> 都管用：一個矩陣回答全部。</b></div>',
+    presets:[
+      ['兩邊乘以 A⁻¹', function(){
+        setStep26({ A:[[2,1],[1,1]], mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv'}],
+          planeLabel:'b = (5, 3) 在那裡', override:copyM23(I26),
+          points:[{p:[5,3], label:'b = (5, 3)', color:'#c98a1b', ring:true, dx:-92, dy:34}],
+          work:'Ax = b　→　A⁻¹Ax = A⁻¹b　→　x = A⁻¹b',
+          eq:'x = A⁻¹b', note:'A⁻¹A = I，而 Ix 就是 x',
+          readoutHTML:'<p>左邊化簡成 <span class="math">x</span> 本身。</p>' }); }],
+      ['算出來：x = (2, 1)', function(){
+        setStep26({ A:[[2,1],[1,1]], mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv'}],
+          planeLabel:'A 把 x 送到 b', override:[[2,1],[1,1]],
+          points:[{p:[5,3], label:'b = (5, 3)', color:'#c98a1b', ring:true, dx:-92, dy:34},
+                  {p:[2,1], label:'x = (2, 1)', color:'#b4552d', transform:false, dx:14, dy:26}],
+          work:'A⁻¹b = [1 −1; −1 2] · (5, 3) = (5 − 3, −5 + 6) = (2, 1)',
+          eq:'x = (2, 1)', note:'檢查：A · (2, 1) = (4 + 1, 2 + 1) = (5, 3) = b',
+          readoutHTML:'<p>檢查通過，那就是 <span class="math">b</span>。</p>' }); }],
+      ['一個矩陣回答每一個 b', function(){
+        setStep26({ A:[[2,1],[1,1]], mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv'}],
+          planeLabel:'A⁻¹ 把 b 直接送回 x', override:copyM23(I26),
+          points:[{p:[5,3], label:'b', color:'#c98a1b', ring:true},
+                  {p:[2,1], label:'x', color:'#b4552d', dx:14, dy:26}],
+          eq:'一個矩陣回答每一個 b', note:'對每一個 b 都管用',
+          readoutHTML:'<p><span class="math">A</span> 把 <span class="math">x</span> 送到 <span class="math">b</span>，<span class="math">A⁻¹</span> 把 <span class="math">b</span> 直接送回 <span class="math">x</span>。</p>' }); }]],
+    apply:function(){ setStep26({ A:[[2,1],[1,1]],
+      mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv'}],
+      planeLabel:'b = (5, 3)', override:copyM23(I26),
+      points:[{p:[5,3], label:'b = (5, 3)', color:'#c98a1b', ring:true, dx:-92, dy:34}],
+      work:'Ax = b',
+      eq:'用反矩陣解題', note:'A 的各列 (2, 1)、(1, 1)；b = (5, 3)',
+      readoutHTML:'<p>按下方按鈕，一步一步解。</p>' }); } },
+  { kicker:'第 17 步 · 小結', title:'小結',
+    body:'<p>我們來總結。</p>' +
+      '<p><b>1.</b> 反矩陣 <span class="math">A⁻¹</span> 還原 <span class="math">A</span>：它把平面搬回來。</p>' +
+      '<p><b>2.</b> <span class="math">A⁻¹A = I</span>，而且 <span class="math">AA⁻¹ = I</span>。</p>' +
+      '<p><b>3.</b> 2 × 2：交換 <span class="math">a</span> 和 <span class="math">d</span>，<span class="math">b</span> 和 <span class="math">c</span> 加負號，除以 <span class="math">ad − bc</span>。</p>' +
+      '<p><b>4.</b> <span class="math">ad − bc = 0</span>：平面壓扁，沒有反矩陣。</p>' +
+      '<p>現在來做章末練習。</p>',
+    presets:[
+      ['1 還原', function(){
+        setStep26({ A:[[1,1],[0,1]], B:[[1,-1],[0,1]], mats:matsAB26(),
+          planeLabel:'剪切，再滑回去', override:copyM23(I26),
+          eq:'A⁻¹ 還原 A', note:'它把平面搬回來',
+          readoutHTML:'<p>先向右滑，再向左滑。</p>' });
+        mainInv26.play(copyM23(I26), [[[1,1],[0,1]], copyM23(I26)]); }],
+      ['2 兩個順序', function(){
+        setStep26({ A:[[0,-1],[1,0]], B:[[0,1],[-1,0]],
+          mats:[{name:'A⁻¹', mat:'B'}, {op:'·'}, {name:'A', mat:'A'}, {op:'='}, {name:'I', mat:'prodBA', hl:'all'}],
+          planeLabel:'轉，再轉回去', override:copyM23(I26),
+          eq:'A⁻¹A = I，而且 AA⁻¹ = I', note:'',
+          readoutHTML:'<p>先做哪一個，最後都回到原樣。</p>' });
+        mainInv26.play(copyM23(I26), [[[0,-1],[1,0]], copyM23(I26)]); }],
+      ['3 公式', function(){
+        setStep26({ A:[[2,1],[1,1]],
+          mats:[{name:'A', mat:'A'}, {op:'→'}, {name:'A⁻¹', mat:'inv', hl:'all'}],
+          planeLabel:'A⁻¹ 把平面搬回家', override:[[2,1],[1,1]],
+          eq:'交換 a、d；b、c 加負號；除以 ad − bc', note:'',
+          readoutHTML:'<p>2 × 2 的全部作法。</p>' });
+        mainInv26.play([[2,1],[1,1]], [copyM23(I26)]); }],
+      ['4 壓扁', function(){
+        setStep26({ A:[[1,2],[2,4]],
+          mats:[{name:'A', mat:'A'}, {name:'A⁻¹', mat:'inv', hl:'all'}],
+          planeLabel:'平面壓扁', override:copyM23(I26),
+          eq:'ad − bc = 0：沒有反矩陣', note:'',
+          readoutHTML:'<p>壓扁了，就回不來。</p>' });
+        mainInv26.play(copyM23(I26), [[[1,2],[2,4]]]); }]],
+    apply:function(){ setStep26({ A:[[1,1],[0,1]], B:[[1,-1],[0,1]], mats:matsAB26(),
+      planeLabel:'小結：反矩陣', override:copyM23(I26),
+      eq:'小結：反矩陣', note:'',
+      readoutHTML:'<p>按下方按鈕，複習四句話。</p>' }); } }
+];
+var curStep26 = 0;
+var step26Dots = document.getElementById('step26Dots');
+STEPS26.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep26(i); });
+  step26Dots.appendChild(b);
+});
+function goStep26(i){
+  curStep26 = clamp(i, 0, STEPS26.length - 1);
+  var s = STEPS26[curStep26];
+  document.getElementById('step26Kicker').textContent = s.kicker;
+  document.getElementById('step26Title').textContent = s.title;
+  document.getElementById('step26Body').innerHTML = s.body;
+  var row = document.getElementById('preset26Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step26Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep26);
+  });
+  document.getElementById('step26Prev').disabled = curStep26 === 0;
+  document.getElementById('step26Next').textContent =
+    curStep26 === STEPS26.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step26Prev').addEventListener('click', function(){ goStep26(curStep26 - 1); });
+document.getElementById('step26Next').addEventListener('click', function(){
+  if (curStep26 === STEPS26.length - 1)
+    document.getElementById('summary26').scrollIntoView({ behavior: 'smooth' });
+  else goStep26(curStep26 + 1);
+});
+
+/* ---- 章末練習第 1 組：還原每一個動作（原站 UNDOQ） ---- */
+var UNDOQ26 = [
+  { A:[[3,0],[0,1]], why:'三倍寬，用三分之一寬還原。' },
+  { A:[[2,0],[0,4]], why:'兩倍寬、四倍高：用一半寬、四分之一高還原。' },
+  { A:[[1,-2],[0,1]], why:'向左剪切 2，用向右剪切 2 還原。' },
+  { A:[[0,1],[1,0]], why:'交換 x 和 y 兩次就回來了：這個矩陣是自己的反矩陣。' },
+  { A:[[-1,0],[0,-1]], why:'半圈，做兩次是一整圈：自己的反矩陣。' },
+  { A:[[1,0],[3,1]], why:'把每一點抬高 3x 的剪切，用降低 3x 的剪切還原。' }
+];
+(function undoQuiz26(){
+  var rows = [];
+  UNDOQ26.forEach(function(q, qi){
+    var B = inv26(q.A);
+    rows.push({
+      label:'<span class="math">第 ' + (qi+1) + ' 題　還原 A = ' + matBracket26(q.A) + ' 的矩陣：</span><br>' +
+        '<span class="math">A⁻¹ 第 1 列：({0}, {1})</span>',
+      blanks:[B[0][0], B[0][1]], why:q.why,
+      hint:'想想 A 把 (1, 0) 和 (0, 1) 送到哪裡，再做相反的事。或用公式。'
+    });
+    rows.push({
+      label:'<span class="math">A⁻¹ 第 2 列：({0}, {1})</span>',
+      blanks:[B[1][0], B[1][1]], why:'A⁻¹ = ' + matBracket26(B) + '。',
+      hint:'乘出來檢查：A⁻¹ 乘以 A 必須得到 I。'
+    });
+  });
+  blankQuiz13('undoQuiz26', rows, 'undo_26_');
+})();
+
+/* ---- 章末練習第 2 組：用公式（原站 FORMQ） ---- */
+var FORMQ26 = [[[3,2],[1,1]], [[4,3],[1,1]], [[2,1],[4,3]], [[5,2],[2,1]], [[1,2],[3,4]]];
+(function formQuiz26(){
+  var rows = [];
+  FORMQ26.forEach(function(A, qi){
+    var d = det26(A), B = inv26(A), S = swap26(A);
+    rows.push({
+      label:'<span class="math">第 ' + (qi+1) + ' 題　對 A = ' + matBracket26(A) + ' 用公式：</span><br>' +
+        '<span class="math">ad − bc = {0}</span>',
+      blanks:[d],
+      why:fmtCoord(A[0][0]) + '·' + fmtCoord(A[1][1]) + ' − ' + fmtCoord(A[0][1]) + '·' + fmtCoord(A[1][0]) + ' = ' + fmtCoord(d) + '。',
+      hint:'a 乘以 d，減 b 乘以 c。'
+    });
+    rows.push({
+      label:'<span class="math">A⁻¹ 第 1 列：({0}, {1})</span>',
+      blanks:[B[0][0], B[0][1]],
+      why:'d 和 −b，除以 ' + fmtCoord(d) + '。',
+      hint:'交換過的矩陣第 1 列：(' + fmtCoord(S[0][0]) + ', ' + fmtCoord(S[0][1]) + ')。每個都除以 ' + fmtCoord(d) + '。'
+    });
+    rows.push({
+      label:'<span class="math">A⁻¹ 第 2 列：({0}, {1})</span>',
+      blanks:[B[1][0], B[1][1]],
+      why:'A⁻¹ = ' + matBracket26(B) + '。',
+      hint:'交換過的矩陣第 2 列：(' + fmtCoord(S[1][0]) + ', ' + fmtCoord(S[1][1]) + ')。每個都除以 ' + fmtCoord(d) + '。'
+    });
+  });
+  blankQuiz13('formQuiz26', rows, 'form_26_');
+})();
+
+/* ---- 章末練習第 3 組：哪些可以還原＋用反矩陣解題（原站 INVQ、SOLVEQ） ---- */
+var INVQ26 = [
+  { A:[[1,2],[3,6]], yes:false, why:'ad − bc = 6 − 6 = 0：第 2 行是第 1 行的兩倍。' },
+  { A:[[1,2],[3,5]], yes:true,  why:'ad − bc = 5 − 6 = −1，不是 0。' },
+  { A:[[4,2],[2,1]], yes:false, why:'ad − bc = 4 − 4 = 0。' },
+  { A:[[0,0],[0,1]], yes:false, why:'ad − bc = 0 − 0 = 0：(1, 0) 被送到 (0, 0)。' },
+  { A:[[0,3],[2,0]], yes:true,  why:'ad − bc = 0 − 6 = −6，不是 0。' },
+  { A:[[-1,2],[2,-4]], yes:false, why:'ad − bc = 4 − 4 = 0：第 2 行是第 1 行的 −2 倍。' }
+];
+buildQuiz2(document.getElementById('whichQuiz26'), INVQ26.map(function(it, i){
+  return {
+    q:'第 ' + (i+1) + ' 題：<span class="math">A = ' + matBracket26(it.A) + '</span>',
+    opts:[['有反矩陣', it.yes], ['沒有反矩陣', !it.yes]],
+    ok:it.why, no:(it.yes ? '它有反矩陣。' : '它沒有反矩陣。') + it.why
+  };
+}));
+var SOLVEQ26 = [
+  { A:[[3,1],[2,1]], b:[4,3] },
+  { A:[[2,1],[1,1]], b:[1,0] }
+];
+(function solveQuiz26(){
+  var rows = [];
+  SOLVEQ26.forEach(function(q, qi){
+    var B = inv26(q.A);
+    var x = [B[0][0]*q.b[0] + B[0][1]*q.b[1], B[1][0]*q.b[0] + B[1][1]*q.b[1]];
+    rows.push({
+      label:'<span class="math">解 Ax = b，A = ' + matBracket26(q.A) + '，b = (' +
+        q.b.map(fmtCoord).join(', ') + ')：先求 A⁻¹，再求 x = A⁻¹b。</span><br>' +
+        '<span class="math">A⁻¹ = [{0} {1}; {2} {3}]</span>',
+      blanks:[B[0][0], B[0][1], B[1][0], B[1][1]],
+      why:'ad − bc = 1，所以 A⁻¹ 就是交換過的矩陣：' + matBracket26(B) + '。',
+      hint:'這裡 ad − bc 是 1，所以 A⁻¹ 就是交換過的矩陣：交換 a 和 d，b 和 c 加負號。'
+    });
+    rows.push({
+      label:'<span class="math">x = ({0}, {1})</span>',
+      blanks:x,
+      why:'檢查：A · (' + x.map(fmtCoord).join(', ') + ') = (' + q.b.map(fmtCoord).join(', ') + ')。',
+      hint:'列乘以行：(' + B[0].map(fmtCoord).join(', ') + ') · (' + q.b.map(fmtCoord).join(', ') + ') 是第一個數字。'
+    });
+  });
+  blankQuiz13('solveQuiz26', rows, 'solve_26_');
+})();
+
+/* ---- 章末練習第 4 組：親手把平面搬回家（原站 HANDQ） ---- */
+var HANDQ26 = [
+  { pre:[[0,-1],[1,0]], what:'逆時針四分之一圈',
+    hint:'轉回去：順時針四分之一圈。(1, 0) 最後必須到 (0, −1)。' },
+  { pre:[[1,0],[0,-1]], what:'上下翻折',
+    hint:'再翻一次：(0, 1) 向下到 (0, −1)。' },
+  { pre:[[2,1],[1,1]], what:'A = [2 1; 1 1]',
+    hint:'用公式：ad − bc = 1，所以 A⁻¹ = [1 −1; −1 2]。' },
+  { pre:[[1,-1],[0,1]], what:'向左剪切',
+    hint:'向右剪切回去：(0, 1) 到 (1, 1)。' }
+];
+var hands26Idx = 0;
+var handsInv26 = createInv26(document.getElementById('handsInv26'));
+function loadHands26(i){
+  hands26Idx = i;
+  var q = HANDQ26[i];
+  document.getElementById('hands26Task').innerHTML =
+    '<span class="big">第 ' + (i+1) + ' 題</span>　平面被' +
+    (q.what.indexOf('A =') === 0 ? '<span class="math">' + q.what + '</span>' : q.what) +
+    '搬走了。拖 <span class="math">B</span> 的箭頭尖端，讓格線回家。';
+  document.getElementById('hands26Feedback').className = 'feedback';
+  document.getElementById('hands26Next').hidden = true;
+  handsInv26.set({ A:q.pre, B:I26,
+    mats:[{name:'A（已作用）', mat:'A'}, {name:'B（拖我）', mat:'B', editable:'B'}],
+    eq:'把平面搬回家', note:'拖 B 的兩支箭頭尖端',
+    work:'', readoutHTML:'<p>格線回到淡淡的原格線上，就是成功。</p>',
+    plane:'total', planeLabel:'B 作用在被搬走的平面上', override:null,
+    drag:'B', arrows:'B', points:[], lostLine:false, onChange:null });
+}
+function handsMsg26(){
+  var q = HANDQ26[hands26Idx];
+  var ok = matEq25(handsInv26.total(), I26);
+  var hint = '現在 B = ' + matBracket26(handsInv26.state.B) + '，BA = ' +
+    matBracket26(handsInv26.total()) + '，要等於 I。' + q.hint;
+  return { ok:ok, hint:hint,
+    html: ok ? '答對了 ✓ B = ' + matBracket26(inv26(q.pre)) +
+        ' = A⁻¹：格線回到淡淡的原格線上了。' +
+        (hands26Idx === HANDQ26.length - 1 ? '四題都做完了。' : '')
+      : '還沒回家。' + hint };
+}
+document.getElementById('hands26Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands26Feedback'), r = handsMsg26();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands26Idx < HANDQ26.length - 1)
+    document.getElementById('hands26Next').hidden = false;
+});
+document.getElementById('hands26HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands26Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = '提示：' + handsMsg26().hint;
+});
+document.getElementById('hands26Ans').addEventListener('click', function(){
+  var q = HANDQ26[hands26Idx], fb = document.getElementById('hands26Feedback');
+  handsInv26.state.B = inv26(q.pre);
+  handsInv26.state.override = null; handsInv26.render();
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ B = ' + matBracket26(inv26(q.pre)) +
+    ' = A⁻¹：格線回到淡淡的原格線上了。' +
+    (hands26Idx === HANDQ26.length - 1 ? '四題都做完了。' : '');
+  if (hands26Idx < HANDQ26.length - 1)
+    document.getElementById('hands26Next').hidden = false;
+});
+document.getElementById('hands26Next').addEventListener('click', function(){
+  if (hands26Idx < HANDQ26.length - 1) loadHands26(hands26Idx + 1);
+});
+loadHands26(0);
+
+/* ---- 自由探索（原站 Playground：A、A⁻¹ 與平面，即時連動） ---- */
+var playInv26 = createInv26(document.getElementById('playInv26'));
+function refreshPlay26(){
+  var A = playInv26.state.A, d = det26(A), v = inv26(A);
+  playInv26.state.eq = v ? 'A⁻¹ = ' + matBracket26(v) : 'ad − bc = 0：沒有反矩陣';
+  playInv26.state.note = '試試看：讓 ad − bc 變成 0 · 一個旋轉 · 自己就是自己反矩陣的矩陣';
+  playInv26.state.work = 'ad − bc = ' + fmtCoord(A[0][0]) + '·' + fmtCoord(A[1][1]) +
+    ' − ' + fmtCoord(A[0][1]) + '·' + fmtCoord(A[1][0]) + ' = ' + fmtCoord(d);
+  playInv26.state.planeLabel = v ? 'A 搬走的平面' : '平面壓扁了：沒有反矩陣';
+  playInv26.render();
+}
+function resetPlay26(){
+  playInv26.set({ A:[[2,1],[1,1]], B:I26,
+    mats:[{name:'A（可拖）', mat:'A', editable:'A'}, {name:'A⁻¹', mat:'inv'}],
+    eq:'', note:'', work:'',
+    readoutHTML:'<p><span class="math">A</span>、它的反矩陣和平面，即時連動。拖行箭頭尖端或改數字，看 <span class="math">A⁻¹</span> 跟著變。這裡不判對錯。</p>',
+    plane:'A', planeLabel:'A 搬走的平面', override:null,
+    drag:'A', arrows:'A', points:[], lostLine:false,
+    onChange:function(){ refreshPlay26(); } });
+  refreshPlay26();
+}
+resetPlay26();
+document.getElementById('play26Reset').addEventListener('click', resetPlay26);
+goStep26(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -23678,7 +24825,10 @@ var CHAPTER_META = {
      eq:'<span>AB</span><span class="arrow">=</span><span>元素 · 行 · 列 · 分塊</span>', mins:'約 10 分鐘'},
   25:{title:'矩陣運算規則', sub:'中文互動線性代數 · 第三單元 第二十五章',
      lede:'普通數字的大部分規則，矩陣也成立；但有一條有名的規則不成立：AB 通常不等於 BA。這一章看哪些規則還在、哪一條破了——括號可以搬、和可以展開，順序不行。',
-     eq:'<span>AB ≠ BA</span><span class="arrow">⇄</span><span>先 B，再 A</span>', mins:'約 10 分鐘'}
+     eq:'<span>AB ≠ BA</span><span class="arrow">⇄</span><span>先 B，再 A</span>', mins:'約 10 分鐘'},
+  26:{title:'反矩陣：把矩陣還原', sub:'中文互動線性代數 · 第三單元 第二十六章',
+     lede:'一個矩陣把平面搬走。這一章找把平面搬回來的矩陣——A 的反矩陣 A⁻¹。伸縮、旋轉、剪切都能還原；2 × 2 有一個公式；但平面一旦壓扁，就回不來了。',
+     eq:'<span>A⁻¹A = I</span><span class="arrow">⇄</span><span>把平面搬回來</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -23706,6 +24856,7 @@ function showChapter(n, scroll){
   document.getElementById('ch23View').hidden = n !== 23;
   document.getElementById('ch24View').hidden = n !== 24;
   document.getElementById('ch25View').hidden = n !== 25;
+  document.getElementById('ch26View').hidden = n !== 26;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -23714,7 +24865,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -23754,6 +24905,7 @@ if (location.hash === '#ch22' || location.hash === '#chapter22') showChapter(22,
 if (location.hash === '#ch23' || location.hash === '#chapter23') showChapter(23, false);
 if (location.hash === '#ch24' || location.hash === '#chapter24') showChapter(24, false);
 if (location.hash === '#ch25' || location.hash === '#chapter25') showChapter(25, false);
+if (location.hash === '#ch26' || location.hash === '#chapter26') showChapter(26, false);
 
 </script>
 </body>
