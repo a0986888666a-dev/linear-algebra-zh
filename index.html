@@ -698,6 +698,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="31" aria-pressed="false">第三十一章 · 為什麼 L 乾淨、E 不乾淨</button>
       <button type="button" data-chapter-btn="32" aria-pressed="false">第三十二章 · A = LDU</button>
       <button type="button" data-chapter-btn="33" aria-pressed="false">第三十三章 · 消去法要多少運算？</button>
+      <button type="button" data-chapter-btn="34" aria-pressed="false">第三十四章 · PA = LU</button>
     </div>
   </header>
 
@@ -3787,16 +3788,118 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play33Reset" type="button">重設 n = 5</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第三十四章（製作中）</div>
+      <div class="k">下一章 · 第四單元 第三十四章</div>
       <h3>PA = LU</h3>
-      <p>做得好——這是第三十三章〈消去法要多少運算？〉的結尾。下一章，列交換也加入分解：<span class="math">PA = LU</span>。</p>
+      <p>做得好——這是第三十三章〈消去法要多少運算？〉的結尾。下一章，列交換也加入分解：<span class="math">PA = LU</span>，第四單元收尾。</p>
       <div class="eqs">消去法要多少運算？&nbsp;&nbsp;→&nbsp;&nbsp;PA = LU</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="32" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十二章〈A = LDU〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="34" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈PA = LU〉→</button><button class="btn ghost" type="button" data-goto-chapter="32" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十二章〈A = LDU〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十四章 ================= -->
+  <div id="ch34View" hidden>
+  <section class="block" id="chapter34">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">第四單元最後一章。前面分解的是 <span class="math">A = LU</span>，但主元位置一旦出現 0，消去法就卡住。這一章的辦法很樸素：<b>先把列排成好順序，再消去</b>。先把符號說清楚：<span class="math">P</span> 是第二十二章的<b>排列矩陣</b>——把單位矩陣的列換一個順序，每一列、每一行恰好一個 1，其餘是 0；<span class="math">P₁₂</span> 表示交換第 1、2 列，<span class="math">P₂₃</span> 表示交換第 2、3 列。橫的一排叫<b>列</b>，直的一排叫<b>行</b>。框起來的數字可以上下拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step34Kicker"></div>
+          <h3 class="step-title" id="step34Title"></h3>
+          <div class="step-body" id="step34Body"></div>
+          <div class="preset-row" id="preset34Row"></div>
+        </div>
+        <div class="plane-wrap">
+          <div id="mainEmat34"></div>
+          <div id="mainElim34" hidden></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step34Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step34Dots"></div>
+        <button class="nav-btn primary" id="step34Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary34">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 先排順序</h3><p>主元位置的 0 用列交換修好；排列矩陣 <span class="math">P</span> 可以在消去開始之前，先把每一次交換都做好。</p></div>
+        <div class="sum-item"><h3>2 · PA = LU</h3><p>排好之後 <span class="math">PA = LU</span>：<span class="math">L</span> 裝乘數，<span class="math">U</span> 裝主元，途中不用再交換。記得 <span class="math">L</span> 裝的是 <span class="math">PA</span> 的乘數。</p></div>
+        <div class="sum-item"><h3>3 · 乘開檢查</h3><p>兩邊乘開來檢查：<span class="math">P</span> 把 <span class="math">A</span> 的列重新排順序，<span class="math">L</span> 把 <span class="math">U</span> 的列混合起來。</p></div>
+        <div class="sum-item"><h3>4 · P⁻¹ = Pᵀ</h3><p>排列矩陣的反矩陣是它的轉置：<span class="math">P⁻¹ = Pᵀ</span>。但如果 0 主元下方全是 0，沒有任何 <span class="math">P</span> 幫得上忙。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b><span class="math">A = LU</span> 卡住時不要硬撐——先用 <span class="math">P</span> 把列排好，再分解 <span class="math">PA = LU</span>。第四單元到此收尾，下一單元從轉置開始。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice34">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先找出要交換的列，再把 <span class="math">PA</span> 分解成 <span class="math">LU</span>，接著乘開檢查、還原 <span class="math">P</span>，最後親手建 <span class="math">P</span>。每一列寫成（第一個數、第二個數、…）。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 交換哪兩列？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">消去到主元位置出現 0，說出要交換的兩列（小的數字寫前面）。</p>
+      <div id="swap34"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 分解 PA = LU</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先把列排成 <span class="math">P</span> 的順序，再消去 <span class="math">PA</span>：<span class="math">L</span> 裝乘數 <span class="math">ℓ</span>，<span class="math">U</span> 是消去的結果。</p>
+      <div id="lu34"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 乘開與還原 P</h3>
+      <p class="sec-intro" style="margin-bottom:6px">乘一乘，再把 <span class="math">P</span> 還原。</p>
+      <div id="check34"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手建 P</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands34Task"></div>
+          <p style="color:var(--muted);margin:0">上下拖 <span class="math">P</span> 裡框起來的數字，也可以拖圖轉動空間。圖下方會即時告訴你 <span class="math">PA</span> 的消去法走到哪裡。</p>
+          <div class="action-row">
+            <button class="btn" id="hands34Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands34HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands34Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands34Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands34Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsEmat34"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground34">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。你的矩陣：改 <span class="math">P</span> 或表裡的任何數字，轉動圖，看看哪些列的順序讓消去法一路順暢。試試看：<span class="math">P = I</span>；列順序 2、1、3；在 <span class="math">A</span> 的第一行放一個 0；讓 <span class="math">A</span> 的第 3 列等於第 1 列加第 2 列。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play34I">P = I</button>
+        <button type="button" id="play34Order">列順序 2、1、3</button>
+        <button type="button" id="play34Zero">A 第一行放 0</button>
+        <button type="button" id="play34Sum">A 第 3 列 = 第 1 列 + 第 2 列</button>
+      </div>
+      <div class="plane-wrap" id="playEmat34"></div>
+      <div class="action-row"><button class="btn ghost" id="play34Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第五單元 第三十五章（製作中）</div>
+      <h3>轉置矩陣</h3>
+      <p>做得好——這是第三十四章〈PA = LU〉的結尾，也是第四單元的結尾。下一單元是轉置與向量空間：先把矩陣沿對角線翻過來，就是這一章最後遇見的 <span class="math">Pᵀ</span>。</p>
+      <div class="eqs">PA = LU&nbsp;&nbsp;→&nbsp;&nbsp;轉置矩陣</div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="33" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十三章〈消去法要多少運算？〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十三章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十四章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -4260,8 +4363,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 33){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 34){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -30582,6 +30685,662 @@ document.getElementById('play33Sixty').addEventListener('click', function(){
 document.getElementById('play33Reset').addEventListener('click', resetPlay33);
 goStep33(0);
 
+/* ================= 第三十四章：PA = LU =================
+   結構、步驟順序、範例數字與練習設計比照原站第三十四章
+   "PA = LU"，以繁體中文重講。第四單元最後一章。
+   橫排叫「列」、直排叫「行」：P 把 A 的列重新排順序，
+   先排好再消去，L 裝的是 PA 的乘數。 */
+var ZERO2_34 = { A: [[0,2],[3,1]], b: [4,5] };              /* 第二十章的 2 × 2 */
+var P12_34 = [[0,1],[1,0]];
+var Z3_34 = { A: [[1,2,1],[2,4,3],[3,7,5]], b: [1,3,4] };  /* 第二十章的 3 × 3，x = (2, −1, 1) */
+var PZ3_34 = { A: [[1,2,1],[3,7,5],[2,4,3]], b: [1,4,3] }; /* 列順序 1、3、2 */
+var U3_34 = { A: [[1,2,1],[0,1,2],[0,0,1]], b: [1,1,1] };
+var L3_34 = [[1,0,0],[3,1,0],[2,0,1]];
+var P23_34 = [[1,0,0],[0,0,1],[0,1,0]];
+var EX2_34 = { A: [[0,1,1],[1,2,1],[2,7,9]], b: [2,4,18] }; /* x = (1, 1, 1) */
+var CYC34 = [[0,0,1],[1,0,0],[0,1,0]];
+var CYCT34 = [[0,1,0],[0,0,1],[1,0,0]];
+var Z3AUG34 = [[1,2,1,1],[2,4,3,3],[3,7,5,4]];
+var PZ3AUG34 = [[1,2,1,1],[3,7,5,4],[2,4,3,3]];
+var U3AUG34 = [[1,2,1,1],[0,1,2,1],[0,0,1,1]];
+var STUCKAUG34 = [[1,2,1,1],[2,4,3,3],[3,6,5,5]];
+var EX2AUG34 = [[0,1,1,2],[1,2,1,4],[2,7,9,18]];
+var PEX2AUG34 = [[1,2,1,4],[0,1,1,2],[2,7,9,18]];
+
+/* PA 的消去法走到哪裡（原站 pivRead）：P 或 A 一改就即時重算 */
+function det3_34(M){
+  return M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1])
+       - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+       + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+}
+function noSwap34(P, A){
+  var PA = prod21(P, A, null);
+  return Math.abs(PA[0][0]) > 1e-9 &&
+    Math.abs(PA[0][0] * PA[1][1] - PA[0][1] * PA[1][0]) > 1e-9;
+}
+function pivHTML34(P, A){
+  if (!isPerm22(P))
+    return '<p><span class="math">P</span> 還不是排列矩陣：每一列、每一行都要恰好一個 1。</p>';
+  var PA = prod21(P, A, null);
+  var p1 = PA[0][0];
+  var d2 = PA[0][0] * PA[1][1] - PA[0][1] * PA[1][0];
+  var d3 = det3_34(PA);
+  if (Math.abs(p1) < 1e-9)
+    return '<p>消去 <span class="math">PA</span>：第一個主元位置是 <b>0，卡住</b>。第一列需要一列，它的第一個數字不是 0。</p>';
+  var p2 = d2 / p1;
+  if (Math.abs(p2) < 1e-9)
+    return '<p>消去 <span class="math">PA</span>：主元 ' + fmtCoord(p1) +
+      '，接著 <b>0，卡住</b>。換一列放在第二個位置試試。</p>';
+  var p3 = d3 / d2;
+  if (Math.abs(p3) < 1e-9)
+    return '<p>消去 <span class="math">PA</span>：主元 ' + fmtCoord(p1) + '、' +
+      fmtCoord(p2) + '，最後一個是 <b>0</b>：沒有反矩陣，換任何順序都一樣。</p>';
+  return '<p>消去 <span class="math">PA</span>：主元 ' + fmtCoord(p1) + '、' +
+    fmtCoord(p2) + '、' + fmtCoord(p3) + '。<b>不用再交換 ✓</b></p>';
+}
+function permHint34(P, A){
+  if (!isPerm22(P))
+    return '<span class="math">P</span> 必須是單位矩陣把列換順序：每一列、每一行恰好一個 1。';
+  var PA = prod21(P, A, null);
+  if (Math.abs(PA[0][0]) < 1e-9)
+    return '<span class="math">PA</span> 開頭還是 0：第一個主元位置需要一列，它的第一個數字不是 0。';
+  return '清完 <span class="math">PA</span> 的第 1 行，第二個主元位置是 0：換一列放在第二個位置。';
+}
+function pivLive34(rootId, api){
+  return function(){
+    var host = document.querySelector('#' + rootId + ' .readout');
+    if (host) host.innerHTML = pivHTML34(api.state.E, api.state.A);
+  };
+}
+
+var mainEmat34 = createEmat21(document.getElementById('mainEmat34'));
+var mainElim34 = createElim18(document.getElementById('mainElim34'));
+function showEmat34(){
+  document.getElementById('mainEmat34').hidden = false;
+  document.getElementById('mainElim34').hidden = true;
+}
+function showElim34(){
+  document.getElementById('mainEmat34').hidden = true;
+  document.getElementById('mainElim34').hidden = false;
+}
+function setStep34(cfg){
+  showEmat34();
+  var base = { n: 2, E: ident21(2), A: ZERO2_34.A, b: ZERO2_34.b, noB: false,
+    plane: '2d', editableE: null, editableA: false, dragLines: false,
+    focusRow: null, ringE: null, upperTri: false, ghost: true, pin: false,
+    thickRow: null, workRow: null, nameE: 'P', nameA: 'A', nameP: 'PA',
+    capA: null, capP: 'PA | Pb', hintText: null,
+    note: '', readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } };
+  mainEmat34.set(Object.assign(base, cfg || {}));
+}
+function animStep34(cfg, target){
+  setStep34(cfg);
+  mainEmat34.animateE(target);
+}
+function setElim34(cfg){
+  showElim34();
+  var s = mainElim34.state;
+  s.base = eqsCopy12(Z3AUG34); s.op = null; s.l = 0; s.opLabel = null;
+  s.showOp = false; s.editableL = false; s.editableNums = false;
+  s.editableRhsOnly = false; s.points = []; s.showMeet = true;
+  s.hlCells = []; s.upperTri = false; s.focus = null; s.workLine = null;
+  s.capB = 'b'; s.readoutHTML = null; s.onChange = null;
+  s.lStep = 0.5; s.lMin = -6; s.lMax = 6;
+  mainElim34.set(Object.assign({ view: { yaw: 32, pitch: 24 } }, cfg || {}));
+}
+function animElim34(cfg, target){
+  setElim34(cfg);
+  mainElim34.animateL(target);
+}
+
+function buildQ3_34(){
+  var host = document.getElementById('q3_34Host');
+  var opts = [
+    { label:'可以：P₁₂', ok:false,
+      fb:'P₁₂ 把 (0, 5) 放到最上面：第一個主元位置還是 0。' },
+    { label:'不行：第 1 行沒有數字能當主元', ok:true,
+      fb:'每一列開頭都是 0，列怎麼排都給不出第一個主元：第二十章說的永久麻煩。' },
+    { label:'可以：P = I 本來就行', ok:false,
+      fb:'P = I 時第一個主元位置就是 0。' }
+  ];
+  host.innerHTML = '<div class="opts"></div><div class="feedback" id="q3_34Fb"></div>';
+  var box = host.querySelector('.opts'), fb = host.querySelector('.feedback');
+  opts.forEach(function(opt){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = opt.label;
+    b.addEventListener('click', function(){
+      if (opt.ok){
+        box.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+        b.className = 'right';
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ ' + opt.fb;
+        animStep34({ A:[[0,2],[0,5]], b:[4,10], pin:false,
+          note:'2y = 4，　5y = 10',
+          readoutHTML:'<p>交換之後第一個主元位置還是 0。兩條方程式都只管 <span class="math">y = 2</span>，<span class="math">x</span> 完全自由——解是一整條直線。</p>' },
+          { e00:0, e01:1, e10:1, e11:0 });
+      } else {
+        b.className = 'wrong'; b.disabled = true;
+        fb.className = 'feedback show no';
+        fb.innerHTML = '再想想 ✗ ' + opt.fb;
+      }
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS34 = [
+  { kicker:'第 1 步 · PA = LU', title:'先把列排好，再消去',
+    body:'<p>第三十四章：<span class="math">PA = LU</span>。</p>' +
+      '<p>當一個 0 落在主元位置，先把列排成好順序。然後消去法一路順暢，<span class="math">PA</span> 就分解成 <span class="math">L</span> 乘以 <span class="math">U</span>。</p>' +
+      '<p>右邊是第二十章的老朋友：<span class="math">2y = 4</span>，<span class="math">3x + y = 5</span>。第一個主元位置是 0。按左邊按鈕，先看交換，再看分解。</p>' +
+      '<div class="try"><b>和高中接起來：</b>高中解聯立方程式，把兩條方程式上下對調，解不會變。這一章只是把「對調」寫成一個矩陣 <span class="math">P</span>，好讓它能跟 <span class="math">L</span>、<span class="math">U</span> 放在同一個式子裡。</div>',
+    presets:[
+      ['0 落在主元位置', function(){ setStep34({ pin:true, thickRow:0,
+        note:'第二十章：2y = 4，　3x + y = 5',
+        readoutHTML:'<p>第一個主元位置是 0：消去法一開始就卡住。</p>' }); }],
+      ['先把列排好', function(){ animStep34({ pin:true,
+        note:'P 交換兩列',
+        readoutHTML:'<p><span class="math">PA</span> 把列換了新順序：(3, 1) 在上，(0, 2) 在下。</p>' },
+        { e00:0, e01:1, e10:1, e11:0 }); }],
+      ['然後 PA = LU', function(){ setStep34({ E:P12_34, pin:true, upperTri:true,
+        note:'PA 已經是三角形',
+        readoutHTML:'<p><span class="math">PA</span> 已經是三角形：<span class="math">U = PA</span>，<span class="math">L = I</span>，所以 <span class="math">PA = LU</span>。</p>' }); }]],
+    apply:function(){ setStep34({ pin:true,
+      note:'先排好順序，再消去',
+      readoutHTML:'<p>按左邊按鈕：先交換，再分解。</p>' }); } },
+  { kicker:'第 2 步 · 主元位置的 0', title:'回顧：0 不能當主元',
+    body:'<p>第二十章遇過主元位置的 0：<span class="math">2y = 4</span>，還有 <span class="math">3x + y = 5</span>。兩條線相交於 <span class="math">(1, 2)</span>，解明明存在。</p>' +
+      '<p>但那個 0 不能當主元：拿第 1 列的任何倍數，都消不掉第 2 列的 <span class="math">3x</span>。</p>' +
+      '<p>第二十二章把修法寫成矩陣：<span class="math">P</span>，單位矩陣把兩列交換。<span class="math">P</span> 乘 <span class="math">A</span>，列就換了新順序——而線沒有動，還是同樣兩條方程式，只是順序不同。</p>' +
+      '<p><span class="math">PA</span> 是 (3, 1) 和 (0, 2)：已經是三角形。所以 <span class="math">U = PA</span>，<span class="math">L</span> 是單位矩陣。<span class="math">PA = LU</span>。</p>',
+    presets:[
+      ['兩條線交於 (1, 2)', function(){ setStep34({ pin:true, thickRow:0,
+        note:'2y = 4，　3x + y = 5',
+        readoutHTML:'<p>兩條線相交於 (1, 2)：解存在，只是消去法的順序不好。</p>' }); }],
+      ['0 不能當主元', function(){ setStep34({ pin:true, thickRow:1,
+        note:'拿第 1 列的倍數，消不掉 3x',
+        readoutHTML:'<p>第 1 列沒有 <span class="math">x</span>，怎麼乘都幫不了第 2 列的 <span class="math">3x</span>。</p>' }); }],
+      ['P 交換兩列', function(){ animStep34({ pin:true,
+        note:'P₁₂ · [A | b]',
+        readoutHTML:'<p><span class="math">PA</span> 的列換了新順序，右邊的數也跟著換。</p>' },
+        { e00:0, e01:1, e10:1, e11:0 }); }],
+      ['線沒有動', function(){ setStep34({ E:P12_34, pin:true, thickRow:1,
+        note:'同樣兩條方程式，新順序',
+        readoutHTML:'<p>線沒有動，交點還是 (1, 2)。改的只是方程式的順序，不是答案。</p>' }); }],
+      ['U = PA，L = I', function(){ setStep34({ E:P12_34, pin:true, upperTri:true,
+        note:'PA = (3, 1)，(0, 2)：已經是三角形',
+        readoutHTML:'<p>所以 <span class="math">U = PA</span>，<span class="math">L = I</span>：<span class="math">PA = LU</span> ✓</p>' }); }]],
+    apply:function(){ setStep34({ pin:true,
+      note:'第二十章：2y = 4，　3x + y = 5',
+      readoutHTML:'<p>按左邊按鈕，一步一步看。</p>' }); } },
+  { kicker:'第 3 步 · 為什麼不能 A = LU', title:'為什麼不直接分解 A？',
+    body:'<p>為什麼不能分解 <span class="math">A</span> 本身？拿任意的 <span class="math">L</span> 和 <span class="math">U</span>，二乘二：</p>' +
+      '<p><span class="math">L = </span>' + matHTML8([[1,0],['ℓ',1]], { colored:false }) +
+      '　<span class="math">U = </span>' + matHTML8([['p','q'],[0,'r']], { colored:false }) +
+      '　<span class="math">LU = </span>' + matHTML8([['p','q'],['ℓp','ℓq + r']], { colored:false }) + '</p>' +
+      '<p><span class="math">L</span> 對角線是 1，下面是乘數 <span class="math">ℓ</span>；<span class="math">U</span> 有第一個主元 <span class="math">p</span>，再來 <span class="math">q</span> 和 <span class="math">r</span>。</p>' +
+      '<p><span class="math">L</span> 的第 1 列是 (1, 0)，所以 <span class="math">LU</span> 的第 1 列就是 <span class="math">U</span> 的第 1 列：(<span class="math">p, q</span>)。<span class="math">L</span> 的第 2 列是 (<span class="math">ℓ</span>, 1)：<span class="math">ℓ</span> 乘 (<span class="math">p, q</span>)，再加 (0, <span class="math">r</span>)。所以 <span class="math">LU</span> 的第 2 列開頭是 <span class="math">ℓp</span>。</p>' +
+      '<p>現在試著做出我們的 <span class="math">A</span>。它的第 1 列是 (0, 2)，所以 <span class="math">p</span> 必須是 0，<span class="math">q</span> 必須是 2。那麼 <span class="math">LU</span> 的第 2 列開頭是 <span class="math">ℓ × 0 = 0</span>，不管 <span class="math">ℓ</span> 是多少。但 <span class="math">A</span> 的第 2 列開頭是 3。</p>' +
+      '<p>所以沒有任何 <span class="math">L</span> 和 <span class="math">U</span> 乘得出這個 <span class="math">A</span>：第一個主元位置的 0 把它排除了。我們改分解 <span class="math">PA</span>：同樣的列，好順序。</p>' +
+      '<div class="warn"><b>易錯提醒：</b><span class="math">A = LU</span> 失敗，不代表 <span class="math">A</span> 壞掉。這個 <span class="math">A</span> 的行列式是 <span class="math">0 × 1 − 2 × 3 = −6 ≠ 0</span>，反矩陣存在，解也存在——只是列的順序不好。</div>',
+    presets:[
+      ['任意 L 和 U', function(){ setStep34({ noB:true, plane:'none',
+        E:[[1,0],[2,1]], A:[[1,2],[0,3]], nameE:'L', nameA:'U', nameP:'LU',
+        capA:'U', capP:'LU', workRow:1, editableE:['e10'], editableA:true,
+        hintText:'上下拖 ℓ 或 U 的數字，看 LU 怎麼變',
+        note:'L 對角線是 1；U 的主元是 p 和 r',
+        readoutHTML:'<p>這裡 <span class="math">ℓ = 2</span>、<span class="math">p = 1</span>、<span class="math">q = 2</span>、<span class="math">r = 3</span>：<span class="math">LU</span> 的第 2 列是 <span class="math">2 × (1, 2) + (0, 3) = (2, 7)</span>，開頭是 <span class="math">ℓp = 2</span>。</p>' }); }],
+      ['第 1 列決定 p、q', function(){ setStep34({ noB:true, plane:'none',
+        E:[[1,0],[2,1]], A:[[1,2],[0,3]], nameE:'L', nameA:'U', nameP:'LU',
+        capA:'U', capP:'LU', focusRow:0, workRow:0,
+        note:'LU 的第 1 列就是 U 的第 1 列',
+        readoutHTML:'<p><span class="math">L</span> 的第 1 列是 (1, 0)：<span class="math">LU</span> 的第 1 列就是 (<span class="math">p, q</span>)，沒有得商量。</p>' }); }],
+      ['試著做 A：p = 0', function(){ setStep34({ noB:true, plane:'none',
+        E:[[1,0],[2,1]], A:[[0,2],[0,1]], nameE:'L', nameA:'U', nameP:'LU',
+        capA:'U', capP:'LU', focusRow:1, workRow:1, editableE:['e10'], editableA:true,
+        hintText:'上下拖 ℓ，看 LU 第 2 列的開頭',
+        note:'A 的第 1 列是 (0, 2)：p = 0，q = 2',
+        readoutHTML:'<p><span class="math">LU</span> 的第 2 列開頭是 <span class="math">ℓ × 0 = 0</span>。拖 <span class="math">ℓ</span> 試試：永遠是 0，但 <span class="math">A</span> 的第 2 列開頭是 3。</p>' }); }],
+      ['改分解 PA', function(){ setStep34({ E:P12_34, pin:true, upperTri:true,
+        note:'同樣的列，好順序',
+        readoutHTML:'<p>分解 <span class="math">PA</span> 就沒問題：<span class="math">U = PA</span>，<span class="math">L = I</span>。</p>' }); }]],
+    apply:function(){ setStep34({ noB:true, plane:'none',
+      E:[[1,0],[2,1]], A:[[1,2],[0,3]], nameE:'L', nameA:'U', nameP:'LU',
+      capA:'U', capP:'LU', workRow:1, editableE:['e10'], editableA:true,
+      hintText:'上下拖 ℓ 或 U 的數字，看 LU 怎麼變',
+      note:'為什麼不能分解 A 本身？',
+      readoutHTML:'<p>按左邊按鈕，從任意的 <span class="math">L</span> 和 <span class="math">U</span> 開始。</p>' }); } },
+  { kicker:'第 4 步 · 三乘三', title:'三條方程式，中途交換',
+    body:'<p>現在三乘三：第二十章的聯立方程式，<span class="math">x + 2y + z = 1</span>，<span class="math">2x + 4y + 3z = 3</span>，<span class="math">3x + 7y + 5z = 4</span>。</p>' +
+      '<p>清第 1 行：第 2 列減 2 倍第 1 列，第 3 列減 3 倍第 1 列。第二個主元位置現在是 0，但它下面的列有一個 1。</p>' +
+      '<p>交換第 2、3 列，表就成了三角形。如果早知道，我們可以在開始之前就把列排成那個順序。那個順序是第 1、3、2 列：矩陣 <span class="math">P₂₃</span>。</p>' +
+      '<p><span class="math">PA</span> 是 (1, 2, 1)；(3, 7, 5)；(2, 4, 3)。下一步就從這裡消去。</p>',
+    presets:[
+      ['清第 1 行：第 2 列', function(){ animElim34({
+        base:Z3AUG34, op:{ i:1, j:0 }, l:0, showOp:true,
+        readoutHTML:'<p>第 2 列 − 2 × 第 1 列 = (0, 0, 1 | 1)。注意：<span class="math">y</span> 已經不見了。</p>' }, 2); }],
+      ['清第 1 行：第 3 列', function(){ animElim34({
+        base:[[1,2,1,1],[0,0,1,1],[3,7,5,4]], op:{ i:2, j:0 }, l:0, showOp:true,
+        readoutHTML:'<p>第 3 列 − 3 × 第 1 列 = (0, 1, 2 | 1)。</p>' }, 3); }],
+      ['主元位置是 0', function(){ setElim34({
+        base:[[1,2,1,1],[0,0,1,1],[0,1,2,1]], hlCells:['a11','a21!'],
+        readoutHTML:'<p>第二個主元位置是 0，但它下面有一個 1：交換第 2、3 列就修好了。</p>' }); }],
+      ['交換第 2、3 列', function(){ setElim34({
+        base:U3AUG34, upperTri:true,
+        readoutHTML:'<p>交換之後表是三角形，主元 1、1、1。平面沒有動，只是方程式換了順序。</p>' }); }],
+      ['一開始就排好：PA', function(){ setElim34({
+        base:PZ3AUG34,
+        readoutHTML:'<p>順序第 1、3、2 列就是 <span class="math">P₂₃</span>：<span class="math">PA = (1, 2, 1)，(3, 7, 5)，(2, 4, 3)</span>，右邊是 <span class="math">Pb = (1, 4, 3)</span>。</p>' }); }]],
+    apply:function(){ setElim34({ base:Z3AUG34,
+      readoutHTML:'<p>第二十章的聯立方程式，三張平面交於 (2, −1, 1)。按左邊按鈕清第 1 行。</p>' }); } },
+  { kicker:'第 5 步 · 消去 PA', title:'消去 PA：不用再交換',
+    body:'<p>從一開始就消去 <span class="math">PA</span>。</p>' +
+      '<p>第 2 列減 3 倍第 1 列：(0, 1, 2)。第 3 列減 2 倍第 1 列：(0, 0, 1)。第 3 列已經沒有 <span class="math">y</span>，所以最後一個乘數是 0。</p>' +
+      '<p><span class="math">U</span> 是 (1, 2, 1)；(0, 1, 2)；(0, 0, 1)。<span class="math">L</span> 裝乘數：第 1 行下面是 3 和 2，第二個主元下面是 0。</p>' +
+      '<p>看 <span class="math">L</span> 的第 1 行。交換之前，乘數是 2 和 3；它們跟著自己的列，交換了位置。</p>' +
+      '<div class="warn"><b>易錯提醒：</b><span class="math">L</span> 裝的是 <span class="math">PA</span> 的乘數，不是 <span class="math">A</span> 的。先交換、後消去，乘數就跟著列搬家：這裡 <span class="math">ℓ₂₁ = 3</span>、<span class="math">ℓ₃₁ = 2</span>，和沒交換時的 2、3 正好對調。</div>',
+    presets:[
+      ['第 2 列 − 3 × 第 1 列', function(){ animElim34({
+        base:PZ3AUG34, op:{ i:1, j:0 }, l:0, showOp:true, capB:'Pb',
+        readoutHTML:'<p>乘數 <span class="math">ℓ₂₁ = 3</span>：第 2 列變成 (0, 1, 2 | 1)。</p>' }, 3); }],
+      ['第 3 列 − 2 × 第 1 列', function(){ animElim34({
+        base:[[1,2,1,1],[0,1,2,1],[2,4,3,3]], op:{ i:2, j:0 }, l:0, showOp:true, capB:'Pb',
+        readoutHTML:'<p>乘數 <span class="math">ℓ₃₁ = 2</span>：第 3 列變成 (0, 0, 1 | 1)。</p>' }, 2); }],
+      ['最後一個乘數是 0', function(){ setElim34({
+        base:U3AUG34, op:{ i:2, j:1 }, l:0, showOp:true, upperTri:true, capB:'c',
+        readoutHTML:'<p>第 3 列沒有 <span class="math">y</span> 了：<span class="math">ℓ₃₂ = 0</span>。三角形完成，主元 1、1、1。</p>' }); }],
+      ['L 裝乘數', function(){ setStep34({ n:3, E:L3_34, A:U3_34.A, b:U3_34.b,
+        plane:'3d', nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+        focusRow:1, workRow:1, upperTri:true,
+        note:'L 的第 1 行：3 和 2',
+        readoutHTML:'<p>交換之前乘數是 2 和 3，交換之後是 3 和 2：乘數跟著列搬家。</p>' }); }]],
+    apply:function(){ setElim34({ base:PZ3AUG34, capB:'Pb',
+      readoutHTML:'<p><span class="math">PA</span> 排好了。按左邊按鈕消去它，全程不用再交換。</p>' }); } },
+  { kicker:'第 6 步 · 兩邊乘開', title:'PA = LU：兩邊乘開檢查',
+    body:'<p>現在檢查 <span class="math">PA = LU</span>，把兩邊都乘開。</p>' +
+      '<p>左邊：<span class="math">P</span> 取 <span class="math">A</span> 的第 1、3、2 列：(1, 2, 1)；(3, 7, 5)；(2, 4, 3)。</p>' +
+      '<p>右邊：<span class="math">L</span> 乘 <span class="math">U</span>，一列一列來。<span class="math">L</span> 的第 1 列是 (1, 0, 0)：就是 <span class="math">U</span> 的第 1 列，(1, 2, 1)。第 2 列是 (3, 1, 0)：3 倍 (1, 2, 1)，加 (0, 1, 2)，得到 (3, 7, 5)。第 3 列是 (2, 0, 1)：2 倍 (1, 2, 1)，加 (0, 0, 1)，得到 (2, 4, 3)。</p>' +
+      '<p>兩邊數字對數字，完全吻合 ✓ 圖裡也一樣：<span class="math">L</span> 把 <span class="math">U</span> 的平面，變回 <span class="math">PA</span> 的平面。右邊的數也跟上：<span class="math">L</span> 把 (1, 1, 1)——消去法把 <span class="math">b</span> 變成的樣子——變回 <span class="math">Pb = (1, 4, 3)</span>。</p>',
+    presets:[
+      ['左邊：PA', function(){ setStep34({ n:3, E:P23_34, A:Z3_34.A, b:Z3_34.b,
+        plane:'3d', note:'P 取 A 的第 1、3、2 列',
+        readoutHTML:'<p><span class="math">PA = (1, 2, 1)，(3, 7, 5)，(2, 4, 3)</span>，<span class="math">Pb = (1, 4, 3)</span>。</p>' }); }],
+      ['右邊第 1 列', function(){ setStep34({ n:3, E:L3_34, A:U3_34.A, b:U3_34.b,
+        plane:'3d', nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+        focusRow:0, workRow:0,
+        note:'L 的第 1 列是 (1, 0, 0)',
+        readoutHTML:'<p>就是 <span class="math">U</span> 的第 1 列：(1, 2, 1)。</p>' }); }],
+      ['右邊第 2 列', function(){ setStep34({ n:3, E:L3_34, A:U3_34.A, b:U3_34.b,
+        plane:'3d', nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+        focusRow:1, workRow:1,
+        note:'L 的第 2 列是 (3, 1, 0)',
+        readoutHTML:'<p><span class="math">3 × (1, 2, 1) + (0, 1, 2) = (3, 7, 5)</span>。</p>' }); }],
+      ['右邊第 3 列', function(){ setStep34({ n:3, E:L3_34, A:U3_34.A, b:U3_34.b,
+        plane:'3d', nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+        focusRow:2, workRow:2,
+        note:'L 的第 3 列是 (2, 0, 1)',
+        readoutHTML:'<p><span class="math">2 × (1, 2, 1) + (0, 0, 1) = (2, 4, 3)</span>。兩邊吻合：<span class="math">PA = LU</span> ✓</p>' }); }],
+      ['右邊的數：Lc = Pb', function(){ setStep34({ n:3, E:L3_34, A:U3_34.A, b:U3_34.b,
+        plane:'3d', nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+        note:'Lc = (1, 4, 3) = Pb',
+        readoutHTML:'<p><span class="math">L</span> 把 <span class="math">c = (1, 1, 1)</span> 變回 <span class="math">Pb = (1, 4, 3)</span>：分解連右邊的數都照顧到了。</p>' }); }]],
+    apply:function(){ setStep34({ n:3, E:P23_34, A:Z3_34.A, b:Z3_34.b,
+      plane:'3d', note:'左邊：P 取 A 的第 1、3、2 列',
+      readoutHTML:'<p>按左邊按鈕，把兩邊一列一列乘開。</p>' }); } },
+  { kicker:'第 7 步 · 小測驗', title:'小測驗：分解這個 PA',
+    body:'<p><span class="math">A = (0, 1)，(2, 3)</span>，也就是 <span class="math">y = 1</span>，<span class="math">2x + 3y = 5</span>。選好 <span class="math">P</span>，再分解 <span class="math">PA = LU</span>。</p>' +
+      '<div id="q1_34Host"></div>' + dragBtns21('q1_34'),
+    apply:function(){
+      setStep34({ A:[[0,1],[2,3]], b:[1,5], pin:true,
+        note:'y = 1，　2x + 3y = 5',
+        readoutHTML:'<p>第一個主元位置是 0。填好左邊的空，按「檢查」。</p>' });
+      blankStep21([
+        { label:'<span class="math">P 交換第 {0} 列和第 {1} 列</span>',
+          blanks:[1,2], why:'第一個主元位置是 0；第 2 列那裡有一個 2。',
+          hint:'哪一列在第 1 行有數字？' },
+        { label:'<span class="math">U = PA = ({0}, {1})，(0, {2})，　L = I</span>',
+          blanks:[2,3,1], why:'PA = (2, 3)，(0, 1) 已經是三角形：L = I。',
+          hint:'把 A 的列照新順序寫下來。' }
+      ], 'q1_34', function(){
+        mainEmat34.set({ note:'PA 已經是三角形：L = I',
+          readoutHTML:'<p><span class="math">PA = (2, 3)，(0, 1)</span>：<span class="math">U = PA</span>，<span class="math">L = I</span>，<span class="math">PA = LU</span> ✓</p>' });
+        mainEmat34.animateE({ e00:0, e01:1, e10:1, e11:0 });
+      });
+      textInputs29('#q1_34Host input');
+    } },
+  { kicker:'第 8 步 · 開頭就是 0', title:'另一個：0 就在開頭',
+    body:'<p>再來一個，0 就在開頭。<span class="math">A</span> 是 (0, 1, 1)；(1, 2, 1)；(2, 7, 9)，方程式是 <span class="math">y + z = 2</span>，<span class="math">x + 2y + z = 4</span>，<span class="math">2x + 7y + 9z = 18</span>。</p>' +
+      '<p>第一個主元位置是 0。第 2 列那裡有一個 1，所以交換第 1、2 列：<span class="math">P</span> 是 <span class="math">P₁₂</span>。</p>' +
+      '<p>現在消去 <span class="math">PA</span>。第 2 列開頭已經是 0：它的乘數是 0。第 3 列減 2 倍第 1 列：(0, 3, 7)。第 3 列減 3 倍第 2 列：(0, 0, 4)。</p>' +
+      '<p><span class="math">L</span> 對角線下方是 0、2 和 3。<span class="math">U</span> 是 (1, 2, 1)；(0, 1, 1)；(0, 0, 4)。檢查 <span class="math">LU</span> 的第 3 列：2 倍 <span class="math">U</span> 的第 1 列，加 3 倍第 2 列，再加第 3 列，得到 (2, 7, 9)：<span class="math">PA</span> 的第 3 列。所以 <span class="math">PA = LU</span>。</p>',
+    presets:[
+      ['交換第 1、2 列', function(){ setElim34({
+        base:PEX2AUG34, hlCells:['a00'], capB:'Pb',
+        readoutHTML:'<p><span class="math">P = P₁₂</span>，<span class="math">PA = (1, 2, 1)，(0, 1, 1)，(2, 7, 9)</span>。第 2 列開頭已經是 0，乘數 <span class="math">ℓ₂₁ = 0</span>。</p>' }); }],
+      ['第 3 列 − 2 × 第 1 列', function(){ animElim34({
+        base:PEX2AUG34, op:{ i:2, j:0 }, l:0, showOp:true, capB:'Pb',
+        readoutHTML:'<p>乘數 <span class="math">ℓ₃₁ = 2</span>：第 3 列變成 (0, 3, 7 | 10)。</p>' }, 2); }],
+      ['第 3 列 − 3 × 第 2 列', function(){ animElim34({
+        base:[[1,2,1,4],[0,1,1,2],[0,3,7,10]], op:{ i:2, j:1 }, l:0, showOp:true, capB:'Pb',
+        readoutHTML:'<p>乘數 <span class="math">ℓ₃₂ = 3</span>：第 3 列變成 (0, 0, 4 | 4)。主元 1、1、4。</p>' }, 3); }],
+      ['檢查 PA = LU', function(){ setStep34({ n:3,
+        E:[[1,0,0],[0,1,0],[2,3,1]], A:[[1,2,1],[0,1,1],[0,0,4]], b:[4,2,4],
+        plane:'3d', nameE:'L', nameA:'U', nameP:'LU', capA:'U | c', capP:'LU | Lc',
+        focusRow:2, workRow:2, upperTri:true,
+        note:'L 對角線下方：0、2、3',
+        readoutHTML:'<p><span class="math">2 × (1, 2, 1) + 3 × (0, 1, 1) + (0, 0, 4) = (2, 7, 9)</span>，是 <span class="math">PA</span> 的第 3 列：<span class="math">PA = LU</span> ✓</p>' }); }]],
+    apply:function(){ setElim34({ base:EX2AUG34, hlCells:['a00'],
+      readoutHTML:'<p>第一個主元位置是 0，但第 2 列那裡有一個 1。按左邊按鈕交換。</p>' }); } },
+  { kicker:'第 9 步 · 換你試試', title:'換你試試：親手建 P',
+    body:'<p>改 <span class="math">P</span> 的數字，直到消去 <span class="math">PA</span> 不會遇到 0 主元。</p>' +
+      '<p>這是第二十章的聯立方程式。上下拖 <span class="math">P</span> 裡框起來的數字——記得 <span class="math">P</span> 每一列、每一行恰好一個 1。圖下方會即時告訴你消去法走到哪裡。</p>' +
+      dragBtns21('q2_34'),
+    apply:function(){
+      setStep34({ n:3, E:ident21(3), A:Z3_34.A, b:Z3_34.b, plane:'3d',
+        editableE:'all', ghost:false,
+        hintText:'拖圖轉動空間；上下拖 P 裡框起來的數字',
+        note:'第二十章：x + 2y + z = 1，　2x + 4y + 3z = 3，　3x + 7y + 5z = 4',
+        readoutHTML:pivHTML34(ident21(3), Z3_34.A),
+        onChange:pivLive34('mainEmat34', mainEmat34) });
+      dragStep21('q2_34',
+        function(){ return isPerm22(mainEmat34.state.E) &&
+          noSwap34(mainEmat34.state.E, mainEmat34.state.A); },
+        '答對了 ✓ 列順序 1、3、2（P₂₃）可以，另外三種順序也可以。只有把第 1、2 列放在最上面會失敗：它們的 2 × 2 角落給出 0 主元。',
+        function(){ return permHint34(mainEmat34.state.E, mainEmat34.state.A); },
+        function(){
+          var target = {};
+          P23_34.forEach(function(row, i){
+            row.forEach(function(v, j){ target['e' + i + j] = v; });
+          });
+          mainEmat34.animateE(target);
+        });
+    } },
+  { kicker:'第 10 步 · 沒有 P 幫得上忙', title:'P 永遠幫得上忙嗎？',
+    body:'<p><span class="math">P</span> 永遠幫得上忙嗎？看 <span class="math">x + 2y + z = 1</span>，<span class="math">2x + 4y + 3z = 3</span>，<span class="math">3x + 6y + 5z = 5</span>。</p>' +
+      '<p>清第 1 行：第 2 列減 2 倍第 1 列，第 3 列減 3 倍第 1 列。第二個主元位置是 0。看它下面：還是 0。沒有一列還留著 <span class="math">y</span> 可以給。</p>' +
+      '<p>沒有交換能把主元帶進這一行，所以沒有任何 <span class="math">P</span> 幫得上忙。圖說明了為什麼：三張平面不交於一個點，它們共用一整條直線，線上的每一點都是解。</p>' +
+      '<p><span class="math">P</span> 只能在 0 主元下方有一個不是 0 的數字時，修好它。</p>' +
+      '<div class="try"><b>直覺圖解：</b>交換列只是換方程式的順序，平面本身一張都不會動。如果三張平面共用一條線，怎麼排順序，它們還是共用那條線——順序救不了幾何。</div>',
+    presets:[
+      ['清第 1 行：第 2 列', function(){ animElim34({
+        base:STUCKAUG34, op:{ i:1, j:0 }, l:0, showOp:true,
+        readoutHTML:'<p>第 2 列 − 2 × 第 1 列 = (0, 0, 1 | 1)。</p>' }, 2); }],
+      ['清第 1 行：第 3 列', function(){ animElim34({
+        base:[[1,2,1,1],[0,0,1,1],[3,6,5,5]], op:{ i:2, j:0 }, l:0, showOp:true,
+        readoutHTML:'<p>第 3 列 − 3 × 第 1 列 = (0, 0, 2 | 2)。</p>' }, 3); }],
+      ['下面也是 0', function(){ setElim34({
+        base:[[1,2,1,1],[0,0,1,1],[0,0,2,2]], hlCells:['a11','a21!'],
+        readoutHTML:'<p>第二個主元位置是 0，下面也是 0：沒有列可以交換，沒有 <span class="math">P</span> 幫得上忙。</p>' }); }],
+      ['一整條直線的解', function(){ setElim34({
+        base:[[1,2,1,1],[0,0,1,1],[0,0,2,2]], showMeet:false,
+        points:pts11([[0,0,1],[-2,1,1],[2,-1,1]], true),
+        readoutHTML:'<p>解是整條線 <span class="math">(−2t, t, 1)</span>：(0, 0, 1)、(−2, 1, 1)、(2, −1, 1) 都是解，不是一個點。</p>' }); }]],
+    apply:function(){ setElim34({ base:STUCKAUG34,
+      readoutHTML:'<p>三張平面，<span class="math">x + 2y + z = 1</span>，<span class="math">2x + 4y + 3z = 3</span>，<span class="math">3x + 6y + 5z = 5</span>。按左邊按鈕清第 1 行。</p>' }); } },
+  { kicker:'第 11 步 · 小測驗', title:'小測驗：P 修得好嗎？',
+    body:'<p><span class="math">A = (0, 2)，(0, 5)</span>，也就是 <span class="math">2y = 4</span>，<span class="math">5y = 10</span>。有沒有排列矩陣 <span class="math">P</span> 能讓消去法走下去？</p>' +
+      '<div id="q3_34Host"></div>',
+    apply:function(){
+      setStep34({ A:[[0,2],[0,5]], b:[4,10],
+        note:'2y = 4，　5y = 10',
+        readoutHTML:'<p>兩條方程式都沒有 <span class="math">x</span>。選一個答案。</p>' });
+      buildQ3_34();
+    } },
+  { kicker:'第 12 步 · 還原 P', title:'還原 P：P⁻¹ = Pᵀ',
+    body:'<p>關於 <span class="math">P</span>，還有一個事實。要還原 <span class="math">P</span>，把列放回去。</p>' +
+      '<p>一次交換自己還原自己：<span class="math">P₂₃P₂₃ = I</span>，和第二十二章一樣。但拿一個每一列都搬家的 <span class="math">P</span>：(0, 0, 1)；(1, 0, 0)；(0, 1, 0)。第 1 列取第 3 列，第 2 列取第 1 列，第 3 列取第 2 列。</p>' +
+      '<p>要還原它，把每一列從 <span class="math">P</span> 放它的地方取回來。舊的第 1 列現在坐在第二個位置，所以還原矩陣的第 1 列是 (0, 1, 0)。舊的第 2 列坐在第三個位置：(0, 0, 1)。舊的第 3 列在最上面：(1, 0, 0)。</p>' +
+      '<p>現在看：還原矩陣是 <span class="math">P</span> 沿對角線翻過來的樣子。<span class="math">P</span> 的第 1 列變成第 1 行。這個翻轉叫做<b>轉置</b>，寫成 <span class="math">Pᵀ</span>。乘乘看：<span class="math">PᵀP</span> 是單位矩陣。對每一個排列矩陣，<span class="math">P⁻¹ = Pᵀ</span>。轉置是下一章的主題。</p>' +
+      '<div class="warn"><b>易錯提醒：</b><span class="math">P⁻¹ = Pᵀ</span> 只對排列矩陣成立，因為它的每一列、每一行都只有一個 1。一般矩陣翻過對角線，不會變成自己的反矩陣。</div>',
+    presets:[
+      ['P₂₃ 自己還原自己', function(){ setStep34({ n:3, noB:true, plane:'none',
+        E:P23_34, A:P23_34, nameE:'P₂₃', nameA:'P₂₃', nameP:'I',
+        capA:'P₂₃', capP:'I', workRow:1,
+        hintText:'按左邊按鈕，一步一步看',
+        note:'P₂₃P₂₃ = I',
+        readoutHTML:'<p>交換第 2、3 列兩次，回到原樣：一次交換的還原就是它自己。</p>' }); }],
+      ['每一列都搬家的 P', function(){ setStep34({ n:3, noB:true, plane:'none',
+        E:ident21(3), A:CYC34, nameE:'I', nameA:'P', nameP:'P',
+        capA:'P', capP:'P', focusRow:0, workRow:0,
+        hintText:'按左邊按鈕，一步一步看',
+        note:'P = (0, 0, 1)，(1, 0, 0)，(0, 1, 0)',
+        readoutHTML:'<p>第 1 列取第 3 列，第 2 列取第 1 列，第 3 列取第 2 列：每一列都搬家。</p>' }); }],
+      ['把每一列取回來', function(){ setStep34({ n:3, noB:true, plane:'none',
+        E:CYCT34, A:CYC34, nameE:'P⁻¹', nameA:'P', nameP:'I',
+        capA:'P', capP:'I', focusRow:0, workRow:0,
+        hintText:'按左邊按鈕，一步一步看',
+        note:'舊的第 1 列坐在第二個位置',
+        readoutHTML:'<p>還原矩陣的第 1 列是 (0, 1, 0)：去第二個位置把舊的第 1 列取回來。</p>' }); }],
+      ['沿對角線翻過來', function(){ setStep34({ n:3, noB:true, plane:'none',
+        E:CYCT34, A:ident21(3), nameE:'Pᵀ', nameA:'I', nameP:'Pᵀ',
+        capA:'I', capP:'Pᵀ',
+        hintText:'按左邊按鈕，一步一步看',
+        note:'P 的第 1 列變成 Pᵀ 的第 1 行',
+        readoutHTML:'<p>還原矩陣正是 <span class="math">P</span> 沿對角線翻過來的<b>轉置</b> <span class="math">Pᵀ</span>：列變行，行變列。</p>' }); }],
+      ['乘乘看：PᵀP = I', function(){ setStep34({ n:3, noB:true, plane:'none',
+        E:CYCT34, A:CYC34, nameE:'Pᵀ', nameA:'P', nameP:'I',
+        capA:'P', capP:'I',
+        hintText:'按左邊按鈕，一步一步看',
+        note:'每一個排列矩陣：P⁻¹ = Pᵀ',
+        readoutHTML:'<p><span class="math">PᵀP = I</span> ✓ 轉置是下一章——第五單元——的主題。</p>' }); }]],
+    apply:function(){ setStep34({ n:3, noB:true, plane:'none',
+      E:P23_34, A:P23_34, nameE:'P₂₃', nameA:'P₂₃', nameP:'I',
+      capA:'P₂₃', capP:'I', workRow:1,
+      hintText:'按左邊按鈕，一步一步看',
+      note:'要還原 P，把列放回去',
+      readoutHTML:'<p>先看一次交換：它自己還原自己。</p>' }); } }
+];
+var step34Dots = document.getElementById('step34Dots');
+var curStep34 = 0;
+STEPS34.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep34(i); });
+  step34Dots.appendChild(b);
+});
+function goStep34(i){
+  curStep34 = clamp(i, 0, STEPS34.length - 1);
+  var s = STEPS34[curStep34];
+  document.getElementById('step34Kicker').textContent = s.kicker;
+  document.getElementById('step34Title').textContent = s.title;
+  document.getElementById('step34Body').innerHTML = s.body;
+  var row = document.getElementById('preset34Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step34Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep34);
+  });
+  document.getElementById('step34Prev').disabled = curStep34 === 0;
+  document.getElementById('step34Next').textContent =
+    curStep34 === STEPS34.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step34Prev').addEventListener('click', function(){ goStep34(curStep34 - 1); });
+document.getElementById('step34Next').addEventListener('click', function(){
+  if (curStep34 === STEPS34.length - 1)
+    document.getElementById('summary34').scrollIntoView({ behavior:'smooth' });
+  else goStep34(curStep34 + 1);
+});
+
+/* ---- 章末練習第 1 組：交換哪兩列 ---- */
+blankQuiz13('swap34', [
+  { label:'<span class="math">A = (0, 3)，(2, 1)：　交換第 {0} 列和第 {1} 列</span>',
+    blanks:[1,2], why:'第一個主元位置是 0，第 2 列那裡有一個 2。',
+    hint:'沿第 1 行往下看，找不是 0 的數字。' },
+  { label:'<span class="math">A = (1, 1, 1)，(2, 2, 5)，(4, 6, 8)：　交換第 {0} 列和第 {1} 列</span>',
+    blanks:[2,3], why:'清完第 1 行剩下 (0, 0, 3) 和 (0, 2, 4)：第二個主元位置是 0，下面那列有 2。',
+    hint:'先清第 1 行：第 2 列 − 2 × 第 1 列，第 3 列 − 4 × 第 1 列。' },
+  { label:'<span class="math">A = (0, 0, 1)，(0, 2, 3)，(4, 5, 6)：　交換第 {0} 列和第 {1} 列</span>',
+    blanks:[1,3], why:'只有第 3 列有第一個數字；交換之後表已經是三角形。',
+    hint:'哪一列能給出第一個主元？' },
+  { label:'<span class="math">A = (2, 1, 1)，(4, 2, 3)，(2, 5, 0)：　交換第 {0} 列和第 {1} 列</span>',
+    blanks:[2,3], why:'清完第 1 行剩下 (0, 0, 1) 和 (0, 4, −1)：第二個主元位置是 0。',
+    hint:'第 2 列 − 2 × 第 1 列，第 3 列 − 第 1 列。' }
+], 'swap34_');
+textInputs29('#swap34 input');
+
+/* ---- 章末練習第 2 組：分解 PA = LU ---- */
+blankQuiz13('lu34', [
+  { label:'<span class="math">A = (0, 2)，(3, 4)，P = P₁₂：　U = (3, 4)，(0, {0})，　ℓ₂₁ = {1}</span>',
+    blanks:[2,0], why:'PA = (3, 4)，(0, 2) 已經是三角形：L = I。',
+    hint:'先交換，再消去。' },
+  { label:'<span class="math">A = (0, 1, 1)，(1, 2, 1)，(2, 7, 9)，P = P₁₂：　L 的第 3 列 = ({0}, {1}, 1)，　U 的第 3 列 = (0, 0, {2})</span>',
+    blanks:[2,3,4], why:'PA：第 3 列 − 2 × 第 1 列 = (0, 3, 7)，再 − 3 × 第 2 列 = (0, 0, 4)。',
+    hint:'這一章的範例。' },
+  { label:'<span class="math">A = (1, 2, 1)，(2, 4, 3)，(3, 7, 5)，P = P₂₃：　L 第 1 行在 1 下方：{0}、{1}</span>',
+    blanks:[3,2], why:'PA = (1, 2, 1)，(3, 7, 5)，(2, 4, 3)：ℓ₂₁ = 3，ℓ₃₁ = 2。',
+    hint:'是 PA 的乘數，不是 A 的。' },
+  { label:'<span class="math">A = (1, 1, 1)，(2, 2, 5)，(4, 6, 8)，P = P₂₃：　ℓ₂₁ = {0}，ℓ₃₁ = {1}，ℓ₃₂ = {2}，U 的最後主元 {3}</span>',
+    blanks:[4,2,0,3], why:'PA = (1, 1, 1)，(4, 6, 8)，(2, 2, 5)：各列變成 (0, 2, 4) 和 (0, 0, 3)。',
+    hint:'交換 A 的第 2、3 列，再消去。' }
+], 'lu34_');
+textInputs29('#lu34 input');
+
+/* ---- 章末練習第 3 組：乘開與還原 P ---- */
+blankQuiz13('check34', [
+  { label:'<span class="math">A = (0, 2)，(3, 4) 的 P₁₂A：　第 1 列 = ({0}, {1})</span>',
+    blanks:[3,4], why:'P₁₂ 把 A 的第 2 列放到最上面。',
+    hint:'P₁₂ 的第 1 列是 (0, 1)。' },
+  { label:'<span class="math">L = (1,0,0)，(3,1,0)，(2,0,1)，U = (1,2,1)，(0,1,2)，(0,0,1)：　LU 的第 2 列 = ({0}, {1}, {2})</span>',
+    blanks:[3,7,5], why:'3 × (1, 2, 1) + (0, 1, 2) = (3, 7, 5)。',
+    hint:'L 的第 2 列：3 份 U 的第 1 列，再加第 2 列。' },
+  { label:'<span class="math">P = P₂₃：　P⁻¹ 的第 2 列 = ({0}, {1}, {2})</span>',
+    blanks:[0,0,1], why:'一次交換自己還原自己：P⁻¹ = P。',
+    hint:'再交換一次第 2、3 列。' },
+  { label:'<span class="math">P = (0,1,0)，(0,0,1)，(1,0,0)：　Pᵀ 的第 1 列 = ({0}, {1}, {2})</span>',
+    blanks:[0,0,1], why:'Pᵀ 的第 1 列是 P 的第 1 行：(0, 0, 1)。',
+    hint:'讀 P 的第一行，由上往下。' },
+  { label:'<span class="math">3 × 3 排列矩陣共有 {0} 個</span>',
+    blanks:[6], why:'3 · 2 · 1 = 6（第二十二章）。',
+    hint:'第 1 列 3 種選擇，再來 2 種，再來 1 種。' }
+], 'check34_');
+textInputs29('#check34 input');
+
+/* ---- 章末練習第 4 組：親手建 P（3D） ---- */
+var HANDS34 = [
+  { sys:EX2_34, ans:[[0,1,0],[1,0,0],[0,0,1]],
+    why:'P₁₂ 可以（P₁₃ 和兩個每列都搬家的順序也可以）：PA 開頭不是 0，第二個主元也不是 0。' },
+  { sys:{ A:[[0,0,1],[0,2,3],[4,5,6]], b:[1,5,15] },
+    ans:[[0,0,1],[0,1,0],[1,0,0]],
+    why:'只有 P₁₃：第 3 列必須放最上面，然後只有第 2 列有 y。' },
+  { sys:{ A:[[1,1,1],[2,2,5],[4,6,8]], b:[3,9,18] },
+    ans:P23_34,
+    why:'P₂₃ 可以（另外三種也可以）：A 的第 1、2 列放在上面，第二個主元會是 0。' }
+];
+var hands34Idx = 0;
+var handsEmat34 = createEmat21(document.getElementById('handsEmat34'));
+function loadHands34(i){
+  hands34Idx = i;
+  var h = HANDS34[i];
+  document.getElementById('hands34Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　建一個 <span class="math">P</span>，讓消去 <span class="math">PA</span> 不用再交換。';
+  document.getElementById('hands34Feedback').className = 'feedback';
+  document.getElementById('hands34Next').hidden = true;
+  handsEmat34.set({ n:3, E:ident21(3), A:h.sys.A, b:h.sys.b, noB:false,
+    plane:'3d', editableE:'all', editableA:false, dragLines:false,
+    focusRow:null, ringE:null, upperTri:false, ghost:false, pin:false,
+    thickRow:null, workRow:null, nameE:'P', nameA:'A', nameP:'PA',
+    capA:null, capP:'PA | Pb',
+    hintText:'拖圖轉動空間；上下拖 P 裡框起來的數字',
+    note:'建 P，讓消去 PA 不用再交換',
+    readoutHTML:pivHTML34(ident21(3), h.sys.A),
+    onChange:pivLive34('handsEmat34', handsEmat34),
+    view:{ yaw:32, pitch:24 } });
+}
+function handsMsg34(){
+  var h = HANDS34[hands34Idx];
+  var ok = isPerm22(handsEmat34.state.E) &&
+    noSwap34(handsEmat34.state.E, handsEmat34.state.A);
+  var hint = permHint34(handsEmat34.state.E, handsEmat34.state.A);
+  return { ok:ok, hint:hint,
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands34Idx === HANDS34.length - 1 ? '三題都做完了。' : '')
+      : '還沒到。' + hint };
+}
+document.getElementById('hands34Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands34Feedback');
+  var r = handsMsg34();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands34Idx < HANDS34.length - 1)
+    document.getElementById('hands34Next').hidden = false;
+});
+document.getElementById('hands34HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands34Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg34().hint;
+});
+document.getElementById('hands34Ans').addEventListener('click', function(){
+  var h = HANDS34[hands34Idx], fb = document.getElementById('hands34Feedback');
+  var target = {};
+  h.ans.forEach(function(row, i){
+    row.forEach(function(v, j){ target['e' + i + j] = v; });
+  });
+  handsEmat34.animateE(target);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands34Idx === HANDS34.length - 1 ? '三題都做完了。' : '');
+  if (hands34Idx < HANDS34.length - 1)
+    document.getElementById('hands34Next').hidden = false;
+});
+document.getElementById('hands34Next').addEventListener('click', function(){
+  if (hands34Idx < HANDS34.length - 1) loadHands34(hands34Idx + 1);
+});
+loadHands34(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playEmat34 = createEmat21(document.getElementById('playEmat34'));
+function playButtons34(activeId){
+  ['play34I', 'play34Order', 'play34Zero', 'play34Sum'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function resetPlay34(){
+  playButtons34(null);
+  playEmat34.set({ n:3, E:P23_34, A:Z3_34.A, b:Z3_34.b, noB:false,
+    plane:'3d', editableE:'all', editableA:true, dragLines:false,
+    focusRow:null, ringE:null, upperTri:false, ghost:false, pin:false,
+    thickRow:null, workRow:null, nameE:'P', nameA:'A', nameP:'PA',
+    capA:null, capP:'PA | Pb',
+    hintText:'拖圖轉動空間；上下拖 P 或表裡的任何數字',
+    note:'試試看：P = I；列順序 2、1、3；A 第一行放 0；A 第 3 列 = 第 1 列 + 第 2 列',
+    readoutHTML:pivHTML34(P23_34, Z3_34.A),
+    onChange:pivLive34('playEmat34', playEmat34),
+    view:{ yaw:32, pitch:24 } });
+}
+resetPlay34();
+document.getElementById('play34I').addEventListener('click', function(){
+  resetPlay34();
+  playButtons34('play34I');
+  playEmat34.animateE({ e11:1, e12:0, e21:0, e22:1 });
+});
+document.getElementById('play34Order').addEventListener('click', function(){
+  resetPlay34();
+  playButtons34('play34Order');
+  playEmat34.animateE({ e00:0, e01:1, e02:0, e10:1, e11:0, e12:0, e20:0, e21:0, e22:1 });
+});
+document.getElementById('play34Zero').addEventListener('click', function(){
+  resetPlay34();
+  playButtons34('play34Zero');
+  playEmat34.set({ A:[[0,2,1],[0,4,3],[0,7,5]],
+    readoutHTML:pivHTML34(playEmat34.state.E, [[0,2,1],[0,4,3],[0,7,5]]) });
+});
+document.getElementById('play34Sum').addEventListener('click', function(){
+  resetPlay34();
+  playButtons34('play34Sum');
+  playEmat34.set({ A:[[1,2,1],[2,4,3],[3,6,4]],
+    readoutHTML:pivHTML34(playEmat34.state.E, [[1,2,1],[2,4,3],[3,6,4]]) });
+});
+document.getElementById('play34Reset').addEventListener('click', resetPlay34);
+goStep34(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -30682,7 +31441,10 @@ var CHAPTER_META = {
      eq:'<span>A = LDU</span><span class="arrow">⇄</span><span>滑動 · 伸縮 · 滑動</span>', mins:'約 11 分鐘'},
   33:{title:'消去法要多少運算？', sub:'中文互動線性代數 · 第四單元 第三十三章',
      lede:'把每一次運算都數出來：n × n 的消去法精確花 (n³ − n)/3 次，大約是 n³/3——一座角錐的體積。右邊的 b 只花 n² 次，所以把 A 分解一次，留著 L 和 U。',
-     eq:'<span>(n³ − n)/3</span><span class="arrow">≈</span><span>n³/3</span><span class="arrow">⇄</span><span>b 只花 n²</span>', mins:'約 10 分鐘'}
+     eq:'<span>(n³ − n)/3</span><span class="arrow">≈</span><span>n³/3</span><span class="arrow">⇄</span><span>b 只花 n²</span>', mins:'約 10 分鐘'},
+  34:{title:'PA = LU', sub:'中文互動線性代數 · 第四單元 第三十四章',
+     lede:'主元位置出現 0，A = LU 就分解不下去。這一章先把列排成好順序，再消去：PA = LU，L 裝乘數、U 裝主元。還會遇見 P⁻¹ = Pᵀ，替第五單元的轉置開門。第四單元在這一章收尾。',
+     eq:'<span>PA = LU</span><span class="arrow">⇄</span><span>先排好順序，再消去</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -30718,6 +31480,7 @@ function showChapter(n, scroll){
   document.getElementById('ch31View').hidden = n !== 31;
   document.getElementById('ch32View').hidden = n !== 32;
   document.getElementById('ch33View').hidden = n !== 33;
+  document.getElementById('ch34View').hidden = n !== 34;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -30726,7 +31489,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -30774,6 +31537,7 @@ if (location.hash === '#ch30' || location.hash === '#chapter30') showChapter(30,
 if (location.hash === '#ch31' || location.hash === '#chapter31') showChapter(31, false);
 if (location.hash === '#ch32' || location.hash === '#chapter32') showChapter(32, false);
 if (location.hash === '#ch33' || location.hash === '#chapter33') showChapter(33, false);
+if (location.hash === '#ch34' || location.hash === '#chapter34') showChapter(34, false);
 
 </script>
 </body>
