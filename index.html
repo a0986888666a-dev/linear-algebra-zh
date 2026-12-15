@@ -658,6 +658,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="29" aria-pressed="false">第二十九章 · 還原消去法</button>
       <button type="button" data-chapter-btn="30" aria-pressed="false">第三十章 · A = LU</button>
       <button type="button" data-chapter-btn="31" aria-pressed="false">第三十一章 · 為什麼 L 乾淨、E 不乾淨</button>
+      <button type="button" data-chapter-btn="32" aria-pressed="false">第三十二章 · A = LDU</button>
     </div>
   </header>
 
@@ -3548,16 +3549,117 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play31Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第三十二章（製作中）</div>
+      <div class="k">下一章 · 第四單元 第三十二章</div>
       <h3>A = LDU</h3>
       <p>做得好——這是第三十一章〈為什麼 L 乾淨、E 不乾淨〉的結尾。下一章把主元從 <span class="math">U</span> 裡拿出來，<span class="math">A</span> 就變成 <span class="math">L</span> 乘以 <span class="math">D</span> 再乘以 <span class="math">U</span>。</p>
       <div class="eqs">A = LU&nbsp;&nbsp;→&nbsp;&nbsp;A = LDU</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="30" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十章〈A = LU〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="32" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈A = LDU〉→</button><button class="btn ghost" type="button" data-goto-chapter="30" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十章〈A = LU〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十二章 ================= -->
+  <div id="ch32View" hidden>
+  <section class="block" id="chapter32">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">上一章把 <span class="math">L</span> 留下來了。這一章再往前一步：消去之後，主元坐在 <span class="math">U</span> 的對角線上，而 <span class="math">L</span> 的對角線是 1。把主元從 <span class="math">U</span> 裡拿出來、放進自己的矩陣 <span class="math">D</span>，<span class="math">L</span> 和 <span class="math">U</span> 就長得像了。先把符號說清楚：<b>對角線</b>是從左上到右下那一排；<b>對角矩陣</b>是對角線以外全是 0 的矩陣。橫的一排叫<b>列</b>，直的一排叫<b>行</b>。框起來的數字可以上下拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step32Kicker"></div>
+          <h3 class="step-title" id="step32Title"></h3>
+          <div class="step-body" id="step32Body"></div>
+          <div class="preset-row" id="preset32Row"></div>
+        </div>
+        <div class="plane-wrap">
+          <div id="mainEmat32"></div>
+          <div id="mainPlane32" hidden></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step32Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step32Dots"></div>
+        <button class="nav-btn primary" id="step32Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary32">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 除以主元</h3><p>把 <span class="math">U</span> 的每一列除以它的主元：新的 <span class="math">U</span> 對角線變成 1，而且沒有一條線、一張平面移動。</p></div>
+        <div class="sum-item"><h3>2 · 主元進 D</h3><p>主元放進 <span class="math">D</span>。<span class="math">D</span> 乘一個矩陣，就是把每一列乘以它的主元。</p></div>
+        <div class="sum-item"><h3>3 · A = LDU</h3><p><span class="math">A = LDU</span>：<span class="math">L</span> 和 <span class="math">U</span> 對角線都是 1，<span class="math">D</span> 裝主元。</p></div>
+        <div class="sum-item"><h3>4 · 從右邊乘回來檢查</h3><p>檢查一個分解，從右邊乘起：<span class="math">D</span> 先把各列伸縮，<span class="math">L</span> 再把各列混合。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b><span class="math">L</span> 和 <span class="math">U</span> 只負責滑動（對角線是 1），所有伸縮都收進 <span class="math">D</span>——主元在哪裡，大小就在哪裡。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice32">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先把主元拿出來，再從右邊乘回去，接著把 <span class="math">A</span> 完整分解成 <span class="math">LDU</span>，最後親手改 <span class="math">D</span> 的對角線。每一列寫成（第一個數、第二個數、…）。答錯都有提示，可以再試；分數可以填 1/2 這種寫法。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 把主元拿出來</h3>
+      <p class="sec-intro" style="margin-bottom:6px"><span class="math">D</span> 裝主元，新的 <span class="math">U</span> 對角線是 1。</p>
+      <div id="split32"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 從右邊乘回去</h3>
+      <p class="sec-intro" style="margin-bottom:6px"><span class="math">D</span> 先把 <span class="math">U</span> 的各列伸縮，<span class="math">L</span> 的每一列再混合它們。<span class="math">diag(3, 1)</span> 是對角線放 3 和 1 的 <span class="math">D</span>。</p>
+      <div id="mult32"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 把 A 分解成 LDU</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先消去（找 <span class="math">ℓ</span>），再把主元從 <span class="math">U</span> 裡拿出來。</p>
+      <div id="fact32"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手建 D</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands32Task"></div>
+          <p style="color:var(--muted);margin:0">上下拖 <span class="math">D</span> 對角線上框起來的數字，也可以拖圖轉動空間，直到平面到達目標。</p>
+          <div class="action-row">
+            <button class="btn" id="hands32Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands32HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands32Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands32Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands32Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsEmat32"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground32">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。你的矩陣：改 <span class="math">D</span> 或表裡的任何數字，或拖一條線，看哪些改動會動到圖、哪些不會。試試看：在 <span class="math">D</span> 的對角線放一個 0；放一個負主元；在對角線外放一個數字。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play32Zero">對角線放 0</button>
+        <button type="button" id="play32Neg">負主元</button>
+        <button type="button" id="play32Off">對角線外放數字</button>
+      </div>
+      <div class="plane-wrap" id="playEmat32"></div>
+      <div class="action-row"><button class="btn ghost" id="play32Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第三十三章（製作中）</div>
+      <h3>消去法要多少運算？</h3>
+      <p>做得好——這是第三十二章〈A = LDU〉的結尾。下一章數一數：消去法到底要做多少次運算，矩陣變大時又會變成多少。</p>
+      <div class="eqs">A = LDU&nbsp;&nbsp;→&nbsp;&nbsp;消去法要多少運算？</div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="31" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十一章〈為什麼 L 乾淨、E 不乾淨〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十一章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十二章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -4021,8 +4123,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 31){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 32){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -28719,6 +28821,689 @@ document.getElementById('play31Five').addEventListener('click', function(){
 document.getElementById('play31Reset').addEventListener('click', resetPlay31);
 goStep31(0);
 
+/* ================= 第三十二章：A = LDU =================
+   結構、步驟順序、範例數字與練習設計比照原站第三十二章
+   "A = LDU"，以繁體中文重講。第四單元第四章。
+   橫排叫「列」、直排叫「行」：D 乘矩陣是把每一列乘以它的主元。 */
+var LEC32 = { A: [[2,1],[8,7]], b: [3,15] };
+var UOLD32 = { A: [[2,1],[0,3]], b: [3,3] };
+var UNEW32 = { A: [[1,0.5],[0,1]], b: [1.5,1] };
+var L32 = [[1,0],[4,1]], D32 = [[2,0],[0,3]];
+var LEC3_32 = { A: [[1,2,1],[3,8,1],[0,4,1]], b: [2,12,2] };
+var U3OLD32 = { A: [[1,2,1],[0,2,-2],[0,0,5]], b: [2,6,-10] };
+var U3NEW32 = { A: [[1,2,1],[0,1,-1],[0,0,1]], b: [2,3,-2] };
+var mainEmat32 = createEmat21(document.getElementById('mainEmat32'));
+function showEmat32(){
+  document.getElementById('mainEmat32').hidden = false;
+  document.getElementById('mainPlane32').hidden = true;
+}
+function setStep32(cfg){
+  showEmat32();
+  cfg = cfg || {};
+  var base = { n: 2, E: ident21(2), A: LEC32.A, b: LEC32.b, noB: false,
+    plane: '2d', editableE: null, editableA: false, dragLines: false,
+    focusRow: null, ringE: null, upperTri: false, ghost: true, pin: false,
+    thickRow: null, workRow: null, nameE: 'E', nameA: 'A', nameP: 'EA',
+    capA: null, capP: null, hintText: null,
+    note: '', readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } };
+  mainEmat32.set(Object.assign(base, cfg || {}));
+}
+function animStep32(cfg, target){
+  setStep32(cfg);
+  mainEmat32.animateE(target);
+}
+
+/* ---- 元件：單位正方形被矩陣搬動（滑動、伸縮、滑動） ---- */
+function createLduPlane32(root){
+  var M = [[1,0],[0,1]], stage = 'I', note = '', readout = '';
+  var rafId = null;
+  root.innerHTML =
+    '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<svg class="plane-svg" viewBox="0 0 440 640" role="img" aria-label="單位正方形被 U、D、L 依序搬動"></svg>' +
+    '<div class="drag-hint">拖兩支箭頭的尖端改數字；按左邊按鈕看 U、D、L 各做什麼</div>' +
+    '<div class="readout"></div>';
+  var eqsEl = root.querySelector('.emat21-eqs'), noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('svg'), readoutEl = root.querySelector('.readout');
+  var SC = 60, OX = 70, OY = 590;
+  function X(x){ return OX + x * SC; }
+  function Y(y){ return OY - y * SC; }
+  function cols(){ return [[M[0][0], M[1][0]], [M[0][1], M[1][1]]]; }
+  function apply(p){ return [M[0][0]*p[0] + M[0][1]*p[1], M[1][0]*p[0] + M[1][1]*p[1]]; }
+  function render(){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    for (var i = -1; i <= 4; i++)
+      el('line', {x1:X(i), y1:Y(-0.7), x2:X(i), y2:Y(9.7), 'class':'grid-l'}, svg);
+    for (var j = 0; j <= 9; j++)
+      el('line', {x1:X(-1), y1:Y(j), x2:X(4.6), y2:Y(j), 'class':'grid-l'}, svg);
+    el('line', {x1:X(-1), y1:Y(0), x2:X(4.6), y2:Y(0), 'class':'axis-l'}, svg);
+    el('line', {x1:X(0), y1:Y(-0.7), x2:X(0), y2:Y(9.7), 'class':'axis-l'}, svg);
+    for (var t = 0; t <= 4; t++){
+      var tx = el('text', {x:X(t), y:Y(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, svg);
+      tx.textContent = fmt(t);
+    }
+    for (var s = 1; s <= 9; s++){
+      var ty = el('text', {x:X(0)-10, y:Y(s)+5, 'text-anchor':'end', 'class':'tick-t'}, svg);
+      ty.textContent = fmt(s);
+    }
+    var xn = el('text', {x:X(4.6)-4, y:Y(0)-12, 'text-anchor':'end', 'class':'axis-name'}, svg);
+    xn.textContent = 'x';
+    var yn = el('text', {x:X(0)+14, y:Y(9.7)+20, 'class':'axis-name'}, svg);
+    yn.textContent = 'y';
+    /* 原來的單位正方形（虛線） */
+    el('polygon', {points:[0,0,1,0,1,1,0,1].reduce(function(a,v,i,arr){
+        return a + (i % 2 ? Y(v) : X(v)) + (i === arr.length - 1 ? '' : i % 2 ? ' ' : ',');
+      }, ''), fill:'none', stroke:'var(--muted)', 'stroke-width':2.5,
+      'stroke-dasharray':'7 6', opacity:.7}, svg);
+    /* 被搬動的格線（x = 0..2、y = 0..2 的線段） */
+    [0,1,2].forEach(function(k){
+      var a = apply([k,0]), b = apply([k,2]);
+      el('line', {x1:X(a[0]), y1:Y(a[1]), x2:X(b[0]), y2:Y(b[1]),
+        stroke:'var(--gold)', 'stroke-width':2, opacity:.45}, svg);
+      var c = apply([0,k]), d = apply([2,k]);
+      el('line', {x1:X(c[0]), y1:Y(c[1]), x2:X(d[0]), y2:Y(d[1]),
+        stroke:'var(--gold)', 'stroke-width':2, opacity:.45}, svg);
+    });
+    /* 單位正方形的像 */
+    var sq = [[0,0],[1,0],[1,1],[0,1]].map(apply);
+    el('polygon', {points:sq.map(function(p){ return X(p[0]) + ',' + Y(p[1]); }).join(' '),
+      fill:'var(--gold)', 'fill-opacity':.28, stroke:'var(--gold)', 'stroke-width':3.5,
+      'stroke-linejoin':'round'}, svg);
+    /* 兩行的箭頭（可拖尖端） */
+    var cs = cols(), colors = ['var(--accent)', 'var(--accent2)'];
+    cs.forEach(function(c, k){
+      el('line', {x1:X(0), y1:Y(0), x2:X(c[0]), y2:Y(c[1]), stroke:colors[k],
+        'stroke-width':5, 'stroke-linecap':'round'}, svg);
+      var lab = el('text', {x:X(c[0]) + (k ? -14 : 16), y:Y(c[1]) - 12,
+        'text-anchor': k ? 'end' : 'start', 'class':'pt-label', fill:colors[k]}, svg);
+      lab.textContent = '(' + fmtCoord(Math.round(c[0]*100)/100) + ', ' +
+        fmtCoord(Math.round(c[1]*100)/100) + ')';
+      var hit = el('circle', {cx:X(c[0]), cy:Y(c[1]), r:26, fill:'transparent',
+        style:'cursor:grab;touch-action:none'}, svg);
+      el('circle', {cx:X(c[0]), cy:Y(c[1]), r:11, fill:colors[k],
+        stroke:'var(--plane)', 'stroke-width':3, 'pointer-events':'none'}, svg);
+      hit.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+        function move(e){
+          var r = svg.getBoundingClientRect();
+          var pxv = (e.clientX - r.left) / r.width * 440;
+          var pyv = (e.clientY - r.top) / r.height * 640;
+          var nx = clamp(Math.round(((pxv - OX) / SC) * 2) / 2, -1, 4);
+          var ny = clamp(Math.round(((OY - pyv) / SC) * 2) / 2, -1, 9.5);
+          if (k === 0){ M[0][0] = nx; M[1][0] = ny; }
+          else { M[0][1] = nx; M[1][1] = ny; }
+          stage = '自訂';
+          note = '你拖出來的矩陣';
+          readout = '<p>第 1 行落在 <b>(' + fmtCoord(M[0][0]) + ', ' + fmtCoord(M[1][0]) +
+            ')</b>，第 2 行落在 <b>(' + fmtCoord(M[0][1]) + ', ' + fmtCoord(M[1][1]) +
+            ')</b>。矩陣的兩行，就是 (1, 0) 和 (0, 1) 的落點。</p>';
+          render();
+        }
+        function up(){
+          hit.removeEventListener('pointermove', move);
+          hit.removeEventListener('pointerup', up);
+          hit.removeEventListener('pointercancel', up);
+        }
+        hit.addEventListener('pointermove', move);
+        hit.addEventListener('pointerup', up);
+        hit.addEventListener('pointercancel', up);
+        move(ev);
+      });
+    });
+    el('circle', {cx:X(0), cy:Y(0), r:6, fill:'var(--ink)'}, svg);
+    eqsEl.innerHTML = '<div class="emat21-eq">' + stage + ' = (' +
+      fmtCoord(Math.round(M[0][0]*100)/100) + ', ' + fmtCoord(Math.round(M[0][1]*100)/100) +
+      '), (' + fmtCoord(Math.round(M[1][0]*100)/100) + ', ' +
+      fmtCoord(Math.round(M[1][1]*100)/100) + ')</div>';
+    noteEl.textContent = note;
+    readoutEl.innerHTML = readout;
+  }
+  function set(mat, st, nt, ro){
+    if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; }
+    M = mat.map(function(r){ return r.slice(); });
+    stage = st; note = nt; readout = ro;
+    render();
+  }
+  function animateTo(mat, st, nt, ro){
+    if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; }
+    stage = st; note = nt; readout = ro;
+    var from = M.map(function(r){ return r.slice(); });
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      M = mat.map(function(r){ return r.slice(); }); render(); return;
+    }
+    var t0 = null;
+    function frame(ts){
+      if (t0 === null) t0 = ts;
+      var q = clamp((ts - t0) / 1500, 0, 1);
+      var e = 1 - Math.pow(1 - q, 3);
+      M = from.map(function(r, i){
+        return r.map(function(v, j){ return v + (mat[i][j] - v) * e; });
+      });
+      render();
+      if (q < 1) rafId = requestAnimationFrame(frame);
+      else { rafId = null; M = mat.map(function(r){ return r.slice(); }); render(); }
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  render();
+  return { set: set, animateTo: animateTo };
+}
+var mainPlane32 = createLduPlane32(document.getElementById('mainPlane32'));
+function showPlane32(){
+  document.getElementById('mainEmat32').hidden = true;
+  document.getElementById('mainPlane32').hidden = false;
+}
+
+function buildQ11_32(){
+  var host = document.getElementById('q11_32Host');
+  var opts = [
+    { label:'2 和 −5', ok:true,
+      fb:'ℓ = 6 ÷ 2 = 3，7 − 3 × 4 = −5。主元是 2 和 −5。' },
+    { label:'2 和 7', ok:false,
+      fb:'7 是消去之前 A 的數字。先從第 2 列拿走 3 × 第 1 列。' },
+    { label:'2 和 5', ok:false,
+      fb:'檢查正負號：7 − 3 × 4 = 7 − 12 = −5。' },
+    { label:'1 和 1', ok:false,
+      fb:'1 是 L 的對角線。D 裝的是主元，來自 U。' }
+  ];
+  host.innerHTML = '<div class="opts"></div><div class="feedback" id="q11_32Fb"></div>';
+  var box = host.querySelector('.opts'), fb = host.querySelector('.feedback');
+  opts.forEach(function(opt){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = opt.label;
+    b.addEventListener('click', function(){
+      if (opt.ok){
+        box.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+        b.className = 'right';
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ ' + opt.fb;
+        animStep32({ A:[[2,4],[6,7]], b:[6,13], nameE:'E₂₁', nameP:'U', capP:'舊 U | c',
+          focusRow:1, workRow:1, pin:true, upperTri:true,
+          note:'第 2 列 − 3 × 第 1 列 = (0, −5 | −5)',
+          readoutHTML:'<p>舊 <span class="math">U</span> 的對角線是 2 和 −5，那就是 <span class="math">D</span> 的對角線。主元可以是負的。</p>' },
+          { e10:-3 });
+      } else {
+        b.className = 'wrong'; b.disabled = true;
+        fb.className = 'feedback show no';
+        fb.innerHTML = '再想想 ✗ ' + opt.fb;
+      }
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS32 = [
+  { kicker:'第 1 步 · A = LDU', title:'把主元拿出來',
+    body:'<p>第三十二章：<span class="math">A = LDU</span>。消去之後，主元坐在 <span class="math">U</span> 的對角線上，而 <span class="math">L</span> 的對角線是 1。把主元拿出來、放進自己的矩陣，<span class="math">L</span> 和 <span class="math">U</span> 就長得像了。</p>' +
+      '<p>先回顧第三十章分解的那個矩陣：<span class="math">A = (2, 1)</span>、<span class="math">(8, 7)</span>。消去從第 2 列拿走 4 × 第 1 列；<span class="math">L</span> 留著那個乘數 4，坐在 1 的對角線下方；<span class="math">U</span> 是消去留下的：<span class="math">(2, 1)</span>、<span class="math">(0, 3)</span>。而 <span class="math">L</span> 乘 <span class="math">U</span>，給回 <span class="math">A</span>。</p>' +
+      '<p>現在比較兩條對角線：<span class="math">L</span> 是 1 和 1，<span class="math">U</span> 是主元 2 和 3。兩個因數不對稱：每個主元都坐在 <span class="math">U</span> 裡。</p>' +
+      '<p>這是 <span class="math">A</span> 的聯立方程式：<span class="math">2x + y = 3</span>，<span class="math">8x + 7y = 15</span>，和第三十章一樣。兩條線交於 <b>(1, 1)</b>。消去給出 <span class="math">U</span> 的聯立方程式：<span class="math">2x + y = 3</span>，<span class="math">3y = 3</span>——磚紅色的線躺平了。</p>',
+    presets:[
+      ['A 的聯立方程式', function(){ setStep32({ nameE:'L', E:L32, A:UOLD32.A, b:UOLD32.b,
+        nameA:'舊 U', nameP:'A', capA:'舊 U | c', capP:'A | b', pin:true,
+        note:'2x + y = 3，　8x + 7y = 15',
+        readoutHTML:'<p><span class="math">L</span> 的對角線是 1 和 1；舊 <span class="math">U</span> 的對角線是主元 2 和 3。</p>' }); }],
+      ['消去：磚紅色的線躺平', function(){ animStep32({ nameE:'E₂₁', nameP:'舊 U', capP:'舊 U | c',
+        focusRow:1, workRow:1, pin:true, upperTri:true,
+        note:'第 2 列 − 4 × 第 1 列 = (0, 3 | 3)',
+        readoutHTML:'<p>消去給出 <span class="math">2x + y = 3</span>，<span class="math">3y = 3</span>。交點 (1, 1) 沒有動。</p>' },
+        { e10:-4 }); }],
+      ['比較兩條對角線', function(){ setStep32({ E:L32, A:UOLD32.A, b:UOLD32.b,
+        nameE:'L', nameA:'舊 U', nameP:'A', capA:'舊 U | c', capP:'A | b', pin:true,
+        note:'L：對角線是 1。U：主元 2 和 3',
+        readoutHTML:'<p>因數不對稱：每個主元都坐在 <span class="math">U</span> 裡。把主元拿出來，會怎樣？</p>' }); }]],
+    apply:function(){ setStep32({ E:L32, A:UOLD32.A, b:UOLD32.b,
+      nameE:'L', nameA:'舊 U', nameP:'A', capA:'舊 U | c', capP:'A | b', pin:true,
+      note:'A = LU：L 的對角線是 1，U 的對角線是主元',
+      readoutHTML:'<p>按左邊按鈕，回顧第三十章的分解，再比較兩條對角線。</p>' }); } },
+  { kicker:'第 2 步 · 拿出主元', title:'把每一列除以它的主元',
+    body:'<p>把主元從 <span class="math">U</span> 裡拿出來。第 1 列是 <span class="math">(2, 1 | 3)</span>。把整列除以它的主元 2：<span class="math">(1, 1/2 | 3/2)</span>。</p>' +
+      '<p>看藍色的線：它沒有移動。把一條方程式的每個數字都除以 2，數字變了，但符合它的點沒有變——就像高中把 <span class="math">2x + y = 3</span> 兩邊同除以 2，還是同一條直線。點 (1, 1) 仍然符合：<span class="math">1 + 1/2 × 1 = 3/2</span> ✓。</p>' +
+      '<p>第 2 列是 <span class="math">(0, 3 | 3)</span>。除以它的主元 3：<span class="math">(0, 1 | 1)</span>。線還是沒動：<span class="math">3y = 3</span> 和 <span class="math">y = 1</span> 是同一條線。</p>' +
+      '<p>新的表，對角線一路是 1，就像 <span class="math">L</span>。但主元 2 和 3 從裡面消失了——我們得把他們收在某個地方。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>除的時候整列一起除，右邊的數字也要除。只除左邊，線就真的搬家了。</div>',
+    presets:[
+      ['第 1 列 ÷ 2', function(){ animStep32({ A:UOLD32.A, b:UOLD32.b,
+        nameE:'除以主元', nameA:'舊 U', nameP:'新表', capA:'舊 U | c', capP:'新表',
+        focusRow:0, workRow:0, pin:true, thickRow:0,
+        note:'第 1 列 ÷ 2 = (1, 1/2 | 3/2)',
+        readoutHTML:'<p>藍色的線沒有移動：數字變了，符合它的點沒有變。(1, 1) 仍然符合：<span class="math">1 + 1/2 = 3/2</span> ✓。</p>' },
+        { e00:0.5 }); }],
+      ['第 2 列 ÷ 3', function(){ animStep32({ E:[[0.5,0],[0,1]], A:UOLD32.A, b:UOLD32.b,
+        nameE:'除以主元', nameA:'舊 U', nameP:'新表', capA:'舊 U | c', capP:'新表',
+        focusRow:1, workRow:1, pin:true, thickRow:1,
+        note:'第 2 列 ÷ 3 = (0, 1 | 1)',
+        readoutHTML:'<p><span class="math">3y = 3</span> 和 <span class="math">y = 1</span> 是同一條線。</p>' },
+        { e11:1/3 }); }],
+      ['對角線一路是 1', function(){ setStep32({ E:[[0.5,0],[0,1/3]], A:UOLD32.A, b:UOLD32.b,
+        nameE:'除以主元', nameA:'舊 U', nameP:'新 U', capA:'舊 U | c', capP:'新 U | c',
+        pin:true, upperTri:true,
+        note:'新的表：對角線一路是 1，就像 L',
+        readoutHTML:'<p>但主元 2 和 3 消失了。得把他們收在某個地方。</p>' }); }]],
+    apply:function(){ setStep32({ A:UOLD32.A, b:UOLD32.b,
+      nameE:'除以主元', nameA:'舊 U', nameP:'新表', capA:'舊 U | c', capP:'新表', pin:true,
+      note:'舊 U：2x + y = 3，　3y = 3',
+      readoutHTML:'<p>按左邊按鈕，把每一列除以它的主元，看線動不動。</p>' }); } },
+  { kicker:'第 3 步 · 矩陣 D', title:'對角矩陣 D',
+    body:'<p>要把 <span class="math">U</span> 拿回來，就把各列再乘回去：第 1 列乘以 2，第 2 列乘以 3。那是放在左邊的一個矩陣，和第二十一章一樣。</p>' +
+      '<p>它的第 1 列是 <span class="math">(2, 0)</span>：拿 2 份第 1 列、0 份第 2 列。它的第 2 列是 <span class="math">(0, 3)</span>：拿 3 份第 2 列。數字在對角線上，其他地方全是 0——一個<b>對角矩陣</b>。我們叫它 <span class="math">D</span>。</p>' +
+      '<p>看 <span class="math">D</span> 從單位矩陣長出來：第一個數字從 1 變成 2，答案的第 1 列變成兩倍：<span class="math">(2, 1 | 3)</span>，線沒有移動。第二個數字變成 3：<span class="math">(0, 3 | 3)</span>。</p>' +
+      '<div class="try"><b>從現在起，<span class="math">U</span> 指對角線是 1 的那個矩陣，主元住在 <span class="math">D</span> 裡。</b></div>',
+    presets:[
+      ['第 1 列 × 2', function(){ animStep32({ A:UNEW32.A, b:UNEW32.b,
+        nameE:'D', nameA:'U', nameP:'DU', capA:'U | c', capP:'DU | Dc',
+        focusRow:0, workRow:0, pin:true, thickRow:0, ringE:[0,0],
+        note:'D 的第 1 列 (2, 0)：2 份第 1 列，0 份第 2 列',
+        readoutHTML:'<p>答案的第 1 列變成兩倍：<span class="math">(2, 1 | 3)</span>。線沒有移動。</p>' },
+        { e00:2 }); }],
+      ['第 2 列 × 3', function(){ animStep32({ E:[[2,0],[0,1]], A:UNEW32.A, b:UNEW32.b,
+        nameE:'D', nameA:'U', nameP:'DU', capA:'U | c', capP:'DU | Dc',
+        focusRow:1, workRow:1, pin:true, thickRow:1, ringE:[1,1],
+        note:'D 的第 2 列 (0, 3)：3 份第 2 列',
+        readoutHTML:'<p>答案的第 2 列：<span class="math">(0, 3 | 3)</span>。舊 <span class="math">U</span> 回來了。</p>' },
+        { e11:3 }); }],
+      ['D：主元住在這裡', function(){ setStep32({ E:D32, A:UNEW32.A, b:UNEW32.b,
+        nameE:'D', nameA:'U', nameP:'DU', capA:'U | c', capP:'DU | Dc', pin:true, upperTri:true,
+        note:'U：對角線是 1。D：主元 2 和 3',
+        readoutHTML:'<p><span class="math">D</span> 乘一個矩陣，就是把每一列乘以它的主元。</p>' }); }]],
+    apply:function(){ setStep32({ A:UNEW32.A, b:UNEW32.b,
+      nameE:'D', nameA:'U', nameP:'DU', capA:'U | c', capP:'DU | Dc', pin:true,
+      note:'對角線是 1 的表：x + 1/2 y = 3/2，　y = 1',
+      readoutHTML:'<p>按左邊按鈕，看 <span class="math">D</span> 從單位矩陣長出來，把舊 <span class="math">U</span> 乘回來。</p>' }); } },
+  { kicker:'第 4 步 · A = LDU', title:'乘出來檢查',
+    body:'<p>全部拼起來。<span class="math">A = L ×（舊 U）</span>，而舊 <span class="math">U = D × U</span>。所以 <span class="math">A = L × D × U</span>。</p>' +
+      '<p><span class="math">L</span> 是 <span class="math">(1, 0)</span>、<span class="math">(4, 1)</span>。<span class="math">D</span> 是 <span class="math">(2, 0)</span>、<span class="math">(0, 3)</span>。<span class="math">U</span> 是 <span class="math">(1, 1/2)</span>、<span class="math">(0, 1)</span>。</p>' +
+      '<p>檢查一下，從右邊乘起。<span class="math">D</span> 乘 <span class="math">U</span>，把 <span class="math">U</span> 的各列伸縮：第 1 列乘以 2 是 <span class="math">(2, 1)</span>，第 2 列乘以 3 是 <span class="math">(0, 3)</span>。</p>' +
+      '<p>然後 <span class="math">L</span> 把那些列混合。<span class="math">L</span> 的第 1 列是 <span class="math">(1, 0)</span>：第 1 列保持 <span class="math">(2, 1)</span>。<span class="math">L</span> 的第 2 列是 <span class="math">(4, 1)</span>：<span class="math">4 × (2, 1) = (8, 4)</span>，加上 <span class="math">(0, 3)</span>，得到 <span class="math">(8, 7)</span>。</p>' +
+      '<p><span class="math">(2, 1)</span>、<span class="math">(8, 7)</span>：那正是 <span class="math">A</span>。在圖上，<span class="math">L</span> 把躺平的磚紅色線轉回 <span class="math">8x + 7y = 15</span>。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>矩陣乘法不能交換順序（第二十五章）。<span class="math">A = LDU</span> 從右邊讀：先 <span class="math">U</span>、再 <span class="math">D</span>、最後 <span class="math">L</span>。</div>',
+    presets:[
+      ['先 D × U', function(){ setStep32({ E:D32, A:UNEW32.A, b:[0,0], noB:true,
+        nameE:'D', nameA:'U', nameP:'DU', capA:'U', capP:'DU', plane:'none',
+        note:'A = L ×（舊 U），舊 U = D × U',
+        readoutHTML:'<p><span class="math">DU</span> 的第 1 列是 <span class="math">2 × (1, 1/2) = (2, 1)</span>，第 2 列是 <span class="math">3 × (0, 1) = (0, 3)</span>。</p>' }); }],
+      ['再 L 把各列混合', function(){ animStep32({ A:UOLD32.A, b:UOLD32.b,
+        nameE:'L', nameA:'DU', nameP:'A', capA:'DU | c', capP:'A | b',
+        focusRow:1, workRow:1, pin:true, thickRow:1,
+        note:'L 的第 2 列 (4, 1)：4 × (2, 1) + (0, 3) = (8, 7)',
+        readoutHTML:'<p>磚紅色的線從躺平轉回 <span class="math">8x + 7y = 15</span>：那正是 <span class="math">A</span>。</p>' },
+        { e10:4 }); }],
+      ['A = LDU', function(){ setStep32({ E:L32, A:UOLD32.A, b:UOLD32.b,
+        nameE:'L', nameA:'DU', nameP:'A', capA:'DU | c', capP:'A | b', pin:true,
+        note:'A = (2, 1)，(8, 7) = LDU',
+        readoutHTML:'<p><span class="math">L</span> 裝乘數、<span class="math">D</span> 裝主元、<span class="math">U</span> 對角線是 1。三個因數，各管一件事。</p>' }); }]],
+    apply:function(){ setStep32({ E:D32, A:UNEW32.A, b:[0,0], noB:true,
+      nameE:'D', nameA:'U', nameP:'DU', capA:'U', capP:'DU', plane:'none',
+      note:'A = LDU：從右邊乘起檢查',
+      readoutHTML:'<p>按左邊按鈕，先乘 <span class="math">DU</span>，再讓 <span class="math">L</span> 混合。</p>' }); } },
+  { kicker:'第 5 步 · 三個動作', title:'滑動、伸縮、滑動',
+    body:'<p>還有一個看法：把 <span class="math">L</span>、<span class="math">D</span>、<span class="math">U</span> 看成整個平面的動作，就像第十章那樣。這是平面和它的單位正方形。</p>' +
+      '<p><span class="math">A</span> 乘一個點，等於 <span class="math">L(D(U 乘那個點))</span>：所以 <span class="math">U</span> 先動，接著 <span class="math">D</span>，最後 <span class="math">L</span>。</p>' +
+      '<p>先 <span class="math">U</span>：那個 1/2 把正方形橫向滑動，頂端往右移 1/2，什麼都沒有變大。再 <span class="math">D</span>：主元把它伸縮，寬變 2 倍、高變 3 倍。最後 <span class="math">L</span>：那個 4 把它往上滑，每個點上升 4 × 它的 <span class="math">x</span>。</p>' +
+      '<p>結果正是 <span class="math">A</span> 做的事：<span class="math">(1, 0)</span> 落在 <span class="math">(2, 8)</span>，<span class="math">(0, 1)</span> 落在 <span class="math">(1, 7)</span>——<span class="math">A</span> 的兩行。</p>' +
+      '<div class="try"><b><span class="math">L</span> 和 <span class="math">U</span> 只滑動；所有伸縮都在 <span class="math">D</span>，也就是主元裡。</b>拖兩支箭頭的尖端，數字跟著變；按按鈕，箭頭跟著數字走。</div>',
+    presets:[
+      ['U：1/2 橫向滑動', function(){ showPlane32();
+        mainPlane32.set([[1,0],[0,1]], 'I', '單位正方形',
+          '<p>虛線是原來的單位正方形。先讓 <span class="math">U</span> 動它。</p>');
+        mainPlane32.animateTo([[1,0.5],[0,1]], 'U', 'U：那個 1/2 把它橫向滑動',
+          '<p>頂端往右滑 1/2，什麼都沒有變大：滑動不改變大小。</p>'); }],
+      ['D：主元伸縮', function(){ showPlane32();
+        mainPlane32.set([[1,0.5],[0,1]], 'U', 'U 滑動之後',
+          '<p>接著 <span class="math">D</span> 把它伸縮。</p>');
+        mainPlane32.animateTo([[2,1],[0,3]], 'DU', 'D：寬變 2 倍、高變 3 倍',
+          '<p>主元 2 和 3 在這裡伸縮：所有大小的改變都來自 <span class="math">D</span>。</p>'); }],
+      ['L：4 往上滑', function(){ showPlane32();
+        mainPlane32.set([[2,1],[0,3]], 'DU', 'DU 伸縮之後',
+          '<p>最後 <span class="math">L</span> 把它往上滑。</p>');
+        mainPlane32.animateTo([[2,1],[8,7]], 'A = LDU', 'L：每個點上升 4 × 它的 x',
+          '<p>(1, 0) 落在 (2, 8)，(0, 1) 落在 (1, 7)：<span class="math">A</span> 的兩行。結果正是 <span class="math">A</span> 做的事。</p>'); }]],
+    apply:function(){ showPlane32();
+      mainPlane32.set([[1,0],[0,1]], 'I', '平面和它的單位正方形',
+        '<p><span class="math">Ax = L(D(Ux))</span>：<span class="math">U</span> 先動，再 <span class="math">D</span>，最後 <span class="math">L</span>。按左邊按鈕，一個一個看。</p>'); } },
+  { kicker:'第 6 步 · 小測驗', title:'小測驗：把主元拿出來',
+    body:'<p>把主元從這個 <span class="math">U</span> 裡拿出來，放進 <span class="math">D</span>。新的 <span class="math">U</span> 對角線是 1。</p>' +
+      '<div id="q6_32Host"></div>' + dragBtns21('q6_32'),
+    apply:function(){
+      setStep32({ A:[[3,6],[0,2]], b:[9,4],
+        nameE:'除以主元', nameA:'U', nameP:'新 U', capA:'U | c', capP:'新 U | c', pin:true,
+        hintText:'填好左邊的空，按「檢查」',
+        note:'U：3x + 6y = 9，　2y = 4',
+        readoutHTML:'<p>主元在 <span class="math">U</span> 的對角線上。每一列除以它的主元，右邊也要除。</p>' });
+      blankStep21([
+        { label:'<span class="math">D 的對角線放 {0} 和 {1}</span>',
+          blanks:[3,2], why:'主元是 U 的對角線：3 和 2。',
+          hint:'看 U 的對角線。' },
+        { label:'<span class="math">新 U：第 1 列 ({0}, {1} | {2})，第 2 列 (0, {3} | {4})</span>',
+          blanks:[1,2,3,1,2], why:'第 1 列 ÷ 3 = (1, 2 | 3)；第 2 列 ÷ 2 = (0, 1 | 2)。兩條線都沒有移動。',
+          hint:'每一列的每個數字都除以它的主元，右邊也一樣。' }
+      ], 'q6_32', function(){
+        mainEmat32.animateE({ e00:1/3, e11:1/2 });
+      });
+      textInputs29('#q6_32Host input');
+    } },
+  { kicker:'第 7 步 · 第二個例子', title:'第二個例子，從頭來',
+    body:'<p>再來一個，從頭開始。<span class="math">A</span> 是 <span class="math">(3, 6)</span>、<span class="math">(6, 16)</span>，聯立方程式 <span class="math">3x + 6y = 0</span>，<span class="math">6x + 16y = −4</span>，解是 <b>(2, −1)</b>。</p>' +
+      '<p>乘數是 <span class="math">ℓ = 6 ÷ 3 = 2</span>。第 2 列 − 2 × 第 1 列，留下 <span class="math">(0, 4 | −4)</span>，磚紅色的線躺平。所以 <span class="math">L</span> 是 <span class="math">(1, 0)</span>、<span class="math">(2, 1)</span>，舊 <span class="math">U</span> 是 <span class="math">(3, 6)</span>、<span class="math">(0, 4)</span>。</p>' +
+      '<p>主元是 3 和 4。第 1 列除以 3：<span class="math">(1, 2)</span>。第 2 列除以 4：<span class="math">(0, 1)</span>。線都沒有移動。</p>' +
+      '<p><span class="math">A = LDU</span>：<span class="math">L</span> 裝著它的 2，<span class="math">D</span> 裝 3 和 4，<span class="math">U</span> 對角線是 1、還裝著一個 2。</p>' +
+      '<p>現在把 <span class="math">L</span> 和 <span class="math">U</span> 並排看：<span class="math">L</span> 的 2 坐在對角線下方，<span class="math">U</span> 的 2 坐在上方，在鏡像的位置。這是因為 <span class="math">A</span> 本身沿對角線兩邊一樣：上方 6，下方 6。這種矩陣是第三十六章的主題。</p>' +
+      '<div class="try"><b>和高中接起來：</b>高中看過的對稱，之後會在矩陣上重演——<span class="math">A</span> 沿對角線對稱，<span class="math">L</span> 和 <span class="math">U</span> 就互為鏡像。先記住這個畫面。</div>',
+    presets:[
+      ['消去：ℓ = 2', function(){ animStep32({ A:[[3,6],[6,16]], b:[0,-4],
+        nameE:'E₂₁', nameP:'舊 U', capP:'舊 U | c',
+        focusRow:1, workRow:1, pin:true, upperTri:true,
+        note:'ℓ = 6 ÷ 3 = 2；第 2 列 − 2 × 第 1 列 = (0, 4 | −4)',
+        readoutHTML:'<p>磚紅色的線躺平。交點 (2, −1) 沒有動。</p>' },
+        { e10:-2 }); }],
+      ['除以主元 3 和 4', function(){ animStep32({ A:[[3,6],[0,4]], b:[0,-4],
+        nameE:'除以主元', nameA:'舊 U', nameP:'U', capA:'舊 U | c', capP:'U | c', pin:true,
+        note:'第 1 列 ÷ 3 = (1, 2 | 0)；第 2 列 ÷ 4 = (0, 1 | −1)',
+        readoutHTML:'<p>線都沒有移動。新的 <span class="math">U</span> 對角線是 1。</p>' },
+        { e00:1/3, e11:1/4 }); }],
+      ['A = LDU，鏡像的 2', function(){ setStep32({ E:[[1,0],[2,1]], A:[[3,6],[0,4]], b:[0,-4],
+        nameE:'L', nameA:'DU', nameP:'A', capA:'DU | c', capP:'A | b', pin:true,
+        note:'L 的 2 在對角線下方，U 的 2 在上方：鏡像的位置',
+        readoutHTML:'<p>因為 <span class="math">A</span> 沿對角線兩邊一樣：上方 6，下方 6。這種矩陣是第三十六章。</p>' }); }]],
+    apply:function(){ setStep32({ A:[[3,6],[6,16]], b:[0,-4], pin:true,
+      note:'3x + 6y = 0，　6x + 16y = −4',
+      readoutHTML:'<p>按左邊按鈕，從消去開始，一路做到 <span class="math">A = LDU</span>。</p>' }); } },
+  { kicker:'第 8 步 · 三乘三', title:'三乘三，一樣的做法',
+    body:'<p>三乘三，一樣的做法。這是第十八章和第二十一章課堂上的聯立方程式，消去之後：<span class="math">x + 2y + z = 2</span>，<span class="math">2y − 2z = 6</span>，<span class="math">5z = −10</span>。</p>' +
+      '<p>它的主元是 1、2 和 5。第 1 列的主元是 1：除以 1，什麼都不變。第 2 列除以 2：<span class="math">(0, 1, −1 | 3)</span>。第 3 列除以 5：<span class="math">(0, 0, 1 | −2)</span>。沒有一張平面移動。</p>' +
+      '<p><span class="math">D</span> 裝主元：1、2、5。讓 <span class="math">D</span> 從單位矩陣長出來，對角線是 1 的表就變回舊 <span class="math">U</span>。</p>' +
+      '<p><span class="math">L</span> 裝乘數：3、0 和 2。所以 <span class="math">A = LDU</span>，<span class="math">L</span> 和 <span class="math">U</span> 對角線都是 1。</p>' +
+      '<p>檢查一列：<span class="math">L</span> 的第 2 列是 <span class="math">(3, 1, 0)</span>：3 × <span class="math">DU</span> 的第 1 列 <span class="math">(1, 2, 1)</span>，加上第 2 列 <span class="math">(0, 2, −2)</span>，得到 <span class="math">(3, 8, 1)</span>——<span class="math">A</span> 的第 2 列 ✓。</p>',
+    presets:[
+      ['除以主元 1、2、5', function(){ animStep32({ n:3, A:U3OLD32.A, b:U3OLD32.b,
+        nameE:'除以主元', nameA:'舊 U', nameP:'U', capA:'舊 U | c', capP:'U | c',
+        plane:'3d', upperTri:true,
+        note:'第 1 列 ÷ 1 不變；第 2 列 ÷ 2；第 3 列 ÷ 5',
+        readoutHTML:'<p>沒有一張平面移動。新的 <span class="math">U</span> 對角線一路是 1。</p>' },
+        { e11:1/2, e22:1/5 }); }],
+      ['D 把舊 U 乘回來', function(){ animStep32({ n:3, A:U3NEW32.A, b:U3NEW32.b,
+        nameE:'D', nameA:'U', nameP:'DU', capA:'U | c', capP:'DU | Dc',
+        plane:'3d', upperTri:true,
+        note:'D 裝主元：1、2、5',
+        readoutHTML:'<p><span class="math">D</span> 從單位矩陣長出來，表變回舊 <span class="math">U</span>。</p>' },
+        { e11:2, e22:5 }); }],
+      ['L 混合：檢查第 2 列', function(){ animStep32({ n:3, A:U3OLD32.A, b:U3OLD32.b,
+        nameE:'L', nameA:'DU', nameP:'A', capA:'DU | c', capP:'A | b',
+        plane:'3d', focusRow:1, workRow:1,
+        note:'A 的第 2 列：3 × (1, 2, 1) + (0, 2, −2) = (3, 8, 1)',
+        readoutHTML:'<p><span class="math">L</span> 裝乘數 3、0、2。平面轉回 <span class="math">A | b</span>。</p>' },
+        { e10:3, e21:2 }); }]],
+    apply:function(){ setStep32({ n:3, A:U3OLD32.A, b:U3OLD32.b,
+      nameE:'除以主元', nameA:'舊 U', nameP:'U', capA:'舊 U | c', capP:'U | c',
+      plane:'3d', upperTri:true,
+      note:'消去之後：x + 2y + z = 2，　2y − 2z = 6，　5z = −10',
+      readoutHTML:'<p>主元是 1、2、5。拖圖轉動空間，按左邊按鈕一步一步看。</p>' }); } },
+  { kicker:'第 9 步 · 主元是 0', title:'一個警告：主元是 0',
+    body:'<p>一個警告。要把一列除以它的主元，主元不能是 0——除以 0 沒有意義。</p>' +
+      '<p>第二十章在主元的位置遇過一個 0：<span class="math">2y = 4</span>，<span class="math">3x + y = 5</span>。第 1 列 ÷ 0 = ？做不到。</p>' +
+      '<p>那時是交換列把問題修好，或者根本沒有主元。第三十四章會把列交換也放進分解裡：<span class="math">PA = LU</span>。</p>' +
+      '<div class="warn"><b>易錯提醒：</b><span class="math">D</span> 的對角線上不能有 0——那代表消去在那一步卡住了，要先交換列。等一下自由探索可以親手放一個 0 看看會發生什麼事。</div>',
+    presets:[
+      ['第 1 列 ÷ 0 = ?', function(){ setStep32({ A:[[0,2],[3,1]], b:[4,5], pin:true,
+        nameE:'除以主元', nameA:'A', nameP:'新表', capA:'A | b', capP:'新表',
+        focusRow:0, ringE:[0,0],
+        note:'第二十章：2y = 4，　3x + y = 5',
+        readoutHTML:'<p>主元的位置是 0：第 1 列 ÷ 0 做不到。</p>' }); }],
+      ['交換列：PA = LU', function(){ animStep32({ A:[[0,2],[3,1]], b:[4,5], pin:true,
+        nameE:'P', nameA:'A', nameP:'PA', capA:'A | b', capP:'PA | Pb',
+        note:'交換兩列，主元的位置變成 3',
+        readoutHTML:'<p>列交換把問題修好。第三十四章：<span class="math">PA = LU</span>。</p>' },
+        { e00:0, e01:1, e10:1, e11:0 }); }]],
+    apply:function(){ setStep32({ A:[[0,2],[3,1]], b:[4,5], pin:true,
+      nameE:'除以主元', nameA:'A', nameP:'新表', capA:'A | b', capP:'新表',
+      note:'第二十章：2y = 4，　3x + y = 5',
+      readoutHTML:'<p>主元不能是 0。按左邊按鈕看為什麼、怎麼辦。</p>' }); } },
+  { kicker:'第 10 步 · 換你試試', title:'換你試試：改 D 的對角線',
+    body:'<p>換你試試。新的 <span class="math">U</span> 是 <span class="math">x + 1/2 y = 3/2</span>，<span class="math">y = 1</span>。</p>' +
+      '<p>上下拖 <span class="math">D</span> 對角線上的兩個數字，直到 <span class="math">D</span> 乘 <span class="math">U</span> 是目標的舊 <span class="math">U</span>：<span class="math">(4, 2)</span>、<span class="math">(0, −3)</span>。</p>' +
+      dragBtns21('q10_32'),
+    apply:function(){
+      setStep32({ A:UNEW32.A, b:UNEW32.b, editableE:['e00','e11'],
+        nameE:'D', nameA:'U', nameP:'DU', capA:'U | c', capP:'DU | Dc', pin:true,
+        focusRow:0, workRow:0,
+        hintText:'上下拖 D 對角線上框起來的數字，看答案和線怎麼變',
+        note:'目標舊 U = (4, 2)，(0, −3)',
+        readoutHTML:'<p><span class="math">D</span> 把每一列乘以它的主元。第 1 列要從 <span class="math">(1, 1/2)</span> 變成 <span class="math">(4, 2)</span>；第 2 列要變成 <span class="math">(0, −3)</span>。</p>' });
+      dragStep21('q10_32',
+        function(){
+          var P = mainEmat32.product();
+          return P[0][0] === 4 && P[0][1] === 2 && P[1][0] === 0 && P[1][1] === -3;
+        },
+        '答對了 ✓ D 的對角線是 4 和 −3：第 1 列 × 4 = (4, 2)，第 2 列 × (−3) = (0, −3)。主元可以是負的。',
+        function(){
+          var P = mainEmat32.product();
+          return '還沒到。現在答案的第 1 列是 ' + rowStr21(P[0], true) +
+            '、第 2 列是 ' + rowStr21(P[1], true) +
+            '。第 1 列要以 4 開頭；第 2 列的主元是 −3。';
+        },
+        function(){ mainEmat32.animateE({ e00:4, e11:-3 }); });
+    } },
+  { kicker:'第 11 步 · 小測驗', title:'小測驗：找 D 的主元',
+    body:'<p><span class="math">A = (2, 4)</span>、<span class="math">(6, 7)</span>，聯立方程式 <span class="math">2x + 4y = 6</span>，<span class="math">6x + 7y = 13</span>。哪些數字放進 <span class="math">D</span> 的對角線？</p>' +
+      '<div id="q11_32Host"></div>',
+    apply:function(){
+      setStep32({ A:[[2,4],[6,7]], b:[6,13], pin:true,
+        nameE:'E₂₁', nameP:'舊 U', capP:'舊 U | c',
+        hintText:'先自己消去，再選',
+        note:'A：2x + 4y = 6，　6x + 7y = 13',
+        readoutHTML:'<p>先消去：乘數 <span class="math">ℓ = 6 ÷ 2</span>。舊 <span class="math">U</span> 的對角線，就是 <span class="math">D</span> 的對角線。</p>' });
+      buildQ11_32();
+    } }
+];
+var curStep32 = 0;
+var step32Dots = document.getElementById('step32Dots');
+STEPS32.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep32(i); });
+  step32Dots.appendChild(b);
+});
+function goStep32(i){
+  curStep32 = clamp(i, 0, STEPS32.length - 1);
+  var s = STEPS32[curStep32];
+  document.getElementById('step32Kicker').textContent = s.kicker;
+  document.getElementById('step32Title').textContent = s.title;
+  document.getElementById('step32Body').innerHTML = s.body;
+  var row = document.getElementById('preset32Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step32Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep32);
+  });
+  document.getElementById('step32Prev').disabled = curStep32 === 0;
+  document.getElementById('step32Next').textContent =
+    curStep32 === STEPS32.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step32Prev').addEventListener('click', function(){ goStep32(curStep32 - 1); });
+document.getElementById('step32Next').addEventListener('click', function(){
+  if (curStep32 === STEPS32.length - 1)
+    document.getElementById('summary32').scrollIntoView({ behavior:'smooth' });
+  else goStep32(curStep32 + 1);
+});
+
+/* ---- 章末練習第 1 組：把主元拿出來 ---- */
+blankQuiz13('split32', [
+  { label:'<span class="math">U = (2, 6)，(0, 5)：　D 放 {0} 和 {1}；　新 U 的第 1 列 = (1, {2})</span>',
+    blanks:[2,5,3], why:'主元 2 和 5。第 1 列 ÷ 2 = (1, 3)。',
+    hint:'主元在 U 的對角線上。然後第 1 列除以它的主元。' },
+  { label:'<span class="math">U = (4, −2)，(0, 3)：　D 放 {0} 和 {1}；　新 U 的第 1 列 = (1, {2})</span>',
+    blanks:[4,3,-0.5], why:'第 1 列 ÷ 4 = (1, −2/4) = (1, −1/2)。',
+    hint:'−2 ÷ 4 是分數，填 −1/2。' },
+  { label:'<span class="math">U = (−1, 3)，(0, 2)：　D 放 {0} 和 {1}；　新 U 的第 1 列 = (1, {2})</span>',
+    blanks:[-1,2,-3], why:'主元可以是負的：第 1 列 ÷ (−1) = (1, −3)。',
+    hint:'除以 −1，每個正負號都翻轉。' },
+  { label:'<span class="math">U = (3, 3, 6)，(0, 2, 4)，(0, 0, 7)：　D 放 {0}、{1}、{2}；　新 U 的第 2 列 = (0, 1, {3})</span>',
+    blanks:[3,2,7,2], why:'主元 3、2、7。第 2 列 ÷ 2 = (0, 1, 2)。',
+    hint:'三個主元，沿對角線往下。' },
+  { label:'<span class="math">U = (5, 0)，(0, 2)：　新 U = (1, {0})，(0, {1})</span>',
+    blanks:[0,1], why:'U 本來就是對角矩陣：U = D，新的 U 是 I。',
+    hint:'第 1 列 ÷ 5，第 2 列 ÷ 2。' }
+], 'split32_');
+textInputs29('#split32 input');
+
+/* ---- 章末練習第 2 組：從右邊乘回去 ---- */
+blankQuiz13('mult32', [
+  { label:'<span class="math">L = (1, 0)，(2, 1)；　D = diag(3, 1)；　U = (1, 2)，(0, 1)：　A = (3, 6)，({0}, {1})</span>',
+    blanks:[6,13], why:'DU = (3, 6)，(0, 1)。A 的第 2 列 = 2 × (3, 6) + (0, 1) = (6, 13)。',
+    hint:'先 D 把 U 的各列伸縮，然後 L 的第 2 列說：2 份第 1 列，再加第 2 列。' },
+  { label:'<span class="math">L = (1, 0)，(−1, 1)；　D = diag(2, 4)；　U = (1, 3)，(0, 1)：　A = ({0}, {1})，({2}, {3})</span>',
+    blanks:[2,6,-2,-2], why:'DU = (2, 6)，(0, 4)。第 2 列 = −(2, 6) + (0, 4) = (−2, −2)。',
+    hint:'先乘 DU：第 1 列 × 2，第 2 列 × 4。' },
+  { label:'<span class="math">L = (1, 0)，(3, 1)；　D = diag(1, −2)；　U = (1, −1)，(0, 1)：　A 的第 2 列 = ({0}, {1})</span>',
+    blanks:[3,-5], why:'DU = (1, −1)，(0, −2)。第 2 列 = 3 × (1, −1) + (0, −2) = (3, −5)。',
+    hint:'DU 的第 2 列是 (0, −2)。' },
+  { label:'<span class="math">L = (1,0,0)，(2,1,0)，(0,1,1)；　D = diag(1, 1, 3)；　U = (1,1,1)，(0,1,2)，(0,0,1)：　A 的第 3 列 = ({0}, {1}, {2})</span>',
+    blanks:[0,1,5], why:'DU = (1, 1, 1)，(0, 1, 2)，(0, 0, 3)。第 3 列 = DU 的第 2 列 + 第 3 列 = (0, 1, 5)。',
+    hint:'L 的第 3 列是 (0, 1, 1)：DU 的第 2 列加第 3 列。' }
+], 'mult32_');
+textInputs29('#mult32 input');
+
+/* ---- 章末練習第 3 組：把 A 分解成 LDU ---- */
+blankQuiz13('fact32', [
+  { label:'<span class="math">A = (2, 4)，(6, 7)：　ℓ = {0}；　D 放 {1} 和 {2}；　U = (1, {3})，(0, 1)</span>',
+    blanks:[3,2,-5,2], why:'ℓ = 6 ÷ 2 = 3；7 − 3 × 4 = −5。第 1 列 ÷ 2 = (1, 2)。',
+    hint:'先消去：第 2 列 − 3 × 第 1 列。' },
+  { label:'<span class="math">A = (1, 3)，(2, 8)：　ℓ = {0}；　D 放 {1} 和 {2}；　U = (1, {3})，(0, 1)</span>',
+    blanks:[2,1,2,3], why:'第 2 列 − 2 × 第 1 列 = (0, 2)。主元 1 和 2。',
+    hint:'8 − 2 × 3 是第二個主元。' },
+  { label:'<span class="math">A = (4, 8)，(2, 5)：　ℓ = {0}；　D 放 {1} 和 {2}；　U = (1, {3})，(0, 1)</span>',
+    blanks:[0.5,4,1,2], why:'ℓ = 2 ÷ 4 = 1/2；5 − 1/2 × 8 = 1。第 1 列 ÷ 4 = (1, 2)。',
+    hint:'這次乘數是分數，填 1/2。' },
+  { label:'<span class="math">A = (3, −3)，(−6, 10)：　ℓ = {0}；　D 放 {1} 和 {2}；　U = (1, {3})，(0, 1)</span>',
+    blanks:[-2,3,4,-1], why:'ℓ = −6 ÷ 3 = −2；10 − (−2)(−3) = 4。第 1 列 ÷ 3 = (1, −1)。',
+    hint:'ℓ 是負的；小心 −ℓ × −3。' },
+  { label:'<span class="math">A = (2, 1)，(8, 7)：　D 放 {0} 和 {1}；　U = (1, {2})，(0, 1)</span>',
+    blanks:[2,3,0.5], why:'課堂上的 A：主元 2 和 3，第 1 列 ÷ 2 = (1, 1/2)。',
+    hint:'這是這一章的矩陣。' }
+], 'fact32_');
+textInputs29('#fact32 input');
+
+/* ---- 章末練習第 4 組：親手建 D（3D） ---- */
+var HANDS32 = [
+  { sys:{ A:[[1,2,1],[0,1,-1],[0,0,1]], b:[2,3,-2] },
+    target:[[1,2,1],[0,2,-2],[0,0,5]], answer:{ e00:1, e11:2, e22:5 },
+    why:'D 的對角線是 1、2、5：課堂上的主元。第 2 列 × 2 = (0, 2, −2)，第 3 列 × 5 = (0, 0, 5)。' },
+  { sys:{ A:[[1,1,1],[0,1,2],[0,0,1]], b:[3,3,1] },
+    target:[[2,2,2],[0,-1,-2],[0,0,3]], answer:{ e00:2, e11:-1, e22:3 },
+    why:'D 的對角線是 2、−1、3。負主元把那一列的正負號翻轉。' },
+  { sys:{ A:[[1,-1,2],[0,1,1],[0,0,1]], b:[2,2,1] },
+    target:[[3,-3,6],[0,4,4],[0,0,-2]], answer:{ e00:3, e11:4, e22:-2 },
+    why:'D 的對角線是 3、4、−2：第 1 列 × 3，第 2 列 × 4，第 3 列 × (−2)。' }
+];
+var hands32Idx = 0;
+var handsEmat32 = createEmat21(document.getElementById('handsEmat32'));
+function loadHands32(i){
+  hands32Idx = i;
+  var h = HANDS32[i];
+  document.getElementById('hands32Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　改 <span class="math">D</span> 對角線上的數字，直到 <span class="math">D</span> 乘 <span class="math">U</span> 是目標：' +
+    h.target.map(function(r){ return '(' + r.join(', ') + ')'; }).join('，') + '。';
+  document.getElementById('hands32Feedback').className = 'feedback';
+  document.getElementById('hands32Next').hidden = true;
+  handsEmat32.set({ n:3, E:ident21(3), A:h.sys.A, b:h.sys.b, noB:false,
+    plane:'3d', editableE:['e00','e11','e22'], editableA:false, dragLines:false,
+    focusRow:1, ringE:null, upperTri:true, ghost:true, pin:false,
+    thickRow:null, workRow:1, nameE:'D', nameA:'U', nameP:'DU',
+    capA:'U | c', capP:'DU | Dc',
+    hintText:'拖圖轉動空間；上下拖 D 對角線上框起來的數字',
+    note:'改 D 對角線上的數字，直到 DU 是目標',
+    readoutHTML:'<p>上下拖框起來的數字。答案的每一列和平面會即時跟著變。</p>',
+    onChange:null, view:{ yaw:32, pitch:24 } });
+}
+function handsMsg32(){
+  var h = HANDS32[hands32Idx], P = handsEmat32.product();
+  var ok = Object.keys(h.answer).every(function(k){
+    return handsEmat32.state.E[+k[1]][+k[2]] === h.answer[k];
+  });
+  var bad = [0, 1, 2].find(function(i){
+    return Math.abs(P[i][i] - h.target[i][i]) > 1e-9;
+  });
+  var hint = bad === undefined
+    ? '只有 D 的對角線應該改變。'
+    : '現在答案第 ' + (bad + 1) + ' 列的主元是 ' + fmtCoord(Math.round(P[bad][bad] * 100) / 100) +
+      '，目標是 ' + fmtCoord(h.target[bad][bad]) + '。什麼乘以 1 會得到它？';
+  return { ok:ok, hint:hint,
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands32Idx === HANDS32.length - 1 ? '三題都做完了。' : '')
+      : '還沒到。' + hint };
+}
+document.getElementById('hands32Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands32Feedback');
+  var r = handsMsg32();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands32Idx < HANDS32.length - 1)
+    document.getElementById('hands32Next').hidden = false;
+});
+document.getElementById('hands32HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands32Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg32().hint;
+});
+document.getElementById('hands32Ans').addEventListener('click', function(){
+  var h = HANDS32[hands32Idx], fb = document.getElementById('hands32Feedback');
+  handsEmat32.animateE(h.answer);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands32Idx === HANDS32.length - 1 ? '三題都做完了。' : '');
+  if (hands32Idx < HANDS32.length - 1)
+    document.getElementById('hands32Next').hidden = false;
+});
+document.getElementById('hands32Next').addEventListener('click', function(){
+  if (hands32Idx < HANDS32.length - 1) loadHands32(hands32Idx + 1);
+});
+loadHands32(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playEmat32 = createEmat21(document.getElementById('playEmat32'));
+function playButtons32(activeId){
+  ['play32Zero', 'play32Neg', 'play32Off'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function resetPlay32(){
+  playButtons32(null);
+  playEmat32.set({ n:2, E:D32, A:UNEW32.A, b:UNEW32.b, noB:false,
+    plane:'2d', editableE:'all', editableA:true, dragLines:true,
+    focusRow:null, ringE:null, upperTri:false, ghost:true, pin:true,
+    thickRow:null, workRow:0, nameE:'D', nameA:'U', nameP:'DU',
+    capA:'U | c', capP:'DU | Dc',
+    hintText:'拖一條線平移；上下拖 D、U 或 c 的任何數字',
+    note:'試試看：對角線放 0、負主元、對角線外放數字',
+    readoutHTML:null, onChange:null, view:{ yaw:32, pitch:24 } });
+}
+resetPlay32();
+document.getElementById('play32Zero').addEventListener('click', function(){
+  resetPlay32();
+  playButtons32('play32Zero');
+  playEmat32.animateE({ e00:0 });
+});
+document.getElementById('play32Neg').addEventListener('click', function(){
+  resetPlay32();
+  playButtons32('play32Neg');
+  playEmat32.animateE({ e11:-3 });
+});
+document.getElementById('play32Off').addEventListener('click', function(){
+  resetPlay32();
+  playButtons32('play32Off');
+  playEmat32.animateE({ e10:2 });
+});
+document.getElementById('play32Reset').addEventListener('click', resetPlay32);
+goStep32(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -28813,7 +29598,10 @@ var CHAPTER_META = {
      eq:'<span>A = LU</span><span class="arrow">⇄</span><span>下三角 × 上三角</span>', mins:'約 11 分鐘'},
   31:{title:'為什麼 L 乾淨、E 不乾淨', sub:'中文互動線性代數 · 第四單元 第三十一章',
      lede:'把所有消去步驟裝進一個矩陣 E，數字就混在一起，冒出沒用過的 10；把所有還原步驟裝進 L，乘數各就各位、乾乾淨淨。這一章說明為什麼——關鍵在於用的是哪一列。',
-     eq:'<span>E 的 (3,1) = −ℓ₃₁ + ℓ₃₂ℓ₂₁</span><span class="arrow">⇄</span><span>L 只裝乘數</span>', mins:'約 11 分鐘'}
+     eq:'<span>E 的 (3,1) = −ℓ₃₁ + ℓ₃₂ℓ₂₁</span><span class="arrow">⇄</span><span>L 只裝乘數</span>', mins:'約 11 分鐘'},
+  32:{title:'A = LDU', sub:'中文互動線性代數 · 第四單元 第三十二章',
+     lede:'消去之後，主元坐在 U 的對角線上，L 的對角線是 1。把主元拿出來、放進對角矩陣 D，L 和 U 就長得像了：兩個都只滑動，所有伸縮都收進 D。',
+     eq:'<span>A = LDU</span><span class="arrow">⇄</span><span>滑動 · 伸縮 · 滑動</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -28847,6 +29635,7 @@ function showChapter(n, scroll){
   document.getElementById('ch29View').hidden = n !== 29;
   document.getElementById('ch30View').hidden = n !== 30;
   document.getElementById('ch31View').hidden = n !== 31;
+  document.getElementById('ch32View').hidden = n !== 32;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -28855,7 +29644,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -28901,6 +29690,7 @@ if (location.hash === '#ch28' || location.hash === '#chapter28') showChapter(28,
 if (location.hash === '#ch29' || location.hash === '#chapter29') showChapter(29, false);
 if (location.hash === '#ch30' || location.hash === '#chapter30') showChapter(30, false);
 if (location.hash === '#ch31' || location.hash === '#chapter31') showChapter(31, false);
+if (location.hash === '#ch32' || location.hash === '#chapter32') showChapter(32, false);
 
 </script>
 </body>
