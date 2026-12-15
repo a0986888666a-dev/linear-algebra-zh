@@ -643,6 +643,11 @@ footer p{margin:4px 0}
   .cost33-ctrl .pm{width:40px;height:40px}
   .keep33-table th,.keep33-table td{padding:7px 8px;font-size:.92rem}
 }
+/* 第三十五章：轉置矩陣 A → Aᵀ */
+.emat21 .cell21.diag35{background:rgba(201,138,44,.30)}
+.drag-pt35{cursor:grab;touch-action:none;outline:none}
+.drag-pt35:active{cursor:grabbing}
+.drag-pt35:focus{stroke:var(--gold);stroke-width:4}
 </style>
 </head>
 <body>
@@ -699,6 +704,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="32" aria-pressed="false">第三十二章 · A = LDU</button>
       <button type="button" data-chapter-btn="33" aria-pressed="false">第三十三章 · 消去法要多少運算？</button>
       <button type="button" data-chapter-btn="34" aria-pressed="false">第三十四章 · PA = LU</button>
+      <button type="button" data-chapter-btn="35" aria-pressed="false">第三十五章 · 轉置矩陣</button>
     </div>
   </header>
 
@@ -3890,16 +3896,120 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play34Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第五單元 第三十五章（製作中）</div>
+      <div class="k">下一章 · 第五單元 第三十五章</div>
       <h3>轉置矩陣</h3>
       <p>做得好——這是第三十四章〈PA = LU〉的結尾，也是第四單元的結尾。下一單元是轉置與向量空間：先把矩陣沿對角線翻過來，就是這一章最後遇見的 <span class="math">Pᵀ</span>。</p>
       <div class="eqs">PA = LU&nbsp;&nbsp;→&nbsp;&nbsp;轉置矩陣</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="33" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十三章〈消去法要多少運算？〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="35" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈轉置矩陣〉→</button><button class="btn ghost" type="button" data-goto-chapter="33" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十三章〈消去法要多少運算？〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十五章 ================= -->
+  <div id="ch35View" hidden>
+  <section class="block" id="chapter35">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">第五單元開始：轉置與向量空間。先把符號說清楚：<span class="math">Aᵀ</span> 讀作「A 的轉置」，把 <span class="math">A</span> 的列變成行、行變成列。橫的一排叫<b>列</b>，直的一排叫<b>行</b>；大小寫成「列 × 行」，列在前。框起來的數字可以上下拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step35Kicker"></div>
+          <h3 class="step-title" id="step35Title"></h3>
+          <div class="step-body" id="step35Body"></div>
+          <div class="preset-row" id="preset35Row"></div>
+        </div>
+        <div class="plane-wrap">
+          <div id="mainTmat35"></div>
+          <div id="mainMm35" hidden></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step35Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step35Dots"></div>
+        <button class="nav-btn primary" id="step35Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary35">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 列變成行</h3><p><span class="math">A</span> 的列變成 <span class="math">Aᵀ</span> 的行，<span class="math">A</span> 的行變成 <span class="math">Aᵀ</span> 的列：<span class="math">m × n</span> 變成 <span class="math">n × m</span>。</p></div>
+        <div class="sum-item"><h3>2 · 交換地址</h3><p><span class="math">Aᵀ</span> 第 i 列第 j 行 = <span class="math">A</span> 第 j 列第 i 行。方陣沿對角線翻過來，像一面鏡子；對角線留在原地。</p></div>
+        <div class="sum-item"><h3>3 · 翻兩次回來</h3><p><span class="math">(Aᵀ)ᵀ = A</span>。一行的轉置是一列，一列的轉置是一行。</p></div>
+        <div class="sum-item"><h3>4 · 乘積顛倒順序</h3><p><span class="math">(AB)ᵀ = BᵀAᵀ</span>：各翻一次，順序顛倒。大小也這樣檢查：<span class="math">AᵀBᵀ</span> 常常連形狀都不對。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b>轉置就是把矩陣沿對角線翻過來——列站起來、行躺下來；乘積翻過來時，順序要顛倒。下一章看翻過來和自己一模一樣的矩陣。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice35">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先寫 <span class="math">Aᵀ</span> 的列，再練大小與地址、是非題，接著乘積的轉置，最後親手做。每一列寫成（第一個數、第二個數、…）。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 寫出 Aᵀ 的列</h3>
+      <p class="sec-intro" style="margin-bottom:6px"><span class="math">Aᵀ</span> 第 k 列，就是 <span class="math">A</span> 第 k 行。</p>
+      <div id="tr35"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 大小、地址與是非題</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先填大小和地址，再判斷六句話對不對。</p>
+      <div id="size35"></div>
+      <div id="tfQuiz35" style="margin-top:18px"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 乘積的轉置</h3>
+      <p class="sec-intro" style="margin-bottom:6px">各翻一次，順序顛倒。</p>
+      <div id="prod35"></div>
+      <p style="font-weight:700;margin:18px 0 8px">三個矩陣：<span class="math">(ABC)ᵀ = (AB · C)ᵀ</span>。用規則兩次，哪一個是它？</p>
+      <div id="abc35Host"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手做</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands35Task"></div>
+          <p style="color:var(--muted);margin:0">拖箭頭尖端，或上下拖 <span class="math">A</span>、<span class="math">Aᵀ</span> 裡框起來的數字；第三題還要改大小。兩邊是同一個矩陣，改一邊，另一邊跟著變。</p>
+          <div class="action-row">
+            <button class="btn" id="hands35Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands35HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands35Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands35Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands35Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsTmat35"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground35">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。你的 <span class="math">A</span> 和它的轉置：改任何一邊的數字、改 <span class="math">A</span> 下方的大小，或拖箭頭尖端。試試看：讓每一支虛線箭頭疊在一支實線箭頭上；把 <span class="math">A</span> 改成 3 × 1；在 <span class="math">Aᵀ</span> 裡改數字，看 <span class="math">A</span>。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play35Sym">虛線疊上實線</button>
+        <button type="button" id="play35Col">A 變成 3 × 1</button>
+        <button type="button" id="play35Flip">改 Aᵀ，看 A</button>
+      </div>
+      <div class="plane-wrap" id="playTmat35"></div>
+      <div class="action-row"><button class="btn ghost" id="play35Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第五單元 第三十六章（製作中）</div>
+      <h3>對稱矩陣</h3>
+      <p>做得好——這是第三十五章〈轉置矩陣〉的結尾。下一章看一種特別的矩陣：翻過來和自己一模一樣，<span class="math">Aᵀ = A</span>，就是剛才虛線疊上實線的那種。</p>
+      <div class="eqs">Aᵀ&nbsp;&nbsp;→&nbsp;&nbsp;Aᵀ = A</div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="34" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十四章〈PA = LU〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十四章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十五章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -4363,8 +4473,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 34){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 35){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : n === 35 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -31342,6 +31452,944 @@ document.getElementById('play34Reset').addEventListener('click', resetPlay34);
 goStep34(0);
 
 /* ================= 章節切換 ================= */
+/* ================= 第三十五章：轉置矩陣 =================
+   結構、步驟順序、範例數字與練習設計比照原站第三十五章〈The Transpose〉：
+   A = (1,2,3)，(4,5,6)；方陣 (1,2,7)，(3,4,5)，(6,8,9)；平面 A = (2,1)，(−1,3)；
+   (AB)ᵀ 用 A = (1,2)，(0,1)，B = (1,0)，(3,1)；大小用 2×3 乘 3×2。
+   在原站骨架上加入自家補充：高中轉置矩陣的橋接、易錯提醒、一句話小結。 */
+var ROW35 = ['#2f6fb2', '#d95f43', '#2e8b6e'];
+function tr35(M){ return M[0].map(function(_, j){ return M.map(function(r){ return r[j]; }); }); }
+function matStr35(M){
+  return M.map(function(r){
+    return '(' + r.map(function(v){ return fmt(v); }).join(', ') + ')';
+  }).join('，');
+}
+
+/* ---- 元件：A 與 Aᵀ 並排，兩邊都能改（雙向連動），可選平面箭頭 ---- */
+function createTmat35(root){
+  var state = {
+    A: [[1,2,3],[4,5,6]], nameA: 'A', nameT: 'Aᵀ',
+    editable: 'none', hideT: false,
+    hlRowA: null, hlColA: null, hlRowT: null, hlColT: null,
+    cellA: null, cellT: null, diag: false,
+    plane: false, target: null, sizes: true, sizeCtl: false,
+    note: '', readoutHTML: null, onChange: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<div class="tmat35-plane"></div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="emat21-mats"></div>' +
+    '<div class="mm23-sizebar"></div>' +
+    '<div class="readout"></div>';
+  var eqsEl = root.querySelector('.emat21-eqs'), noteEl = root.querySelector('.eq-note');
+  var planeHost = root.querySelector('.tmat35-plane');
+  var hintEl = root.querySelector('.drag-hint');
+  var matsEl = root.querySelector('.emat21-mats');
+  var sizeEl = root.querySelector('.mm23-sizebar');
+  var readoutEl = root.querySelector('.readout');
+  planeHost.innerHTML =
+    '<svg class="plane-svg" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="座標平面：A 的行箭頭（實線）與列箭頭（虛線，Aᵀ 的行）"></svg>';
+  var svg = planeHost.querySelector('svg');
+  var gStatic = el('g', {}, svg);
+  for (var i = -RANGE; i <= RANGE; i++) if (i !== 0){
+    el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, gStatic);
+    el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, gStatic);
+  }
+  el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, gStatic);
+  el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, gStatic);
+  el('polygon', {points:px(RANGE)+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, gStatic);
+  el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, gStatic);
+  for (var t = -RANGE; t <= RANGE; t++){
+    if (t === 0) continue;
+    var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, gStatic); tx.textContent = fmt(t);
+    var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, gStatic); ty.textContent = fmt(t);
+  }
+  var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, gStatic); t0.textContent = '0';
+  var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, gStatic); xn.textContent = 'x';
+  var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, gStatic); yn.textContent = 'y';
+  var gDyn = el('g', {}, svg);
+  var rafId = null;
+  function cancelAnim(){ if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function canEdit(side){
+    if (state.editable === 'both') return true;
+    if (state.editable === 'A') return side === 'a';
+    return false;
+  }
+  function setA(i, j, v){
+    v = clamp(Math.round(v), -9, 9);
+    if (state.A[i][j] === v) return;
+    state.A[i][j] = v;
+    render();
+    if (state.onChange) state.onChange(state);
+  }
+  function matHTML(rows, side, cap){
+    var cols = rows[0].length;
+    var html = '<div class="emat21-one"><div class="emat21-cap">' + cap + '</div>' +
+      '<div class="emat21" style="grid-template-columns:repeat(' + cols + ',minmax(46px,auto))">';
+    rows.forEach(function(row, ri){
+      row.forEach(function(v, ci){
+        var cls = 'cell21';
+        var color = side === 'a' ? ROW35[ri % 3] : ROW35[ci % 3];
+        if (side === 'a'){
+          if (state.hlRowA === ri || state.hlColA === ci) cls += ' focus21';
+          if (state.cellA && state.cellA[0] === ri && state.cellA[1] === ci) cls += ' ring21';
+        } else {
+          if (state.hlRowT === ri || state.hlColT === ci) cls += ' focus21';
+          if (state.cellT && state.cellT[0] === ri && state.cellT[1] === ci) cls += ' ring21';
+        }
+        if (state.diag && ri === ci) cls += ' diag35';
+        var ed = canEdit(side);
+        if (ed) cls += ' editable';
+        html += '<div class="' + cls + '" style="color:' + color + '"' +
+          (ed ? ' tabindex="0" role="button" aria-label="' +
+            (side === 'a' ? state.nameA : state.nameT) + ' 第 ' + (ri + 1) + ' 列第 ' + (ci + 1) +
+            ' 行，上下拖或用方向鍵改"' : '') +
+          ' data-side="' + side + '" data-r="' + ri + '" data-c="' + ci + '">' + fmt(v) + '</div>';
+      });
+    });
+    return html + '</div></div>';
+  }
+  function renderMats(){
+    var m = state.A.length, n = state.A[0].length;
+    var capA = state.nameA + (state.sizes ? '（' + m + ' × ' + n + '）' : '');
+    var capT = state.nameT + (state.sizes ? '（' + n + ' × ' + m + '）' : '');
+    matsEl.innerHTML = matHTML(state.A, 'a', capA) +
+      (state.hideT ? '' : '<div class="emat21-op">→</div>' + matHTML(tr35(state.A), 't', capT));
+    matsEl.querySelectorAll('.cell21.editable').forEach(function(cellEl){
+      var side = cellEl.dataset.side, r = +cellEl.dataset.r, c = +cellEl.dataset.c;
+      function cur(){ return side === 'a' ? state.A[r][c] : state.A[c][r]; }
+      function put(v){ if (side === 'a') setA(r, c, v); else setA(c, r, v); }
+      cellEl.addEventListener('pointerdown', function(ev){
+        ev.preventDefault();
+        var startY = ev.clientY, startV = cur();
+        function move(e){ put(startV + Math.round((startY - e.clientY) / 16)); }
+        function up(){
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+          window.removeEventListener('pointercancel', up);
+        }
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', up);
+        window.addEventListener('pointercancel', up);
+      });
+      cellEl.addEventListener('keydown', function(ev){
+        if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        ev.preventDefault();
+        put(cur() + (ev.key === 'ArrowUp' ? 1 : -1));
+        var again = matsEl.querySelector('[data-side="' + side + '"][data-r="' + r + '"][data-c="' + c + '"]');
+        if (again) again.focus();
+      });
+    });
+  }
+  function renderSizes(){
+    if (!state.sizeCtl){ sizeEl.innerHTML = ''; return; }
+    var m = state.A.length, n = state.A[0].length;
+    sizeEl.innerHTML =
+      '<button type="button" data-sz="m-">列 −</button>' +
+      '<button type="button" data-sz="m+">列 +</button>' +
+      '<button type="button" data-sz="n-">行 −</button>' +
+      '<button type="button" data-sz="n+">行 +</button>';
+    sizeEl.querySelectorAll('[data-sz]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.dataset.sz;
+        var mm = clamp(m + (k === 'm+' ? 1 : k === 'm-' ? -1 : 0), 1, 3);
+        var nn = clamp(n + (k === 'n+' ? 1 : k === 'n-' ? -1 : 0), 1, 3);
+        if (mm === m && nn === n) return;
+        var out = [];
+        for (var r = 0; r < mm; r++){
+          out.push([]);
+          for (var c = 0; c < nn; c++)
+            out[r].push(r < m && c < n ? state.A[r][c] : (r === c ? 1 : 0));
+        }
+        state.A = out;
+        render();
+        if (state.onChange) state.onChange(state);
+      });
+    });
+  }
+  function arrow(x2, y2, color, dash, width){
+    var g = el('g', {}, gDyn);
+    var len = Math.hypot(x2, y2);
+    var ux = len ? x2 / len : 1, uy = len ? y2 / len : 0;
+    var ex = px(x2) - ux * 12, ey = py(y2) + uy * 12;
+    var line = el('line', {x1:px(0), y1:py(0), x2:ex, y2:ey, stroke:color,
+      'stroke-width':width || 5, 'stroke-linecap':'round'}, g);
+    if (dash) line.setAttribute('stroke-dasharray', '9 7');
+    var a = Math.atan2(py(y2) - py(0), px(x2) - px(0));
+    el('polygon', {points:
+      px(x2) + ',' + py(y2) + ' ' +
+      (px(x2) - 16 * Math.cos(a - 0.42)) + ',' + (py(y2) - 16 * Math.sin(a - 0.42)) + ' ' +
+      (px(x2) - 16 * Math.cos(a + 0.42)) + ',' + (py(y2) - 16 * Math.sin(a + 0.42)),
+      fill:color}, g);
+    return g;
+  }
+  function label(x, y, str, color, anchor){
+    var t = el('text', {x:px(x), y:py(y), 'text-anchor':anchor || 'middle',
+      'class':'pt-label', fill:color}, gDyn);
+    t.textContent = str;
+  }
+  function dragTip(x, y, color, onDrag){
+    var c = el('circle', {cx:px(x), cy:py(y), r:17, fill:'transparent',
+      stroke:color, 'stroke-width':2.5, 'class':'drag-pt35'}, gDyn);
+    c.setAttribute('tabindex', '0');
+    c.addEventListener('pointerdown', function(ev){
+      ev.preventDefault();
+      function move(e){
+        var rect = svg.getBoundingClientRect();
+        var vx = (e.clientX - rect.left) / rect.width * SIZE;
+        var vy = (e.clientY - rect.top) / rect.height * SIZE;
+        onDrag(clamp(Math.round((vx - CENTER) / SCALE), -RANGE, RANGE),
+               clamp(Math.round((CENTER - vy) / SCALE), -RANGE, RANGE));
+      }
+      function up(){
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+      }
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+  }
+  function renderPlane(){
+    var show = state.plane && state.A.length === 2 && state.A[0].length === 2;
+    planeHost.style.display = show ? '' : 'none';
+    if (!show){ hintEl.textContent = state.plane ? '平面箭頭只在 2 × 2 時出現；大小改回 2 列 2 行就會回來。' : ''; return; }
+    while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+    var A = state.A;
+    if (state.target){
+      el('circle', {cx:px(state.target[0]), cy:py(state.target[1]), r:17, fill:'none',
+        stroke:'var(--gold)', 'stroke-width':3, 'stroke-dasharray':'5 5'}, gDyn);
+      label(state.target[0] + (state.target[0] > 3 ? -0.3 : 0.3), state.target[1] - 0.8,
+        '目標 (' + fmt(state.target[0]) + ', ' + fmt(state.target[1]) + ')',
+        'var(--gold)', state.target[0] > 3 ? 'end' : 'start');
+    }
+    /* A 的行：實線（第七章的箭頭） */
+    [0, 1].forEach(function(j){
+      arrow(A[0][j], A[1][j], COL23[j], false, 6);
+      label(A[0][j] + 0.28, A[1][j] + 0.42, '第 ' + (j + 1) + ' 行', COL23[j], 'start');
+    });
+    /* A 的列 = Aᵀ 的行：虛線 */
+    [0, 1].forEach(function(i){
+      arrow(A[i][0], A[i][1], ROW35[i], true, 5);
+      label(A[i][0] + 0.28, A[i][1] - 0.55, '第 ' + (i + 1) + ' 列', ROW35[i], 'start');
+    });
+    if (state.editable !== 'none'){
+      [0, 1].forEach(function(j){
+        dragTip(A[0][j], A[1][j], COL23[j], function(x, y){ setA(0, j, x); setA(1, j, y); });
+      });
+      [0, 1].forEach(function(i){
+        dragTip(A[i][0], A[i][1], ROW35[i], function(x, y){ setA(i, 0, x); setA(i, 1, y); });
+      });
+      hintEl.textContent = '實線是 ' + state.nameA + ' 的行，虛線是 ' + state.nameA + ' 的列（也就是 ' +
+        state.nameT + ' 的行）。拖箭頭尖端，或上下拖框起來的數字。';
+    } else {
+      hintEl.textContent = '實線是 ' + state.nameA + ' 的行，虛線是 ' + state.nameA + ' 的列（也就是 ' +
+        state.nameT + ' 的行）。';
+    }
+  }
+  function render(){
+    eqsEl.innerHTML = '<div class="emat21-eq">' + state.nameA + ' → ' + state.nameT +
+      '：列變成行</div>';
+    noteEl.textContent = state.note || '';
+    renderPlane();
+    renderMats();
+    renderSizes();
+    readoutEl.innerHTML = typeof state.readoutHTML === 'function'
+      ? state.readoutHTML(state) : (state.readoutHTML || '');
+  }
+  var api = {
+    state: state, render: render,
+    set: function(cfg){
+      cancelAnim();
+      Object.keys(cfg).forEach(function(k){ state[k] = cfg[k]; });
+      if (cfg.A) state.A = copyM23(cfg.A);
+      render();
+    },
+    animateTo: function(target){
+      cancelAnim();
+      var from = {}, keys = Object.keys(target);
+      keys.forEach(function(k){ from[k] = state.A[+k[1]][+k[2]]; });
+      var t0 = performance.now(), dur = 900;
+      function frame(now){
+        var u = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - u, 3);
+        keys.forEach(function(k){
+          state.A[+k[1]][+k[2]] = Math.round(from[k] + (target[k] - from[k]) * e);
+        });
+        render();
+        if (u < 1) rafId = requestAnimationFrame(frame);
+        else { rafId = null; if (state.onChange) state.onChange(state); }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+  render();
+  return api;
+}
+
+var A1_35 = [[1,2,3],[4,5,6]];
+var SQ35 = [[1,2,7],[3,4,5],[6,8,9]];
+var PA35 = [[2,1],[-1,3]];
+var OA35 = [[1,2],[0,1]], OB35 = [[1,0],[3,1]];
+var ZA35 = [[1,0,2],[0,1,1]], ZB35 = [[1,1],[2,0],[0,3]];
+var P35 = [[0,0,1],[1,0,0],[0,1,0]];
+
+var mainTmat35 = createTmat35(document.getElementById('mainTmat35'));
+var mainMm35 = createMm23(document.getElementById('mainMm35'));
+function showTmat35(){
+  document.getElementById('mainTmat35').hidden = false;
+  document.getElementById('mainMm35').hidden = true;
+}
+function showMm35(){
+  document.getElementById('mainTmat35').hidden = true;
+  document.getElementById('mainMm35').hidden = false;
+}
+function setStep35(cfg){
+  showTmat35();
+  var base = { A: A1_35, nameA: 'A', nameT: 'Aᵀ', editable: 'none', hideT: false,
+    hlRowA: null, hlColA: null, hlRowT: null, hlColT: null,
+    cellA: null, cellT: null, diag: false, plane: false, target: null,
+    sizes: true, sizeCtl: false, note: '', readoutHTML: null, onChange: null };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainTmat35.set(base);
+}
+function setStepMm35(cfg){
+  showMm35();
+  var base = { A: OA35, B: OB35, nameA: 'A', nameB: 'B', nameC: 'AB',
+    editable: 'none', focusCol: null, focusEntry: null, hideCols: [],
+    plane: false, target: null, sizes: true, sizeCtl: false,
+    note: '', readoutHTML: null, onChange: null };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainMm35.set(base);
+}
+/* (AB)ᵀ 現場驗算：改 A、B 時讀數跟著變 */
+function prodRead35(){
+  var A = mainMm35.state.A, B = mainMm35.state.B;
+  var AB = prod23(A, B);
+  if (!AB) return '<p>大小接不上，乘不起來。</p>';
+  var ABt = tr35(AB), BtAt = prod23(tr35(B), tr35(A)), AtBt = prod23(tr35(A), tr35(B));
+  var same = function(X, Y){
+    return X && Y && X.length === Y.length && X[0].length === Y[0].length &&
+      X.every(function(r, i){ return r.every(function(v, j){ return v === Y[i][j]; }); });
+  };
+  return '<p><span class="math">(AB)ᵀ = ' + matStr35(ABt) + '</span>；' +
+    '<span class="math">BᵀAᵀ = ' + matStr35(BtAt) + '</span> ' +
+    (same(ABt, BtAt) ? '<b style="color:var(--good)">相同 ✓</b>' : '') + '；' +
+    '<span class="math">AᵀBᵀ = ' + (AtBt ? matStr35(AtBt) : '乘不起來') + '</span> ' +
+    (same(ABt, AtBt) ? '（這次剛好相同）' : '<b style="color:var(--bad)">不同 ✗</b>') + '。</p>';
+}
+function prodLive35(){
+  var host = document.querySelector('#mainMm35 .readout');
+  if (host) host.innerHTML = prodRead35();
+}
+
+/* ---- 小測驗 builders（步驟內） ---- */
+function buildQ1_35(){
+  blankQuiz13('q1_35Host', [
+    { label:'<span class="math">Aᵀ</span> 第 1 列 = ({0}, {1})', blanks:[1,3],
+      why:'Aᵀ 第 1 列是 A 第 1 行：1 和 3。',
+      hint:'Aᵀ 第 1 列是 A 第 1 行，由上往下讀。' },
+    { label:'<span class="math">Aᵀ</span> 第 2 列 = ({0}, {1})', blanks:[0,4],
+      why:'A 第 2 行：0 和 4。',
+      hint:'Aᵀ 第 2 列是 A 第 2 行，由上往下讀。' },
+    { label:'<span class="math">Aᵀ</span> 第 3 列 = ({0}, {1})', blanks:[-2,5],
+      why:'A 第 3 行：−2 和 5。負號跟著它的數字一起走。',
+      hint:'Aᵀ 第 3 列是 A 第 3 行。記得 −2 的負號。' }
+  ], 'q1_35_');
+  textInputs29('#q1_35Host input');
+}
+function buildQ3_35(){
+  var host = document.getElementById('q3_35Host');
+  var opts = [
+    { label:'AᵀBᵀ', ok:false,
+      fb:'Aᵀ 是 3 × 2，Bᵀ 是 4 × 3：中間的 2 和 4 根本接不上。順序必須顛倒。' },
+    { label:'BᵀAᵀ', ok:true,
+      fb:'各翻一次、順序顛倒：BᵀAᵀ = (4 × 3)(3 × 2) = 4 × 2，正是 2 × 4 的轉置。' },
+    { label:'BA', ok:false,
+      fb:'BA 裡面沒有翻，而且 (3 × 4)(2 × 3) 大小也接不上。' },
+    { label:'還是 AB', ok:false,
+      fb:'AB 是 2 × 4，它的轉置是 4 × 2，形狀不一樣。' }
+  ];
+  host.innerHTML = '<div class="opts"></div><div class="feedback" id="q3_35Fb"></div>';
+  var box = host.querySelector('.opts'), fb = host.querySelector('.feedback');
+  opts.forEach(function(opt){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = opt.label;
+    b.addEventListener('click', function(){
+      if (opt.ok){
+        box.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+        b.className = 'right';
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ ' + opt.fb;
+      } else {
+        b.className = 'wrong'; b.disabled = true;
+        fb.className = 'feedback show no';
+        fb.innerHTML = '再想想 ✗ ' + opt.fb;
+      }
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS35 = [
+  { kicker:'第 1 步 · 第五單元開始', title:'列變成行',
+    body:'<p>第五單元：轉置與向量空間。先把符號說清楚：<span class="math">Aᵀ</span> 讀作「A 的轉置」，就是把 <span class="math">A</span> 的<b>列變成行、行變成列</b>。橫的一排叫<b>列</b>，直的一排叫<b>行</b>。</p>' +
+      '<p>先回顧讀法。右邊的 <span class="math">A = (1, 2, 3)，(4, 5, 6)</span>：第 1 列是 (1, 2, 3)，第 2 列是 (4, 5, 6)；第 1 行是 (1, 4)，第 2 行是 (2, 5)，第 3 行是 (3, 6)。</p>' +
+      '<p>它的大小是 <span class="math">2 × 3</span>：2 列、3 行——<b>列在前，行在後</b>，永遠這個順序。</p>' +
+      '<p>第三十四章最後遇見的 <span class="math">Pᵀ</span> 就是這樣來的：排列矩陣 <span class="math">P</span> 沿對角線翻過來。這一章把這個動作講完整。</p>' +
+      '<div class="try"><b>和高中接起來：</b>高中學過轉置矩陣 <span class="math">Aᵀ</span>（也寫作 <span class="math">A<sup>t</sup></span>）：把列與行互換。這一章不只算它，還要看它對箭頭做了什麼、乘積的轉置為什麼要顛倒順序。</div>',
+    presets:[
+      ['第 1 列、第 2 列', function(){ setStep35({ hideT:true, hlRowA:0,
+        note:'第 1 列：(1, 2, 3)', readoutHTML:'<p>橫著讀。按下一個按鈕看第 2 列。</p>' }); }],
+      ['第 2 列', function(){ setStep35({ hideT:true, hlRowA:1,
+        note:'第 2 列：(4, 5, 6)', readoutHTML:'<p>兩列，每列三個數字。</p>' }); }],
+      ['第 1、2、3 行', function(){ setStep35({ hideT:true, hlColA:0,
+        note:'第 1 行：(1, 4)', readoutHTML:'<p>直著讀。第 2 行 (2, 5)，第 3 行 (3, 6)。</p>' }); }],
+      ['大小 2 × 3，列在前', function(){ setStep35({ hideT:true,
+        note:'2 × 3：2 列、3 行', readoutHTML:'<p>大小的兩個數字：<b>列在前，行在後</b>。</p>' }); }],
+      ['第三十四章的 P 與 Pᵀ', function(){ setStep35({ A:P35, nameA:'P', nameT:'Pᵀ', diag:true,
+        note:'P 沿對角線翻過來，就是 Pᵀ',
+        readoutHTML:'<p><span class="math">P = (0, 0, 1)，(1, 0, 0)，(0, 1, 0)</span>，翻過來是 <span class="math">Pᵀ = (0, 1, 0)，(0, 0, 1)，(1, 0, 0)</span>。第三十四章說 <span class="math">P⁻¹ = Pᵀ</span>。</p>' }); }]],
+    apply:function(){ setStep35({ hideT:true,
+      note:'A = (1, 2, 3)，(4, 5, 6)',
+      readoutHTML:'<p>按下方按鈕，一步一步看列與行。</p>' }); } },
+  { kicker:'第 2 步 · 轉置', title:'列站起來變成行',
+    body:'<p>現在把 <span class="math">A</span> 的每一列站起來，變成一行。</p>' +
+      '<p>第 1 列 (1, 2, 3) 站起來，變成第 1 行；第 2 列 (4, 5, 6) 站起來，變成第 2 行。得到的矩陣叫 <span class="math">Aᵀ</span>，讀作「A transpose」，A 的轉置。</p>' +
+      '<p><span class="math">Aᵀ = (1, 4)，(2, 5)，(3, 6)</span>。注意顏色：同一個數字，翻過去之後顏色不變——它只是搬了家。</p>' +
+      '<p>大小的數字也交換：<span class="math">2 × 3 → 3 × 2</span>。2 列 3 行，變成 3 列 2 行。</p>',
+    presets:[
+      ['第 1 列站起來', function(){ setStep35({ hlRowA:0, hlColT:0,
+        note:'第 1 列 (1, 2, 3) → Aᵀ 第 1 行',
+        readoutHTML:'<p>左邊亮起來的一列，右邊亮起來的一行，數字一模一樣。</p>' }); }],
+      ['第 2 列站起來', function(){ setStep35({ hlRowA:1, hlColT:1,
+        note:'第 2 列 (4, 5, 6) → Aᵀ 第 2 行',
+        readoutHTML:'<p>兩列都站起來，<span class="math">Aᵀ</span> 就完成了。</p>' }); }],
+      ['大小也交換', function(){ setStep35({ note:'2 × 3 → 3 × 2',
+        readoutHTML:'<p><span class="math">A</span> 是 2 × 3，<span class="math">Aᵀ</span> 是 3 × 2。大小的兩個數字交換位置。</p>' }); }]],
+    apply:function(){ setStep35({ note:'Aᵀ：列站起來變成行',
+      readoutHTML:'<p>右邊就是 <span class="math">Aᵀ</span>。按按鈕看每一列怎麼站起來。</p>' }); } },
+  { kicker:'第 3 步 · 換個讀法', title:'行躺下來變成列',
+    body:'<p>同一個動作，換個讀法：<span class="math">A</span> 的每一行躺下來，變成 <span class="math">Aᵀ</span> 的一列。</p>' +
+      '<p>第 1 行 (1, 4) 躺下來，是 <span class="math">Aᵀ</span> 第 1 列；第 2 行 (2, 5) 是第 2 列；第 3 行 (3, 6) 是第 3 列。</p>' +
+      '<div class="try"><b>兩句話記住：</b><span class="math">A</span> 的列 → <span class="math">Aᵀ</span> 的行；<span class="math">A</span> 的行 → <span class="math">Aᵀ</span> 的列。算 <span class="math">Aᵀ</span> 時，讀 <span class="math">A</span> 的行、寫成列，通常最順手。</div>',
+    presets:[
+      ['第 1 行躺下來', function(){ setStep35({ hlColA:0, hlRowT:0,
+        note:'第 1 行 (1, 4) → Aᵀ 第 1 列', readoutHTML:'<p>直著讀進來，橫著寫出去。</p>' }); }],
+      ['第 2 行躺下來', function(){ setStep35({ hlColA:1, hlRowT:1,
+        note:'第 2 行 (2, 5) → Aᵀ 第 2 列', readoutHTML:'<p>順序不變：上面的數字先寫。</p>' }); }],
+      ['第 3 行躺下來', function(){ setStep35({ hlColA:2, hlRowT:2,
+        note:'第 3 行 (3, 6) → Aᵀ 第 3 列', readoutHTML:'<p>三行都躺下來，<span class="math">Aᵀ</span> 寫完了。</p>' }); }]],
+    apply:function(){ setStep35({ note:'A 的行 → Aᵀ 的列',
+      readoutHTML:'<p>按按鈕，一行一行躺下來。</p>' }); } },
+  { kicker:'第 4 步 · 地址交換', title:'一個數字一個數字看',
+    body:'<p>挑一個數字追蹤它。<span class="math">Aᵀ</span> 第 1 列第 2 行是 4。它從哪裡來？<span class="math">A</span> 第 2 列第 1 行。</p>' +
+      '<p>再一個：<span class="math">Aᵀ</span> 第 3 列第 1 行是 3，來自 <span class="math">A</span> 第 1 列第 3 行。</p>' +
+      '<p>規則只有一句：<b><span class="math">Aᵀ</span> 第 i 列第 j 行 = <span class="math">A</span> 第 j 列第 i 行</b>。地址的兩個數字交換。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>「第 1 列第 2 行」和「第 2 列第 1 行」是不同的位置。轉置就是把每個數字的地址交換，所以先說列、再說行，順序不能含糊。</div>',
+    presets:[
+      ['Aᵀ 的 4 從哪來？', function(){ setStep35({ cellT:[0,1], cellA:[1,0],
+        note:'Aᵀ 第 1 列第 2 行：4 = A 第 2 列第 1 行',
+        readoutHTML:'<p>地址 (1, 2) 交換成 (2, 1)。</p>' }); }],
+      ['Aᵀ 的 3 從哪來？', function(){ setStep35({ cellT:[2,0], cellA:[0,2],
+        note:'Aᵀ 第 3 列第 1 行：3 = A 第 1 列第 3 行',
+        readoutHTML:'<p>地址 (3, 1) 交換成 (1, 3)。</p>' }); }],
+      ['規則：交換地址', function(){ setStep35({ cellA:[0,1], cellT:[1,0],
+        note:'Aᵀ 第 i 列第 j 行 = A 第 j 列第 i 行',
+        readoutHTML:'<p>例如 <span class="math">A</span> 第 1 列第 2 行的 2，搬到 <span class="math">Aᵀ</span> 第 2 列第 1 行。</p>' }); }]],
+    apply:function(){ setStep35({ note:'追蹤一個數字',
+      readoutHTML:'<p>按按鈕，看數字搬去哪裡。</p>' }); } },
+  { kicker:'第 5 步 · 方陣', title:'方陣：一面鏡子',
+    body:'<p>如果 <span class="math">A</span> 是方陣，轉置就像沿著<b>主對角線</b>放一面鏡子。主對角線是從左上到右下、列號等於行號的那串位置。</p>' +
+      '<p>看 <span class="math">A = (1, 2, 7)，(3, 4, 5)，(6, 8, 9)</span>。對角線上的 1、4、9 地址是 (1, 1)、(2, 2)、(3, 3)，交換之後還是自己，所以<b>留在原地</b>。</p>' +
+      '<p>其他數字成對交換：2 和 3 互換位置，7 和 6 互換，5 和 8 互換。跳到鏡子裡的對應位置。</p>' +
+      '<p>所以 <span class="math">Aᵀ = (1, 3, 6)，(2, 4, 8)，(7, 5, 9)</span>。</p>',
+    presets:[
+      ['主對角線', function(){ setStep35({ A:SQ35, diag:true,
+        note:'主對角線：1、4、9',
+        readoutHTML:'<p>列號等於行號的位置，就是鏡面。</p>' }); }],
+      ['對角線留在原地', function(){ setStep35({ A:SQ35, diag:true, cellA:[1,1], cellT:[1,1],
+        note:'4 的地址 (2, 2) 交換後還是 (2, 2)',
+        readoutHTML:'<p>1、4、9 都不動。</p>' }); }],
+      ['2 和 3 互換', function(){ setStep35({ A:SQ35, diag:true, cellA:[0,1], cellT:[0,1],
+        note:'A 的 2（第 1 列第 2 行）→ Aᵀ 第 2 列第 1 行',
+        readoutHTML:'<p>那裡原來是 3；3 同時搬到 2 的位置。成對交換。</p>' }); }],
+      ['7 和 6、5 和 8', function(){ setStep35({ A:SQ35, diag:true, cellA:[0,2], cellT:[0,2],
+        note:'7 ↔ 6，5 ↔ 8',
+        readoutHTML:'<p>每一對隔著對角線面對面。</p>' }); }]],
+    apply:function(){ setStep35({ A:SQ35, diag:true,
+      note:'方陣沿對角線翻過來',
+      readoutHTML:'<p>金色底的是主對角線。按按鈕看誰動、誰不動。</p>' }); } },
+  { kicker:'第 6 步 · 小測驗', title:'小測驗：寫出 Aᵀ 的每一列',
+    body:'<p>換你了。<span class="math">A = (1, 0, −2)，(3, 4, 5)</span>，在右邊。把 <span class="math">Aᵀ</span> 一列一列寫出來——記得，<span class="math">Aᵀ</span> 第 k 列就是 <span class="math">A</span> 第 k 行。</p>' +
+      '<div id="q1_35Host"></div>',
+    presets:[
+      ['先想大小', function(){ setStep35({ A:[[1,0,-2],[3,4,5]], hideT:true,
+        note:'A 是 2 × 3，Aᵀ 是 3 × 2',
+        readoutHTML:'<p><span class="math">Aᵀ</span> 有 3 列，每列 2 個數字。</p>' }); }],
+      ['揭曉 Aᵀ', function(){ setStep35({ A:[[1,0,-2],[3,4,5]],
+        note:'Aᵀ = (1, 3)，(0, 4)，(−2, 5)',
+        readoutHTML:'<p>寫完再按這個對答案。</p>' }); }]],
+    apply:function(){ setStep35({ A:[[1,0,-2],[3,4,5]], hideT:true,
+      note:'A = (1, 0, −2)，(3, 4, 5)',
+      readoutHTML:'<p><span class="math">Aᵀ</span> 先藏起來，寫完再揭曉。</p>' });
+      buildQ1_35(); } },
+  { kicker:'第 7 步 · 轉置兩次', title:'轉置兩次；一欄躺下來',
+    body:'<p>把 <span class="math">Aᵀ</span> 再轉置一次呢？列變行、行變列，再做一次，每個數字回到原來的位置：<span class="math">(Aᵀ)ᵀ = A</span>。翻兩次，互相抵銷。</p>' +
+      '<p>向量也一樣。行向量 <span class="math">x = (1, 2, 3)</span> 站著（3 × 1），它的轉置 <span class="math">xᵀ</span> 躺下來變成一列（1 × 3）：同樣的數字，躺平了。</p>' +
+      '<div class="try"><b>一句話：</b>轉置是「站起來／躺下來」的切換；切換兩次，回到原樣。</div>',
+    presets:[
+      ['A → Aᵀ', function(){ setStep35({ note:'A = (1, 2, 3)，(4, 5, 6) → Aᵀ',
+        readoutHTML:'<p>第一次翻。</p>' }); }],
+      ['Aᵀ → (Aᵀ)ᵀ', function(){ setStep35({ A:tr35(A1_35), nameA:'Aᵀ', nameT:'(Aᵀ)ᵀ',
+        note:'(Aᵀ)ᵀ = (1, 2, 3)，(4, 5, 6) = A',
+        readoutHTML:'<p>第二次翻，每個數字回家：<span class="math">(Aᵀ)ᵀ = A</span>。</p>' }); }],
+      ['x 躺下來', function(){ setStep35({ A:[[1],[2],[3]], nameA:'x', nameT:'xᵀ',
+        note:'x 是 3 × 1，xᵀ 是 1 × 3',
+        readoutHTML:'<p>一欄數字躺下來，變成一列。</p>' }); }]],
+    apply:function(){ setStep35({ note:'翻兩次會怎樣？',
+      readoutHTML:'<p>按按鈕，翻第一次、第二次，再看向量。</p>' }); } },
+  { kicker:'第 8 步 · 箭頭', title:'A 的列，也是箭頭',
+    body:'<p>回到平面。<span class="math">A = (2, 1)，(−1, 3)</span>。第七章說：<span class="math">A</span> 的<b>行</b>是箭頭——第 1 行 (2, −1)，第 2 行 (1, 3)，圖上實線那兩支。</p>' +
+      '<p>那 <span class="math">A</span> 的<b>列</b>呢？第 1 列 (2, 1)，第 2 列 (−1, 3)，也可以看成箭頭：圖上虛線那兩支。</p>' +
+      '<p>而列正是 <span class="math">Aᵀ</span> 的行。所以：<b><span class="math">Aᵀ</span> 的行箭頭，就是 <span class="math">A</span> 的列箭頭</b>。同一組數字，兩組箭頭。</p>' +
+      '<p>右邊可以拖：改一個數字，實線和虛線一起動，因為它們共用同一個數字。</p>',
+    presets:[
+      ['行的箭頭（實線）', function(){ setStep35({ A:PA35, plane:true, hlColA:0,
+        note:'第 1 行 (2, −1)，第 2 行 (1, 3)',
+        readoutHTML:'<p>實線：第七章的老朋友。</p>' }); }],
+      ['列的箭頭（虛線）', function(){ setStep35({ A:PA35, plane:true, hlRowA:0,
+        note:'第 1 列 (2, 1)，第 2 列 (−1, 3) = Aᵀ 的行',
+        readoutHTML:'<p>虛線就是 <span class="math">Aᵀ</span> 的行箭頭。</p>' }); }],
+      ['改一個數字：1 → 3', function(){ setStep35({ A:[[2,3],[-1,3]], plane:true, editable:'both',
+        cellA:[0,1], cellT:[1,0],
+        note:'第 1 列第 2 行改成 3',
+        readoutHTML:'<p>這個數字同時在第 2 行（實線）和第 1 列（虛線）裡，兩支箭頭一起動。</p>' }); }],
+      ['改對角線：2 → 4', function(){ setStep35({ A:[[4,1],[-1,3]], plane:true, editable:'both',
+        cellA:[0,0], cellT:[0,0], diag:true,
+        note:'對角線上的 2 改成 4',
+        readoutHTML:'<p>對角線的數字在 <span class="math">A</span> 和 <span class="math">Aᵀ</span> 同一個位置。</p>' }); }],
+      ['自己拖拖看', function(){ setStep35({ A:PA35, plane:true, editable:'both',
+        note:'拖箭頭或數字，兩邊一起變',
+        readoutHTML:'<p>改 <span class="math">Aᵀ</span> 裡的數字，<span class="math">A</span> 也跟著改。</p>' }); }]],
+    apply:function(){ setStep35({ A:PA35, plane:true,
+      note:'實線是行，虛線是列',
+      readoutHTML:'<p>同一組數字，兩組箭頭。</p>' }); } },
+  { kicker:'第 9 步 · 換你試試', title:'換你試試：把虛線箭頭拖到目標',
+    body:'<p><span class="math">A = (−2, 1)，(2, 3)</span>。讓<b style="color:#2f6fb2">藍色虛線箭頭</b>——<span class="math">Aᵀ</span> 第 1 行——的尖端落在目標 <span class="math">(3, −2)</span> 上。拖箭頭，或上下拖數字。</p>' +
+      '<div class="action-row"><button class="btn" id="q2_35Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q2_35Hint" type="button">提示</button>' +
+      '<button class="btn ghost" id="q2_35Ans" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q2_35Fb"></div>',
+    presets:[],
+    apply:function(){
+      setStep35({ A:[[-2,1],[2,3]], plane:true, editable:'both', target:[3,-2],
+        note:'藍色虛線 = Aᵀ 第 1 行，目標 (3, −2)',
+        readoutHTML:'<p>想清楚：藍色虛線的兩個數字，住在 <span class="math">A</span> 的哪裡？</p>' });
+      var fb = document.getElementById('q2_35Fb');
+      function msg(){
+        var A = mainTmat35.state.A;
+        if (A[0][0] === 3 && A[0][1] === -2)
+          return { ok:true, html:'答對了 ✓ <span class="math">Aᵀ</span> 第 1 行是 <span class="math">A</span> 第 1 列：最上面一列現在是 (3, −2)。' };
+        if (A[0][0] === 3 && A[1][0] === -2)
+          return { ok:false, html:'那動到的是綠色實線箭頭，<span class="math">A</span> 第 1 行。藍色虛線是 <span class="math">A</span> 第 1 列：改最上面一列。' };
+        return { ok:false, html:'藍色虛線箭頭是 <span class="math">A</span> 第 1 列。它的兩個數字就是 <span class="math">A</span> 最上面一列。' };
+      }
+      document.getElementById('q2_35Check').addEventListener('click', function(){
+        var r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = (r.ok ? '' : '還沒到。') + r.html;
+      });
+      document.getElementById('q2_35Hint').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = msg().html;
+      });
+      document.getElementById('q2_35Ans').addEventListener('click', function(){
+        mainTmat35.animateTo({ a00:3, a01:-2 });
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ <span class="math">Aᵀ</span> 第 1 行是 <span class="math">A</span> 第 1 列：最上面一列現在是 (3, −2)。';
+      });
+    } },
+  { kicker:'第 10 步 · 乘積的轉置', title:'乘積的轉置：順序顛倒',
+    body:'<p>最後一個大問題：<span class="math">(AB)ᵀ</span> 是什麼？先算乘積，再翻。</p>' +
+      '<p><span class="math">A = (1, 2)，(0, 1)</span>，<span class="math">B = (1, 0)，(3, 1)</span>。<span class="math">AB = (7, 2)，(3, 1)</span>，翻過來 <span class="math">(AB)ᵀ = (7, 3)，(2, 1)</span>。</p>' +
+      '<p>猜猜看：是 <span class="math">AᵀBᵀ</span> 嗎？算出來是 (1, 3)，(2, 7)——不對。換順序：<span class="math">BᵀAᵀ = (7, 3)，(2, 1)</span>，正好就是 <span class="math">(AB)ᵀ</span>。</p>' +
+      '<div class="try"><b>規則：<span class="math">(AB)ᵀ = BᵀAᵀ</span></b>——各翻一次，<b>順序顛倒</b>。和第二十八章的反矩陣一樣：襪子和鞋子，反序脫下來。</div>' +
+      '<div class="warn"><b>易錯提醒：</b><span class="math">(AB)ᵀ = AᵀBᵀ</span> 是最常見的錯誤。記得先顛倒，再翻。</div>',
+    presets:[
+      ['先算 AB', function(){ setStepMm35({ focusEntry:[0,0],
+        note:'AB = (7, 2)，(3, 1)',
+        readoutHTML:'<p>第 1 列第 1 行：1·1 + 2·3 = 7。其他位置同理。</p>' }); }],
+      ['翻過來：(AB)ᵀ', function(){ setStep35({ A:prod23(OA35, OB35), nameA:'AB', nameT:'(AB)ᵀ',
+        note:'(AB)ᵀ = (7, 3)，(2, 1)',
+        readoutHTML:'<p>目標就是這個。接下來看誰算得出它。</p>' }); }],
+      ['猜 AᵀBᵀ：不對', function(){ setStepMm35({ A:tr35(OA35), B:tr35(OB35),
+        nameA:'Aᵀ', nameB:'Bᵀ', nameC:'AᵀBᵀ',
+        note:'AᵀBᵀ = (1, 3)，(2, 7) ≠ (AB)ᵀ',
+        readoutHTML:'<p>順序沒顛倒，答案就不對。</p>' }); }],
+      ['BᵀAᵀ：對了', function(){ setStepMm35({ A:tr35(OB35), B:tr35(OA35),
+        nameA:'Bᵀ', nameB:'Aᵀ', nameC:'BᵀAᵀ',
+        note:'BᵀAᵀ = (7, 3)，(2, 1) = (AB)ᵀ ✓',
+        readoutHTML:'<p>各翻一次，順序顛倒。</p>' }); }],
+      ['改數字，現場驗算', function(){ setStepMm35({ editable:'both',
+        note:'上下拖 A、B 的數字',
+        readoutHTML:prodRead35(), onChange:prodLive35 }); }]],
+    apply:function(){ setStepMm35({ note:'A = (1, 2)，(0, 1)；B = (1, 0)，(3, 1)',
+      readoutHTML:'<p>按按鈕：先乘、再翻、然後猜。</p>' }); } },
+  { kicker:'第 11 步 · 為什麼', title:'為什麼順序要顛倒',
+    body:'<p>追蹤一個位置就懂了。看 <span class="math">(AB)ᵀ</span> 第 1 列第 2 行：它是 <span class="math">AB</span> 第 2 列第 1 行，也就是 <span class="math">A</span> 第 2 列 (0, 1) 乘 <span class="math">B</span> 第 1 行 (1, 3)：0·1 + 1·3 = 3。</p>' +
+      '<p>再看 <span class="math">BᵀAᵀ</span> 同一個位置（第 1 列第 2 行）：<span class="math">Bᵀ</span> 第 1 列乘 <span class="math">Aᵀ</span> 第 2 行。</p>' +
+      '<p>而 <span class="math">Bᵀ</span> 第 1 列正是 <span class="math">B</span> 第 1 行 (1, 3)；<span class="math">Aᵀ</span> 第 2 行正是 <span class="math">A</span> 第 2 列 (0, 1)。同樣的配對、同樣的和：1·0 + 3·1 = 3。</p>' +
+      '<p>每個位置都這樣，所以 <span class="math">(AB)ᵀ = BᵀAᵀ</span>，不是巧合。</p>',
+    presets:[
+      ['(AB)ᵀ 的這個位置', function(){ setStep35({ A:prod23(OA35, OB35), nameA:'AB', nameT:'(AB)ᵀ',
+        cellT:[0,1], cellA:[1,0],
+        note:'(AB)ᵀ 第 1 列第 2 行 = AB 第 2 列第 1 行 = 3',
+        readoutHTML:'<p>地址交換，老規則。</p>' }); }],
+      ['AB 怎麼算出 3', function(){ setStepMm35({ focusEntry:[1,0],
+        note:'A 第 2 列 (0, 1) · B 第 1 行 (1, 3) = 3',
+        readoutHTML:'<p>0·1 + 1·3 = 3。</p>' }); }],
+      ['BᵀAᵀ 同一個位置', function(){ setStepMm35({ A:tr35(OB35), B:tr35(OA35),
+        nameA:'Bᵀ', nameB:'Aᵀ', nameC:'BᵀAᵀ', focusEntry:[0,1],
+        note:'Bᵀ 第 1 列 (1, 3) · Aᵀ 第 2 行 (0, 1) = 3',
+        readoutHTML:'<p><span class="math">Bᵀ</span> 第 1 列 = <span class="math">B</span> 第 1 行；<span class="math">Aᵀ</span> 第 2 行 = <span class="math">A</span> 第 2 列。同樣的配對。</p>' }); }]],
+    apply:function(){ setStep35({ A:prod23(OA35, OB35), nameA:'AB', nameT:'(AB)ᵀ',
+      cellT:[0,1], cellA:[1,0],
+      note:'追蹤 (AB)ᵀ 第 1 列第 2 行',
+      readoutHTML:'<p>一個位置看懂，整條規則就懂了。</p>' }); } },
+  { kicker:'第 12 步 · 大小', title:'大小也說同樣的故事',
+    body:'<p>換一組大小不同的：<span class="math">A</span> 是 2 × 3，<span class="math">B</span> 是 3 × 2。<span class="math">AB</span> 是 2 × 2（外面的數字），所以 <span class="math">(AB)ᵀ</span> 也是 2 × 2。</p>' +
+      '<p>試 <span class="math">AᵀBᵀ</span>：(3 × 2)(2 × 3) = 3 × 3——太大了，不可能是 <span class="math">(AB)ᵀ</span>。</p>' +
+      '<p>試 <span class="math">BᵀAᵀ</span>：(2 × 3)(3 × 2) = 2 × 2，大小吻合。數字也吻合：<span class="math">AB = (1, 7)，(2, 3)</span>，<span class="math">(AB)ᵀ = (1, 2)，(7, 3) = BᵀAᵀ</span> ✓</p>' +
+      '<div class="try"><b>檢查大小是好習慣：</b>算之前先看大小接不接得上、答案形狀對不對，很多錯誤當場就現形。</div>',
+    presets:[
+      ['AB：2 × 2', function(){ setStepMm35({ A:ZA35, B:ZB35,
+        note:'(2 × 3)(3 × 2) = 2 × 2',
+        readoutHTML:'<p><span class="math">AB = (1, 7)，(2, 3)</span>。</p>' }); }],
+      ['(AB)ᵀ 還是 2 × 2', function(){ setStep35({ A:prod23(ZA35, ZB35), nameA:'AB', nameT:'(AB)ᵀ',
+        note:'(AB)ᵀ = (1, 2)，(7, 3)',
+        readoutHTML:'<p>方陣翻過來，大小不變。</p>' }); }],
+      ['AᵀBᵀ：3 × 3，太大', function(){ setStepMm35({ A:tr35(ZA35), B:tr35(ZB35),
+        nameA:'Aᵀ', nameB:'Bᵀ', nameC:'AᵀBᵀ',
+        note:'(3 × 2)(2 × 3) = 3 × 3 ≠ 2 × 2',
+        readoutHTML:'<p>大小就先出局了。</p>' }); }],
+      ['BᵀAᵀ：2 × 2 ✓', function(){ setStepMm35({ A:tr35(ZB35), B:tr35(ZA35),
+        nameA:'Bᵀ', nameB:'Aᵀ', nameC:'BᵀAᵀ',
+        note:'(2 × 3)(3 × 2) = 2 × 2，數字也對 ✓',
+        readoutHTML:'<p><span class="math">BᵀAᵀ = (1, 2)，(7, 3) = (AB)ᵀ</span>。</p>' }); }]],
+    apply:function(){ setStepMm35({ A:ZA35, B:ZB35,
+      note:'A 是 2 × 3，B 是 3 × 2',
+      readoutHTML:'<p>按按鈕，用大小檢查順序。</p>' }); } },
+  { kicker:'第 13 步 · 小測驗', title:'小測驗：哪一個是 (AB)ᵀ？',
+    body:'<p><span class="math">A</span> 是 2 × 3，<span class="math">B</span> 是 3 × 4，所以 <span class="math">AB</span> 是 2 × 4。哪一個是 <span class="math">(AB)ᵀ</span>？</p>' +
+      '<div id="q3_35Host"></div>',
+    presets:[],
+    apply:function(){ setStepMm35({ A:ZA35, B:[[1,0,0,0],[0,1,0,0],[0,0,1,0]],
+      note:'A：2 × 3　B：3 × 4　AB：2 × 4',
+      readoutHTML:'<p>先想 <span class="math">(AB)ᵀ</span> 的大小，再選。</p>' });
+      buildQ3_35(); } }
+];
+var curStep35 = 0;
+var step35Dots = document.getElementById('step35Dots');
+STEPS35.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep35(i); });
+  step35Dots.appendChild(b);
+});
+function goStep35(i){
+  curStep35 = clamp(i, 0, STEPS35.length - 1);
+  var s = STEPS35[curStep35];
+  document.getElementById('step35Kicker').textContent = s.kicker;
+  document.getElementById('step35Title').textContent = s.title;
+  document.getElementById('step35Body').innerHTML = s.body;
+  var row = document.getElementById('preset35Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step35Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep35);
+  });
+  document.getElementById('step35Prev').disabled = curStep35 === 0;
+  document.getElementById('step35Next').textContent =
+    curStep35 === STEPS35.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step35Prev').addEventListener('click', function(){ goStep35(curStep35 - 1); });
+document.getElementById('step35Next').addEventListener('click', function(){
+  if (curStep35 === STEPS35.length - 1)
+    document.getElementById('summary35').scrollIntoView({ behavior:'smooth' });
+  else goStep35(curStep35 + 1);
+});
+goStep35(0);
+
+/* ---- 章末練習第 1 組：寫出 Aᵀ 的列 ---- */
+blankQuiz13('tr35', [
+  { label:'<span class="math">A = (2, −1)，(0, 5)：　Aᵀ 第 1 列 = ({0}, {1})，第 2 列 = ({2}, {3})</span>',
+    blanks:[2,0,-1,5],
+    why:'A 第 1 行是 (2, 0)，那是 Aᵀ 第 1 列；第 2 行是 (−1, 5)。',
+    hint:'Aᵀ 第 1 列是 A 第 1 行：由上往下讀第一行。' },
+  { label:'<span class="math">A = (1, 4, −3)（一列）：　Aᵀ 是一行，由上往下 ({0}, {1}, {2})</span>',
+    blanks:[1,4,-3],
+    why:'一列三個數字站起來，變成一行三個：由上往下 1、4、−3。',
+    hint:'A 的那一列，變成 Aᵀ 的那一行，順序相同。' },
+  { label:'<span class="math">A = (3, 1)，(0, 2)，(−4, 6)：　Aᵀ 第 1 列 = ({0}, {1}, {2})，第 2 列 = ({3}, {4}, {5})</span>',
+    blanks:[3,0,-4,1,2,6],
+    why:'A 是 3 × 2，所以 Aᵀ 是 2 × 3。它的列是 A 的行：(3, 0, −4) 和 (1, 2, 6)。',
+    hint:'Aᵀ 有兩列：A 的兩行，由上往下讀。' },
+  { label:'<span class="math">A = (0, 7, 1)，(2, 0, 0)，(5, 3, 0)：　Aᵀ 第 2 列 = ({0}, {1}, {2})，第 3 列 = ({3}, {4}, {5})</span>',
+    blanks:[7,0,3,1,0,0],
+    why:'Aᵀ 第 2 列是 A 第 2 行：(7, 0, 3)。第 3 列是第 3 行：(1, 0, 0)。',
+    hint:'Aᵀ 第 2 列是 A 第 2 行，第 3 列是第 3 行。' }
+], 'tr35_');
+textInputs29('#tr35 input');
+
+/* ---- 章末練習第 2 組：大小與地址 + 是非題 ---- */
+blankQuiz13('size35', [
+  { label:'<span class="math">A 是 4 × 2。　Aᵀ 是 {0} × {1}</span>',
+    blanks:[2,4], why:'列與行交換：4 列 2 行，變成 2 列 4 行。',
+    hint:'大小的兩個數字交換位置。' },
+  { label:'<span class="math">A 是 1 × 5（一列）。　Aᵀ 是 {0} × {1}</span>',
+    blanks:[5,1], why:'一列五個數字站起來，變成一行五個。',
+    hint:'大小的兩個數字交換：一列變一行。' },
+  { label:'<span class="math">Aᵀ 第 3 列第 1 行，是 A 第 {0} 列第 {1} 行的數字</span>',
+    blanks:[1,3], why:'交換地址：Aᵀ 第 3 列第 1 行，就是 A 第 1 列第 3 行。',
+    hint:'把地址的兩個數字交換。' },
+  { label:'<span class="math">A = (6, 2, 9)，(1, 8, 4)：　Aᵀ 第 3 列第 2 行 = {0}</span>',
+    blanks:[4], why:'它是 A 第 2 列第 3 行：那個 4。',
+    hint:'交換地址：看 A 第 2 列第 3 行。' },
+  { label:'<span class="math">A = (1, 2)，(3, 4)：　(Aᵀ)ᵀ 第 1 列 = ({0}, {1})</span>',
+    blanks:[1,2], why:'翻兩次互相抵銷：(Aᵀ)ᵀ = A，所以第 1 列又是 (1, 2)。',
+    hint:'翻一次：第 1 列是 (1, 3)。再翻一次：回到 A。' }
+], 'size35_');
+textInputs29('#size35 input');
+
+var TFQ35 = [
+  { q:'2 × 3 矩陣的轉置是 3 × 2。', ans:true,
+    why:'列與行交換，大小的數字也交換。' },
+  { q:'方陣主對角線上的數字，轉置後留在原地。', ans:true,
+    why:'它們的地址是第 k 列第 k 行，交換之後不變。' },
+  { q:'<span class="math">(AB)ᵀ = AᵀBᵀ</span>，對所有 A、B 都成立。', ans:false,
+    why:'順序要顛倒：(AB)ᵀ = BᵀAᵀ。範例裡 AᵀBᵀ 得到 (1, 3)，(2, 7)，不是 (7, 3)，(2, 1)。' },
+  { q:'一行的轉置是一列。', ans:true,
+    why:'n × 1 變成 1 × n：同樣的數字躺下來。' },
+  { q:'<span class="math">(Aᵀ)ᵀ = A</span>。', ans:true,
+    why:'翻兩次，每個數字回到原位。' },
+  { q:'<span class="math">Iᵀ = I</span>（單位矩陣）。', ans:true,
+    why:'1 都在對角線上，留在原地；其他都是 0，0 落在 0 上。' }
+];
+(function tfQuiz35(){
+  var host = document.getElementById('tfQuiz35');
+  var picked = TFQ35.map(function(){ return null; });
+  host.innerHTML = TFQ35.map(function(item, i){
+    return '<div class="tf22-row"><div class="tf22-q">' + (i + 1) + '. ' + item.q + '</div>' +
+      '<div class="tf22-btns">' +
+      '<button type="button" data-tf35="' + i + '" data-val="1" aria-pressed="false">對</button>' +
+      '<button type="button" data-tf35="' + i + '" data-val="0" aria-pressed="false">錯</button>' +
+      '</div></div>';
+  }).join('') +
+    '<div class="action-row"><button class="btn ghost" type="button" id="tf35Check">檢查</button></div>' +
+    '<div class="feedback" id="tf35Fb"></div>';
+  host.querySelectorAll('[data-tf35]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = +b.dataset.tf35;
+      picked[i] = b.dataset.val === '1';
+      host.querySelectorAll('[data-tf35="' + i + '"]').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
+    });
+  });
+  document.getElementById('tf35Check').addEventListener('click', function(){
+    var fb = document.getElementById('tf35Fb');
+    var bad = [];
+    TFQ35.forEach(function(item, i){ if (picked[i] !== item.ans) bad.push(i); });
+    fb.className = 'feedback show ' + (bad.length ? 'no' : 'ok');
+    fb.innerHTML = bad.length
+      ? '還不對。' + bad.map(function(i){
+          return '第 ' + (i + 1) + ' 句' + (picked[i] === null ? '還沒選' : '答錯了') +
+            '：' + TFQ35[i].why;
+        }).join(' ')
+      : '答對了 ✓ ' + TFQ35.map(function(item){ return item.why; }).join(' ');
+  });
+})();
+
+/* ---- 章末練習第 3 組：乘積的轉置 + (ABC)ᵀ ---- */
+blankQuiz13('prod35', [
+  { label:'<span class="math">A = (1, 1)，(0, 2)，B = (3, 0)，(1, 1)：　BᵀAᵀ 第 1 列 = ({0}, {1})，第 2 列 = ({2}, {3})</span>',
+    blanks:[4,2,1,2],
+    why:'AB = (4, 1)，(2, 2)。BᵀAᵀ = (AB)ᵀ = (4, 2)，(1, 2)。驗算一個：Bᵀ 第 1 列 (3, 1) 乘 Aᵀ 第 1 行 (1, 1)，3 + 1 = 4。',
+    hint:'最省事：先算 AB，再翻。BᵀAᵀ 就是 (AB)ᵀ。' },
+  { label:'<span class="math">A = (2, 0)，(1, 3)，x = (1, 2)（一行）：　xᵀAᵀ = ({0}, {1})</span>',
+    blanks:[2,7],
+    why:'Ax = (2, 7)（一行）。xᵀAᵀ = (Ax)ᵀ：同樣的數字，躺成一列。',
+    hint:'xᵀAᵀ 是 Ax 的轉置。先算 Ax，再躺下來。' },
+  { label:'<span class="math">A 是 2 × 3，B 是 3 × 5。　(AB)ᵀ 是 {0} × {1}，Bᵀ 是 {2} × {3}</span>',
+    blanks:[5,2,5,3],
+    why:'AB 是 2 × 5，所以 (AB)ᵀ 是 5 × 2。Bᵀ 是 5 × 3，而 BᵀAᵀ = (5 × 3)(3 × 2) = 5 × 2，吻合。',
+    hint:'先找 AB 的大小（外面的數字），再交換。Bᵀ 就交換 B 的大小。' }
+], 'prod35_');
+textInputs29('#prod35 input');
+
+(function abcQuiz35(){
+  var host = document.getElementById('abc35Host');
+  var opts = [
+    { label:'AᵀBᵀCᵀ', ok:false, fb:'那保持了順序。每翻一次乘積，順序就顛倒一次。' },
+    { label:'CᵀBᵀAᵀ', ok:true,
+      fb:'(AB · C)ᵀ = Cᵀ(AB)ᵀ = CᵀBᵀAᵀ：各翻一次，整個順序顛倒。' },
+    { label:'CᵀAᵀBᵀ', ok:false, fb:'(AB)ᵀ 是 BᵀAᵀ，不是 AᵀBᵀ：裡面那一對也要顛倒。' },
+    { label:'CBA', ok:false, fb:'那些還沒翻：每個因數都要自己的 ᵀ。' }
+  ];
+  host.innerHTML = '<div class="opts"></div><div class="feedback" id="abc35Fb"></div>';
+  var box = host.querySelector('.opts'), fb = host.querySelector('.feedback');
+  opts.forEach(function(opt){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = opt.label;
+    b.addEventListener('click', function(){
+      if (opt.ok){
+        box.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+        b.className = 'right';
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ ' + opt.fb;
+      } else {
+        b.className = 'wrong'; b.disabled = true;
+        fb.className = 'feedback show no';
+        fb.innerHTML = '再想想 ✗ ' + opt.fb;
+      }
+    });
+    box.appendChild(b);
+  });
+})();
+
+/* ---- 章末練習第 4 組：親手做（原站 HANDQ） ---- */
+var HANDS35 = [
+  { task:'改 <span class="math">A</span>，讓 <span class="math">Aᵀ = (1, 4)，(−2, 0)</span>。',
+    sizeCtl:false,
+    test:function(A){ var T = tr35(A);
+      return A.length === 2 && A[0].length === 2 &&
+        T[0][0] === 1 && T[0][1] === 4 && T[1][0] === -2 && T[1][1] === 0; },
+    why:'A = (1, −2)，(4, 0)：它的行 (1, 4) 和 (−2, 0) 就是 Aᵀ 的列。',
+    hint:function(){ return 'Aᵀ 第 1 列 (1, 4)，必須是 A 第 1 行。你也可以直接改 Aᵀ 裡的數字。'; },
+    ans:{ a00:1, a01:-2, a10:4, a11:0 } },
+  { task:'讓 <span class="math">Aᵀ</span> 第 2 行（珊瑚色虛線箭頭）的尖端落在 <span class="math">(−3, 2)</span>。拖它，或改數字。',
+    sizeCtl:false,
+    test:function(A){ return A.length === 2 && A[0].length === 2 && A[1][0] === -3 && A[1][1] === 2; },
+    why:'Aᵀ 第 2 行是 A 第 2 列：(−3, 2) 橫在 A 的最下面一列。',
+    hint:function(A){ return (A[0][1] === -3 && A[1][1] === 2)
+      ? '那動到的是紫色箭頭，A 第 2 行。珊瑚色虛線是 A 第 2 列：最下面一列。'
+      : '珊瑚色虛線箭頭是 A 第 2 列。它的數字在 A 最下面一列。'; },
+    ans:{ a10:-3, a11:2 } },
+  { task:'改 <span class="math">A</span> 的大小和數字，讓 <span class="math">Aᵀ</span> 是那一列 <span class="math">(1, 2, 3)</span>。',
+    sizeCtl:true,
+    test:function(A){ return A.length === 3 && A[0].length === 1 &&
+      A[0][0] === 1 && A[1][0] === 2 && A[2][0] === 3; },
+    why:'A 必須是那一行 (1, 2, 3)：3 × 1。它的轉置躺下來變成一列。',
+    hint:function(A){ return (A.length === 1 && A[0].length === 3)
+      ? 'A 現在是一列，所以 Aᵀ 是一行。讓 A 變成一行：3 列、1 行。'
+      : 'Aᵀ 是 1 × 3，所以 A 必須是 3 × 1：三列、一行。用 A 下方的按鈕改大小。'; },
+    ans:null }
+];
+var hands35Idx = 0;
+var handsTmat35 = createTmat35(document.getElementById('handsTmat35'));
+function loadHands35(i){
+  hands35Idx = i;
+  var h = HANDS35[i];
+  document.getElementById('hands35Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands35Feedback').className = 'feedback';
+  document.getElementById('hands35Next').hidden = true;
+  handsTmat35.set({ A:[[1,0],[0,1]], nameA:'A', nameT:'Aᵀ', editable:'both',
+    hideT:false, hlRowA:null, hlColA:null, hlRowT:null, hlColT:null,
+    cellA:null, cellT:null, diag:false, plane:true, target:null,
+    sizes:true, sizeCtl:h.sizeCtl,
+    note:'A 從單位矩陣開始',
+    readoutHTML:'<p>拖箭頭、上下拖數字' + (h.sizeCtl ? '，或改大小' : '') + '；<span class="math">A</span> 和 <span class="math">Aᵀ</span> 兩邊都能改。</p>',
+    onChange:null });
+}
+function handsMsg35(){
+  var h = HANDS35[hands35Idx], A = handsTmat35.state.A;
+  var ok = h.test(A);
+  return { ok:ok, hint:h.hint(A),
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands35Idx === HANDS35.length - 1 ? '三題都做完了。' : '')
+      : '還沒到。' + h.hint(A) };
+}
+document.getElementById('hands35Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands35Feedback');
+  var r = handsMsg35();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands35Idx < HANDS35.length - 1)
+    document.getElementById('hands35Next').hidden = false;
+});
+document.getElementById('hands35HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands35Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg35().hint;
+});
+document.getElementById('hands35Ans').addEventListener('click', function(){
+  var h = HANDS35[hands35Idx], fb = document.getElementById('hands35Feedback');
+  if (h.ans) handsTmat35.animateTo(h.ans);
+  else handsTmat35.set({ A:[[1],[2],[3]] });
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands35Idx === HANDS35.length - 1 ? '三題都做完了。' : '');
+  if (hands35Idx < HANDS35.length - 1)
+    document.getElementById('hands35Next').hidden = false;
+});
+document.getElementById('hands35Next').addEventListener('click', function(){
+  if (hands35Idx < HANDS35.length - 1) loadHands35(hands35Idx + 1);
+});
+loadHands35(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playTmat35 = createTmat35(document.getElementById('playTmat35'));
+function playButtons35(activeId){
+  ['play35Sym', 'play35Col', 'play35Flip'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function resetPlay35(){
+  playButtons35(null);
+  playTmat35.set({ A:PA35, nameA:'A', nameT:'Aᵀ', editable:'both',
+    hideT:false, hlRowA:null, hlColA:null, hlRowT:null, hlColT:null,
+    cellA:null, cellT:null, diag:false, plane:true, target:null,
+    sizes:true, sizeCtl:true,
+    note:'你的 A 和它的轉置',
+    readoutHTML:'<p>試試看：讓每一支虛線箭頭疊在一支實線箭頭上；把 <span class="math">A</span> 改成 3 × 1；在 <span class="math">Aᵀ</span> 裡改數字，看 <span class="math">A</span> 跟著變。</p>',
+    onChange:null });
+}
+document.getElementById('play35Sym').addEventListener('click', function(){
+  playButtons35('play35Sym');
+  playTmat35.set({ A:[[2,1],[1,3]], diag:true,
+    note:'虛線疊上實線：A = Aᵀ',
+    readoutHTML:'<p>第 1 列 = 第 1 行、第 2 列 = 第 2 行，<span class="math">A</span> 和 <span class="math">Aᵀ</span> 一模一樣。這種矩陣叫<b>對稱矩陣</b>——下一章的主角。</p>' });
+});
+document.getElementById('play35Col').addEventListener('click', function(){
+  playButtons35('play35Col');
+  playTmat35.set({ A:[[1],[2],[3]], diag:false,
+    note:'A 是 3 × 1，Aᵀ 躺下來是 1 × 3',
+    readoutHTML:'<p>一行站著，轉置躺下來。用大小按鈕改回去，平面箭頭就會回來。</p>' });
+});
+document.getElementById('play35Flip').addEventListener('click', function(){
+  playButtons35('play35Flip');
+  playTmat35.set({ A:A1_35, diag:false,
+    note:'在 Aᵀ 裡改數字，看 A',
+    readoutHTML:'<p>上下拖 <span class="math">Aᵀ</span> 裡框起來的數字：左邊 <span class="math">A</span> 對應位置的數字跟著變，因為它們是同一個數字。</p>' });
+});
+document.getElementById('play35Reset').addEventListener('click', resetPlay35);
+resetPlay35();
+
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
      lede:'先點一杯咖啡，慢慢來。線性代數的起點其實很樸素：一條寫在紙上的方程式，畫出來就是一條直線。改一個數字，直線就跟著動；拖動直線，數字也跟著改。兩邊永遠說著同一件事。',
@@ -31444,7 +32492,10 @@ var CHAPTER_META = {
      eq:'<span>(n³ − n)/3</span><span class="arrow">≈</span><span>n³/3</span><span class="arrow">⇄</span><span>b 只花 n²</span>', mins:'約 10 分鐘'},
   34:{title:'PA = LU', sub:'中文互動線性代數 · 第四單元 第三十四章',
      lede:'主元位置出現 0，A = LU 就分解不下去。這一章先把列排成好順序，再消去：PA = LU，L 裝乘數、U 裝主元。還會遇見 P⁻¹ = Pᵀ，替第五單元的轉置開門。第四單元在這一章收尾。',
-     eq:'<span>PA = LU</span><span class="arrow">⇄</span><span>先排好順序，再消去</span>', mins:'約 11 分鐘'}
+     eq:'<span>PA = LU</span><span class="arrow">⇄</span><span>先排好順序，再消去</span>', mins:'約 11 分鐘'},
+  35:{title:'轉置矩陣', sub:'中文互動線性代數 · 第五單元 第三十五章',
+     lede:'第五單元開始。把矩陣沿對角線翻過來：列站起來變成行，行躺下來變成列。同一組數字，兩組箭頭；乘積翻過來時，順序還要顛倒——(AB)ᵀ = BᵀAᵀ。',
+     eq:'<span>A → Aᵀ</span><span class="arrow">⇄</span><span>列變成行</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -31481,6 +32532,7 @@ function showChapter(n, scroll){
   document.getElementById('ch32View').hidden = n !== 32;
   document.getElementById('ch33View').hidden = n !== 33;
   document.getElementById('ch34View').hidden = n !== 34;
+  document.getElementById('ch35View').hidden = n !== 35;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -31489,7 +32541,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -31538,6 +32590,7 @@ if (location.hash === '#ch31' || location.hash === '#chapter31') showChapter(31,
 if (location.hash === '#ch32' || location.hash === '#chapter32') showChapter(32, false);
 if (location.hash === '#ch33' || location.hash === '#chapter33') showChapter(33, false);
 if (location.hash === '#ch34' || location.hash === '#chapter34') showChapter(34, false);
+if (location.hash === '#ch35' || location.hash === '#chapter35') showChapter(35, false);
 
 </script>
 </body>
