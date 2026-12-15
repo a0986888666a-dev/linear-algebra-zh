@@ -399,6 +399,42 @@ footer p{margin:4px 0}
 .colform14 .part14.hl14{box-shadow:inset 0 0 0 3px var(--gold);background:var(--card2)}
 .colform14 .centry14{padding:0 .18em;border-radius:8px}
 .colform14 .centry14.editable{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;background:rgba(201,138,44,.16)}
+/* 第十六章：消去法（增廣矩陣與列運算） */
+.eq16{display:grid;gap:2px;justify-items:center}
+.eq16-line{font-family:"Noto Serif TC",serif;font-size:clamp(1.35rem,4.8vw,1.95rem);
+  font-weight:700;font-style:italic;line-height:1.45;white-space:nowrap}
+.eq16-line .rowlab{font-family:"Noto Sans TC",sans-serif;font-style:normal;font-size:.62em;
+  font-weight:900;margin-right:.7em;vertical-align:.18em}
+.eq16-line .zero{opacity:.38}
+.mat16-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
+.mat16-cap{display:grid;grid-template-columns:52px 52px 18px 52px;gap:6px;text-align:center;
+  font-family:"Noto Serif TC",serif;font-weight:900;color:var(--muted);font-size:1.05rem}
+.mat16{display:grid;grid-template-columns:52px 52px 18px 52px;gap:6px;align-items:center;
+  padding:10px 14px;border-left:3.5px solid var(--coffee2);border-right:3.5px solid var(--coffee2);
+  border-radius:10px;background:var(--card2)}
+.mat16 .cell16{position:relative;text-align:center;font-family:"Noto Serif TC",serif;
+  font-size:1.55rem;font-weight:700;line-height:1.5;padding:2px 0;border-radius:10px;min-height:44px;
+  display:grid;place-items:center}
+.mat16 .cell16.bcol{color:var(--gold)}
+.mat16 .cell16.editable{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:rgba(201,138,44,.14)}
+.mat16 .cell16.ring16{box-shadow:inset 0 0 0 3px var(--gold)}
+.mat16 .cell16.ring16dash{box-shadow:inset 0 0 0 3px var(--accent);border-radius:50%}
+.mat16 .div16{width:0;height:100%;min-height:96px;border-left:3px dashed var(--muted);margin:0 auto}
+.mat16 .rowbar16{position:absolute;left:-24px;top:18%;width:8px;height:64%;border-radius:4px}
+.work16{font-family:"Noto Serif TC",serif;font-size:clamp(1.15rem,4vw,1.5rem);font-weight:700;
+  line-height:1.9;text-align:center;margin:10px 0;color:var(--coffee2)}
+.work16 .rule16{border-top:3px solid var(--coffee2);width:min(340px,86%);margin:2px auto}
+.work16 .lab16{font-family:"Noto Sans TC",sans-serif;font-size:.8em;font-weight:900}
+.op16{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;
+  font-family:"Noto Serif TC",serif;font-size:1.35rem;font-weight:700;color:var(--coffee2)}
+.op16 .pill16{display:inline-block;min-width:56px;padding:2px 12px;border:3px solid var(--gold);
+  border-radius:12px;background:var(--card);text-align:center;font-style:normal}
+.op16 .pill16.editable{cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.op16-ctrl{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px}
+.op16-ctrl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);
+  background:var(--card);color:var(--coffee2);font-size:1.25rem;font-weight:900;padding:0}
+.op16-ctrl input[type=range]{width:min(320px,58vw);accent-color:var(--accent);height:36px;margin:0}
 /* 第十五章：數字比座標軸還多（長條圖） */
 .bars15-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
 .bars15-host{flex:1 1 420px;min-width:0}
@@ -458,6 +494,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="13" aria-pressed="false">第十三章 · 空間中的三個行向量</button>
       <button type="button" data-chapter-btn="14" aria-pressed="false">第十四章 · 對每個 b 都解得出來嗎？</button>
       <button type="button" data-chapter-btn="15" aria-pressed="false">第十五章 · 數字比座標軸還多</button>
+      <button type="button" data-chapter-btn="16" aria-pressed="false">第十六章 · 消去法：兩條方程式</button>
     </div>
   </header>
 
@@ -1843,15 +1880,106 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play15Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">第二單元預告 · 第十六章（製作中）</div>
+      <div class="k">第二單元 · 第十六章</div>
       <h3>消去法：兩條方程式</h3>
       <p>恭喜——這是第十五章〈數字比座標軸還多〉的結尾，也是第一單元的結尾。下一單元學消去法：一步一步，找出任何聯立方程式的混合。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="14" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十四章〈對每個 b 都解得出來嗎？〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="16" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈消去法：兩條方程式〉→</button><button class="btn ghost" type="button" data-goto-chapter="14" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十四章〈對每個 b 都解得出來嗎？〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第十六章 ================= -->
+  <div id="ch16View" hidden>
+  <section class="block" id="chapter16">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">第二單元開始。第一單元我們看圖：兩條線相交、行向量湊成 b。這一章換個做法：<b>用手算，算得精確，完全不用畫圖</b>。訣竅是讓其中一條線<b>躺平</b>——把一條方程式的 <span class="math">x</span> 拿掉。橫的一排叫<b>列</b>，直的一排叫<b>行</b>；兩條方程式叫第 1 列、第 2 列。顏色整章固定：第 1 列<span style="color:#1f7a8c;font-weight:900">藍綠色</span>、第 2 列<span style="color:#b4552d;font-weight:900">磚紅色</span>、右邊的數字 <span style="color:var(--gold);font-weight:900">琥珀色</span>。乘數和數字都可以拖，手機觸控也行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step16Kicker"></div>
+          <h3 class="step-title" id="step16Title"></h3>
+          <div class="step-body" id="step16Body"></div>
+          <div class="preset-row" id="preset16Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainElim16"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step16Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step16Dots"></div>
+        <button class="nav-btn primary" id="step16Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary16">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 拿掉 x</h3><p>要消去 <span class="math">x</span>：從第 2 列<b>減去第 1 列的某個倍數</b>。</p></div>
+        <div class="sum-item"><h3>2 · 選對倍數</h3><p>選那個讓 <span class="math">x</span> 前面的數<b>對齊</b>的倍數：第 1 列 1 個 <span class="math">x</span>、第 2 列 3 個 <span class="math">x</span>，就取 3 倍。</p></div>
+        <div class="sum-item"><h3>3 · 等量減等量</h3><p>等量減等量還是等量：每個解都留著，線繞著<b>交點</b>轉，交點不動。</p></div>
+        <div class="sum-item"><h3>4 · 先 y 後 x，再檢查</h3><p>第 2 列只剩 <span class="math">y</span>；求出 <span class="math">y</span>，代回第 1 列求 <span class="math">x</span>，最後<b>代回原來的方程式檢查</b>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice16">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先算新的第 2 列，再找乘數，接著從頭到尾解完，最後親手拖乘數讓線躺平。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 算出新的第 2 列</h3>
+      <p class="sec-intro" style="margin-bottom:6px">算出新的第 2 列。<span class="math">x</span> 不見了，所以只剩 <span class="math">y</span> 和右邊的數。</p>
+      <div id="newQuiz16"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 找乘數</h3>
+      <p class="sec-intro" style="margin-bottom:6px">第 1 列的幾倍，能把第 2 列的 <span class="math">x</span> 拿掉？</p>
+      <div id="multQuiz16"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 用消去法解完</h3>
+      <p class="sec-intro" style="margin-bottom:6px">用消去法解，再代回兩條方程式檢查。</p>
+      <div id="solveQuiz16"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 讓它躺平</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="flat16Task"></div>
+          <p style="color:var(--muted);margin:0">拖框起來的乘數（或拉滑桿、按 + / −），直到磚紅色的線躺平。</p>
+          <div class="action-row">
+            <button class="btn" id="flat16Check" type="button">檢查</button>
+            <button class="btn ghost" id="flat16HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="flat16Ans" type="button">看答案</button>
+            <button class="btn ghost" id="flat16Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="flat16Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="flatElim16"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground16">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的聯立方程式。拖乘數、改任何數字、拖任何一條線，看第 2 列繞著交點擺動。這裡不判對錯。試試看：讓它躺平、讓它站起來；改第 1 列，再找新的乘數。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playElim16"></div>
+      <div class="action-row"><button class="btn ghost" id="play16Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第十七章（製作中）</div>
+      <h3>主元與乘數</h3>
+      <p>恭喜——這是第十六章〈消去法：兩條方程式〉的結尾。下一章替我們剛用的數字取名字，並看乘數是負數、或分數的時候怎麼辦。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="15" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十五章〈數字比座標軸還多〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十五章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十六章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -2315,8 +2443,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 15){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 16){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -14756,6 +14884,794 @@ resetPlay15();
 document.getElementById('play15Reset').addEventListener('click', resetPlay15);
 goStep15(0);
 
+/* ================= 第十六章：消去法，兩條方程式 =================
+   結構、步驟順序、範例數字與練習設計比照原站第十六章
+   Elimination: Two Equations，以繁體中文重講。
+   橫排叫「列」、直排叫「行」：第 1 列、第 2 列是兩條方程式，
+   增廣矩陣 [A | b] 的直排是行。 */
+function eqHTML16(a, b, c){
+  function t(coef, sym, first){
+    var body;
+    if (Math.abs(coef) < 1e-9) body = '<span class="zero">0' + sym + '</span>';
+    else if (Math.abs(Math.abs(coef) - 1) < 1e-9) body = sym;
+    else body = fmt(Math.abs(coef)) + sym;
+    if (first) return (coef < -1e-9 ? '−' : '') + body;
+    return (coef < -1e-9 ? ' − ' : ' + ') + body;
+  }
+  return t(a, 'x', true) + t(b, 'y', false) + ' = ' + fmt(c);
+}
+function row2Of16(s){
+  return [s.A[1][0] - s.l * s.A[0][0], s.A[1][1] - s.l * s.A[0][1], s.b[1] - s.l * s.b[0]];
+}
+function createElim16(root){
+  var state = {
+    A: [[1,2],[3,4]], b: [5,11], l: 0,
+    showMat: false, showOp: false, showMeet: true, ghost: true, pin: false,
+    thick1: false, thick2: false, hlCells: [], workLine: null,
+    editableNums: false, editableL: false, dragLines: false,
+    note: '', readoutHTML: null, onChange: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="eq16" aria-live="polite"></div><div class="eq-note"></div></div>' +
+    '<svg class="plane-svg" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="座標平面與兩條直線"></svg>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="mat16-host"></div>' +
+    '<div class="op16-host"></div>' +
+    '<div class="readout"></div>';
+  var eqEl = root.querySelector('.eq16'), noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('svg'), hintEl = root.querySelector('.drag-hint');
+  var matHost = root.querySelector('.mat16-host'), opHost = root.querySelector('.op16-host');
+  var readoutEl = root.querySelector('.readout');
+  var gStatic = el('g', {}, svg);
+  for (var i = -RANGE; i <= RANGE; i++) if (i !== 0){
+    el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, gStatic);
+    el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, gStatic);
+  }
+  el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, gStatic);
+  el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, gStatic);
+  el('polygon', {points:px(RANGE)+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, gStatic);
+  el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, gStatic);
+  for (var t = -RANGE; t <= RANGE; t++){
+    if (t === 0) continue;
+    var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, gStatic); tx.textContent = fmt(t);
+    var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, gStatic); ty.textContent = fmt(t);
+  }
+  var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, gStatic); t0.textContent = '0';
+  var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, gStatic); xn.textContent = 'x';
+  var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, gStatic); yn.textContent = 'y';
+  var gDyn = el('g', {}, svg);
+  var rafId = null;
+  function cancelAnim(){ if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function meet(){
+    return meetOf({a:state.A[0][0], b:state.A[0][1], c:state.b[0]},
+                  {a:state.A[1][0], b:state.A[1][1], c:state.b[1]});
+  }
+  function svgPoint(ev){
+    var r = svg.getBoundingClientRect();
+    return { x: clamp(Math.round(((ev.clientX-r.left)/r.width*SIZE - CENTER)/SCALE), -RANGE, RANGE),
+             y: clamp(Math.round((CENTER - (ev.clientY-r.top)/r.height*SIZE)/SCALE), -RANGE, RANGE) };
+  }
+  function dragLine(hit, onMove){
+    hit.addEventListener('pointerdown', function(ev){
+      ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+      function move(e){ onMove(svgPoint(e)); }
+      function up(){
+        hit.removeEventListener('pointermove', move);
+        hit.removeEventListener('pointerup', up);
+        hit.removeEventListener('pointercancel', up);
+      }
+      hit.addEventListener('pointermove', move);
+      hit.addEventListener('pointerup', up);
+      hit.addEventListener('pointercancel', up);
+      move(ev);
+    });
+  }
+  function setBase(key, v){
+    v = clamp(Math.round(v), -20, 20);
+    var A = [[state.A[0][0], state.A[0][1]], [state.A[1][0], state.A[1][1]]];
+    var b = [state.b[0], state.b[1]];
+    if (key === 'a00') A[0][0] = v; else if (key === 'a01') A[0][1] = v;
+    else if (key === 'b0') b[0] = v;
+    else if (key === 'a10') A[1][0] = v; else if (key === 'a11') A[1][1] = v;
+    else if (key === 'b1') b[1] = v;
+    if ((A[0][0] === 0 && A[0][1] === 0) || (A[1][0] === 0 && A[1][1] === 0)){
+      state.note = '一列裡 x、y 前面的數不能同時是 0——那就不是一條直線了。';
+      render(); return;
+    }
+    state.note = ''; state.A = A; state.b = b; render();
+    if (state.onChange) state.onChange(state);
+  }
+  function render(){
+    var r2 = row2Of16(state);
+    eqEl.innerHTML =
+      '<div class="eq16-line" style="color:' + LINE_COLORS[0] + '"><span class="rowlab">第 1 列</span>' +
+        eqHTML16(state.A[0][0], state.A[0][1], state.b[0]) + '</div>' +
+      '<div class="eq16-line" style="color:' + LINE_COLORS[1] + '"><span class="rowlab">第 2 列</span>' +
+        eqHTML16(r2[0], r2[1], r2[2]) + '</div>';
+    noteEl.textContent = state.note || '';
+    hintEl.innerHTML = state.dragLines
+      ? '拖任何一條線平移、上下拖矩陣裡的數字、左右拖框起來的乘數'
+      : (state.editableL ? '左右拖框起來的乘數（或拉滑桿、按 + / −），看第 2 列繞著交點轉'
+                         : '按左邊按鈕，一步一步看第 2 列怎麼變');
+    while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+    var lines = [
+      [state.A[0][0], state.A[0][1], state.b[0]],
+      [r2[0], r2[1], r2[2]]
+    ];
+    if (state.ghost && Math.abs(state.l) > 1e-9){
+      var gseg = clipLine(state.A[1][0], state.A[1][1], state.b[1]);
+      if (gseg) el('line', {x1:px(gseg[0].x), y1:py(gseg[0].y), x2:px(gseg[1].x), y2:py(gseg[1].y),
+        stroke:LINE_COLORS[1], 'stroke-width':3, 'stroke-dasharray':'10 10', opacity:.45,
+        'stroke-linecap':'round'}, gDyn);
+    }
+    lines.forEach(function(e, ei){
+      var seg = clipLine(e[0], e[1], e[2]); if (!seg) return;
+      if (state.dragLines){
+        var hit = el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+          stroke:'transparent', 'stroke-width':36, 'stroke-linecap':'round',
+          style:'cursor:grab;touch-action:none'}, gDyn);
+        dragLine(hit, function(p){
+          if (ei === 0){
+            var nc = state.A[0][0] * p.x + state.A[0][1] * p.y;
+            if (nc !== state.b[0]) setBase('b0', nc);
+          } else {
+            var cur = row2Of16(state);
+            var nc2 = cur[0] * p.x + cur[1] * p.y;
+            var nb1 = Math.round(nc2 + state.l * state.b[0]);
+            if (nb1 !== state.b[1]) setBase('b1', nb1);
+          }
+        });
+      }
+      el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+        stroke:LINE_COLORS[ei],
+        'stroke-width': (ei === 0 ? state.thick1 : state.thick2) ? 9 : 5,
+        'stroke-linecap':'round', 'pointer-events':'none'}, gDyn);
+    });
+    var m = meet();
+    if (state.showMeet && m && Math.abs(m.x) <= RANGE && Math.abs(m.y) <= RANGE){
+      if (state.pin) el('circle', {cx:px(m.x), cy:py(m.y), r:22, fill:'none',
+        stroke:'var(--gold)', 'stroke-width':3.5, 'stroke-dasharray':'6 5'}, gDyn);
+      el('circle', {cx:px(m.x), cy:py(m.y), r:13, fill:'var(--ink)', stroke:'var(--plane)',
+        'stroke-width':3.5}, gDyn);
+      var anchor = m.x > 3.4 ? 'end' : 'start';
+      var lab = el('text', {x:px(m.x) + (m.x > 3.4 ? -16 : 16),
+        y:py(m.y) + (m.y > 4.6 ? 38 : -14), 'text-anchor':anchor,
+        'class':'pt-label', fill:'var(--ink)'}, gDyn);
+      lab.textContent = fmtMeet(m);
+    }
+    renderMat(r2);
+    renderOp();
+    renderReadout(m, r2);
+  }
+  function renderMat(r2){
+    if (!state.showMat){ matHost.innerHTML = ''; return; }
+    var vals = [
+      [['a00', state.A[0][0]], ['a01', state.A[0][1]], ['b0', state.b[0]]],
+      [['a10', r2[0]], ['a11', r2[1]], ['b1', r2[2]]]
+    ];
+    var html = '<div class="mat16-wrap">' +
+      '<div class="mat16-cap"><span></span><span>A</span><span></span><span>b</span></div>' +
+      '<div class="mat16" role="group" aria-label="增廣矩陣 A 與 b">';
+    vals.forEach(function(row, ri){
+      row.forEach(function(cell, ci){
+        if (ci === 2) html += '<div class="div16" aria-hidden="true"></div>';
+        var key = cell[0];
+        var cls = 'cell16' + (ci === 2 ? ' bcol' : '') +
+          (state.editableNums ? ' editable' : '') +
+          (state.hlCells.indexOf(key) >= 0 ? ' ring16' : '') +
+          (state.hlCells.indexOf(key + '!') >= 0 ? ' ring16dash' : '');
+        html += '<span class="' + cls + '" data-key="' + key + '"' +
+          (state.editableNums ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' + fmt(cell[1]) + '，上下拖動或用上下鍵改"' : '') +
+          '>' + (ci === 0 ? '<span class="rowbar16" style="background:' + LINE_COLORS[ri] + '"></span>' : '') +
+          fmt(cell[1]) + '</span>';
+      });
+    });
+    html += '</div>';
+    if (state.workLine){
+      html += '<div class="work16" style="margin:2px 0 0"><span class="lab16" style="color:' +
+        LINE_COLORS[0] + '">' + state.workLine.label + '：</span>　' +
+        state.workLine.vals.map(fmt).join('　　') + '</div>';
+    }
+    html += '</div>';
+    matHost.innerHTML = html;
+    if (!state.editableNums) return;
+    matHost.querySelectorAll('.cell16.editable').forEach(function(cellEl){
+      var key = cellEl.dataset.key;
+      function shownVal(){
+        var r2n = row2Of16(state);
+        var map = {a00:state.A[0][0], a01:state.A[0][1], b0:state.b[0],
+                   a10:r2n[0], a11:r2n[1], b1:r2n[2]};
+        return map[key];
+      }
+      function setShown(v){
+        v = clamp(Math.round(v), -12, 12);
+        if (key === 'a10') setBase(key, v + state.l * state.A[0][0]);
+        else if (key === 'a11') setBase(key, v + state.l * state.A[0][1]);
+        else if (key === 'b1') setBase(key, v + state.l * state.b[0]);
+        else setBase(key, v);
+      }
+      cellEl.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); cellEl.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = shownVal();
+        function move(e){
+          var v = startV + Math.round((startY - e.clientY) / 16);
+          if (v !== shownVal()) setShown(v);
+        }
+        function up(){
+          cellEl.removeEventListener('pointermove', move);
+          cellEl.removeEventListener('pointerup', up);
+          cellEl.removeEventListener('pointercancel', up);
+        }
+        cellEl.addEventListener('pointermove', move);
+        cellEl.addEventListener('pointerup', up);
+        cellEl.addEventListener('pointercancel', up);
+      });
+      cellEl.addEventListener('keydown', function(ev){
+        if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        ev.preventDefault();
+        setShown(shownVal() + (ev.key === 'ArrowUp' ? 1 : -1));
+      });
+    });
+  }
+  function renderOp(){
+    if (!state.showOp){ opHost.innerHTML = ''; return; }
+    var lTxt = fmt(Math.round(state.l * 10) / 10);
+    var html = '<div class="op16"><span style="color:' + LINE_COLORS[1] + '">第 2 列</span>' +
+      '<span>−</span><span class="pill16' + (state.editableL ? ' editable' : '') + '"' +
+      (state.editableL ? ' tabindex="0" role="slider" aria-label="乘數 ' + lTxt + '，左右拖動或用左右鍵改"' : '') +
+      '>' + lTxt + '</span><span>×</span>' +
+      '<span style="color:' + LINE_COLORS[0] + '">第 1 列</span></div>';
+    if (state.editableL){
+      html += '<div class="op16-ctrl">' +
+        '<button type="button" data-d="-1" aria-label="乘數減 1">−</button>' +
+        '<input type="range" min="-2" max="8" step="1" value="' + clamp(Math.round(state.l), -2, 8) +
+          '" aria-label="調整乘數">' +
+        '<button type="button" data-d="1" aria-label="乘數加 1">＋</button></div>';
+    }
+    opHost.innerHTML = html;
+    if (!state.editableL) return;
+    function setL(v){
+      cancelAnim();
+      state.l = clamp(Math.round(v), -2, 8);
+      render();
+      if (state.onChange) state.onChange(state);
+    }
+    opHost.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){ setL(state.l + parseInt(btn.dataset.d, 10)); });
+    });
+    opHost.querySelector('input[type=range]').addEventListener('input', function(ev){
+      setL(parseInt(ev.target.value, 10));
+    });
+    var pill = opHost.querySelector('.pill16');
+    pill.addEventListener('pointerdown', function(ev){
+      ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+      var startX = ev.clientX, startL = state.l;
+      function move(e){
+        var v = startL + Math.round((e.clientX - startX) / 28);
+        if (v !== state.l) setL(v);
+      }
+      function up(){
+        pill.removeEventListener('pointermove', move);
+        pill.removeEventListener('pointerup', up);
+        pill.removeEventListener('pointercancel', up);
+      }
+      pill.addEventListener('pointermove', move);
+      pill.addEventListener('pointerup', up);
+      pill.addEventListener('pointercancel', up);
+    });
+    pill.addEventListener('keydown', function(ev){
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      ev.preventDefault();
+      setL(state.l + (ev.key === 'ArrowRight' ? 1 : -1));
+    });
+  }
+  function renderReadout(m, r2){
+    if (state.readoutHTML !== null){ readoutEl.innerHTML = state.readoutHTML; return; }
+    var html = '';
+    if (Math.abs(r2[0]) < 1e-9 && Math.abs(r2[1]) > 1e-9){
+      html += '<p>第 2 列<b>沒有 x 了</b>：<span class="math">' + eqHTML16(r2[0], r2[1], r2[2]) +
+        '</span>，是一條<b>平的線</b>，直接讀出 <span class="math">y = ' +
+        fmtCoord(r2[2] / r2[1]) + '</span>。</p>';
+    } else if (Math.abs(r2[1]) < 1e-9 && Math.abs(r2[0]) > 1e-9){
+      html += '<p>這次不見的是 <span class="math">y</span>：<span class="math">' +
+        eqHTML16(r2[0], r2[1], r2[2]) + '</span>，線<b>站起來</b>了，<span class="math">x = ' +
+        fmtCoord(r2[2] / r2[0]) + '</span>。</p>';
+    } else if (Math.abs(r2[0]) < 1e-9 && Math.abs(r2[1]) < 1e-9){
+      html += '<p>第 2 列變成 <span class="math">0x + 0y = ' + fmt(r2[2]) + '</span>：' +
+        (Math.abs(r2[2]) < 1e-9 ? '永遠成立，這一列沒有給新資訊。' : '永遠不成立，沒有解。') + '</p>';
+    } else {
+      html += '<p>第 2 列現在是 <span class="math">' + eqHTML16(r2[0], r2[1], r2[2]) + '</span>。</p>';
+    }
+    if (m && state.showMeet){
+      html += '<p>交點 <b>' + fmtMeet(m) + '</b> 一直都在那裡：每一步改的都是方程式，不是答案。</p>';
+    } else if (!m){
+      html += '<p>這兩條線<b>沒有交點</b>（平行或重合）。</p>';
+    }
+    readoutEl.innerHTML = html;
+  }
+  var api = {
+    state: state, render: render, meet: meet,
+    set: function(cfg){ cancelAnim(); Object.assign(state, cfg || {}); render(); },
+    animateL: function(target, dur){
+      cancelAnim();
+      var from = state.l;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        state.l = target; render(); return;
+      }
+      var t0 = null;
+      dur = dur || 1400;
+      function frame(ts){
+        if (t0 === null) t0 = ts;
+        var q = clamp((ts - t0) / dur, 0, 1);
+        var e = 1 - Math.pow(1 - q, 3);
+        state.l = from + (target - from) * e;
+        render();
+        if (q < 1) rafId = requestAnimationFrame(frame);
+        else { rafId = null; state.l = target; render();
+               if (state.onChange) state.onChange(state); }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+  render();
+  return api;
+}
+var mainElim16 = createElim16(document.getElementById('mainElim16'));
+function setStep16(cfg){
+  var s = mainElim16.state;
+  s.A = [[1,2],[3,4]]; s.b = [5,11]; s.l = 0;
+  s.showMat = false; s.showOp = false; s.showMeet = true; s.ghost = true; s.pin = false;
+  s.thick1 = false; s.thick2 = false; s.hlCells = []; s.workLine = null;
+  s.editableNums = false; s.editableL = false; s.dragLines = false;
+  s.note = ''; s.readoutHTML = null; s.onChange = null;
+  mainElim16.set(cfg || {});
+}
+function animStep16(cfg, target){
+  setStep16(cfg);
+  mainElim16.animateL(target);
+}
+
+var STEPS16 = [
+  { kicker:'第 1 步 · 一個容易的聯立方程式', title:'容易的：有一列已經沒有 x 了',
+    body:'<p>先從一個容易解的聯立方程式開始：<span class="math">x + 2y = 5</span>，和 <span class="math">2y = 4</span>。我們叫它們<b>第 1 列</b>和<b>第 2 列</b>。</p>' +
+      '<p>第 2 列<b>沒有 x</b>。第一章看過這是什麼意思：x 自由，所以它的線是<b>平的</b>。而且它直接告訴我們 y：<span class="math">2y = 4</span>，所以 <span class="math">y = 2</span>。</p>' +
+      '<p>把 2 放回第 1 列裡 y 的位置：<span class="math">x + 2·2 = 5</span>，<span class="math">x + 4 = 5</span>，所以 <span class="math">x = 1</span>。答案是 (1, 2)，就在兩條線相交的地方。</p>' +
+      '<div class="try"><b>這一章的計畫：</b>聯立方程式容易，是因為有一列失去了 x。對每個聯立方程式，我們都這樣做——<b>讓第 2 列失去它的 x</b>。</div>',
+    presets:[
+      ['先看方程式', function(){ setStep16({ A:[[1,2],[0,2]], b:[5,4], showMeet:false,
+        readoutHTML:'<p><span class="math">x + 2y = 5</span> 和 <span class="math">2y = 4</span>：第 1 列、第 2 列。</p>' }); }],
+      ['第 2 列沒有 x：平的線', function(){ setStep16({ A:[[1,2],[0,2]], b:[5,4], showMeet:false, thick2:true,
+        readoutHTML:'<p>第 2 列沒有 x，x 自由：磚紅色的線是<b>平的</b>。</p>' }); }],
+      ['2y = 4 → y = 2', function(){ setStep16({ A:[[1,2],[0,2]], b:[5,4], showMeet:false, thick2:true,
+        readoutHTML:'<p><span class="math">2y = 4</span>，所以 <span class="math">y = 2</span>。y 直接讀出來了。</p>' }); }],
+      ['代回第 1 列 → x = 1', function(){ setStep16({ A:[[1,2],[0,2]], b:[5,4], thick1:true,
+        readoutHTML:'<p><span class="math">x + 2·2 = 5</span>，<span class="math">x + 4 = 5</span>，<span class="math">x = 1</span>。答案 (1, 2)，就在交點。</p>' }); }],
+      ['計畫：讓第 2 列失去 x', function(){ setStep16({ A:[[1,2],[0,2]], b:[5,4], thick2:true, pin:true,
+        readoutHTML:'<p>容易，是因為一列失去了 x。<b>計畫：讓第 2 列失去它的 x。</b></p>' }); }]],
+    apply:function(){ setStep16({ A:[[1,2],[0,2]], b:[5,4], showMeet:false,
+      readoutHTML:'<p><span class="math">x + 2y = 5</span> 和 <span class="math">2y = 4</span>：第 1 列、第 2 列。</p>' }); } },
+  { kicker:'第 2 步 · 拿掉 x', title:'不那麼容易：先把第 1 列乘以 3',
+    body:'<p>這是一個不那麼容易的：<span class="math">x + 2y = 5</span>，和 <span class="math">3x + 4y = 11</span>。圖說兩條線交於 (1, 2)——但第二章看過，圖不一定讀得精確。我們要一個<b>只用數字</b>的方法。</p>' +
+      '<p>第 2 列有 <span class="math">3x</span>，第 1 列只有 <span class="math">1x</span>。所以取第 1 列的 <b>3 倍</b>：3 乘 x 是 <span class="math">3x</span>，3 乘 2y 是 <span class="math">6y</span>，3 乘 5 是 15。</p>' +
+      '<div class="work16"><span style="color:#1f7a8c">3 × 第 1 列：　3x + 6y = 15</span></div>' +
+      '<p>兩邊都乘以 3，所以還是真的。用 (1, 2) 檢查：<span class="math">3·1 + 6·2 = 3 + 12 = 15</span> ✓。其實它的線就是第 1 列那條線本身：解開一條的每一組數字，也解開另一條。</p>',
+    presets:[
+      ['先看方程式', function(){ setStep16({ showMeet:true,
+        readoutHTML:'<p>圖說交點是 (1, 2)——但圖不一定讀得精確。我們要只用數字的方法。</p>' }); }],
+      ['3x 對 1x', function(){ setStep16({ thick2:true,
+        readoutHTML:'<p>第 2 列有 <span class="math">3x</span>，第 1 列只有 <span class="math">1x</span>。所以取第 1 列的 3 倍。</p>' }); }],
+      ['3 × 第 1 列 = 3x + 6y = 15', function(){ setStep16({ thick1:true,
+        readoutHTML:'<p><span class="math">3x + 6y = 15</span>。兩邊都乘以 3，所以還是真的。</p>' }); }],
+      ['代 (1, 2) 檢查', function(){ setStep16({ pin:true,
+        readoutHTML:'<p>(1, 2)：<span class="math">3·1 + 6·2 = 3 + 12 = 15</span> ✓</p>' }); }],
+      ['同一條線', function(){ setStep16({ thick1:true,
+        readoutHTML:'<p>3 × 第 1 列的線，就是第 1 列那條線本身。解開一條的每一組數字，也解開另一條。</p>' }); }]],
+    apply:function(){ setStep16({
+      readoutHTML:'<p>圖說交點是 (1, 2)——但圖不一定讀得精確。我們要只用數字的方法。</p>' }); } },
+  { kicker:'第 3 步 · 相減', title:'從第 2 列拿掉 3 × 第 1 列',
+    body:'<p>把第 2 列寫下來，下面寫 3 × 第 1 列。兩列都以 <span class="math">3x</span> 開頭。把下面從上面減掉，一塊一塊來：</p>' +
+      '<div class="work16">' +
+      '<span style="color:#b4552d">3x + 4y = 11</span>　<span class="lab16" style="color:#b4552d">第 2 列</span><br>' +
+      '−　<span style="color:#1f7a8c">3x + 6y = 15</span>　<span class="lab16" style="color:#1f7a8c">3 × 第 1 列</span>' +
+      '<div class="rule16"></div>' +
+      '0x − 2y = −4　<span class="lab16" style="color:var(--gold)">x 不見了</span></div>' +
+      '<p><span class="math">3x − 3x = 0x</span>，x 不見了。<span class="math">4y − 6y = −2y</span>，<span class="math">11 − 15 = −4</span>。所以 <span class="math">−2y = −4</span>，兩邊除以 −2，<span class="math">y = 2</span>。</p>' +
+      '<p>把 <span class="math">y = 2</span> 放回第 1 列：<span class="math">x + 4 = 5</span>，<span class="math">x = 1</span>。在圖上，第 2 列現在是 <span class="math">−2y = −4</span>：它的線轉過來、躺平了（虛線是原來的第 2 列），兩條線還是交於 (1, 2)。</p>',
+    presets:[
+      ['兩列對齊', function(){ setStep16({
+        readoutHTML:'<p>第 2 列，和它下面的 3 × 第 1 列。兩列都以 <span class="math">3x</span> 開頭。</p>' }); }],
+      ['逐項相減：0x − 2y = −4', function(){ animStep16({
+        readoutHTML:'<p><span class="math">3x − 3x = 0x</span>，x 不見了。<span class="math">4y − 6y = −2y</span>，<span class="math">11 − 15 = −4</span>。</p>' }, 3); }],
+      ['−2y = −4 → y = 2', function(){ setStep16({ l:3, thick2:true,
+        readoutHTML:'<p><span class="math">−2y = −4</span>，兩邊除以 −2：<span class="math">y = 2</span>。</p>' }); }],
+      ['代回第 1 列 → x = 1', function(){ setStep16({ l:3, thick1:true, pin:true,
+        readoutHTML:'<p><span class="math">x + 2·2 = 5</span>，<span class="math">x + 4 = 5</span>，<span class="math">x = 1</span>。線躺平了，交點還是 (1, 2)。</p>' }); }]],
+    apply:function(){ setStep16({
+      readoutHTML:'<p>第 2 列，和它下面的 3 × 第 1 列。兩列都以 <span class="math">3x</span> 開頭。</p>' }); } },
+  { kicker:'第 4 步 · 為什麼可以這樣做', title:'為什麼可以把一列從另一列減掉？',
+    body:'<p>為什麼可以把一條方程式從另一條減掉？第 2 列說：<span class="math">3x + 4y</span> 和 11 是同一個數。3 × 第 1 列說：<span class="math">3x + 6y</span> 和 15 是同一個數。</p>' +
+      '<div class="work16">(3x + 4y) − (3x + 6y) = 11 − 15</div>' +
+      '<p><b>等量減等量，剩下的還是等量</b>：左邊減左邊，等於右邊減右邊。用交點 (1, 2) 試試：第 2 列給 <span class="math">3 + 8 = 11</span>，3 × 第 1 列給 <span class="math">3 + 12 = 15</span>，<span class="math">11 − 15 = −4</span>，而 <span class="math">−2·2 = −4</span>。所以交點解開新的方程式——它在新的線上。</p>' +
+      '<p>而且什麼都沒丟：把 3 × 第 1 列<b>加回去</b>，原來的第 2 列就回來了。減之前和減之後，解完全一樣——這就是交點從不移動的原因。</p>',
+    presets:[
+      ['第 2 列說：3x + 4y 是 11', function(){ setStep16({ thick2:true,
+        readoutHTML:'<p>第 2 列：<span class="math">3x + 4y = 11</span>。左邊和 11 是同一個數。</p>' }); }],
+      ['3 × 第 1 列說：3x + 6y 是 15', function(){ setStep16({ thick1:true,
+        readoutHTML:'<p>3 × 第 1 列：<span class="math">3x + 6y = 15</span>。左邊和 15 是同一個數。</p>' }); }],
+      ['等量減等量', function(){ animStep16({
+        readoutHTML:'<p>(3x + 4y) − (3x + 6y) = 11 − 15。等量減等量，剩下的還是等量。</p>' }, 3); }],
+      ['代交點 (1, 2)', function(){ setStep16({ l:3, pin:true,
+        readoutHTML:'<p>(1, 2)：<span class="math">3 + 8 = 11</span>，<span class="math">3 + 12 = 15</span>；<span class="math">11 − 15 = −4</span>，<span class="math">−2·2 = −4</span> ✓ 交點在新的線上。</p>' }); }],
+      ['加回去：第 2 列回來', function(){ setStep16({ l:3 }); mainElim16.animateL(0); }],
+      ['再減一次', function(){ animStep16({ pin:true,
+        readoutHTML:'<p>減之前和減之後，解完全一樣。交點從不移動。</p>' }, 3); }]],
+    apply:function(){ setStep16({ thick2:true,
+      readoutHTML:'<p>第 2 列：<span class="math">3x + 4y = 11</span>。左邊和 11 是同一個數。</p>' }); } },
+  { kicker:'第 5 步 · 快速檢查', title:'快速檢查：從第 2 列拿掉 2 × 第 1 列',
+    body:'<p>快速檢查。從第 2 列拿掉 2 × 第 1 列，一塊一塊來。</p><div id="qa16Quiz"></div>',
+    apply:function(){
+      setStep16({ A:[[1,3],[2,5]], b:[5,8], showMeet:false,
+        readoutHTML:'<p><span class="math">x + 3y = 5</span>，<span class="math">2x + 5y = 8</span>。先算 2 × 第 1 列，再相減。</p>' });
+      var rows = [
+        { label:'<span class="math">2 × 第 1 列：　2x + {0}y = {1}</span>', blanks:[6,10],
+          why:'2·3 = 6，2·5 = 10：兩邊都乘以 2。',
+          hint:'把 x + 3y = 5 的每個數字都乘以 2，右邊也要。' },
+        { label:'<span class="math">第 2 列 − 2 × 第 1 列：　{0}y = {1}</span>', blanks:[-1,-2],
+          why:'2x − 2x = 0；5y − 6y = −y；8 − 10 = −2。',
+          hint:'從 2x + 5y = 8 拿掉 2x + 6y = 10：5 − 6，和 8 − 10。' },
+        { label:'<span class="math">所以　y = {0}，　x = {1}</span>', blanks:[2,-1],
+          why:'−y = −2 給出 y = 2；再來 x + 6 = 5，所以 x = −1。',
+          hint:'−y = −2 表示 y = 2。把 2 放進 x + 3y = 5。' }];
+      var host = document.getElementById('qa16Quiz');
+      host.innerHTML = blankRowsHTML9(rows, 'qa16_') +
+        '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+        '<div class="feedback" id="qa16fb"></div>';
+      host.querySelector('button').addEventListener('click', function(){
+        if (blankCheck13(rows, 'qa16_', 'qa16fb')){
+          mainElim16.state.showMeet = true;
+          mainElim16.state.readoutHTML =
+            '<p>第 2 列變成 <span class="math">−y = −2</span>，線躺平了，交點 (−1, 2) 出現。</p>';
+          mainElim16.animateL(2);
+        }
+      });
+    } },
+  { kicker:'第 6 步 · 只留數字', title:'只留數字：增廣矩陣',
+    body:'<p>一直寫 x、y 和等號很慢。數字做所有的工作，所以只留數字。這是我們的聯立方程式。第八章裡，x 和 y 前面的數字組成矩陣 <span class="math">A</span>，右邊的數字組成 <span class="math">b</span>。把 b 放在 A 旁邊，中間一條虛線，得到一張表：<span class="math">[ A | b ]</span>。</p>' +
+      '<p>它叫<b>增廣矩陣</b>——增廣就是「變大了」的意思。每一列是一條方程式：第 1 列是 1、2、5，就是 <span class="math">x + 2y = 5</span>；第 2 列是 3、4、11。</p>' +
+      '<p>我們的步驟，寫短一點：<b>第 2 列 − 3 × 第 1 列</b>。這是第 1 列裡我們要乘的那個 1，和第 2 列裡想拿掉的那個 3。3 × 第 1 列是 3、6、15。相減，第 2 列的每個數字在原地改變：<span class="math">3 − 3 = 0</span>，<span class="math">4 − 6 = −2</span>，<span class="math">11 − 15 = −4</span>。和之前同樣的數字，同樣平的線。</p>',
+    presets:[
+      ['只留數字', function(){ setStep16({ showMat:true,
+        readoutHTML:'<p>x 和 y 前面的數字是 <span class="math">A</span>，右邊的數字是 <span class="math">b</span>。</p>' }); }],
+      ['增廣矩陣 [ A | b ]', function(){ setStep16({ showMat:true,
+        readoutHTML:'<p>把 b 放在 A 旁邊，中間一條虛線：<span class="math">[ A | b ]</span>，<b>增廣矩陣</b>。增廣就是變大了。</p>' }); }],
+      ['每一列是一條方程式', function(){ setStep16({ showMat:true, hlCells:['a00','a01','b0'],
+        readoutHTML:'<p>第 1 列 1、2、5：<span class="math">x + 2y = 5</span>。第 2 列 3、4、11：<span class="math">3x + 4y = 11</span>。</p>' }); }],
+      ['步驟寫短一點', function(){ setStep16({ showMat:true, showOp:true, l:3, hlCells:['a00','a10!'],
+        readoutHTML:'<p><b>第 2 列 − 3 × 第 1 列</b>。圈起來的是第 1 列的 1；虛線圈的是第 2 列想拿掉的 3。</p>' }); }],
+      ['3 × 第 1 列 = 3、6、15', function(){ setStep16({ showMat:true, showOp:true, l:3,
+        workLine:{ vals:[3,6,15], label:'3 × 第 1 列' },
+        readoutHTML:'<p>3 × 第 1 列是 3、6、15。準備相減。</p>' }); }],
+      ['相減', function(){ animStep16({ showMat:true, showOp:true,
+        workLine:{ vals:[3,6,15], label:'3 × 第 1 列' },
+        readoutHTML:'<p><span class="math">3 − 3 = 0</span>，<span class="math">4 − 6 = −2</span>，<span class="math">11 − 15 = −4</span>。每個數字在原地改變。</p>' }, 3); }],
+      ['同樣的數字、同樣平的線', function(){ setStep16({ showMat:true, showOp:true, l:3, thick2:true, pin:true,
+        readoutHTML:'<p>和之前同樣的數字，同樣平的線。只是寫法短了。</p>' }); }]],
+    apply:function(){ setStep16({ showMat:true,
+      readoutHTML:'<p>x 和 y 前面的數字是 <span class="math">A</span>，右邊的數字是 <span class="math">b</span>。</p>' }); } },
+  { kicker:'第 7 步 · 一點一點來', title:'一點一點把第 1 列拿掉',
+    body:'<p>慢慢看這個步驟。我們一點一點把第 1 列拿掉，看著磚紅色的線。乘數也可以自己拖。</p>' +
+      '<p><b>乘以 0</b>：還沒變。<b>乘以 1</b>：第 2 列變成 2、2、6，線轉了，但還是通過 (1, 2)。<b>乘以 2</b>：1、0、1，那就是 <span class="math">x = 1</span>，線站直了——這次不見的是 y，不是 x。<b>乘以 3</b>：0、−2、−4，現在平了，x 不見了。繼續到 <b>4</b>，它往另一邊歪。</p>' +
+      '<p>只有 3 讓它躺平，因為 <span class="math">3 − 3·1 = 0</span>。而整個過程裡，<b>交點從不移動</b>：每一步改的是方程式，不是答案。</p>',
+    presets:[
+      ['乘以 0', function(){ animStep16({ showMat:true, showOp:true, editableL:true,
+        readoutHTML:'<p>乘以 0：還沒變。</p>' }, 0); }],
+      ['乘以 1：2、2、6', function(){ animStep16({ showMat:true, showOp:true, editableL:true,
+        readoutHTML:'<p>乘以 1：第 2 列變成 2、2、6。線轉了，但還是通過 (1, 2)。</p>' }, 1); }],
+      ['乘以 2：x = 1，站起來', function(){ animStep16({ showMat:true, showOp:true, editableL:true,
+        readoutHTML:'<p>乘以 2：1、0、1，那就是 <span class="math">x = 1</span>。線站直了——這次不見的是 y，不是 x。</p>' }, 2); }],
+      ['乘以 3：平了', function(){ animStep16({ showMat:true, showOp:true, editableL:true,
+        readoutHTML:'<p>乘以 3：0、−2、−4。現在平了，x 不見了。</p>' }, 3); }],
+      ['乘以 4：歪向另一邊', function(){ animStep16({ showMat:true, showOp:true, editableL:true,
+        readoutHTML:'<p>繼續到 4，它往另一邊歪。</p>' }, 4); }],
+      ['回到 3：3 − 3·1 = 0', function(){ animStep16({ showMat:true, showOp:true, editableL:true,
+        readoutHTML:'<p>只有 3 讓它躺平，因為 <span class="math">3 − 3·1 = 0</span>。</p>' }, 3); }],
+      ['交點從不移動', function(){ setStep16({ showMat:true, showOp:true, editableL:true, l:3, pin:true,
+        readoutHTML:'<p>整個過程裡，<b>交點從不移動</b>。每一步改的是方程式，不是答案。</p>' }); }]],
+    apply:function(){ setStep16({ showMat:true, showOp:true, editableL:true,
+      readoutHTML:'<p>乘以 0：還沒變。按上面的按鈕，或自己拖乘數。</p>' }); } },
+  { kicker:'第 8 步 · 再來一個', title:'再來一個',
+    body:'<p>再來一個：<span class="math">2x + y = 3</span>，和 <span class="math">6x + 5y = 7</span>。寫成表：2、1、3，和 6、5、7。</p>' +
+      '<p>第 1 列的幾倍能拿掉那個 6？<span class="math">6 = 3 · 2</span>，所以乘數是 3：第 2 列 − 3 × 第 1 列。3 × 第 1 列是 6、3、9。相減：<span class="math">6 − 6 = 0</span>，<span class="math">5 − 3 = 2</span>，<span class="math">7 − 9 = −2</span>。線躺平了。</p>' +
+      '<p>第 2 列現在說 <span class="math">2y = −2</span>，所以 <span class="math">y = −1</span>。回到第 1 列：<span class="math">2x − 1 = 3</span>，所以 <span class="math">2x = 4</span>，<span class="math">x = 2</span>。答案是 (2, −1)，就在兩條線相交的地方。</p>',
+    presets:[
+      ['先看方程式和表', function(){ setStep16({ A:[[2,1],[6,5]], b:[3,7], showMat:true, showMeet:false,
+        readoutHTML:'<p><span class="math">2x + y = 3</span>，<span class="math">6x + 5y = 7</span>。寫成表：2、1、3，和 6、5、7。</p>' }); }],
+      ['哪個倍數拿掉 6？6 = 3 · 2', function(){ setStep16({ A:[[2,1],[6,5]], b:[3,7], showMat:true,
+        showOp:true, l:3, showMeet:false, hlCells:['a00','a10!'],
+        readoutHTML:'<p><span class="math">6 = 3 · 2</span>，所以乘數是 3：第 2 列 − 3 × 第 1 列。</p>' }); }],
+      ['3 × 第 1 列 = 6、3、9', function(){ setStep16({ A:[[2,1],[6,5]], b:[3,7], showMat:true,
+        showOp:true, l:3, showMeet:false, workLine:{ vals:[6,3,9], label:'3 × 第 1 列' },
+        readoutHTML:'<p>3 × 第 1 列是 6、3、9。準備相減。</p>' }); }],
+      ['相減：線躺平', function(){ animStep16({ A:[[2,1],[6,5]], b:[3,7], showMat:true, showOp:true,
+        showMeet:false, workLine:{ vals:[6,3,9], label:'3 × 第 1 列' },
+        readoutHTML:'<p><span class="math">6 − 6 = 0</span>，<span class="math">5 − 3 = 2</span>，<span class="math">7 − 9 = −2</span>。線躺平了。</p>' }, 3); }],
+      ['2y = −2 → y = −1', function(){ setStep16({ A:[[2,1],[6,5]], b:[3,7], showMat:true, showOp:true,
+        l:3, showMeet:false, thick2:true,
+        readoutHTML:'<p>第 2 列說 <span class="math">2y = −2</span>，所以 <span class="math">y = −1</span>。</p>' }); }],
+      ['代回：2x − 1 = 3 → x = 2', function(){ setStep16({ A:[[2,1],[6,5]], b:[3,7], showMat:true,
+        showOp:true, l:3, thick1:true,
+        readoutHTML:'<p><span class="math">2x − 1 = 3</span>，<span class="math">2x = 4</span>，<span class="math">x = 2</span>。答案 (2, −1)，就在交點。</p>' }); }]],
+    apply:function(){ setStep16({ A:[[2,1],[6,5]], b:[3,7], showMat:true, showMeet:false,
+      readoutHTML:'<p><span class="math">2x + y = 3</span>，<span class="math">6x + 5y = 7</span>。寫成表：2、1、3，和 6、5、7。</p>' }); } },
+  { kicker:'第 9 步 · 換你試試', title:'換你試試：讓磚紅色的線躺平',
+    body:'<p>換你試試。拖框起來的乘數，直到第 2 列的線躺平。</p>' +
+      '<div class="action-row">' +
+      '<button class="btn" id="q2Check16" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q2Hint16" type="button">提示</button>' +
+      '<button class="btn ghost" id="q2Ans16" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q2Fb16"></div>',
+    apply:function(){
+      setStep16({ A:[[1,1],[4,2]], b:[3,10], showMat:true, showOp:true, editableL:true });
+      var h = { A:[[1,1],[4,2]], b:[3,10], l:4, sol:[2,1] };
+      var fb = document.getElementById('q2Fb16');
+      document.getElementById('q2Check16').addEventListener('click', function(){
+        var r = handMsg16(h, mainElim16.state.l);
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = r.html;
+      });
+      document.getElementById('q2Hint16').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = handMsg16(h, mainElim16.state.l).hint;
+      });
+      document.getElementById('q2Ans16').addEventListener('click', function(){
+        mainElim16.animateL(h.l);
+        fb.className = 'feedback show ok';
+        fb.innerHTML = handMsg16(h, h.l).html;
+      });
+    } },
+  { kicker:'第 10 步 · 有負號的', title:'再來一個，有負號',
+    body:'<p>再來一個，裡面有負號：<span class="math">3x + y = 7</span>，和 <span class="math">6x − y = 11</span>。<span class="math">6 = 2 × 3</span>，所以乘數是 2。2 × 第 1 列是 6、2、14。</p>' +
+      '<p>相減：<span class="math">6 − 6 = 0</span>。小心 y 的數字：<span class="math">−1 − 2 = −3</span>。<span class="math">11 − 14 = −3</span>。<span class="math">−3y = −3</span>，所以 <span class="math">y = 1</span>。再來 <span class="math">3x + 1 = 7</span>，<span class="math">3x = 6</span>，<span class="math">x = 2</span>。</p>' +
+      '<p>現在把 (2, 1) 代回<b>原來的</b>方程式檢查，不是新的那條：<span class="math">3·2 + 1 = 7</span>，<span class="math">6·2 − 1 = 11</span>。兩條都成立，所以 (2, 1) 是答案。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>減去一個數的時候，負號最容易出錯。第 2 列 y 前面是 −1，減去 2，得到 −3，不是 1。慢慢來，一塊一塊算。</div>',
+    presets:[
+      ['先看方程式', function(){ setStep16({ A:[[3,1],[6,-1]], b:[7,11], showMat:true, showMeet:false,
+        readoutHTML:'<p><span class="math">3x + y = 7</span>，<span class="math">6x − y = 11</span>。裡面有負號。</p>' }); }],
+      ['6 = 2 × 3，乘數是 2', function(){ setStep16({ A:[[3,1],[6,-1]], b:[7,11], showMat:true,
+        showOp:true, l:2, showMeet:false, hlCells:['a00','a10!'],
+        readoutHTML:'<p><span class="math">6 = 2 × 3</span>，所以乘數是 2：第 2 列 − 2 × 第 1 列。</p>' }); }],
+      ['2 × 第 1 列 = 6、2、14', function(){ setStep16({ A:[[3,1],[6,-1]], b:[7,11], showMat:true,
+        showOp:true, l:2, showMeet:false, workLine:{ vals:[6,2,14], label:'2 × 第 1 列' },
+        readoutHTML:'<p>2 × 第 1 列是 6、2、14。準備相減。</p>' }); }],
+      ['相減：小心 −1 − 2 = −3', function(){ animStep16({ A:[[3,1],[6,-1]], b:[7,11], showMat:true,
+        showOp:true, showMeet:false, workLine:{ vals:[6,2,14], label:'2 × 第 1 列' },
+        readoutHTML:'<p><span class="math">6 − 6 = 0</span>。小心 y：<span class="math">−1 − 2 = −3</span>。<span class="math">11 − 14 = −3</span>。</p>' }, 2); }],
+      ['−3y = −3 → y = 1，x = 2', function(){ setStep16({ A:[[3,1],[6,-1]], b:[7,11], showMat:true,
+        showOp:true, l:2, showMeet:false, thick2:true,
+        readoutHTML:'<p><span class="math">−3y = −3</span>，<span class="math">y = 1</span>。再來 <span class="math">3x + 1 = 7</span>，<span class="math">3x = 6</span>，<span class="math">x = 2</span>。</p>' }); }],
+      ['代回原來的方程式檢查', function(){ setStep16({ A:[[3,1],[6,-1]], b:[7,11], showMat:true,
+        showOp:true, l:2, pin:true,
+        readoutHTML:'<p>檢查 (2, 1)：<span class="math">3·2 + 1 = 7</span> ✓，<span class="math">6·2 − 1 = 11</span> ✓。兩條都成立，(2, 1) 是答案。</p>' }); }]],
+    apply:function(){ setStep16({ A:[[3,1],[6,-1]], b:[7,11], showMat:true, showMeet:false,
+      readoutHTML:'<p><span class="math">3x + y = 7</span>，<span class="math">6x − y = 11</span>。裡面有負號。</p>' }); } },
+  { kicker:'第 11 步 · 快速檢查', title:'快速檢查：新的第 2 列是哪一條？',
+    body:'<p>快速檢查。第 2 列 − 2 × 第 1 列，給出哪一條新的第 2 列？</p><div id="qc16Quiz"></div>',
+    apply:function(){
+      setStep16({ A:[[1,1],[2,3]], b:[4,11], showMeet:false,
+        readoutHTML:'<p><span class="math">x + y = 4</span>，<span class="math">2x + 3y = 11</span>。第 2 列 − 2 × 第 1 列。</p>' });
+      var opts = [
+        { t:'y = 3', ok:true,
+          why:'2 × 第 1 列是 2x + 2y = 8。拿掉它：3y − 2y = y，11 − 8 = 3。' },
+        { t:'y = 7', ok:false,
+          why:'右邊沒有乘：要拿掉的是 2 × 4 = 8，不是 4。' },
+        { t:'2y = 3', ok:false,
+          why:'只有 x 前面的數被乘了 2：2 × 第 1 列是 2x + 2y，所以 3y − 2y = y。' },
+        { t:'4x + 5y = 19', ok:false,
+          why:'那是加上 2 × 第 1 列。要減掉它，x 前面的數才會消掉。' }];
+      var host = document.getElementById('qc16Quiz');
+      host.innerHTML = '<div class="opts">' + opts.map(function(o, i){
+        return '<button type="button" data-i="' + i + '"><span class="math">' + o.t + '</span></button>';
+      }).join('') + '</div><div class="feedback" id="qc16Fb"></div>';
+      host.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var o = opts[+btn.dataset.i];
+          host.querySelectorAll('button').forEach(function(b){ b.classList.remove('right','wrong'); });
+          btn.classList.add(o.ok ? 'right' : 'wrong');
+          var fb = document.getElementById('qc16Fb');
+          fb.className = 'feedback show ' + (o.ok ? 'ok' : 'no');
+          fb.textContent = (o.ok ? '答對了 ✓ ' : '還不對。') + o.why;
+          if (o.ok){
+            mainElim16.state.showMeet = true;
+            mainElim16.state.readoutHTML =
+              '<p>新的第 2 列是 <span class="math">y = 3</span>，線躺平了，交點 (1, 3) 出現。</p>';
+            mainElim16.animateL(2);
+          }
+        });
+      });
+    } },
+  { kicker:'第 12 步 · 總結', title:'總結：消去法的四句話',
+    body:'<p>總結一下。</p>' +
+      '<p><b>1.</b> 要消去 x，從第 2 列減去第 1 列的某個倍數。</p>' +
+      '<p><b>2.</b> 選那個讓 x 前面的數對齊的倍數：第 1 列 1 個 x、第 2 列 3 個 x，就取 3。</p>' +
+      '<p><b>3.</b> 等量減等量，每個解都留著，所以線繞著交點轉，交點不動。</p>' +
+      '<p><b>4.</b> 第 2 列只剩 y。求出 y，代回第 1 列求 x，再代回原來的方程式檢查。</p>' +
+      '<p>現在來做章末練習。</p>',
+    presets:[
+      ['從頭：3x + 4y = 11', function(){ setStep16({ showMat:true, showOp:true, editableL:true,
+        readoutHTML:'<p>第 1 列 1 個 x、第 2 列 3 個 x：取 3 倍。</p>' }); }],
+      ['第 2 列 − 3 × 第 1 列', function(){ animStep16({ showMat:true, showOp:true, editableL:true, pin:true,
+        readoutHTML:'<p>線繞著交點轉，交點不動。第 2 列只剩 y：<span class="math">−2y = −4</span>。</p>' }, 3); }],
+      ['y = 2，x = 1，檢查', function(){ setStep16({ showMat:true, showOp:true, editableL:true, l:3, pin:true,
+        readoutHTML:'<p><span class="math">y = 2</span>，代回第 1 列 <span class="math">x = 1</span>。檢查：<span class="math">1 + 4 = 5</span> ✓，<span class="math">3 + 8 = 11</span> ✓。</p>' }); }]],
+    apply:function(){ setStep16({ showMat:true, showOp:true, editableL:true,
+      readoutHTML:'<p>第 1 列 1 個 x、第 2 列 3 個 x：取 3 倍。拖乘數試試。</p>' }); } }
+];
+function handMsg16(h, l){
+  var a = h.A[0][0], c = h.A[1][0];
+  var r = [h.A[1][0] - h.l * h.A[0][0], h.A[1][1] - h.l * h.A[0][1], h.b[1] - h.l * h.b[0]];
+  var cur = c - l * a;
+  var okHtml = '答對了 ✓ 乘數是 ' + fmt(h.l) + '：' + fmt(c) + ' − ' + fmt(h.l) + '·' + fmt(a) +
+    ' = 0。第 2 列是 <span class="math">' + eqHTML16(r[0], r[1], r[2]) + '</span>，所以 <span class="math">y = ' +
+    fmt(h.sol[1]) + '</span>，再來 <span class="math">x = ' + fmt(h.sol[0]) + '</span>。';
+  var hintHtml = '第 2 列還剩 <span class="math">' + fmt(cur) + 'x</span>：' +
+    (l < h.l ? '再多拿一點第 1 列。' : '太多了，退回去。') +
+    '什麼乘以 ' + fmt(a) + ' 等於 ' + fmt(c) + '？';
+  return { ok: cur === 0, html: cur === 0 ? okHtml : '還沒躺平。' + hintHtml, hint: hintHtml };
+}
+var curStep16 = 0;
+var step16Dots = document.getElementById('step16Dots');
+STEPS16.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep16(i); });
+  step16Dots.appendChild(b);
+});
+function goStep16(i){
+  curStep16 = clamp(i, 0, STEPS16.length - 1);
+  var s = STEPS16[curStep16];
+  document.getElementById('step16Kicker').textContent = s.kicker;
+  document.getElementById('step16Title').textContent = s.title;
+  document.getElementById('step16Body').innerHTML = s.body;
+  var row = document.getElementById('preset16Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step16Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep16);
+  });
+  document.getElementById('step16Prev').disabled = curStep16 === 0;
+  document.getElementById('step16Next').textContent =
+    curStep16 === STEPS16.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step16Prev').addEventListener('click', function(){ goStep16(curStep16 - 1); });
+document.getElementById('step16Next').addEventListener('click', function(){
+  if (curStep16 === STEPS16.length - 1)
+    document.getElementById('summary16').scrollIntoView({ behavior: 'smooth' });
+  else goStep16(curStep16 + 1);
+});
+
+/* ---- 章末練習第 1 組：算出新的第 2 列（原站 NEWQ） ---- */
+blankQuiz13('newQuiz16', [
+  { label:'<span class="math">x + 2y = 4，3x + 5y = 11，第 2 列 − 3 × 第 1 列：　{0}y = {1}</span>',
+    blanks:[-1,-1], why:'5 − 3·2 = −1，11 − 3·4 = −1：−y = −1。',
+    hint:'3 × 第 1 列是 3x + 6y = 12。拿掉它：5 − 6，和 11 − 12。' },
+  { label:'<span class="math">x − y = 1，2x + 3y = 12，第 2 列 − 2 × 第 1 列：　{0}y = {1}</span>',
+    blanks:[5,10], why:'3 − 2·(−1) = 5，12 − 2·1 = 10：5y = 10。',
+    hint:'2 × 第 1 列是 2x − 2y = 2。再來 3 − (−2) = 5。' },
+  { label:'<span class="math">2x + y = 5，4x + 5y = 13，第 2 列 − 2 × 第 1 列：　{0}y = {1}</span>',
+    blanks:[3,3], why:'5 − 2·1 = 3，13 − 2·5 = 3：3y = 3。',
+    hint:'2 × 第 1 列是 4x + 2y = 10。' },
+  { label:'<span class="math">x + 4y = 6，5x + 2y = 12，第 2 列 − 5 × 第 1 列：　{0}y = {1}</span>',
+    blanks:[-18,-18], why:'2 − 5·4 = −18，12 − 5·6 = −18：−18y = −18。',
+    hint:'5 × 第 1 列是 5x + 20y = 30。' },
+  { label:'<span class="math">3x − 2y = 1，6x + y = 17，第 2 列 − 2 × 第 1 列：　{0}y = {1}</span>',
+    blanks:[5,15], why:'1 − 2·(−2) = 5，17 − 2·1 = 15：5y = 15。',
+    hint:'2 × 第 1 列是 6x − 4y = 2。再來 1 − (−4) = 5。' }
+], 'new16_');
+
+/* ---- 章末練習第 2 組：找乘數（原站 MULTQ） ---- */
+blankQuiz13('multQuiz16', [
+  { label:'<span class="math">x + y = 2，4x − y = 3：　乘數 {0}</span>',
+    blanks:[4], why:'4x 是 x 的 4 倍。', hint:'什麼乘以 1 等於 4？' },
+  { label:'<span class="math">2x + y = 1，6x + 2y = 0：　乘數 {0}</span>',
+    blanks:[3], why:'6 = 3 · 2。', hint:'什麼乘以 2 等於 6？' },
+  { label:'<span class="math">3x − y = 2，6x + 5y = 4：　乘數 {0}</span>',
+    blanks:[2], why:'6 = 2 · 3。', hint:'什麼乘以 3 等於 6？' },
+  { label:'<span class="math">5x + 2y = 1，5x − y = 7：　乘數 {0}</span>',
+    blanks:[1], why:'x 前面的數已經一樣了：第 1 列拿掉一次就好。',
+    hint:'兩列都已經有 5x 了。' },
+  { label:'<span class="math">2x + 7y = 3，10x + y = 1：　乘數 {0}</span>',
+    blanks:[5], why:'10 = 5 · 2。', hint:'什麼乘以 2 等於 10？' },
+  { label:'<span class="math">x − 3y = 0，7x + 2y = 5：　乘數 {0}</span>',
+    blanks:[7], why:'7x 是 x 的 7 倍。', hint:'什麼乘以 1 等於 7？' }
+], 'mult16_');
+
+/* ---- 章末練習第 3 組：用消去法解完（原站 SOLVEQ） ---- */
+blankQuiz13('solveQuiz16', [
+  { label:'<span class="math">x + y = 5，2x + 3y = 12：　x = {0}，y = {1}</span>',
+    blanks:[3,2],
+    why:'第 2 列 − 2 × 第 1 列：y = 2。再來 x + 2 = 5，x = 3。檢查：6 + 6 = 12。',
+    hint:'從第 2 列拿掉 2 × 第 1 列（2x + 2y = 10）：只剩 y。' },
+  { label:'<span class="math">x + 2y = 3，4x + 5y = 6：　x = {0}，y = {1}</span>',
+    blanks:[-1,2],
+    why:'第 2 列 − 4 × 第 1 列：−3y = −6，y = 2。再來 x + 4 = 3，x = −1。檢查：−4 + 10 = 6。',
+    hint:'4 × 第 1 列是 4x + 8y = 12。再來 5 − 8 = −3，6 − 12 = −6。' },
+  { label:'<span class="math">2x + y = 5，6x + 4y = 16：　x = {0}，y = {1}</span>',
+    blanks:[2,1],
+    why:'第 2 列 − 3 × 第 1 列：y = 1。再來 2x + 1 = 5，x = 2。檢查：12 + 4 = 16。',
+    hint:'3 × 第 1 列是 6x + 3y = 15。再來 4 − 3 = 1，16 − 15 = 1。' },
+  { label:'<span class="math">3x − y = 4，9x + 2y = 7：　x = {0}，y = {1}</span>',
+    blanks:[1,-1],
+    why:'第 2 列 − 3 × 第 1 列：5y = −5，y = −1。再來 3x + 1 = 4，x = 1。檢查：9 − 2 = 7。',
+    hint:'3 × 第 1 列是 9x − 3y = 12。再來 2 − (−3) = 5，7 − 12 = −5。' }
+], 'solve16_');
+
+/* ---- 章末練習第 4 組：讓它躺平（原站 HANDS） ---- */
+var HANDS16 = [
+  { A:[[1,1],[3,-1]], b:[1,7], l:3, sol:[2,-1] },
+  { A:[[2,1],[8,3]], b:[0,-2], l:4, sol:[-1,2] },
+  { A:[[3,2],[6,7]], b:[5,4], l:2, sol:[3,-2] }
+];
+var flat16Idx = 0;
+var flatElim16 = createElim16(document.getElementById('flatElim16'));
+function loadFlat16(i){
+  flat16Idx = i;
+  var h = HANDS16[i];
+  document.getElementById('flat16Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　找那個讓磚紅色的線躺平的乘數。';
+  document.getElementById('flat16Feedback').className = 'feedback';
+  document.getElementById('flat16Next').hidden = true;
+  flatElim16.set({ A:[[h.A[0][0],h.A[0][1]],[h.A[1][0],h.A[1][1]]], b:[h.b[0],h.b[1]], l:0,
+    showMat:true, showOp:true, showMeet:true, ghost:true, pin:false,
+    thick1:false, thick2:false, hlCells:[], workLine:null,
+    editableNums:false, editableL:true, dragLines:false,
+    note:'', readoutHTML:null, onChange:null });
+}
+document.getElementById('flat16Next').addEventListener('click', function(){
+  if (flat16Idx < HANDS16.length - 1) loadFlat16(flat16Idx + 1);
+});
+document.getElementById('flat16HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('flat16Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handMsg16(HANDS16[flat16Idx], flatElim16.state.l).hint;
+});
+document.getElementById('flat16Ans').addEventListener('click', function(){
+  var h = HANDS16[flat16Idx], fb = document.getElementById('flat16Feedback');
+  flatElim16.animateL(h.l);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = handMsg16(h, h.l).html;
+  if (flat16Idx < HANDS16.length - 1) document.getElementById('flat16Next').hidden = false;
+});
+document.getElementById('flat16Check').addEventListener('click', function(){
+  var h = HANDS16[flat16Idx], fb = document.getElementById('flat16Feedback');
+  var r = handMsg16(h, flatElim16.state.l);
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && flat16Idx < HANDS16.length - 1)
+    document.getElementById('flat16Next').hidden = false;
+});
+loadFlat16(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playElim16 = createElim16(document.getElementById('playElim16'));
+function resetPlay16(){
+  playElim16.set({ A:[[1,2],[3,4]], b:[5,11], l:0,
+    showMat:true, showOp:true, showMeet:true, ghost:true, pin:false,
+    thick1:false, thick2:false, hlCells:[], workLine:null,
+    editableNums:true, editableL:true, dragLines:true,
+    note:'', readoutHTML:null, onChange:null });
+}
+resetPlay16();
+document.getElementById('play16Reset').addEventListener('click', resetPlay16);
+goStep16(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -14802,7 +15718,10 @@ var CHAPTER_META = {
      eq:'<span>Ax = b</span><span class="arrow">⇄</span><span>每個 b，都有混合嗎？</span>', mins:'約 10 分鐘'},
   15:{title:'數字比座標軸還多', sub:'中文互動線性代數 · 第一單元 第十五章',
      lede:'上一章問各行到得了每一個 b 嗎。現在 b 有四個數字，接著九個——座標軸畫不出來了，但數字還畫得出來，畫成長條；問題也還是同一個。第一單元在這一章收尾。',
-     eq:'<span>b = (3, −1, 0, 2)</span><span class="arrow">⇄</span><span>四根長條</span>', mins:'約 9 分鐘'}
+     eq:'<span>b = (3, −1, 0, 2)</span><span class="arrow">⇄</span><span>四根長條</span>', mins:'約 9 分鐘'},
+  16:{title:'消去法：兩條方程式', sub:'中文互動線性代數 · 第二單元 第十六章',
+     lede:'第二單元開始。這一章用手解兩條方程式，算得精確，完全不用畫圖——訣竅是讓其中一條線躺平：從第 2 列減去第 1 列的某個倍數，把 x 拿掉。',
+     eq:'<span>第 2 列 − 3 × 第 1 列</span><span class="arrow">→</span><span>−2y = −4</span>', mins:'約 12 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -14820,6 +15739,7 @@ function showChapter(n, scroll){
   document.getElementById('ch13View').hidden = n !== 13;
   document.getElementById('ch14View').hidden = n !== 14;
   document.getElementById('ch15View').hidden = n !== 15;
+  document.getElementById('ch16View').hidden = n !== 16;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -14828,7 +15748,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -14858,6 +15778,7 @@ if (location.hash === '#ch12' || location.hash === '#chapter12') showChapter(12,
 if (location.hash === '#ch13' || location.hash === '#chapter13') showChapter(13, false);
 if (location.hash === '#ch14' || location.hash === '#chapter14') showChapter(14, false);
 if (location.hash === '#ch15' || location.hash === '#chapter15') showChapter(15, false);
+if (location.hash === '#ch16' || location.hash === '#chapter16') showChapter(16, false);
 
 </script>
 </body>
