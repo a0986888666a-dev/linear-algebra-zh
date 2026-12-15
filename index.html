@@ -659,6 +659,12 @@ footer p{margin:4px 0}
 .drag-pt35{cursor:grab;touch-action:none;outline:none}
 .drag-pt35:active{cursor:grabbing}
 .drag-pt35:focus{stroke:var(--gold);stroke-width:4}
+/* 第三十七章：什麼是向量空間？（判斷列、空間箭頭） */
+.grid37-btns button{padding:8px 16px}
+.space37-svg{width:100%;height:auto;display:block;background:var(--plane);
+  border:2px solid var(--line);border-radius:18px;touch-action:none;cursor:grab}
+.space37-svg:active{cursor:grabbing}
+.space37-svg text{font-family:"Noto Sans TC",sans-serif}
 </style>
 </head>
 <body>
@@ -717,6 +723,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="34" aria-pressed="false">第三十四章 · PA = LU</button>
       <button type="button" data-chapter-btn="35" aria-pressed="false">第三十五章 · 轉置矩陣</button>
       <button type="button" data-chapter-btn="36" aria-pressed="false">第三十六章 · 對稱矩陣</button>
+      <button type="button" data-chapter-btn="37" aria-pressed="false">第三十七章 · 什麼是向量空間？</button>
     </div>
   </header>
 
@@ -4116,16 +4123,118 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play36Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第五單元 第三十七章（製作中）</div>
+      <div class="k">下一章 · 第五單元 第三十七章</div>
       <h3>什麼是向量空間？</h3>
       <p>做得好——這是第三十六章〈對稱矩陣〉的結尾。下一章是一個新想法：向量空間，一個可以把向量相加、伸縮、卻永遠離不開的世界。</p>
       <div class="eqs">Sᵀ = S&nbsp;&nbsp;→&nbsp;&nbsp;向量空間</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="35" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十五章〈轉置矩陣〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="37" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈什麼是向量空間？〉→</button><button class="btn ghost" type="button" data-goto-chapter="35" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十五章〈轉置矩陣〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十七章 ================= -->
+  <div id="ch37View" hidden>
+  <section class="block" id="chapter37">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">轉置和對稱講完了，第五單元換一個新想法：<b>向量空間</b>（vector space）——一群向量，隨你相加、隨你伸縮，答案永遠留在裡面。先把符號說清楚：<span class="math">v</span>、<span class="math">w</span> 是向量，<span class="math">c</span>、<span class="math">d</span> 是任意實數（高中說的純量）；<span class="math">R²</span> 讀作「R 二」，是所有兩個實數排成的向量。框起來的數字和箭頭尖端都可以拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step37Kicker"></div>
+          <h3 class="step-title" id="step37Title"></h3>
+          <div class="step-body" id="step37Body"></div>
+          <div class="preset-row" id="preset37Row"></div>
+        </div>
+        <div class="plane-wrap">
+          <div id="mainPlane37"></div>
+          <div id="mainSpace37" hidden></div>
+          <div id="mainBars37" hidden></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step37Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step37Dots"></div>
+        <button class="nav-btn primary" id="step37Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary37">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 兩條規則</h3><p>向量空間是一群向量，遵守兩條規則：任意兩個相加還在裡面（規則 1），任意一個乘以任意數字還在裡面（規則 2）。答案永遠不跑出去。</p></div>
+        <div class="sum-item"><h3>2 · 組合與零向量</h3><p>所以每個線性組合 <span class="math">c·v + d·w</span> 都留在裡面；而且零向量永遠在裡面——規則 2 取 <span class="math">c = 0</span> 就得到它。</p></div>
+        <div class="sum-item"><h3>3 · Rⁿ 是向量空間</h3><p><span class="math">R²</span>、<span class="math">R³</span> 和 <span class="math">Rⁿ</span>（所有 n 個數字排成的清單）都是向量空間：相加和伸縮不會改變數字的個數。</p></div>
+        <div class="sum-item"><h3>4 · 一次失敗就出局</h3><p>右上四分之一、格點、挖掉原點的平面、單獨一支箭頭都不是：只要有一次相加或伸縮把向量丟出去，就不是向量空間。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b>向量空間就是「加不出去、乘不出去」的世界——檢查時不用證明全部，只要找到一次跑出去，就出局。下一章看平面裡的小世界：通過原點的直線。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice37">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先數數字判斷住在哪個 <span class="math">Rⁿ</span>，再逐個數字相加、伸縮，接著判斷是不是向量空間，最後親手打破規則。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 每個向量住在哪個空間？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">數一數它有幾個數字。</p>
+      <div id="which37"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 逐個數字相加、伸縮</h3>
+      <p class="sec-intro" style="margin-bottom:6px">第一個配第一個、第二個配第二個，依此類推。</p>
+      <div id="add37"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 是向量空間嗎？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">任意兩個相加、任意一個乘以任意數字：還留在裡面嗎？</p>
+      <div id="is37"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手做：打破規則</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands37Task"></div>
+          <p style="color:var(--muted);margin:0">拖箭頭尖端，或改下方數字。圖下方會即時告訴你尖端在裡面還是外面。</p>
+          <div class="action-row">
+            <button class="btn" id="hands37Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands37HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands37Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands37Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands37Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsPlane37"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground37">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。你的兩個向量和它們的組合，底圖是右上四分之一（<span class="math">x ≥ 0</span> 且 <span class="math">y ≥ 0</span>）：改任何數字或拖尖端，圖下方會說組合還在不在四分之一裡面。試試看：負的 <span class="math">c</span>；把 <span class="math">w</span> 拖到四分之一外面；<span class="math">c = d = 0</span>。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play37Neg">負的 c</button>
+        <button type="button" id="play37Out">w 跑到外面</button>
+        <button type="button" id="play37Zero">c = d = 0</button>
+      </div>
+      <div class="plane-wrap" id="playPlane37"></div>
+      <div class="action-row"><button class="btn ghost" id="play37Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第五單元 第三十八章（製作中）</div>
+      <h3>平面的子空間</h3>
+      <p>做得好——這是第三十七章〈什麼是向量空間？〉的結尾。下一章看平面裡的小世界：通過原點的直線，它們自己就是向量空間。</p>
+      <div class="eqs">向量空間&nbsp;&nbsp;→&nbsp;&nbsp;通過原點的直線</div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="36" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十六章〈對稱矩陣〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十六章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十七章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -4589,8 +4698,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 36){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : n === 35 ? 11 : n === 36 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 37){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : n === 35 ? 11 : n === 36 ? 11 : n === 37 ? 13 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -7307,7 +7416,7 @@ function createComboPlane(root, opts){
     dimVW: false, expr: 'combo',
     lattice: null, slideLine: null,
     dots: [], marks: [], target: null, targetBad: false,
-    note: '', readoutText: null,
+    note: '', readoutText: null, region: null, verdictKind: null,
     controls: opts.controls || [], drag: opts.drag || [],
     snapCD: opts.snapCD || 0.5
   };
@@ -7479,6 +7588,9 @@ function createComboPlane(root, opts){
     if (state.expr === 'quiz'){
       colsEl.innerHTML = '<span class="one">' + comboNameHTML(c, dd) + ' = ' +
         '<span class="colvec" style="color:' + AMBER + '"><span>?</span><span>?</span></span></span>';
+    } else if (state.expr === 'cv'){
+      colsEl.innerHTML = '<span class="one">' + fmtCD(c) + nameHTML('v', GREEN6) +
+        ' = ' + colCD(d.sum[0], d.sum[1], AMBER) + '</span>';
     } else if (state.expr === 'vw'){
       colsEl.innerHTML = '<span class="one">' + nameHTML('v', GREEN6) + ' = ' + colHTML(v[0], v[1], GREEN6) +
         '&nbsp;&nbsp;' + nameHTML('w', VIOLET6) + ' = ' + colHTML(w[0], w[1], VIOLET6) + '</span>';
@@ -7502,6 +7614,31 @@ function createComboPlane(root, opts){
     });
 
     while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+
+    /* 區域底圖（第三十七章：四分之一平面、半平面、格點、挖掉原點、單一箭頭） */
+    if (state.region){
+      var rg = state.region;
+      if (rg === 'whole' || rg === 'holey')
+        el('rect', {x:px(-RANGE), y:py(RANGE), width:SIZE, height:SIZE, fill:AMBER, opacity:.10}, gDyn);
+      if (rg === 'quarter'){
+        el('rect', {x:px(0), y:py(RANGE), width:px(RANGE)-px(0), height:py(0)-py(RANGE), fill:AMBER, opacity:.16}, gDyn);
+        el('path', {d:'M'+px(0)+' '+py(RANGE)+'V'+py(0)+'H'+px(RANGE), stroke:AMBER,
+          'stroke-width':4, 'stroke-opacity':.65, fill:'none'}, gDyn);
+      }
+      if (rg === 'half'){
+        el('rect', {x:px(-RANGE), y:py(RANGE), width:SIZE, height:py(0)-py(RANGE), fill:AMBER, opacity:.16}, gDyn);
+        el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE), y2:py(0), stroke:AMBER,
+          'stroke-width':4, 'stroke-opacity':.65}, gDyn);
+      }
+      if (rg === 'dots')
+        for (var gx = -RANGE; gx <= RANGE; gx++) for (var gy = -RANGE; gy <= RANGE; gy++)
+          el('circle', {cx:px(gx), cy:py(gy), r:5, fill:'var(--muted)', opacity:.55}, gDyn);
+      if (rg === 'holey')
+        el('circle', {cx:px(0), cy:py(0), r:14, fill:'var(--plane)', stroke:'var(--bad)', 'stroke-width':3.5}, gDyn);
+      if (rg === 'one')
+        el('circle', {cx:px(1), cy:py(1), r:20, fill:'none', stroke:AMBER,
+          'stroke-width':3.5, 'stroke-dasharray':'6 6'}, gDyn);
+    }
 
     /* 斜格線：整數組合的點、沿 v／w 的線、半格點、整個平面 */
     var lat = state.lattice;
@@ -33287,6 +33424,776 @@ document.getElementById('play36Three').addEventListener('click', function(){
 document.getElementById('play36Reset').addEventListener('click', resetPlay36);
 resetPlay36();
 
+/* ================= 第三十七章：什麼是向量空間？ =================
+   原站 ch37 What Is a Vector Space?（13 分鐘）：回顧 v=(2,1)、w=(−1,2) 的加法、
+   伸縮與組合；兩條規則與 R²；零向量；每個組合都留在裡面；小測驗（在 R² 裡嗎）；
+   R³（v=(1,2,0)、w=(0,1,2)）；R⁵ 長條（v=(1,−2,0,3,1)、w=(2,1,−1,0,2)）；
+   小測驗 R⁴；右上四分之一失敗（v=(2,1)、w=(1,3)，−v 跑出去）；格點失敗（½·(1,1)）；
+   挖掉原點、單獨一支 (1,1) 失敗；換你試試打破四分之一；章末練習四組
+   （數數字、逐個相加伸縮、是不是向量空間、親手打破上半平面與格點）；自由探索四分之一。
+   在原站骨架上加入自家補充：高中平面／空間向量的橋接、易錯提醒、一句話小結。 */
+var V37 = [2, 1], W37 = [-1, 2], Q37 = [1, 3];
+var RV37 = [1, -2, 0, 3, 1], RW37 = [2, 1, -1, 0, 2];
+var IN37 = {
+  whole: function(p){ return true; },
+  quarter: function(p){ return p[0] >= -1e-9 && p[1] >= -1e-9; },
+  half: function(p){ return p[1] >= -1e-9; },
+  dots: function(p){
+    return Math.abs(p[0] - Math.round(p[0])) < 1e-9 &&
+           Math.abs(p[1] - Math.round(p[1])) < 1e-9;
+  },
+  holey: function(p){ return Math.hypot(p[0], p[1]) > 1e-9; },
+  one: function(p){
+    return Math.abs(p[0] - 1) < 1e-9 && Math.abs(p[1] - 1) < 1e-9;
+  }
+};
+function pair37(p){ return '(' + fmtCD(p[0]) + ', ' + fmtCD(p[1]) + ')'; }
+/* 組合尖端在區域裡還是外面，即時寫進讀數（原站 verdict） */
+function verdict37(plane){
+  return function(state, der){
+    if (!state.verdictKind) return;
+    var s = der.sum, ok = IN37[state.verdictKind](s);
+    state.readoutText = '<p>尖端在 <b>' + pair37(s) + '</b>：' +
+      (ok ? '<b style="color:var(--good)">在裡面 ✓</b>'
+          : '<b style="color:var(--bad)">在外面 ✗</b>') +
+      (state.verdictSuffix || '') + '</p>';
+    plane.render();
+  };
+}
+
+/* ---- 判斷格（原站 grid：每列選一個答案，檢查後逐列說明） ---- */
+function grid37(hostId, items, options, prefix){
+  var host = document.getElementById(hostId);
+  var picked = items.map(function(){ return null; });
+  host.innerHTML = items.map(function(item, i){
+    return '<div class="sym36-row">' + item.label +
+      '<div class="sym36-btns grid37-btns">' +
+      options.map(function(o){
+        return '<button type="button" data-' + prefix + '="' + i +
+          '" data-val="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>';
+      }).join('') + '</div></div>';
+  }).join('') +
+    '<div class="action-row"><button class="btn ghost" type="button" id="' +
+    prefix + 'Check">檢查</button></div>' +
+    '<div class="feedback" id="' + prefix + 'Fb"></div>';
+  host.querySelectorAll('[data-' + prefix + ']').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = +b.dataset[prefix];
+      picked[i] = b.dataset.val;
+      host.querySelectorAll('[data-' + prefix + '="' + i + '"]').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
+    });
+  });
+  document.getElementById(prefix + 'Check').addEventListener('click', function(){
+    var fb = document.getElementById(prefix + 'Fb'), bad = [];
+    items.forEach(function(item, i){ if (picked[i] !== item.ans) bad.push(i); });
+    fb.className = 'feedback show ' + (bad.length ? 'no' : 'ok');
+    fb.innerHTML = bad.length
+      ? '還不對。' + bad.map(function(i){
+          return '第 ' + (i + 1) + ' 個' +
+            (picked[i] === null ? '還沒選' : '答錯了') + '：' + items[i].why;
+        }).join(' ')
+      : '答對了 ✓ ' + items.map(function(item){ return item.why; }).join(' ');
+  });
+}
+function buildQ1_37(){
+  grid37('q1_37Host', [
+    { label: mini36([[3, -1]]), ans: 'y',
+      why: '兩個實數排成一對：在 R² 裡。' },
+    { label: mini36([['1.5', 0]]), ans: 'y',
+      why: '小數也是實數：在 R² 裡。' },
+    { label: mini36([[2], [4], [1]]), ans: 'n',
+      why: '三個數字：那是 R³ 的向量，不是 R²。' },
+    { label: mini36([[0, 0]]), ans: 'y',
+      why: '平面的零向量：在 R² 裡（在每個向量空間裡）。' }
+  ], [['y', '在 R² 裡'], ['n', '不在 R² 裡']], 'q1s37');
+}
+
+/* ---- R³ 空間箭頭（可拖著轉） ---- */
+function createSpace37(root){
+  var state = { combo: [1, 3, 2], comboName: 'v + w', showDw: true,
+    yaw: -35, flat: 0.42, note: '', readoutText: '' };
+  var V = [1, 2, 0], W = [0, 1, 2];
+  root.innerHTML =
+    '<div class="eqbar"><div class="vec-cols" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<svg class="space37-svg" viewBox="0 0 560 480" role="img" ' +
+    'aria-label="空間中的箭頭 v、w 與它們的組合，可拖動旋轉"></svg>' +
+    '<div class="drag-hint">拖圖可以轉動視角，看三支箭頭在空間裡的位置</div>' +
+    '<div class="readout"></div>';
+  var colsEl = root.querySelector('.vec-cols'), noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('svg'), readoutEl = root.querySelector('.readout');
+  function proj(p){
+    var a = state.yaw * Math.PI / 180, S = 62;
+    var x = 280 + S * (p[0] * Math.cos(a) - p[1] * Math.sin(a));
+    var y = 300 + S * (state.flat * (p[0] * Math.sin(a) + p[1] * Math.cos(a)) - p[2]);
+    return [x, y];
+  }
+  function arrow(p1, p2, color, width, label, dash){
+    var a = proj(p1), b = proj(p2), s = '';
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    if (len < 4){
+      s += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="10" fill="' + color + '"/>';
+    } else {
+      var ux = dx / len, uy = dy / len;
+      s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + (b[0] - ux * 14) +
+        '" y2="' + (b[1] - uy * 14) + '" stroke="' + color + '" stroke-width="' +
+        width + '" stroke-linecap="round"' +
+        (dash ? ' stroke-dasharray="8 7"' : '') + '/>' +
+        '<polygon points="' + b[0] + ',' + b[1] + ' ' +
+        (b[0] - ux * 20 - uy * 9) + ',' + (b[1] - uy * 20 + ux * 9) + ' ' +
+        (b[0] - ux * 20 + uy * 9) + ',' + (b[1] - uy * 20 - ux * 9) +
+        '" fill="' + color + '"/>';
+    }
+    if (label)
+      s += '<text x="' + (b[0] + 14) + '" y="' + (b[1] - 10) +
+        '" font-size="21" font-weight="900" font-style="italic" fill="' +
+        color + '">' + label + '</text>';
+    return s;
+  }
+  function render(){
+    colsEl.innerHTML = '<span class="one">' + nameHTML('v', GREEN6) +
+      ' = (1, 2, 0)</span><span class="one">' + nameHTML('w', VIOLET6) +
+      ' = (0, 1, 2)</span>' +
+      (state.combo ? '<span class="one"><b style="color:' + AMBER + '">' +
+        state.comboName + ' = (' + state.combo.map(fmt).join(', ') +
+        ')</b></span>' : '');
+    noteEl.textContent = state.note || '';
+    var s = '';
+    for (var i = -4; i <= 4; i++){
+      var a1 = proj([i, -4, 0]), a2 = proj([i, 4, 0]);
+      var b1 = proj([-4, i, 0]), b2 = proj([4, i, 0]);
+      s += '<line x1="' + a1[0] + '" y1="' + a1[1] + '" x2="' + a2[0] +
+        '" y2="' + a2[1] + '" stroke="var(--grid)" stroke-width="1"/>' +
+        '<line x1="' + b1[0] + '" y1="' + b1[1] + '" x2="' + b2[0] +
+        '" y2="' + b2[1] + '" stroke="var(--grid)" stroke-width="1"/>';
+    }
+    s += arrow([-4, 0, 0], [4, 0, 0], 'var(--axis)', 3, 'x');
+    s += arrow([0, -4, 0], [0, 4, 0], 'var(--axis)', 3, 'y');
+    s += arrow([0, 0, -1], [0, 0, 4], 'var(--axis)', 3, 'z');
+    s += arrow([0, 0, 0], V, GREEN6, 5, 'v');
+    s += arrow([0, 0, 0], W, VIOLET6, 5, 'w');
+    if (state.combo && state.showDw)
+      s += arrow(V, [V[0] + W[0], V[1] + W[1], V[2] + W[2]], VIOLET6, 5, '', true);
+    if (state.combo)
+      s += arrow([0, 0, 0], state.combo, AMBER, 6.5, state.comboName);
+    svg.innerHTML = s;
+    readoutEl.innerHTML = state.readoutText || '';
+  }
+  var drag = null;
+  svg.addEventListener('pointerdown', function(ev){
+    ev.preventDefault(); svg.setPointerCapture(ev.pointerId);
+    drag = { x: ev.clientX, y: ev.clientY, yaw: state.yaw, flat: state.flat };
+  });
+  svg.addEventListener('pointermove', function(ev){
+    if (!drag) return;
+    state.yaw = drag.yaw + (ev.clientX - drag.x) * 0.45;
+    state.flat = clamp(drag.flat + (ev.clientY - drag.y) * 0.002, 0.12, 0.75);
+    render();
+  });
+  ['pointerup', 'pointercancel'].forEach(function(t){
+    svg.addEventListener(t, function(){ drag = null; });
+  });
+  render();
+  return { state: state, render: render,
+    set: function(cfg){
+      Object.keys(cfg || {}).forEach(function(k){ state[k] = cfg[k]; });
+      render();
+    } };
+}
+
+/* ---- 主圖三種：平面組合 / R³ 空間 / Rⁿ 長條 ---- */
+var mainPlane37 = createComboPlane(document.getElementById('mainPlane37'), {
+  v: V37, w: W37, c: 1, d: 1, controls: ['c', 'd'], drag: ['cv', 'dw'],
+  onChange: function(state, der){ verdict37(mainPlane37)(state, der); }
+});
+var mainSpace37 = createSpace37(document.getElementById('mainSpace37'));
+var mainBars37 = createBars15(document.getElementById('mainBars37'));
+function showMain37(which){
+  document.getElementById('mainPlane37').hidden = which !== 'plane';
+  document.getElementById('mainSpace37').hidden = which !== 'space';
+  document.getElementById('mainBars37').hidden = which !== 'bars';
+}
+function setStep37(cfg){
+  showMain37('plane');
+  var s = mainPlane37.state;
+  s.v = V37.slice(); s.w = W37.slice(); s.c = 1; s.d = 1;
+  s.show = { v: true, w: true, cv: true, dw: true, sum: true };
+  s.dimVW = true; s.expr = 'combo'; s.region = null; s.verdictKind = null;
+  s.verdictSuffix = ''; s.lattice = null; s.slideLine = null;
+  s.dots = []; s.marks = []; s.target = null; s.targetBad = false;
+  s.note = ''; s.readoutText = null; s.snapCD = 0.5;
+  s.controls = ['c', 'd']; s.drag = ['cv', 'dw'];
+  mainPlane37.set(cfg || {});
+}
+function setStepSpace37(cfg){
+  showMain37('space');
+  var base = { combo: [1, 3, 2], comboName: 'v + w', showDw: true,
+    note: '', readoutText: '' };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainSpace37.set(base);
+}
+var SUP37 = { 2: '²', 3: '³', 4: '⁴', 5: '⁵' };
+function barsRead37(state){
+  var ax = state.A.map(function(row){
+    return row[0] * state.x[0] + row[1] * state.x[1];
+  });
+  var n = state.A.length;
+  return '<p><span class="math">x₁v + x₂w = (' + ax.map(fmt).join(', ') +
+    ')</span>：' + n + ' 個數字，在 <span class="math">R' + SUP37[n] +
+    '</span> 裡 <b style="color:var(--good)">✓</b></p>';
+}
+function setStepBars37(cfg){
+  showMain37('bars');
+  var base = {
+    vec: null, A: RV37.map(function(v, i){ return [v, RW37[i]]; }),
+    x: [1, 1], b: [0, 0, 0, 0, 0], showEq: false, showCols: 99,
+    showAx: true, showB: false, hlRow: null, hlCol: null,
+    editableX: true, editableA: false, editableB: false, editableVec: false,
+    arrow2d: false, showNums: true,
+    rowNames: ['第 1 個', '第 2 個', '第 3 個', '第 4 個', '第 5 個'],
+    rowColors: null, note: '', readoutHTML: null,
+    onChange: function(state){
+      var h = document.querySelector('#mainBars37 .readout');
+      if (h) h.innerHTML = barsRead37(state);
+    }
+  };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  if (!base.readoutHTML) base.readoutHTML = barsRead37(base);
+  mainBars37.set(base);
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS37 = [
+  { kicker: '第 1 步 · 回顧', title: '向量到目前為止：相加、伸縮、混合',
+    body: '<p>先回顧已經知道的。第四章：向量是一支箭頭，也是一欄數字。這裡 <span class="math">v = (2, 1)</span>、<span class="math">w = (−1, 2)</span>。</p>' +
+      '<p>第五章把它們頭尾相接相加：<span class="math">v + w = (2 + (−1), 1 + 2) = (1, 3)</span>；也把它們伸縮：<span class="math">2v = (4, 2)</span>。</p>' +
+      '<p>第六章兩件事同時做：<span class="math">c·v + d·w</span>。例如 <span class="math">2v + w = (4, 2) + (−1, 2) = (3, 4)</span>；<span class="math">−v + 2w = (−2, −1) + (−2, 4) = (−4, 3)</span>；<span class="math">v − w = (2, 1) + (1, −2) = (3, −1)</span>。</p>' +
+      '<p>每一對 <span class="math">c</span>、<span class="math">d</span> 都給出一支新的箭頭。右邊拖 <span class="math">c</span>、<span class="math">d</span> 或箭頭尖端，數字跟著變。</p>' +
+      '<div class="try"><b>和高中接起來：</b>這就是高中的平面向量加法與係數積（純量乘法），只是換成一欄數字的寫法。高中算的是箭頭，這一章要問的是：這些箭頭住在哪個「世界」裡？</div>',
+    presets: [
+      ['v 和 w', function(){ setStep37({ expr: 'vw', dimVW: false,
+        show: { v: true, w: true, cv: false, dw: false, sum: false },
+        note: 'v = (2, 1)，w = (−1, 2)' }); }],
+      ['v + w = (1, 3)', function(){ setStep37({ c: 1, d: 1,
+        note: '頭尾相接：v + w' }); }],
+      ['2v = (4, 2)', function(){ setStep37({ c: 2, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        note: '伸縮：2v' }); }],
+      ['2v + w = (3, 4)', function(){ setStep37({ c: 2, d: 1,
+        note: '混合：2v + w' }); }],
+      ['−v + 2w = (−4, 3)', function(){ setStep37({ c: -1, d: 2,
+        note: '混合：−v + 2w' }); }],
+      ['v − w = (3, −1)', function(){ setStep37({ c: 1, d: -1,
+        note: '混合：v − w' }); }]],
+    apply: function(){ setStep37({ expr: 'vw', dimVW: false,
+      show: { v: true, w: true, cv: false, dw: false, sum: false },
+      note: 'v = (2, 1)，w = (−1, 2)：按按鈕看加法、伸縮、混合' }); } },
+  { kicker: '第 2 步 · 兩條規則', title: '向量空間：兩條規則',
+    body: '<p>現在一個新詞。<b>向量空間</b>是一群向量，遵守兩條規則：</p>' +
+      '<div class="try"><b>規則 1：</b>裡面任意兩個向量相加，答案還在裡面。<br><b>規則 2：</b>裡面任意一個向量乘以任意數字，答案還在裡面。</div>' +
+      '<p>第一個例子是整個平面：所有數對 <span class="math">(x, y)</span>。它的名字是 <span class="math">R²</span>——<span class="math">R</span> 代表實數，<span class="math">2</span> 代表兩個。</p>' +
+      '<p>相加：<span class="math">v + w = (1, 3)</span>，兩個數字，在 <span class="math">R²</span> 裡。乘以 3：<span class="math">3v = (6, 3)</span>，還是兩個數字。乘以 −1：<span class="math">−v = (−2, −1)</span>，還是兩個數字。</p>' +
+      '<p>不管怎麼做，答案都是一對數字，而每一對數字都在 <span class="math">R²</span> 裡。所以 <span class="math">R²</span> 是向量空間。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>規則 2 說的是「<b>任意</b>數字」——負數、分數、0 都算。後面每個失敗的例子，都是栽在某個「不方便」的數字上。</div>',
+    presets: [
+      ['整個平面：R²', function(){ setStep37({ region: 'whole', expr: 'vw',
+        dimVW: false, show: { v: true, w: true, cv: false, dw: false, sum: false },
+        note: 'R² = 所有數對 (x, y)' }); }],
+      ['規則 1：v + w', function(){ setStep37({ region: 'whole', c: 1, d: 1,
+        verdictKind: 'whole', verdictSuffix: '兩個數字，在 R² 裡。',
+        note: 'v + w = (1, 3)' }); }],
+      ['規則 2：3v', function(){ setStep37({ region: 'whole', c: 3, d: 0,
+        expr: 'cv', show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'whole', verdictSuffix: '還是兩個數字。',
+        note: '3v = (6, 3)' }); }],
+      ['規則 2：−v', function(){ setStep37({ region: 'whole', c: -1, d: 0,
+        expr: 'cv', show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'whole', verdictSuffix: '還是兩個數字。',
+        note: '−v = (−2, −1)：負數也算' }); }],
+      ['隨便組合', function(){ setStep37({ region: 'whole', c: 1.5, d: -1,
+        verdictKind: 'whole', verdictSuffix: '怎麼做都是一對數字。',
+        note: 'R² 是向量空間：拖 c、d 試試，永遠跑不出去' }); }]],
+    apply: function(){ setStep37({ region: 'whole', expr: 'vw', dimVW: false,
+      show: { v: true, w: true, cv: false, dw: false, sum: false },
+      note: '向量空間：相加、伸縮，答案都留在裡面' }); } },
+  { kicker: '第 3 步 · 零向量', title: '每個向量空間都裝著零向量',
+    body: '<p>有一樣東西，每個向量空間都必須裝著。把 <span class="math">v</span> 乘以越來越小的數字：<span class="math">½v = (1, ½)</span>。</p>' +
+      '<p>乘以 0：<span class="math">0·v = (0·2, 0·1) = (0, 0)</span>。箭頭縮成什麼都沒有：原點 <span class="math">(0, 0)</span> 那一點。</p>' +
+      '<p>規則 2 允許任意數字，0 也包括在內。所以<b>零向量在每個向量空間裡面</b>，沒有例外。</p>' +
+      '<p>相加也到得了那裡：<span class="math">−v = (−2, −1)</span>，把它接到 <span class="math">v</span> 的尖端：<span class="math">v + (−v) = (2 + (−2), 1 + (−1)) = (0, 0)</span>，回到原點。</p>' +
+      '<div class="try"><b>檢查訣竅：</b>想判斷一群向量是不是向量空間，先找零向量——不在裡面，立刻出局，不用再看別的。</div>',
+    presets: [
+      ['½v = (1, ½)', function(){ setStep37({ c: 0.5, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        note: '乘以越來越小的數字' }); }],
+      ['0·v = (0, 0)', function(){ setStep37({ c: 0, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        marks: [{ x: 0, y: 0, color: AMBER, label: '(0, 0)' }],
+        note: '規則 2 取 c = 0：0·v = (0, 0)',
+        readoutText: '<p>箭頭縮成原點那一點。零向量在<b>每個</b>向量空間裡。</p>' }); }],
+      ['−v = (−2, −1)', function(){ setStep37({ c: -1, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        note: '−v：方向相反，長度相同' }); }],
+      ['v + (−v) = (0, 0)', function(){ setStep37({ w: [-2, -1], c: 1, d: 1,
+        marks: [{ x: 0, y: 0, color: AMBER, label: '(0, 0)' }],
+        note: '這裡紫色箭頭是 −v：接到 v 尖端，回到原點',
+        readoutText: '<p><span class="math">v + (−v) = (2 + (−2), 1 + (−1)) = (0, 0)</span>。</p>' }); }]],
+    apply: function(){ setStep37({ c: 1, d: 0, expr: 'cv',
+      show: { v: true, w: false, cv: false, dw: false, sum: true },
+      note: '把 v 乘以越來越小的數字，會到哪裡？' }); } },
+  { kicker: '第 4 步 · 每個組合', title: '兩條規則合起來：每個組合都留在裡面',
+    body: '<p>現在把兩條規則合起來看。拿 <span class="math">2v</span>：在裡面，靠規則 2。拿 <span class="math">w</span>：在裡面。相加：靠規則 1，<span class="math">2v + w = (4, 2) + (−1, 2) = (3, 4)</span> 也在裡面。</p>' +
+      '<p>再來一次：<span class="math">−v</span> 和 <span class="math">2w</span> 都在裡面（規則 2），所以它們的和 <span class="math">(−4, 3)</span> 也在裡面（規則 1）。</p>' +
+      '<div class="try"><b>結論：向量空間裡向量的每個線性組合，都留在空間裡。</b>先伸縮（規則 2），再相加（規則 1），就是第六章的 <span class="math">c·v + d·w</span>。</div>' +
+      '<p>讓 <span class="math">c</span>、<span class="math">d</span> 跑過很多數字：組合落在平面各處，沒有一個離開平面。拖拖看。</p>',
+    presets: [
+      ['2v + w = (3, 4)', function(){ setStep37({ region: 'whole', c: 2, d: 1,
+        verdictKind: 'whole', verdictSuffix: '規則 2 伸縮、規則 1 相加。',
+        note: '2v 在裡面，w 在裡面，和也在裡面' }); }],
+      ['−v + 2w = (−4, 3)', function(){ setStep37({ region: 'whole', c: -1, d: 2,
+        verdictKind: 'whole', verdictSuffix: '同樣的道理。',
+        note: '−v 和 2w 都在裡面，和也在裡面' }); }],
+      ['組合落滿平面', function(){
+        var path37 = [[2, 1], [1, 2], [-1, 2], [-2, 0], [-1, -2], [1, -1],
+          [2.5, -0.5], [0, 1.5], [-1.5, 1], [0.5, -2]];
+        setStep37({ region: 'whole', c: 0.5, d: -2,
+          dots: path37.map(function(cd){
+            return { x: 2 * cd[0] - cd[1], y: cd[0] + 2 * cd[1] };
+          }),
+          verdictKind: 'whole', verdictSuffix: '沒有一個離開平面。',
+          note: '每個組合都留在 R² 裡：拖 c、d 試試' }); }]],
+    apply: function(){ setStep37({ region: 'whole', c: 2, d: 0,
+      show: { v: true, w: true, cv: true, dw: false, sum: false },
+      note: '先伸縮，再相加' }); } },
+  { kicker: '第 5 步 · 小測驗', title: '小測驗：在 R² 裡嗎？',
+    body: '<p>換你了。下面哪些在 <span class="math">R²</span>（所有數對的平面）裡面？</p>' +
+      '<div id="q1_37Host"></div>',
+    presets: [
+      ['檢查訣竅', function(){ setStep37({ region: 'whole', expr: 'vw',
+        dimVW: false, show: { v: true, w: true, cv: false, dw: false, sum: false },
+        note: '數數字：正好兩個實數，才在 R² 裡',
+        readoutText: '<p>分數、小數、0 都是實數；三個數字就住到 <span class="math">R³</span> 去了。</p>' }); }]],
+    apply: function(){ setStep37({ region: 'whole', expr: 'vw', dimVW: false,
+      show: { v: true, w: true, cv: false, dw: false, sum: false },
+      note: 'R² = 所有數對 (x, y)' });
+      buildQ1_37(); } },
+  { kicker: '第 6 步 · R³', title: 'R³：所有三個數字排成的清單',
+    body: '<p>三個數字呢？三個數字排成的清單，是空間裡的一支箭頭，就像第十一章。全部合起來叫 <span class="math">R³</span>。</p>' +
+      '<p>拿 <span class="math">v = (1, 2, 0)</span> 和 <span class="math">w = (0, 1, 2)</span>。逐個數字相加：<span class="math">v + w = (1 + 0, 2 + 1, 0 + 2) = (1, 3, 2)</span>。三個數字，在 <span class="math">R³</span> 裡。</p>' +
+      '<p>把 <span class="math">w</span> 伸縮兩倍：<span class="math">2w = (0, 2, 4)</span>，還是三個數字。連 <span class="math">−v = (−1, −2, 0)</span> 也一樣。</p>' +
+      '<p>所以 <span class="math">R³</span> 也是向量空間。右邊的圖可以拖著轉，從不同角度看這三支箭頭。</p>' +
+      '<div class="try"><b>和高中接起來：</b>高中的空間向量就是 <span class="math">R³</span> 的向量。高中只用它算長度、內積；這一章給它一個名字和兩條規則。</div>',
+    presets: [
+      ['v 和 w', function(){ setStepSpace37({ combo: null, showDw: false,
+        note: 'v = (1, 2, 0)，w = (0, 1, 2)',
+        readoutText: '<p>三個數字排成的清單，是空間裡的一支箭頭。</p>' }); }],
+      ['v + w = (1, 3, 2)', function(){ setStepSpace37({
+        note: '逐個數字相加',
+        readoutText: '<p><span class="math">v + w = (1 + 0, 2 + 1, 0 + 2) = (1, 3, 2)</span>：三個數字，在 <span class="math">R³</span> 裡 ✓</p>' }); }],
+      ['2w = (0, 2, 4)', function(){ setStepSpace37({ combo: [0, 2, 4],
+        comboName: '2w', showDw: false, note: '把 w 伸縮兩倍',
+        readoutText: '<p><span class="math">2w = (0, 2, 4)</span>：還是三個數字 ✓</p>' }); }],
+      ['−v = (−1, −2, 0)', function(){ setStepSpace37({ combo: [-1, -2, 0],
+        comboName: '−v', showDw: false, note: '乘以 −1 也一樣',
+        readoutText: '<p><span class="math">−v = (−1, −2, 0)</span>：三個數字。' +
+          '<span class="math">R³</span> 是向量空間。</p>' }); }]],
+    apply: function(){ setStepSpace37({ combo: null, showDw: false,
+      note: 'R³：所有三個數字排成的清單',
+      readoutText: '<p>按按鈕：相加、伸縮、乘以 −1。</p>' }); } },
+  { kicker: '第 7 步 · Rⁿ', title: '數字比座標軸還多：用長條畫',
+    body: '<p>數字比座標軸還多呢？第十五章把這種向量畫成長條：一個數字一根長條。</p>' +
+      '<p>這裡 <span class="math">v</span> 有五個數字：<span class="math">v = (1, −2, 0, 3, 1)</span>；<span class="math">w = (2, 1, −1, 0, 2)</span>。逐列相加：1 + 2 = 3、−2 + 1 = −1、0 + (−1) = −1、3 + 0 = 3、1 + 2 = 3。</p>' +
+      '<p><span class="math">v + w = (3, −1, −1, 3, 3)</span>：五個數字，在 <span class="math">R⁵</span> 裡。把 <span class="math">v</span> 伸縮兩倍：<span class="math">2v = (2, −4, 0, 6, 2)</span>，還是五個數字。</p>' +
+      '<div class="try"><b>一般結論：</b>不管個數 <span class="math">n</span> 是多少，所有 n 個數字排成的清單組成一個向量空間，叫 <span class="math">Rⁿ</span>。相加和伸縮，永遠不會改變數字的個數。</div>' +
+      '<p>右邊上下拖 <span class="math">x₁</span>、<span class="math">x₂</span> 的份量牌，或按 + / −，看組合怎麼變。</p>',
+    presets: [
+      ['v + w', function(){ setStepBars37({ x: [1, 1],
+        note: '第 1 行是 v，第 2 行是 w，右邊是 x₁v + x₂w' }); }],
+      ['2v', function(){ setStepBars37({ x: [2, 0],
+        note: '每根長條都變兩倍：還是五個數字' }); }],
+      ['v − w', function(){ setStepBars37({ x: [1, -1],
+        note: '組合：v − w' }); }],
+      ['−v + 2w', function(){ setStepBars37({ x: [-1, 2],
+        note: '組合：−v + 2w，還是五個數字' }); }]],
+    apply: function(){ setStepBars37({ x: [0, 0],
+      note: 'v = (1, −2, 0, 3, 1)，w = (2, 1, −1, 0, 2)：一個數字一根長條' }); } },
+  { kicker: '第 8 步 · 小測驗', title: '小測驗：在 R⁴ 裡相加、伸縮',
+    body: '<p><span class="math">v = (1, 0, −2, 3)</span> 和 <span class="math">w = (2, 5, 1, −1)</span> 在 <span class="math">R⁴</span> 裡。算出下面兩個，逐個數字來。</p>' +
+      '<div id="q2_37Host"></div>',
+    presets: [
+      ['先看長條', function(){ setStepBars37({
+        A: [[1, 2], [0, 5], [-2, 1], [3, -1]], x: [1, 1], showAx: false,
+        rowNames: ['第 1 個', '第 2 個', '第 3 個', '第 4 個'],
+        note: '第 1 行是 v，第 2 行是 w；答案先藏起來',
+        readoutText: '<p>逐列相加：第一列 1 + 2，第二列 0 + 5，……</p>' }); }]],
+    apply: function(){
+      setStepBars37({
+        A: [[1, 2], [0, 5], [-2, 1], [3, -1]], x: [1, 1], showAx: false,
+        rowNames: ['第 1 個', '第 2 個', '第 3 個', '第 4 個'],
+        note: 'v = (1, 0, −2, 3)，w = (2, 5, 1, −1)',
+        readoutText: '<p>答案先藏起來，填完按檢查就會揭曉。</p>' });
+      blankQuiz13('q2_37Host', [
+        { label: '<span class="math">v + w = ({0}, {1}, {2}, {3})</span>',
+          blanks: [3, 5, -1, 2],
+          why: '1 + 2、0 + 5、−2 + 1、3 − 1：四個數字，在 R⁴ 裡。',
+          hint: '逐個數字相加：1 + 2，然後 0 + 5，……' },
+        { label: '<span class="math">2w = ({0}, {1}, {2}, {3})</span>',
+          blanks: [4, 10, 2, -2],
+          why: 'w 的每個數字都變兩倍：4、10、2、−2。',
+          hint: 'w 的每個數字都乘以 2，連正負號一起。' }
+      ], 'q2_37_');
+      textInputs29('#q2_37Host input');
+      document.querySelector('#q2_37Host button').addEventListener('click', function(){
+        mainBars37.state.showAx = true;
+        mainBars37.state.x = [1, 1];
+        mainBars37.state.readoutHTML = barsRead37(mainBars37.state);
+        mainBars37.render();
+      });
+    } },
+  { kicker: '第 9 步 · 失敗的例子', title: '一個失敗的集合：右上四分之一',
+    body: '<p>現在看一個失敗的。只留下指向右上四分之一的箭頭：兩個數字都 0 或更大（<span class="math">x ≥ 0</span> 且 <span class="math">y ≥ 0</span>）。</p>' +
+      '<p><span class="math">v = (2, 1)</span> 和 <span class="math">w = (1, 3)</span> 都在裡面。相加：<span class="math">v + w = (3, 4)</span>，兩個數字都是正的，還在裡面。</p>' +
+      '<p>這永遠成立：「0 或更大」加「0 或更大」，還是「0 或更大」。相加永遠離不開四分之一，規則 1 沒問題。</p>' +
+      '<p>把 <span class="math">v</span> 伸縮兩倍：<span class="math">2v = (4, 2)</span>，還在裡面。但規則 2 說的是<b>任意</b>數字，而 −1 也是一個數字。</p>' +
+      '<p>乘以 −1：<span class="math">−v = (−2, −1)</span>，兩個數字都變負的，指向反方向，跑出四分之一了。</p>' +
+      '<div class="warn"><b>一次失敗就夠了：</b>四分之一不是向量空間。檢查時不用證明全部——找到一個跑出去的例子，就出局。</div>',
+    presets: [
+      ['v + w = (3, 4)：在裡面', function(){ setStep37({ v: V37, w: Q37,
+        region: 'quarter', c: 1, d: 1, verdictKind: 'quarter',
+        verdictSuffix: '相加離不開四分之一。',
+        note: '只留下 x ≥ 0 且 y ≥ 0 的箭頭' }); }],
+      ['換兩個箭頭相加', function(){ setStep37({ v: [4, 1], w: [1, 2],
+        region: 'quarter', c: 1, d: 1, verdictKind: 'quarter',
+        verdictSuffix: '「0 或更大」加「0 或更大」，還是「0 或更大」。',
+        note: '相加永遠沒問題' }); }],
+      ['2v = (4, 2)：還在裡面', function(){ setStep37({ v: V37, w: Q37,
+        region: 'quarter', c: 2, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'quarter', note: '伸縮兩倍，還在裡面' }); }],
+      ['−v = (−2, −1)：跑出去了', function(){ setStep37({ v: V37, w: Q37,
+        region: 'quarter', c: -1, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'quarter',
+        verdictSuffix: '規則 2 被打破：不是向量空間。',
+        note: '但 −1 也是一個數字' }); }]],
+    apply: function(){ setStep37({ v: V37, w: Q37, region: 'quarter',
+      expr: 'vw', dimVW: false,
+      show: { v: true, w: true, cv: false, dw: false, sum: false },
+      note: '右上四分之一：x ≥ 0 且 y ≥ 0' }); } },
+  { kicker: '第 10 步 · 再一個失敗', title: '再一個失敗的：格點',
+    body: '<p>再一個失敗的。只留下座標是整數的點——格子上的點。</p>' +
+      '<p>相加：<span class="math">(1, 2) + (2, 1) = (3, 3)</span>，是一個格點。整數加整數還是整數，所以相加永遠離不開格點。</p>' +
+      '<p>乘以整數也一樣：<span class="math">2·(1, 1) = (2, 2)</span>，還是格點。</p>' +
+      '<p>但規則 2 說的是任意數字。乘以二分之一：<span class="math">½·(1, 1) = (½, ½)</span>，落在格點之間。</p>' +
+      '<p>不在集合裡面，所以這也不是向量空間。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>「相加沒問題」還不夠。兩條規則要<b>同時</b>成立，而且規則 2 的數字包括分數——只檢查整數倍，會漏掉這種失敗。</div>',
+    presets: [
+      ['(1, 2) + (2, 1) = (3, 3)', function(){ setStep37({ v: [1, 2], w: [2, 1],
+        region: 'dots', c: 1, d: 1, verdictKind: 'dots',
+        verdictSuffix: '整數加整數，還是整數。',
+        note: '只留下座標是整數的點' }); }],
+      ['2·(1, 1) = (2, 2)：格點', function(){ setStep37({ v: [1, 1], w: [2, 1],
+        region: 'dots', c: 2, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'dots', note: '乘以整數，也還在格點上' }); }],
+      ['½·(1, 1) = (½, ½)：跑出去了', function(){ setStep37({ v: [1, 1], w: [2, 1],
+        region: 'dots', c: 0.5, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'dots',
+        verdictSuffix: '落在格點之間：不是向量空間。',
+        note: '但規則 2 說的是任意數字' }); }]],
+    apply: function(){ setStep37({ v: [1, 2], w: [2, 1], region: 'dots',
+      expr: 'vw', dimVW: false,
+      show: { v: true, w: true, cv: false, dw: false, sum: false },
+      note: '格點：座標是整數的點' }); } },
+  { kicker: '第 11 步 · 兩個失敗', title: '再兩個失敗的，各有各的死法',
+    body: '<p>再兩個失敗的，各用自己的方式失敗。</p>' +
+      '<p>第一個：整個平面，但挖掉一個點——原點。拿 <span class="math">v = (2, 1)</span>，乘以 0：<span class="math">0·v = (0, 0)</span>。那正是我們挖掉的那一點。</p>' +
+      '<p>規則 2 被打破，所以這不是向量空間：向量空間必須裝著零向量（第 3 步）。</p>' +
+      '<p>第二個：集合裡只有一支箭頭，<span class="math">(1, 1)</span>。把它加給自己：<span class="math">(1, 1) + (1, 1) = (2, 2)</span>，不在集合裡面。</p>' +
+      '<p>這次被打破的是規則 1。一支箭頭單獨一個，不是向量空間。</p>',
+    presets: [
+      ['挖掉原點的平面', function(){ setStep37({ region: 'holey', c: 1, d: 0,
+        expr: 'cv', show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'holey', note: '整個平面，只挖掉 (0, 0)' }); }],
+      ['0·v = (0, 0)：被挖掉的那一點', function(){ setStep37({
+        region: 'holey', c: 0, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'holey',
+        verdictSuffix: '規則 2 被打破：不是向量空間。',
+        note: '乘以 0，落進那個洞' }); }],
+      ['只有一支箭頭：(1, 1)', function(){ setStep37({ v: [1, 1], w: [1, 1],
+        region: 'one', c: 1, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'one', note: '集合裡只有 (1, 1) 一支箭頭' }); }],
+      ['(1, 1) + (1, 1) = (2, 2)：跑出去了', function(){ setStep37({
+        v: [1, 1], w: [1, 1], region: 'one', c: 1, d: 1,
+        verdictKind: 'one',
+        verdictSuffix: '規則 1 被打破：不是向量空間。',
+        note: '兩支都是 (1, 1)：自己加自己' }); }]],
+    apply: function(){ setStep37({ region: 'holey', c: 1, d: 0, expr: 'cv',
+      show: { v: true, w: false, cv: false, dw: false, sum: true },
+      verdictKind: 'holey', note: '兩個失敗的例子，各有各的死法' }); } },
+  { kicker: '第 12 步 · 換你試試', title: '換你試試：打破四分之一',
+    body: '<p>證明四分之一不是向量空間：找一個在四分之一裡的 <span class="math">v</span>，和一個數字 <span class="math">c</span>，讓 <span class="math">c·v</span> 跑到四分之一外面。</p>' +
+      '<p>拖 <span class="math">v</span> 的尖端，或改 <span class="math">c</span>。圖下方會即時告訴你尖端在裡面還是外面。</p>' +
+      '<div class="action-row"><button class="btn" id="q3_37Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q3_37Hint" type="button">提示</button>' +
+      '<button class="btn ghost" id="q3_37Ans" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q3_37Fb"></div>',
+    presets: [],
+    apply: function(){
+      setStep37({ v: V37, w: Q37, region: 'quarter', c: 1, d: 0, expr: 'cv',
+        show: { v: true, w: false, cv: false, dw: false, sum: true },
+        verdictKind: 'quarter', controls: ['c', 'v'], drag: ['v', 'sum'],
+        note: '讓 v 留在四分之一裡，c·v 跑出去' });
+      var fb = document.getElementById('q3_37Fb');
+      function msg(){
+        var s = mainPlane37.state, sum = mainPlane37.derived().sum;
+        if (IN37.quarter(s.v) && (s.v[0] || s.v[1]) && !IN37.quarter(sum))
+          return { ok: true, html: '答對了 ✓ <span class="math">c·v = ' +
+            pair37(sum) + '</span> 離開了四分之一，而 <span class="math">v</span> ' +
+            '還在裡面：規則 2 失敗。' };
+        if (!IN37.quarter(s.v))
+          return { ok: false, html: '<span class="math">v</span> 本人要在' +
+            '四分之一裡：兩個數字都要 0 或更大。' };
+        return { ok: false, html: '正的 <span class="math">c</span> 會讓箭頭' +
+          '留在四分之一裡。試試負的 <span class="math">c</span>。' };
+      }
+      document.getElementById('q3_37Check').addEventListener('click', function(){
+        var r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = (r.ok ? '' : '還沒到。') + r.html;
+      });
+      document.getElementById('q3_37Hint').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = msg().html;
+      });
+      document.getElementById('q3_37Ans').addEventListener('click', function(){
+        mainPlane37.set({ c: -1 });
+        fb.className = 'feedback show ok';
+        fb.innerHTML = msg().html;
+      });
+    } }
+];
+var curStep37 = 0;
+var step37Dots = document.getElementById('step37Dots');
+STEPS37.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep37(i); });
+  step37Dots.appendChild(b);
+});
+function goStep37(i){
+  curStep37 = clamp(i, 0, STEPS37.length - 1);
+  var s = STEPS37[curStep37];
+  document.getElementById('step37Kicker').textContent = s.kicker;
+  document.getElementById('step37Title').textContent = s.title;
+  document.getElementById('step37Body').innerHTML = s.body;
+  var row = document.getElementById('preset37Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step37Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep37);
+  });
+  document.getElementById('step37Prev').disabled = curStep37 === 0;
+  document.getElementById('step37Next').textContent =
+    curStep37 === STEPS37.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step37Prev').addEventListener('click', function(){ goStep37(curStep37 - 1); });
+document.getElementById('step37Next').addEventListener('click', function(){
+  if (curStep37 === STEPS37.length - 1)
+    document.getElementById('summary37').scrollIntoView({ behavior: 'smooth' });
+  else goStep37(curStep37 + 1);
+});
+goStep37(0);
+
+/* ---- 章末練習第 1 組：住在哪個空間（原站 WHICH） ---- */
+grid37('which37', [
+  { label: mini36([[1, 2]]), ans: '2' },
+  { label: mini36([[0], [0], [0]]), ans: '3' },
+  { label: mini36([[3], [-1], [4], [1], [5]]), ans: '5' },
+  { label: mini36([[2], [2], [2], [2]]), ans: '4' },
+  { label: mini36([[-1, '0.5']]), ans: '2' },
+  { label: mini36([[7], [0], [0], [0], [0]]), ans: '5' }
+].map(function(r){
+  r.why = '它有 ' + r.ans + ' 個數字：在 R' + SUP37[+r.ans] +
+    ' 裡。0 也算一個數字。';
+  return r;
+}), [['2', 'R²'], ['3', 'R³'], ['4', 'R⁴'], ['5', 'R⁵']], 'which37');
+
+/* ---- 章末練習第 2 組：逐個相加伸縮（原站 ADDQ） ---- */
+blankQuiz13('add37', [
+  { label: '<span class="math">(1, 2, 3) + (4, 0, −1) = ({0}, {1}, {2})</span>',
+    blanks: [5, 2, 2], why: '1 + 4 = 5、2 + 0 = 2、3 + (−1) = 2。',
+    hint: '逐個數字相加：第一個配第一個、第二個配第二個、第三個配第三個。' },
+  { label: '<span class="math">3·(2, −1, 0) = ({0}, {1}, {2})</span>',
+    blanks: [6, -3, 0], why: '每個數字乘以 3：6、−3、0。',
+    hint: '每個數字都乘以 3，連正負號一起。' },
+  { label: '<span class="math">(1, 1, 0, 2) + (−1, 3, 1, 0) = ({0}, {1}, {2}, {3})</span>',
+    blanks: [0, 4, 1, 2],
+    why: '1 − 1 = 0、1 + 3 = 4、0 + 1 = 1、2 + 0 = 2：四個數字，在 R⁴ 裡。',
+    hint: '兩邊各四個數字：依序兩兩相加。' },
+  { label: '<span class="math">2·(1, 0, −1, 3, 1) − (0, 1, 1, 2, 2) = ({0}, {1}, {2}, {3}, {4})</span>',
+    blanks: [2, -1, -3, 4, 0],
+    why: '2·(1, 0, −1, 3, 1) = (2, 0, −2, 6, 2)；再減 (0, 1, 1, 2, 2)，得到 (2, −1, −3, 4, 0)。',
+    hint: '先把第一份清單變兩倍，再逐個數字減第二份。' },
+  { label: '<span class="math">0·(5, −2, 7) = ({0}, {1}, {2})</span>',
+    blanks: [0, 0, 0], why: '0 乘以任何東西都是 0：R³ 的零向量。',
+    hint: '每個數字乘以 0。' }
+], 'add37_');
+textInputs29('#add37 input');
+
+/* ---- 章末練習第 3 組：是不是向量空間（原站 ISQ） ---- */
+grid37('is37', [
+  { label: '<span>整個 R³（所有三個數字排成的清單）</span>', ans: 'y',
+    why: '三個數字的清單相加、伸縮，還是三個數字的清單。' },
+  { label: '<span>右上四分之一：x ≥ 0 且 y ≥ 0</span>', ans: 'n',
+    why: '−1 乘以 (2, 1) 是 (−2, −1)：在外面。' },
+  { label: '<span>上半平面：y ≥ 0</span>', ans: 'n',
+    why: '−1 乘以 (0, 1) 是 (0, −1)：跑到下面，外面。' },
+  { label: '<span>座標是整數的點（格點）</span>', ans: 'n',
+    why: '½ 乘以 (1, 1) 是 (½, ½)：落在格點之間。' },
+  { label: '<span>整個 R⁵</span>', ans: 'y',
+    why: '五個數字進、五個數字出，不管相加還是伸縮。' },
+  { label: '<span>所有數對 (x, y)，只除掉 (0, 0)</span>', ans: 'n',
+    why: '0 乘以任何 v 都是 (0, 0)，而它被拿掉了。每個向量空間都裝著零向量。' },
+  { label: '<span>單獨一個向量 (1, 1)，就它一個</span>', ans: 'n',
+    why: '(1, 1) + (1, 1) = (2, 2)，不在集合裡面。' }
+], [['y', '是向量空間'], ['n', '不是']], 'is37');
+
+/* ---- 章末練習第 4 組：親手打破規則（原站 HANDQ） ---- */
+var HANDS37 = [
+  { kind: 'half', start: { v: [1, 2], c: 1 }, controls: ['c', 'v'],
+    drag: ['v', 'sum'],
+    task: '陰影的上半平面是所有 <span class="math">y ≥ 0</span> 的箭頭。找一個在裡面的 <span class="math">v</span>，和一個 <span class="math">c</span>，讓 <span class="math">c·v</span> 跑出去。',
+    why: function(v, sum){
+      return '<span class="math">v = ' + pair37(v) + '</span> 在上半平面裡，但 ' +
+        '<span class="math">c·v = ' + pair37(sum) + '</span> 在 x 軸下面：上半平面不是向量空間。';
+    },
+    hint: function(v){
+      if (!IN37.half(v)) return '先讓 v 在裡面：它的第二個數字要 0 或更大。';
+      if (v[1] === 0) return 'v 躺在 x 軸上：乘以任何數字都還在軸上。讓 v 的第二個數字大於 0。';
+      return '試試負的 c：它會把箭頭轉到反方向。';
+    },
+    ans: { c: -1 } },
+  { kind: 'dots', start: { v: [1, 1], c: 1 }, controls: ['c'],
+    drag: ['sum'],
+    task: '格點是座標為整數的點。找一個 <span class="math">c</span>（用二分之一為單位），讓 <span class="math">c·v</span> 離開格點。',
+    why: function(v, sum){
+      return '<span class="math">c·v = ' + pair37(sum) +
+        '</span> 不是格點：格點不是向量空間。';
+    },
+    hint: function(){ return '整數的 c 會留在整數上。試試 c = ½。'; },
+    ans: { c: 0.5 } }
+];
+var hands37Idx = 0;
+var handsPlane37 = createComboPlane(document.getElementById('handsPlane37'), {
+  v: [1, 2], w: [0, 0], c: 1, d: 0, controls: ['c', 'v'], drag: ['v', 'sum'],
+  onChange: function(state, der){ verdict37(handsPlane37)(state, der); }
+});
+function loadHands37(i){
+  hands37Idx = i;
+  var h = HANDS37[i];
+  document.getElementById('hands37Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands37Feedback').className = 'feedback';
+  document.getElementById('hands37Next').hidden = true;
+  var s = handsPlane37.state;
+  s.w = [0, 0]; s.d = 0; s.dimVW = false; s.expr = 'cv';
+  s.show = { v: true, w: false, cv: false, dw: false, sum: true };
+  s.lattice = null; s.slideLine = null; s.dots = []; s.marks = [];
+  s.target = null; s.targetBad = false; s.verdictSuffix = '';
+  s.snapCD = 0.5;
+  handsPlane37.set({ v: h.start.v.slice(), c: h.start.c, region: h.kind,
+    verdictKind: h.kind, controls: h.controls, drag: h.drag,
+    note: h.kind === 'half' ? '上半平面：y ≥ 0' : '格點：座標是整數的點' });
+}
+function handsMsg37(){
+  var h = HANDS37[hands37Idx], s = handsPlane37.state;
+  var sum = handsPlane37.derived().sum;
+  var ok = IN37[h.kind](s.v) && (s.v[0] || s.v[1]) && !IN37[h.kind](sum);
+  return { ok: ok, hint: h.hint(s.v),
+    html: ok ? '答對了 ✓ ' + h.why(s.v, sum) +
+        (hands37Idx === HANDS37.length - 1 ? '兩題都做完了。' : '')
+      : '還沒到。' + h.hint(s.v) };
+}
+document.getElementById('hands37Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands37Feedback'), r = handsMsg37();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands37Idx < HANDS37.length - 1)
+    document.getElementById('hands37Next').hidden = false;
+});
+document.getElementById('hands37HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands37Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg37().hint;
+});
+document.getElementById('hands37Ans').addEventListener('click', function(){
+  var h = HANDS37[hands37Idx], fb = document.getElementById('hands37Feedback');
+  handsPlane37.set(h.ans);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = handsMsg37().html;
+  if (hands37Idx < HANDS37.length - 1)
+    document.getElementById('hands37Next').hidden = false;
+});
+document.getElementById('hands37Next').addEventListener('click', function(){
+  if (hands37Idx < HANDS37.length - 1) loadHands37(hands37Idx + 1);
+});
+loadHands37(0);
+
+/* ---- 自由探索（原站 Playground：四分之一裡的組合） ---- */
+var playPlane37 = createComboPlane(document.getElementById('playPlane37'), {
+  v: V37, w: Q37, c: 1, d: 1,
+  controls: ['c', 'd', 'v', 'w'], drag: ['v', 'w', 'cv', 'dw', 'sum'],
+  onChange: function(state, der){ verdict37(playPlane37)(state, der); }
+});
+function playButtons37(activeId){
+  ['play37Neg', 'play37Out', 'play37Zero'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function setPlay37(cfg){
+  var s = playPlane37.state;
+  s.v = V37.slice(); s.w = Q37.slice(); s.c = 1; s.d = 1;
+  s.show = { v: true, w: true, cv: true, dw: true, sum: true };
+  s.dimVW = true; s.expr = 'combo'; s.region = 'quarter';
+  s.verdictKind = 'quarter'; s.verdictSuffix = '';
+  s.lattice = null; s.slideLine = null; s.dots = []; s.marks = [];
+  s.target = null; s.targetBad = false; s.readoutText = null; s.snapCD = 0.5;
+  s.controls = ['c', 'd', 'v', 'w'];
+  s.drag = ['v', 'w', 'cv', 'dw', 'sum'];
+  s.note = '你的兩個向量和它們的組合：還在四分之一裡嗎？';
+  playPlane37.set(cfg || {});
+}
+function resetPlay37(){ playButtons37(null); setPlay37({}); }
+document.getElementById('play37Neg').addEventListener('click', function(){
+  playButtons37('play37Neg');
+  setPlay37({ c: -1, note: '負的 c：組合跑出四分之一了' });
+});
+document.getElementById('play37Out').addEventListener('click', function(){
+  playButtons37('play37Out');
+  setPlay37({ w: [-2, 1], note: 'w 本人就在四分之一外面' });
+});
+document.getElementById('play37Zero').addEventListener('click', function(){
+  playButtons37('play37Zero');
+  setPlay37({ c: 0, d: 0, note: 'c = d = 0：零向量，在四分之一的角落' });
+});
+document.getElementById('play37Reset').addEventListener('click', resetPlay37);
+resetPlay37();
+
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
      lede:'先點一杯咖啡，慢慢來。線性代數的起點其實很樸素：一條寫在紙上的方程式，畫出來就是一條直線。改一個數字，直線就跟著動；拖動直線，數字也跟著改。兩邊永遠說著同一件事。',
@@ -33395,7 +34302,10 @@ var CHAPTER_META = {
      eq:'<span>A → Aᵀ</span><span class="arrow">⇄</span><span>列變成行</span>', mins:'約 11 分鐘'},
   36:{title:'對稱矩陣', sub:'中文互動線性代數 · 第五單元 第三十六章',
      lede:'有些矩陣翻過來完全不變：Sᵀ = S，叫對稱矩陣。鏡像數字成對相等、對角線自由；而且不管 R 是什麼，RᵀR 永遠對稱——對稱矩陣隨手可造。',
-     eq:'<span>Sᵀ = S</span><span class="arrow">⇄</span><span>翻過來還是自己</span>', mins:'約 11 分鐘'}
+     eq:'<span>Sᵀ = S</span><span class="arrow">⇄</span><span>翻過來還是自己</span>', mins:'約 11 分鐘'},
+  37:{title:'什麼是向量空間？', sub:'中文互動線性代數 · 第五單元 第三十七章',
+     lede:'一個新想法：一群向量，隨你相加、隨你伸縮，答案永遠留在裡面，叫向量空間。R²、R³、Rⁿ 都是；右上四分之一和格點不是——乘以 −1 或 ½ 就跑出去了。',
+     eq:'<span>v + w、c·v 都在裡面</span><span class="arrow">⇄</span><span>向量空間</span>', mins:'約 13 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -33434,6 +34344,7 @@ function showChapter(n, scroll){
   document.getElementById('ch34View').hidden = n !== 34;
   document.getElementById('ch35View').hidden = n !== 35;
   document.getElementById('ch36View').hidden = n !== 36;
+  document.getElementById('ch37View').hidden = n !== 37;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -33442,7 +34353,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六','三十七'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -33493,6 +34404,7 @@ if (location.hash === '#ch33' || location.hash === '#chapter33') showChapter(33,
 if (location.hash === '#ch34' || location.hash === '#chapter34') showChapter(34, false);
 if (location.hash === '#ch35' || location.hash === '#chapter35') showChapter(35, false);
 if (location.hash === '#ch36' || location.hash === '#chapter36') showChapter(36, false);
+if (location.hash === '#ch37' || location.hash === '#chapter37') showChapter(37, false);
 
 </script>
 </body>
