@@ -585,6 +585,26 @@ footer p{margin:4px 0}
 .plane26-host .drag-pt{cursor:grab;touch-action:none;outline:none}
 .plane26-host .drag-pt:active{cursor:grabbing}
 .plane26-host .drag-pt:focus .pt-ring{stroke:var(--gold);stroke-width:4}
+/* 第二十七章：Gauss–Jordan 表格 [ A | I ] */
+.gj27-host{display:flex;justify-content:center;margin-top:14px}
+.gj27-table{display:grid;gap:4px;align-items:center;padding:10px 14px;
+  border-left:3.5px solid var(--coffee2);border-right:3.5px solid var(--coffee2);
+  border-radius:10px;background:var(--card2)}
+.gj27-cap{text-align:center;font-family:"Noto Serif TC",serif;font-weight:900;
+  color:var(--muted);font-size:1.05rem;min-height:1.4em}
+.gj27-cell{position:relative;text-align:center;font-family:"Noto Serif TC",serif;
+  font-size:1.45rem;font-weight:700;line-height:1.5;padding:2px 0;border-radius:10px;
+  min-height:44px;display:grid;place-items:center}
+.gj27-cell.bcol{color:var(--gold)}
+.gj27-cell.zero27{opacity:.38}
+.gj27-cell.block27{background:rgba(201,138,44,.20)}
+.gj27-cell.ring27{box-shadow:inset 0 0 0 3px var(--gold)}
+.gj27-cell.ring27dash{box-shadow:inset 0 0 0 3px var(--accent);border-radius:50%}
+.gj27-div{width:0;height:100%;min-height:44px;border-left:3px dashed var(--muted);margin:0 auto}
+@media (max-width:480px){
+  .gj27-table{padding:8px 8px;gap:3px}
+  .gj27-cell{font-size:1.15rem;min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -633,6 +653,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="24" aria-pressed="false">第二十四章 · 乘法的四種看法</button>
       <button type="button" data-chapter-btn="25" aria-pressed="false">第二十五章 · 矩陣運算規則</button>
       <button type="button" data-chapter-btn="26" aria-pressed="false">第二十六章 · 反矩陣：把矩陣還原</button>
+      <button type="button" data-chapter-btn="27" aria-pressed="false">第二十七章 · 用 Gauss–Jordan 找反矩陣</button>
     </div>
   </header>
 
@@ -3031,15 +3052,111 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play26Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第二十七章（製作中）</div>
+      <div class="k">下一章 · 第二十七章</div>
       <h3>用 Gauss–Jordan 找反矩陣</h3>
       <p>做得好——這是第二十六章〈反矩陣：把矩陣還原〉的結尾。下一章：用消去法找反矩陣，Gauss–Jordan 的方法。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="25" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十五章〈矩陣運算規則〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="27" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈用 Gauss–Jordan 找反矩陣〉→</button><button class="btn ghost" type="button" data-goto-chapter="25" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十五章〈矩陣運算規則〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第二十七章 ================= -->
+  <div id="ch27View" hidden>
+  <section class="block" id="chapter27">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">第二十六章的公式只適用於 <span class="math">2 × 2</span> 矩陣。這一章的方法任何大小都管用：就是你已經會的消去法，只是<b>兩邊同時做</b>。用詞和前面一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；乘數寫作 <span class="math">ℓ</span>。表格左半邊搬動右邊的平面；<span class="math">ℓ</span> 可以拖滑桿、按加減，或上下拖那顆數字，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step27Kicker"></div>
+          <h3 class="step-title" id="step27Title"></h3>
+          <div class="step-body" id="step27Body"></div>
+          <div class="preset-row" id="preset27Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainGJ27"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step27Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step27Dots"></div>
+        <button class="nav-btn primary" id="step27Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary27">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 一行一個聯立方程式</h3><p><span class="math">AA⁻¹ = I</span> 是好幾個聯立方程式同時做：<span class="math">I</span> 的每一行一個。</p></div>
+        <div class="sum-item"><h3>2 · Gauss–Jordan</h3><p>寫下 <span class="math">[ A | I ]</span>，向下消去、向上消去，再除以主元。</p></div>
+        <div class="sum-item"><h3>3 · 左邊變 I，右邊變 A⁻¹</h3><p>左半邊成為 <span class="math">I</span>，右半邊成為 <span class="math">A⁻¹</span>：它記錄了每一步。</p></div>
+        <div class="sum-item"><h3>4 · 乘出來檢查</h3><p>最後乘出來檢查：<span class="math">AA⁻¹</span> 必須等於 <span class="math">I</span>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice27">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：一步一步來，接著完整的 <span class="math">2 × 2</span> 反矩陣，再來 <span class="math">3 × 3</span>，最後親手選乘數。答錯都有提示，可以再試；分數可以寫成像 1/2 這樣。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 一步一步來</h3>
+      <p class="sec-intro" style="margin-bottom:6px">清掉指定的數字，或除以主元讀出 <span class="math">A⁻¹</span>。</p>
+      <div id="stepQuiz27"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 完整的 2 × 2 反矩陣</h3>
+      <p class="sec-intro" style="margin-bottom:6px">用 Gauss–Jordan（或公式）求 <span class="math">A⁻¹</span>，並乘出來檢查。</p>
+      <div id="wholeQuiz27"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 3 × 3</h3>
+      <p class="sec-intro" style="margin-bottom:6px">寫下 <span class="math">[ A | I ]</span>；主元下方清成 0、上方清成 0，再把每一列除以它的主元。</p>
+      <div id="threeQuiz27"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手選乘數</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands27Task"></div>
+          <p style="color:var(--muted);margin:0">拖 <span class="math">ℓ</span> 的滑桿、按加減，或上下拖那顆數字，看著表格和平面。</p>
+          <div class="action-row">
+            <button class="btn" id="hands27Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands27HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands27Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands27Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands27Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsGJ27"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground27">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。選一個列運算，設定它的 <span class="math">ℓ</span>，看著表格和平面。試試看：把平面帶回家；讓右半邊變成 <span class="math">A⁻¹</span>。</p>
+    <div class="card">
+      <div class="preset-row" id="play27Ops" style="margin:0 0 14px">
+        <button type="button" data-play27-op="down" class="on">1 · 第 2 列 − ℓ × 第 1 列</button>
+        <button type="button" data-play27-op="up">2 · 第 1 列 − ℓ × 第 2 列</button>
+        <button type="button" data-play27-op="div">3 · 每一列除以它的主元</button>
+      </div>
+      <div class="plane-wrap" id="playGJ27"></div>
+      <div class="action-row"><button class="btn ghost" id="play27Reset" type="button">重設表格</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第二十八章（製作中）</div>
+      <h3>沒有反矩陣的矩陣</h3>
+      <p>做得好——這是第二十七章〈用 Gauss–Jordan 找反矩陣〉的結尾。下一章：沒有反矩陣的矩陣，還有乘積的反矩陣。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="26" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十六章〈反矩陣：把矩陣還原〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十六章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十七章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -3503,8 +3620,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 26){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 27){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -24749,6 +24866,938 @@ resetPlay26();
 document.getElementById('play26Reset').addEventListener('click', resetPlay26);
 goStep26(0);
 
+/* ================= 第二十七章：用 Gauss–Jordan 找反矩陣 =================
+   結構、步驟順序、範例數字與練習設計比照原站第二十七章
+   Finding the Inverse: Gauss–Jordan，以繁體中文重講。第三單元第五章。
+   橫排叫「列」、直排叫「行」：[ A | I ] → [ I | A⁻¹ ]。 */
+function rowsOf27(A){
+  return A.map(function(r, i){
+    return r.concat(r.map(function(_, j){ return i === j ? 1 : 0; }));
+  });
+}
+function copyRows27(rows){ return rows.map(function(r){ return r.slice(); }); }
+function augStr27(rows, n){
+  return '[' + rows.map(function(r){
+    return r.slice(0, n).map(function(v){ return fmtCoord(v); }).join(' ') + ' | ' +
+      r.slice(n).map(function(v){ return fmtCoord(v); }).join(' ');
+  }).join('; ') + ']';
+}
+function invOf27(A){
+  var n = A.length, R = rowsOf27(A);
+  for (var c = 0; c < n; c++){
+    var pr = R[c][c];
+    R[c] = R[c].map(function(x){ return x / pr; });
+    for (var i = 0; i < n; i++) if (i !== c){
+      var l = R[i][c];
+      R[i] = R[i].map(function(x, k){ return x - l * R[c][k]; });
+    }
+  }
+  return R.map(function(r){ return r.slice(n); });
+}
+
+/* ---- 元件：[ A | I ] 表格＋左半邊搬動的平面；ℓ 可拖，表格與平面即時連動 ---- */
+function createGJ27(root){
+  var state = {
+    n: 2, base: rowsOf27([[1,3],[2,7]]), open: null, ell: 0,
+    names: ['A', 'I'], eq: '', note: '', work: '', readoutHTML: '',
+    showPlane: true, planeLabel: '', rings: [], block: null, points: [],
+    onChange: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<div class="planes25 one"><div><div class="plane25-cap"></div><div class="plane26-host"></div></div></div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="gj27-host"></div>' +
+    '<div class="gj27-ell"></div>' +
+    '<div class="emat21-work"></div>' +
+    '<div class="readout"></div>';
+  var eqsEl = root.querySelector('.emat21-eqs'), noteEl = root.querySelector('.eq-note');
+  var capEl = root.querySelector('.plane25-cap'), hostEl = root.querySelector('.plane26-host');
+  var hintEl = root.querySelector('.drag-hint'), tableEl = root.querySelector('.gj27-host');
+  var ellEl = root.querySelector('.gj27-ell');
+  var workEl = root.querySelector('.emat21-work'), readoutEl = root.querySelector('.readout');
+  var rafId = null, animToken = 0;
+  function cancelAnim(){ animToken++; if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function rows(){
+    var R = copyRows27(state.base);
+    if (state.open){
+      var i = state.open[0], j = state.open[1];
+      R[i] = state.base[i].map(function(x, k){ return x - state.ell * state.base[j][k]; });
+    }
+    return R;
+  }
+  function left(){ return rows().map(function(r){ return r.slice(0, state.n); }); }
+  function planeSVG(M){
+    var S = 360, CTR = 180, R = 5;
+    var maxAbs = Math.max(Math.abs(M[0][0]), Math.abs(M[1][0]),
+      Math.abs(M[0][1]), Math.abs(M[1][1]));
+    (state.points || []).forEach(function(q){
+      maxAbs = Math.max(maxAbs, Math.abs(q.p[0]), Math.abs(q.p[1]));
+    });
+    var SC = maxAbs > 4.6 ? Math.max(20, 160 / maxAbs) : 34;
+    function X(p){ return CTR + (M[0][0]*p[0] + M[0][1]*p[1]) * SC; }
+    function Y(p){ return CTR - (M[1][0]*p[0] + M[1][1]*p[1]) * SC; }
+    function X0(p){ return CTR + p[0]*SC; }
+    function Y0(p){ return CTR - p[1]*SC; }
+    var s = '<svg class="plane-svg" viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="' +
+      (state.planeLabel || '左半邊搬動的平面與小旗') + '">' +
+      '<defs><clipPath id="clip27' + root.id + '"><rect x="2" y="2" width="' + (S-4) +
+      '" height="' + (S-4) + '" rx="14"/></clipPath></defs>' +
+      '<g clip-path="url(#clip27' + root.id + ')">';
+    var k;
+    for (k = -R; k <= R; k++){
+      if (k === 0) continue;
+      s += '<line x1="' + X0([k,-R]) + '" y1="' + Y0([k,-R]) + '" x2="' + X0([k,R]) +
+        '" y2="' + Y0([k,R]) + '" class="grid-l" opacity=".5"/>';
+      s += '<line x1="' + X0([-R,k]) + '" y1="' + Y0([-R,k]) + '" x2="' + X0([R,k]) +
+        '" y2="' + Y0([R,k]) + '" class="grid-l" opacity=".5"/>';
+    }
+    s += '<line x1="' + X0([-R,0]) + '" y1="' + Y0([-R,0]) + '" x2="' + X0([R,0]) +
+      '" y2="' + Y0([R,0]) + '" class="axis-l" opacity=".35"/>';
+    s += '<line x1="' + X0([0,-R]) + '" y1="' + Y0([0,-R]) + '" x2="' + X0([0,R]) +
+      '" y2="' + Y0([0,R]) + '" class="axis-l" opacity=".35"/>';
+    for (k = -R; k <= R; k++){
+      var wdt = k === 0 ? 3 : 1.4, op = k === 0 ? .9 : .55;
+      s += '<line x1="' + X([k,-R]) + '" y1="' + Y([k,-R]) + '" x2="' + X([k,R]) +
+        '" y2="' + Y([k,R]) + '" stroke="var(--axis)" stroke-width="' + wdt +
+        '" opacity="' + op + '"/>';
+      s += '<line x1="' + X([-R,k]) + '" y1="' + Y([-R,k]) + '" x2="' + X([R,k]) +
+        '" y2="' + Y([R,k]) + '" stroke="var(--axis)" stroke-width="' + wdt +
+        '" opacity="' + op + '"/>';
+    }
+    var sq = [[0,0],[1,0],[1,1],[0,1]];
+    s += '<polygon points="' + sq.map(function(p){ return X(p) + ',' + Y(p); }).join(' ') +
+      '" fill="rgba(201,138,44,.20)" stroke="var(--gold)" stroke-width="2.5"/>';
+    s += '<line x1="' + X([0,0]) + '" y1="' + Y([0,0]) + '" x2="' + X([0,2]) +
+      '" y2="' + Y([0,2]) + '" stroke="var(--coffee2)" stroke-width="4" stroke-linecap="round"/>';
+    var fl = [[0,2],[1,1.7],[0,1.4]];
+    s += '<polygon points="' + fl.map(function(p){ return X(p) + ',' + Y(p); }).join(' ') +
+      '" fill="#c98a1b" stroke="var(--coffee2)" stroke-width="2"/>';
+    [[M[0][0],M[1][0]],[M[0][1],M[1][1]]].forEach(function(p, j){
+      var x2 = X0(p), y2 = Y0(p), dx = x2-CTR, dy = y2-CTR, len = Math.hypot(dx, dy);
+      if (len < 1e-9) return;
+      var ux = dx/len, uy = dy/len, head = 14;
+      s += '<line x1="' + CTR + '" y1="' + CTR + '" x2="' + (x2-ux*head*.7) +
+        '" y2="' + (y2-uy*head*.7) + '" stroke="' + COL23[j] +
+        '" stroke-width="5.5" stroke-linecap="round"/>';
+      var bx = x2-ux*head, by = y2-uy*head, nx = -uy*6.5, ny = -ux*6.5;
+      s += '<polygon points="' + x2 + ',' + y2 + ' ' + (bx+nx) + ',' + (by+ny) + ' ' +
+        (bx-nx) + ',' + (by-ny) + '" fill="' + COL23[j] + '"/>';
+      var labAnchor = x2 > 285 ? 'end' : 'start';
+      var labX = x2 > 285 ? x2 - 12 : x2 + 12;
+      s += '<text x="' + labX + '" y="' + (y2-10) + '" text-anchor="' + labAnchor +
+        '" class="pt-label" fill="' + COL23[j] + '">第 ' + (j+1) + ' 行</text>';
+    });
+    (state.points || []).forEach(function(q){
+      var cx = X0(q.p), cy = Y0(q.p), col = q.color || 'var(--ink)';
+      if (q.ring) s += '<circle cx="' + cx + '" cy="' + cy +
+        '" r="16" fill="none" stroke="' + col + '" stroke-width="3.5" stroke-dasharray="5 5"/>';
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="' + col +
+        '" stroke="var(--plane)" stroke-width="2.5"/>';
+      if (q.label) s += '<text x="' + (cx + (q.dx != null ? q.dx : 14)) + '" y="' +
+        (cy + (q.dy != null ? q.dy : -14)) + '" class="pt-label" fill="' + col + '">' +
+        q.label + '</text>';
+    });
+    s += '<circle cx="' + CTR + '" cy="' + CTR + '" r="4.5" fill="var(--coffee2)"/>';
+    s += '</g></svg>';
+    return s;
+  }
+  function renderPlane(){
+    capEl.textContent = state.planeLabel || '';
+    if (!state.showPlane || state.n !== 2){
+      hostEl.innerHTML = ''; hintEl.textContent = ''; return;
+    }
+    hostEl.innerHTML = planeSVG(left());
+    hintEl.textContent = state.open
+      ? '拖 ℓ，看表格左半邊和平面一起動。左半邊變成 I，平面就回家了。'
+      : '平面由表格的左半邊搬動；左半邊是 I 時，平面在家。';
+  }
+  function renderTable(){
+    var R = rows(), n = state.n;
+    var cols = 'repeat(' + n + ',minmax(40px,54px)) 14px repeat(' + n + ',minmax(40px,54px))';
+    var html = '<div class="gj27-table" style="grid-template-columns:' + cols +
+      '" role="group" aria-label="增廣矩陣表格">';
+    html += '<div class="gj27-cap" style="grid-column:1 / span ' + n + '">' +
+      state.names[0] + '</div><div></div>' +
+      '<div class="gj27-cap" style="grid-column:' + (n+2) + ' / span ' + n + '">' +
+      state.names[1] + '</div>';
+    for (var i = 0; i < n; i++){
+      for (var j = 0; j < 2*n; j++){
+        if (j === n) html += '<div class="gj27-div"></div>';
+        var v = R[i][j];
+        var cls = 'gj27-cell' + (j >= n ? ' bcol' : '');
+        if (Math.abs(v) < 1e-9) cls += ' zero27';
+        if (state.block === 0 && j < n) cls += ' block27';
+        if (state.block === 1 && j >= n) cls += ' block27';
+        (state.rings || []).forEach(function(rg){
+          if (rg[0] === i && rg[1] === j) cls += rg[2] ? ' ring27dash' : ' ring27';
+        });
+        html += '<span class="' + cls + '">' + fmtCoord(Math.round(v*1000)/1000) + '</span>';
+      }
+    }
+    tableEl.innerHTML = html + '</div>';
+  }
+  function renderEll(){
+    if (!state.open){ ellEl.innerHTML = ''; return; }
+    var i = state.open[0], j = state.open[1];
+    ellEl.innerHTML =
+      '<div class="op16"><span>第 ' + (i+1) + ' 列 − ℓ × 第 ' + (j+1) + ' 列，ℓ =</span>' +
+      '<span class="pill16 editable" tabindex="0" role="slider" aria-label="乘數 ℓ，上下拖動或用上下鍵改">' +
+      fmtCoord(state.ell) + '</span></div>' +
+      '<div class="op16-ctrl">' +
+      '<button type="button" data-d="-0.5" aria-label="ℓ 減 0.5">−</button>' +
+      '<input type="range" min="-6" max="8" step="0.5" value="' + state.ell +
+      '" aria-label="調整乘數 ℓ">' +
+      '<button type="button" data-d="0.5" aria-label="ℓ 加 0.5">＋</button></div>';
+    var pill = ellEl.querySelector('.pill16');
+    var slider = ellEl.querySelector('input[type=range]');
+    function setEll(v, fromSlider){
+      v = clamp(Math.round(v*2)/2, -6, 8);
+      if (state.ell === v) return;
+      state.ell = v; render();
+      if (state.onChange) state.onChange(state);
+      if (!fromSlider){
+        var np = ellEl.querySelector('.pill16');
+        if (np && document.activeElement === pill) np.focus();
+      }
+    }
+    ellEl.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        setEll(state.ell + parseFloat(b.dataset.d));
+      });
+    });
+    slider.addEventListener('input', function(){
+      setEll(parseFloat(slider.value), true);
+    });
+    pill.addEventListener('pointerdown', function(ev){
+      ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+      var startY = ev.clientY, startV = state.ell;
+      function move(e){ setEll(startV + Math.round((startY - e.clientY)/16)*0.5); }
+      function up(){
+        pill.removeEventListener('pointermove', move);
+        pill.removeEventListener('pointerup', up);
+        pill.removeEventListener('pointercancel', up);
+      }
+      pill.addEventListener('pointermove', move);
+      pill.addEventListener('pointerup', up);
+      pill.addEventListener('pointercancel', up);
+    });
+    pill.addEventListener('keydown', function(ev){
+      if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown' &&
+          ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      ev.preventDefault();
+      setEll(state.ell + ((ev.key === 'ArrowUp' || ev.key === 'ArrowRight') ? 0.5 : -0.5));
+    });
+  }
+  function render(){
+    eqsEl.innerHTML = state.eq ? '<div class="emat21-eq">' + state.eq + '</div>' : '';
+    noteEl.textContent = state.note || '';
+    renderPlane(); renderTable(); renderEll();
+    workEl.innerHTML = state.work || '';
+    readoutEl.innerHTML = state.readoutHTML || '';
+  }
+  var api = {
+    state: state, render: render, rows: rows, left: left,
+    set: function(cfg){
+      cancelAnim();
+      Object.keys(cfg || {}).forEach(function(k){ state[k] = cfg[k]; });
+      if (cfg && cfg.base) state.base = copyRows27(cfg.base);
+      render();
+    },
+    load: function(newRows, open, ell){
+      state.base = copyRows27(newRows);
+      state.n = newRows.length;
+      state.open = open || null; state.ell = ell || 0;
+      render();
+    },
+    setEll: function(v){
+      state.ell = clamp(Math.round(v*2)/2, -6, 8); render();
+      if (state.onChange) state.onChange(state);
+    },
+    commit: function(){
+      state.base = rows(); state.open = null; state.ell = 0; render();
+    },
+    openOp: function(i, j){
+      state.base = rows(); state.open = [i, j]; state.ell = 0; render();
+    },
+    dividePivots: function(){
+      var R = rows();
+      state.base = R.map(function(r){
+        var pv = null;
+        for (var k = 0; k < state.n; k++) if (Math.abs(r[k]) > 1e-9){ pv = r[k]; break; }
+        return pv ? r.map(function(x){ return x / pv; }) : r.slice();
+      });
+      state.open = null; state.ell = 0; render();
+    },
+    animateEll: function(target){
+      cancelAnim();
+      var reduced = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced){ api.setEll(target); return; }
+      var token = animToken, from = state.ell, t0 = null, dur = 1300;
+      function frame(ts){
+        if (token !== animToken) return;
+        if (!t0) t0 = ts;
+        var q = Math.min(1, (ts-t0)/dur);
+        var e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q+2, 2)/2;
+        state.ell = Math.round((from + (target-from)*e)*2)/2;
+        render();
+        if (q < 1) rafId = requestAnimationFrame(frame);
+        else { rafId = null; api.setEll(target); }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+  render();
+  return api;
+}
+
+var mainGJ27 = createGJ27(document.getElementById('mainGJ27'));
+function setStep27(cfg){
+  var base = { n:2, base:rowsOf27([[1,3],[2,7]]), open:null, ell:0,
+    names:['A', 'I'], eq:'', note:'', work:'', readoutHTML:'',
+    showPlane:true, planeLabel:'', rings:[], block:null, points:[], onChange:null };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainGJ27.set(base);
+}
+var LEC27 = [[1,3],[2,7]], LECI27 = [[7,-3],[-2,1]];
+var EX2_27 = [[2,1],[6,4]];
+var A3_27 = [[1,2,1],[2,5,3],[1,3,3]];
+var A3I27 = [[6,-3,1],[-3,2,-1],[1,-1,1]];
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS27 = [
+  { kicker:'第 1 步 · 一行一行看', title:'AA⁻¹ = I，一行一行看',
+    body:'<p>取講義裡的那個矩陣：<span class="math">A</span> 第 1 列 1、3，第 2 列 2、7。</p>' +
+      '<p>我們要 <span class="math">A⁻¹</span>，讓 <span class="math">A</span> 乘以 <span class="math">A⁻¹</span> 等於 <span class="math">I</span>。一行一行看：</p>' +
+      '<p><span class="math">A ·（A⁻¹ 的第 1 行）= (1, 0)</span><br>' +
+      '<span class="math">A ·（A⁻¹ 的第 2 行）= (0, 1)</span></p>' +
+      '<p>所以這是兩個聯立方程式 <span class="math">Ax = b</span>：一個 <span class="math">b = (1, 0)</span>，一個 <span class="math">b = (0, 1)</span>。</p>' +
+      '<p>圖裡問：哪個點被 <span class="math">A</span> 送到 (1, 0)？是 <b>(7, −2)</b>。而被 <span class="math">A</span> 送到 (0, 1) 的點，是 <b>(−3, 1)</b>。</p>' +
+      '<div class="try"><b>這兩個點，就是 <span class="math">A⁻¹</span> 的兩行。</b>現在用消去法把它們找出來，不用搜尋。</div>',
+    presets:[
+      ['第 1 行要給出 (1, 0)', function(){
+        setStep27({ eq:'A ·（A⁻¹ 的第 1 行）= (1, 0)', note:'兩個聯立方程式 Ax = b',
+          planeLabel:'A 搬走的平面；金圈是 (1, 0)',
+          points:[{p:[1,0], label:'(1, 0)', color:'#c98a1b', ring:true, dx:14, dy:34},
+                  {p:[7,-2], label:'(7, −2)', color:'#2e8b6e', ring:true, dx:-86, dy:34}],
+          readoutHTML:'<p>哪個點被 <span class="math">A</span> 送到 (1, 0)？是 (7, −2)：1·7 + 3·(−2) = 1，2·7 + 7·(−2) = 0。</p>' }); }],
+      ['第 2 行要給出 (0, 1)', function(){
+        setStep27({ eq:'A ·（A⁻¹ 的第 2 行）= (0, 1)', note:'b = (1, 0) 和 b = (0, 1)',
+          planeLabel:'A 搬走的平面；金圈是 (0, 1)',
+          points:[{p:[0,1], label:'(0, 1)', color:'#c98a1b', ring:true, dx:-74, dy:-16},
+                  {p:[-3,1], label:'(−3, 1)', color:'#8e44ad', ring:true, dx:-86, dy:-16}],
+          readoutHTML:'<p>被 <span class="math">A</span> 送到 (0, 1) 的點是 (−3, 1)：1·(−3) + 3·1 = 0，2·(−3) + 7·1 = 1。</p>' }); }],
+      ['兩行就是兩個點', function(){
+        setStep27({ base:[[1,3,7,-3],[2,7,-2,1]], names:['A', 'A⁻¹'],
+          eq:'A⁻¹ = [7 −3; −2 1]', note:'它的兩行：那兩個點',
+          planeLabel:'A 搬走的平面',
+          points:[{p:[7,-2], label:'(7, −2)', color:'#2e8b6e', ring:true, dx:-86, dy:34},
+                  {p:[-3,1], label:'(−3, 1)', color:'#8e44ad', ring:true, dx:-86, dy:-16}],
+          readoutHTML:'<p>第 1 行 (7, −2)、第 2 行 (−3, 1)。接下來用消去法找。</p>' }); }]],
+    apply:function(){ setStep27({ eq:'想要 A⁻¹：AA⁻¹ = I', note:'A 第 1 列 1、3；第 2 列 2、7',
+      planeLabel:'A 搬走的平面',
+      readoutHTML:'<p>按下方按鈕，一行一行看。</p>' }); } },
+  { kicker:'第 2 步 · A 和 I 並排', title:'把 A 和 I 並排寫',
+    body:'<p>消去法只作用在數字上。寫下 <span class="math">A</span>，畫一條線，再把兩個右邊並排寫在旁邊：(1, 0) 和 (0, 1)。</p>' +
+      '<p>並排在一起，它們就是單位矩陣 <span class="math">I</span>。這就是 <span class="math">[ A | I ]</span>：<b>兩個右邊同時做</b>，而不是一個。</p>' +
+      '<div class="try"><b>目標：把左半邊變成 <span class="math">I</span>。那時右半邊就會是 <span class="math">A⁻¹</span>。</b><br><span class="math">[ A | I ] → [ I | A⁻¹ ]</span></div>' +
+      '<p>也看著右邊的平面：它由左半邊搬動。左半邊是 <span class="math">I</span> 時，平面就回家了。</p>',
+    presets:[
+      ['左半邊：A', function(){
+        setStep27({ eq:'[ A | I ]：兩個右邊同時做', note:'左半邊是 A',
+          planeLabel:'平面由左半邊搬動', block:0,
+          readoutHTML:'<p>左半邊還不是 <span class="math">I</span>，平面還沒回家。</p>' }); }],
+      ['右半邊：兩個右邊 = I', function(){
+        setStep27({ eq:'目標：[ A | I ] → [ I | A⁻¹ ]', note:'(1, 0) 和 (0, 1) 並排就是 I',
+          planeLabel:'平面由左半邊搬動', block:1,
+          readoutHTML:'<p>左半邊變成 <span class="math">I</span> 時，右半邊就是 <span class="math">A⁻¹</span>，平面也回家了。</p>' }); }]],
+    apply:function(){ setStep27({ eq:'[ A | I ]：兩個右邊同時做', note:'寫 A，畫一條線，旁邊寫 (1, 0) 和 (0, 1)',
+      planeLabel:'平面由左半邊搬動',
+      readoutHTML:'<p>按下方按鈕，看左、右兩半邊。</p>' }); } },
+  { kicker:'第 3 步 · 向下消去', title:'第 1 步：向下消去',
+    body:'<p>第 1 步是你會的消去法。第一個主元是 1。它下面是 2，所以乘數是 2 ÷ 1 = 2。</p>' +
+      '<p><b>第 2 列 − 2 × 第 1 列。</b>第 2 列的每一個數字都變，線的兩邊都是：</p>' +
+      '<p>左邊：2 − 2·1 = 0，7 − 2·3 = 1。<br>右邊：0 − 2·1 = −2，1 − 2·0 = 1。</p>' +
+      '<p>平面朝家的方向走了一步。左半邊現在是 [1 3; 0 1]：一個剪切。</p>' +
+      '<div class="try"><b>動手：</b>拖 <span class="math">ℓ</span> 從 0 到 2，看第 2 列和平面一起變。</div>',
+    presets:[
+      ['ℓ = 0：還沒做', function(){
+        setStep27({ open:[1,0], ell:0, rings:[[0,0],[1,0,true]],
+          eq:'乘數 ℓ = 2 ÷ 1 = 2', note:'主元 1，下面是 2',
+          planeLabel:'左半邊搬動的平面',
+          readoutHTML:'<p>拖 <span class="math">ℓ</span>，或按下一個按鈕。</p>' }); }],
+      ['第 2 列 − 2 × 第 1 列', function(){
+        setStep27({ open:[1,0], ell:0, rings:[[0,0],[1,0,true]],
+          eq:'第 2 列 − 2 × 第 1 列', note:'線的兩邊，每個數字都變',
+          work:'2 − 2·1 = 0，7 − 2·3 = 1　｜　0 − 2·1 = −2，1 − 2·0 = 1',
+          planeLabel:'平面朝家走了一步',
+          readoutHTML:'<p>左半邊 [1 3; 0 1]：離家近了一步。</p>' });
+        mainGJ27.animateEll(2); }]],
+    apply:function(){ setStep27({ open:[1,0], ell:0, rings:[[0,0],[1,0,true]],
+      eq:'第 1 步：向下消去', note:'第一個主元 1，下面是 2',
+      planeLabel:'左半邊搬動的平面',
+      readoutHTML:'<p>拖 <span class="math">ℓ</span> 到 2，把主元下面的 2 清掉。</p>' }); } },
+  { kicker:'第 4 步 · 向上消去', title:'第 2 步：向上消去',
+    body:'<p>現在來點新的。第十九章我們會在這裡停下來回代；<b>Gauss–Jordan 繼續消去，向上消</b>。</p>' +
+      '<p>第二個主元上方有一個 3。<b>第 1 列 − 3 × 第 2 列</b>：</p>' +
+      '<p>左邊：3 − 3·1 = 0，1 − 3·0 = 1。<br>右邊：1 − 3·(−2) = 7，0 − 3·1 = −3。</p>' +
+      '<p>左半邊是 <span class="math">I</span>，平面回家了。所以右半邊是 <span class="math">A⁻¹</span>：第 1 列 7、−3，第 2 列 −2、1。</p>' +
+      '<div class="try"><b>它的兩行是 (7, −2) 和 (−3, 1)：正是第 1 步在圖裡找到的那兩個點。</b></div>',
+    presets:[
+      ['ℓ = 0：回代會停在這裡', function(){
+        setStep27({ base:[[1,3,1,0],[0,1,-2,1]], open:[0,1], ell:0,
+          rings:[[1,1],[0,1,true]],
+          eq:'Gauss–Jordan 繼續向上消', note:'第二個主元上方有一個 3',
+          planeLabel:'左半邊 [1 3; 0 1] 搬動的平面',
+          readoutHTML:'<p>拖 <span class="math">ℓ</span>，或按下一步。</p>' }); }],
+      ['第 1 列 − 3 × 第 2 列', function(){
+        setStep27({ base:[[1,3,1,0],[0,1,-2,1]], open:[0,1], ell:0,
+          rings:[[1,1],[0,1,true]], names:['I', 'A⁻¹'],
+          eq:'左半邊 I：平面回家了', note:'A⁻¹ = [7 −3; −2 1]',
+          work:'3 − 3·1 = 0，1 − 3·0 = 1　｜　1 − 3·(−2) = 7，0 − 3·1 = −3',
+          planeLabel:'平面回家了',
+          points:[{p:[7,-2], label:'(7, −2)', color:'#2e8b6e', ring:true, dx:-86, dy:34},
+                  {p:[-3,1], label:'(−3, 1)', color:'#8e44ad', ring:true, dx:-86, dy:-16}],
+          readoutHTML:'<p>兩行 (7, −2)、(−3, 1)：和圖裡找到的兩個點一樣。</p>' });
+        mainGJ27.animateEll(3); }]],
+    apply:function(){ setStep27({ base:[[1,3,1,0],[0,1,-2,1]], open:[0,1], ell:0,
+      rings:[[1,1],[0,1,true]],
+      eq:'第 2 步：向上消去', note:'回代會停在這裡；Gauss–Jordan 繼續',
+      planeLabel:'左半邊搬動的平面',
+      readoutHTML:'<p>拖 <span class="math">ℓ</span> 到 3，把第二個主元上方的 3 清掉。</p>' }); } },
+  { kicker:'第 5 步 · 乘出來檢查', title:'檢查：A 乘以 A⁻¹',
+    body:'<p>永遠乘出來檢查：<span class="math">A</span> 乘以 <span class="math">A⁻¹</span>，一個元素一個元素算。</p>' +
+      '<p>列 (1, 3) 乘以行 (7, −2)：7 − 6 = 1。<br>' +
+      '列 (1, 3) 乘以行 (−3, 1)：−3 + 3 = 0。<br>' +
+      '列 (2, 7) 乘以行 (7, −2)：14 − 14 = 0。<br>' +
+      '列 (2, 7) 乘以行 (−3, 1)：−6 + 7 = 1。</p>' +
+      '<div class="try"><b>單位矩陣。Gauss–Jordan 管用。</b></div>',
+    presets:[
+      ['(1,1)：7 − 6 = 1', function(){
+        setStep27({ base:[[1,0,7,-3],[0,1,-2,1]], names:['I', 'A⁻¹'],
+          eq:'檢查：A 乘以 A⁻¹', note:'列 (1, 3) · 行 (7, −2)',
+          work:'1·7 + 3·(−2) = 7 − 6 = 1', planeLabel:'平面在家',
+          readoutHTML:'<p>左上角是 1 ✓</p>' }); }],
+      ['(1,2)：−3 + 3 = 0', function(){
+        setStep27({ base:[[1,0,7,-3],[0,1,-2,1]], names:['I', 'A⁻¹'],
+          eq:'檢查：A 乘以 A⁻¹', note:'列 (1, 3) · 行 (−3, 1)',
+          work:'1·(−3) + 3·1 = −3 + 3 = 0', planeLabel:'平面在家',
+          readoutHTML:'<p>右上角是 0 ✓</p>' }); }],
+      ['(2,1)：14 − 14 = 0', function(){
+        setStep27({ base:[[1,0,7,-3],[0,1,-2,1]], names:['I', 'A⁻¹'],
+          eq:'檢查：A 乘以 A⁻¹', note:'列 (2, 7) · 行 (7, −2)',
+          work:'2·7 + 7·(−2) = 14 − 14 = 0', planeLabel:'平面在家',
+          readoutHTML:'<p>左下角是 0 ✓</p>' }); }],
+      ['(2,2)：−6 + 7 = 1', function(){
+        setStep27({ base:[[1,0,7,-3],[0,1,-2,1]], names:['I', 'A⁻¹'],
+          eq:'AA⁻¹ = I：Gauss–Jordan 管用', note:'列 (2, 7) · 行 (−3, 1)',
+          work:'2·(−3) + 7·1 = −6 + 7 = 1', planeLabel:'平面在家',
+          readoutHTML:'<p>單位矩陣 ✓</p>' }); }]],
+    apply:function(){ setStep27({ base:[[1,0,7,-3],[0,1,-2,1]], names:['I', 'A⁻¹'],
+      eq:'檢查：A 乘以 A⁻¹', note:'永遠乘出來檢查',
+      planeLabel:'平面在家',
+      readoutHTML:'<p>按下方按鈕，四個元素一個一個算。</p>' }); } },
+  { kicker:'第 6 步 · 為什麼右半邊是 A⁻¹', title:'為什麼右半邊變成 A⁻¹',
+    body:'<p>為什麼右半邊最後是 <span class="math">A⁻¹</span>？</p>' +
+      '<p>每一個列運算都是一次乘法，乘以一個消去矩陣（第二十一章）：<span class="math">E₁ = [1 0; −2 1]</span> 做第 2 列 − 2 × 第 1 列，<span class="math">E₂ = [1 −3; 0 1]</span> 做第 1 列 − 3 × 第 2 列。它同時作用在兩半邊。</p>' +
+      '<p>把所有步驟裝進一個矩陣，叫它 <span class="math">E = E₂E₁</span>（兩步，先 <span class="math">E₁</span>）。那麼</p>' +
+      '<p><span class="math">E [ A | I ] = [ EA | EI ]</span>。</p>' +
+      '<p>左邊，<span class="math">EA</span> 變成了 <span class="math">I</span>。所以 <span class="math">E</span> 是還原 <span class="math">A</span> 的矩陣：<span class="math">E = A⁻¹</span>。</p>' +
+      '<p>右邊，<span class="math">EI</span> 就是 <span class="math">E</span> 本身。所以右半邊是 <span class="math">A⁻¹</span>，替我們寫好了。</p>' +
+      '<div class="try"><b>右半邊記錄了我們對 <span class="math">A</span> 做的每一件事。</b></div>',
+    presets:[
+      ['E₁：第 2 列 − 2 × 第 1 列', function(){
+        setStep27({ open:[1,0], ell:0, eq:'E₁ = [1 0; −2 1]', note:'第 2 列 − 2 × 第 1 列',
+          planeLabel:'左半邊搬動的平面',
+          readoutHTML:'<p>每一個列運算，都是一個消去矩陣。</p>' });
+        mainGJ27.animateEll(2); }],
+      ['E₂：第 1 列 − 3 × 第 2 列', function(){
+        setStep27({ base:[[1,3,1,0],[0,1,-2,1]], open:[0,1], ell:0,
+          eq:'E₂ = [1 −3; 0 1]', note:'第 1 列 − 3 × 第 2 列',
+          planeLabel:'左半邊搬動的平面',
+          readoutHTML:'<p>它同時作用在兩半邊。</p>' });
+        mainGJ27.animateEll(3); }],
+      ['E = E₂E₁，EA = I，所以 E = A⁻¹', function(){
+        setStep27({ base:[[1,0,7,-3],[0,1,-2,1]], names:['I', 'A⁻¹'], block:0,
+          eq:'E [ A | I ] = [ EA | EI ]', note:'EA = I，所以 E = A⁻¹',
+          planeLabel:'平面回家了',
+          readoutHTML:'<p>左邊：<span class="math">EA</span> 變成了 <span class="math">I</span>。</p>' }); }],
+      ['EI = E = A⁻¹：右半邊', function(){
+        setStep27({ base:[[1,0,7,-3],[0,1,-2,1]], names:['I', 'A⁻¹'], block:1,
+          eq:'EI = E = A⁻¹：右半邊', note:'右半邊記錄了每一步',
+          planeLabel:'平面回家了',
+          readoutHTML:'<p>右邊：<span class="math">EI</span> 就是 <span class="math">E</span>，也就是 <span class="math">A⁻¹</span>，替我們寫好了。</p>' }); }]],
+    apply:function(){ setStep27({ eq:'為什麼右半邊變成 A⁻¹？', note:'每一步都是一個消去矩陣',
+      planeLabel:'左半邊搬動的平面',
+      readoutHTML:'<p>按下方按鈕，把兩步重做一次。</p>' }); } },
+  { kicker:'第 7 步 · 小測驗', title:'小測驗：選乘數',
+    body:'<p>換你了。選乘數 <span class="math">ℓ</span>，把主元下面的數字清掉，看著平面。</p>' +
+      '<div class="action-row"><button class="btn" id="q1Check27" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q1Hint27" type="button">提示</button>' +
+      '<button class="btn ghost" id="q1Ans27" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q1Fb27"></div>',
+    apply:function(){
+      setStep27({ base:rowsOf27([[1,2],[3,7]]), open:[1,0], ell:0,
+        rings:[[0,0],[1,0,true]],
+        eq:'選 ℓ，把主元下面的數字清掉', note:'A 的各列 (1, 2)、(3, 7)',
+        planeLabel:'左半邊搬動的平面',
+        readoutHTML:'<p>拖 <span class="math">ℓ</span>，再按檢查。</p>' });
+      var fb = document.getElementById('q1Fb27');
+      document.getElementById('q1Check27').addEventListener('click', function(){
+        var v = mainGJ27.rows()[1][0], l = mainGJ27.state.ell;
+        var ok = Math.abs(v) < 1e-9;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ ℓ = 3 ÷ 1 = 3。第 2 列變成 (0, 1 | −3, 1)，平面朝家走了一步。'
+          : (l < 3
+            ? '還不對。第 2 列開頭還是 ' + fmtCoord(3 - l) + '。要清掉的數字是 3，主元是 1：ℓ = 3 ÷ 1。'
+            : '太過頭了：第 2 列開頭現在低於 0。ℓ = 3 ÷ 1 = 3。');
+      });
+      document.getElementById('q1Hint27').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = '提示：乘數 =（要清掉的數字）÷（它那一行的主元）。';
+      });
+      document.getElementById('q1Ans27').addEventListener('click', function(){
+        mainGJ27.setEll(3);
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ ℓ = 3 ÷ 1 = 3。第 2 列變成 (0, 1 | −3, 1)，平面朝家走了一步。';
+      });
+    } },
+  { kicker:'第 8 步 · 主元不是 1', title:'第二個：A = [2 1; 6 4]',
+    body:'<p>第二個例子，主元不是 1。<span class="math">A</span> 第 1 列 2、1，第 2 列 6、4。</p>' +
+      '<p>向下：乘數是 6 ÷ 2 = 3。<b>第 2 列 − 3 × 第 1 列</b>，第 2 列變成 (0, 1 | −3, 1)。</p>' +
+      '<p>向上：第二個主元上方有一個 1。<b>第 1 列 − 1 × 第 2 列</b>，第 1 列變成 (2, 0 | 4, −1)。</p>' +
+      '<p>現在左半邊是 [2 0; 0 1]。還不是 <span class="math">I</span>：平面上，一切還是兩倍寬。</p>',
+    presets:[
+      ['向下：ℓ = 6 ÷ 2 = 3', function(){
+        setStep27({ base:rowsOf27(EX2_27), open:[1,0], ell:0, rings:[[0,0],[1,0,true]],
+          eq:'向下：ℓ = 6 ÷ 2 = 3', note:'第 2 列 − 3 × 第 1 列',
+          work:'6 − 3·2 = 0，4 − 3·1 = 1　｜　0 − 3·1 = −3，1 − 3·0 = 1',
+          planeLabel:'左半邊搬動的平面',
+          readoutHTML:'<p>第 2 列變成 (0, 1 | −3, 1)。</p>' });
+        mainGJ27.animateEll(3); }],
+      ['向上：ℓ = 1 ÷ 1 = 1', function(){
+        setStep27({ base:[[2,1,1,0],[0,1,-3,1]], open:[0,1], ell:0,
+          rings:[[1,1],[0,1,true]],
+          eq:'向上：ℓ = 1 ÷ 1 = 1', note:'第 1 列 − 1 × 第 2 列',
+          work:'2 − 1·0 = 2，1 − 1·1 = 0　｜　1 − 1·(−3) = 4，0 − 1·1 = −1',
+          planeLabel:'左半邊搬動的平面',
+          readoutHTML:'<p>第 1 列變成 (2, 0 | 4, −1)。</p>' });
+        mainGJ27.animateEll(1); }],
+      ['左半邊 [2 0; 0 1]：還不是 I', function(){
+        setStep27({ base:[[2,0,4,-1],[0,1,-3,1]], block:0,
+          eq:'左半邊 [2 0; 0 1]：還不是 I', note:'平面還是兩倍寬',
+          planeLabel:'一切還是兩倍寬',
+          readoutHTML:'<p>還差一步。</p>' }); }]],
+    apply:function(){ setStep27({ base:rowsOf27(EX2_27),
+      eq:'第二個：A = [2 1; 6 4]', note:'主元不是 1',
+      planeLabel:'A 搬走的平面',
+      readoutHTML:'<p>按下方按鈕，向下、再向上。</p>' }); } },
+  { kicker:'第 9 步 · 除以主元', title:'第 3 步：除以主元',
+    body:'<p>再一步。第一個主元是 2，所以<b>第 1 列除以 2</b>。</p>' +
+      '<p>看平面：除以 2 把平面擠成一半寬，現在它回家了。</p>' +
+      '<p>表格裡：2 ÷ 2 = 1，0 ÷ 2 = 0。右邊：4 ÷ 2 = 2，−1 ÷ 2 = −1/2。</p>' +
+      '<p>所以 <span class="math">A⁻¹</span> 第 1 列 2、−1/2，第 2 列 −3、1。</p>' +
+      '<p>用第二十六章的公式檢查：<span class="math">ad − bc = 8 − 6 = 2</span>，(1/2)·[4 −1; −6 2] = [2 −1/2; −3 1]，同一個矩陣。</p>',
+    presets:[
+      ['主元 2：第 1 列除以 2', function(){
+        setStep27({ base:[[2,0,4,-1],[0,1,-3,1]], rings:[[0,0]],
+          eq:'主元 2：第 1 列除以 2', note:'÷ 2 把平面擠成一半寬：回家',
+          planeLabel:'一切還是兩倍寬',
+          readoutHTML:'<p>按下一步，看它擠回去。</p>' }); }],
+      ['2 ÷ 2 = 1，4 ÷ 2 = 2，−1 ÷ 2 = −1/2', function(){
+        setStep27({ base:[[1,0,2,-0.5],[0,1,-3,1]], names:['I', 'A⁻¹'],
+          eq:'A⁻¹ = [2 −1/2; −3 1]', note:'左半邊 I，右半邊 A⁻¹',
+          work:'2 ÷ 2 = 1，0 ÷ 2 = 0　｜　4 ÷ 2 = 2，−1 ÷ 2 = −1/2',
+          planeLabel:'平面回家了',
+          readoutHTML:'<p>第 1 列 2、−1/2；第 2 列 −3、1。</p>' }); }],
+      ['公式檢查：ad − bc = 2', function(){
+        setStep27({ base:[[1,0,2,-0.5],[0,1,-3,1]], names:['I', 'A⁻¹'], block:1,
+          eq:'檢查：ad − bc = 8 − 6 = 2', note:'(1/2)·[4 −1; −6 2] = [2 −1/2; −3 1]',
+          work:'ad − bc = 2·4 − 1·6 = 2', planeLabel:'平面回家了',
+          readoutHTML:'<p>和公式給出的同一個矩陣 ✓</p>' }); }]],
+    apply:function(){ setStep27({ base:[[2,0,4,-1],[0,1,-3,1]], rings:[[0,0]],
+      eq:'第 3 步：除以主元', note:'第一個主元是 2',
+      planeLabel:'一切還是兩倍寬',
+      readoutHTML:'<p>按下方按鈕，把第 1 列除以 2。</p>' }); } },
+  { kicker:'第 10 步 · 小測驗', title:'小測驗：對 A = [1 2; 3 7] 做 Gauss–Jordan',
+    body:'<p>對 <span class="math">A = [1 2; 3 7]</span> 做 Gauss–Jordan。先向下，再向上。</p>' +
+      '<div id="q2Quiz27"></div>',
+    apply:function(){
+      setStep27({ base:rowsOf27([[1,2],[3,7]]),
+        eq:'小測驗：[ A | I ]', note:'先向下，再向上',
+        planeLabel:'A 搬走的平面',
+        readoutHTML:'<p>填好按檢查。</p>' });
+      blankQuiz13('q2Quiz27', [
+        { label:'<span class="math">向下：ℓ = {0}</span>', blanks:[3],
+          why:'3 ÷ 1 = 3：第 2 列 − 3 × 第 1 列。',
+          hint:'主元 1 下面坐著一個 3。' },
+        { label:'<span class="math">新的第 2 列，右半邊：({0}, {1})</span>', blanks:[-3,1],
+          why:'(0, 1) − 3 × (1, 0) = (−3, 1)。第 2 列現在是 (0, 1 | −3, 1)。',
+          hint:'右邊：(0, 1) − 3 × (1, 0)。' },
+        { label:'<span class="math">現在第 2 列是 (0, 1 | −3, 1)。向上：ℓ = {0}</span>', blanks:[2],
+          why:'第 1 列 − 2 × 第 2 列，清掉第二個主元上方的 2。',
+          hint:'第二個主元（一個 1）上方有一個 2。' },
+        { label:'<span class="math">新的第 1 列，右半邊：({0}, {1})</span>', blanks:[7,-2],
+          why:'A⁻¹ = [7 −2; −3 1]。檢查：1·7 + 2·(−3) = 1。',
+          hint:'右邊：(1, 0) − 2 × (−3, 1)。' }
+      ], 'q2_27_');
+    } },
+  { kicker:'第 11 步 · 3 × 3', title:'同樣的作法，3 × 3',
+    body:'<p>同樣的方法對 <span class="math">3 × 3</span> 也管用，步驟多一點。<span class="math">A</span> 的各列是 (1, 2, 1)、(2, 5, 3)、(1, 3, 3)。</p>' +
+      '<p>寫下 <span class="math">A</span>，旁邊寫 <span class="math">3 × 3</span> 單位矩陣。</p>' +
+      '<p>第 1 行：第 2 列 − 2 × 第 1 列，第 3 列 − 1 × 第 1 列。第 2 行：第 3 列 − 1 × 第 2 列。</p>' +
+      '<p>現在左半邊是一個三角形，對角線上都是 1。那是向下的終點。</p>' +
+      '<p>現在向上：第 2 列 − 第 3 列，第 1 列 − 第 3 列，最後第 1 列 − 2 × 第 2 列。</p>' +
+      '<p>左半邊是 <span class="math">I</span>。所以 <span class="math">A⁻¹</span> 的各列是 (6, −3, 1)、(−3, 2, −1)、(1, −1, 1)。</p>',
+    presets:[
+      ['寫下 [ A | I ]', function(){
+        setStep27({ n:3, base:rowsOf27(A3_27), showPlane:false,
+          eq:'[ A | I ]，3 × 3', note:'A 的各列 (1, 2, 1)、(2, 5, 3)、(1, 3, 3)',
+          readoutHTML:'<p>旁邊寫 3 × 3 單位矩陣。</p>' }); }],
+      ['第 1 行：清掉主元下方', function(){
+        setStep27({ n:3, showPlane:false,
+          base:[[1,2,1,1,0,0],[0,1,1,-2,1,0],[0,1,2,-1,0,1]],
+          eq:'第 1 行向下', note:'第 2 列 − 2 × 第 1 列；第 3 列 − 1 × 第 1 列',
+          readoutHTML:'<p>第 1 行主元下方都是 0 了。</p>' }); }],
+      ['第 2 行：三角形', function(){
+        setStep27({ n:3, showPlane:false,
+          base:[[1,2,1,1,0,0],[0,1,1,-2,1,0],[0,0,1,1,-1,1]],
+          eq:'向下：主元下方都是 0 ✓', note:'第 3 列 − 1 × 第 2 列',
+          readoutHTML:'<p>左半邊是三角形，對角線上都是 1。向下的終點。</p>' }); }],
+      ['向上：第 2 列 − 第 3 列', function(){
+        setStep27({ n:3, showPlane:false,
+          base:[[1,2,1,1,0,0],[0,1,0,-3,2,-1],[0,0,1,1,-1,1]],
+          eq:'向上', note:'第 2 列 − 第 3 列',
+          readoutHTML:'<p>繼續向上。</p>' }); }],
+      ['向上：第 1 列 − 第 3 列', function(){
+        setStep27({ n:3, showPlane:false,
+          base:[[1,2,0,0,1,-1],[0,1,0,-3,2,-1],[0,0,1,1,-1,1]],
+          eq:'向上', note:'第 1 列 − 第 3 列',
+          readoutHTML:'<p>還剩一個。</p>' }); }],
+      ['最後：第 1 列 − 2 × 第 2 列', function(){
+        setStep27({ n:3, showPlane:false, names:['I', 'A⁻¹'],
+          base:[[1,0,0,6,-3,1],[0,1,0,-3,2,-1],[0,0,1,1,-1,1]],
+          eq:'向上：主元上方都是 0 ✓', note:'A⁻¹ 各列 (6, −3, 1)、(−3, 2, −1)、(1, −1, 1)',
+          readoutHTML:'<p>左半邊是 <span class="math">I</span>，右半邊是 <span class="math">A⁻¹</span>。</p>' }); }]],
+    apply:function(){ setStep27({ n:3, base:rowsOf27(A3_27), showPlane:false,
+      eq:'同樣的作法，3 × 3', note:'步驟多一點',
+      readoutHTML:'<p>按下方按鈕，一步一步做。</p>' }); } },
+  { kicker:'第 12 步 · 檢查幾個數字', title:'檢查：A 乘以 A⁻¹',
+    body:'<p>檢查 <span class="math">A</span> 乘以 <span class="math">A⁻¹</span> 的幾個數字。</p>' +
+      '<p><span class="math">A</span> 第 1 列 (1, 2, 1) 乘以 <span class="math">A⁻¹</span> 第 1 行 (6, −3, 1)：6 − 6 + 1 = 1。</p>' +
+      '<p>第 2 列 (2, 5, 3) 乘以同一行：12 − 15 + 3 = 0。</p>' +
+      '<p>第 3 列 (1, 3, 3) 乘以第 3 行 (1, −1, 1)：1 − 3 + 3 = 1。</p>' +
+      '<p>其他六個也一樣算得出來。</p>' +
+      '<div class="try"><b><span class="math">AA⁻¹ = I</span>。</b></div>',
+    presets:[
+      ['(1,1)：6 − 6 + 1 = 1', function(){
+        setStep27({ n:3, showPlane:false, names:['I', 'A⁻¹'],
+          base:[[1,0,0,6,-3,1],[0,1,0,-3,2,-1],[0,0,1,1,-1,1]],
+          eq:'檢查：A 乘以 A⁻¹', note:'列 (1, 2, 1) · 行 (6, −3, 1)',
+          work:'1·6 + 2·(−3) + 1·1 = 6 − 6 + 1 = 1',
+          readoutHTML:'<p>左上角是 1 ✓</p>' }); }],
+      ['(2,1)：12 − 15 + 3 = 0', function(){
+        setStep27({ n:3, showPlane:false, names:['I', 'A⁻¹'],
+          base:[[1,0,0,6,-3,1],[0,1,0,-3,2,-1],[0,0,1,1,-1,1]],
+          eq:'檢查：A 乘以 A⁻¹', note:'列 (2, 5, 3) · 行 (6, −3, 1)',
+          work:'2·6 + 5·(−3) + 3·1 = 12 − 15 + 3 = 0',
+          readoutHTML:'<p>主元下方是 0 ✓</p>' }); }],
+      ['(3,3)：1 − 3 + 3 = 1', function(){
+        setStep27({ n:3, showPlane:false, names:['I', 'A⁻¹'],
+          base:[[1,0,0,6,-3,1],[0,1,0,-3,2,-1],[0,0,1,1,-1,1]],
+          eq:'AA⁻¹ = I', note:'列 (1, 3, 3) · 行 (1, −1, 1)',
+          work:'1·1 + 3·(−1) + 3·1 = 1 − 3 + 3 = 1',
+          readoutHTML:'<p>其他六個也一樣算得出來 ✓</p>' }); }]],
+    apply:function(){ setStep27({ n:3, showPlane:false, names:['I', 'A⁻¹'],
+      base:[[1,0,0,6,-3,1],[0,1,0,-3,2,-1],[0,0,1,1,-1,1]],
+      eq:'檢查：A 乘以 A⁻¹', note:'檢查幾個數字就好',
+      readoutHTML:'<p>按下方按鈕，算三個元素。</p>' }); } },
+  { kicker:'第 13 步 · 小測驗', title:'小測驗：3 × 3 的第一步',
+    body:'<p>第一步：清掉第 3 列第 1 行的那個 1。</p>' +
+      '<div id="q3Quiz27"></div>',
+    apply:function(){
+      setStep27({ n:3, showPlane:false,
+        base:rowsOf27([[1,2,0],[0,1,1],[1,2,1]]),
+        rings:[[0,0],[2,0,true]],
+        eq:'小測驗：3 × 3 的第一步', note:'清掉第 3 列第 1 行的 1',
+        readoutHTML:'<p>填好按檢查。</p>' });
+      blankQuiz13('q3Quiz27', [
+        { label:'<span class="math">第 3 列 − {0} × 第 1 列</span>', blanks:[1],
+          why:'1 ÷ 1 = 1。',
+          hint:'要清掉的數字是 1，主元也是 1。' },
+        { label:'<span class="math">新的第 3 列，左半邊：({0}, {1}, {2})</span>', blanks:[0,0,1],
+          why:'(1, 2, 1) − (1, 2, 0) = (0, 0, 1)。',
+          hint:'從第 3 列 (1, 2, 1) 減去第 1 列 (1, 2, 0)。' },
+        { label:'<span class="math">新的第 3 列，右半邊：({0}, {1}, {2})</span>', blanks:[-1,0,1],
+          why:'(0, 0, 1) − (1, 0, 0) = (−1, 0, 1)。',
+          hint:'右半邊也一樣：(0, 0, 1) − (1, 0, 0)。' }
+      ], 'q3_27_');
+    } },
+  { kicker:'第 14 步 · 作法總整理', title:'Gauss–Jordan，一步一步',
+    body:'<p>作法就是這樣：</p>' +
+      '<p><b>1.</b> 寫下 <span class="math">[ A | I ]</span>。<br>' +
+      '<b>2.</b> 向下：每一個主元下方清成 0。<br>' +
+      '<b>3.</b> 向上：每一個主元上方清成 0。<br>' +
+      '<b>4.</b> 每一列除以它的主元。<br>' +
+      '<b>5.</b> 在右邊讀出 <span class="math">A⁻¹</span>；乘出來檢查。</p>' +
+      '<p>如果主元是 0，下面也沒有列可以換上來，左半邊永遠變不成 <span class="math">I</span>：一整列 0，沒有主元。</p>' +
+      '<div class="warn"><b>那時 <span class="math">A</span> 沒有反矩陣。那是第二十八章。</b></div>',
+    presets:[
+      ['1–5：[2 1; 6 4] 重做一次', function(){
+        setStep27({ base:rowsOf27(EX2_27), open:[1,0], ell:0,
+          eq:'1. 寫下 [ A | I ]　2. 向下', note:'第 2 列 − 3 × 第 1 列',
+          planeLabel:'左半邊搬動的平面',
+          readoutHTML:'<p>向下、向上、除以主元、讀出 <span class="math">A⁻¹</span>。</p>' });
+        mainGJ27.animateEll(3); }],
+      ['向上，再除以主元', function(){
+        setStep27({ base:[[2,1,1,0],[0,1,-3,1]], open:[0,1], ell:0,
+          eq:'3. 向上　4. 除以主元', note:'第 1 列 − 1 × 第 2 列，再除以 2',
+          planeLabel:'左半邊搬動的平面',
+          readoutHTML:'<p>左半邊變 <span class="math">I</span>，右半邊讀出 <span class="math">A⁻¹</span>，乘出來檢查。</p>' });
+        mainGJ27.animateEll(1); }],
+      ['一整列 0，沒有主元：沒有反矩陣', function(){
+        setStep27({ base:[[1,2,1,0],[0,0,-2,1]], rings:[[1,1]],
+          eq:'一整列 0，沒有主元：沒有反矩陣', note:'A = [1 2; 2 4]，第 2 列 − 2 × 第 1 列之後',
+          work:'2 − 2·1 = 0，4 − 2·2 = 0　｜　0 − 2·1 = −2，1 − 2·0 = 1',
+          planeLabel:'左半邊把平面壓扁了',
+          readoutHTML:'<p>左半邊永遠變不成 <span class="math">I</span>。那是第二十八章。</p>' }); }]],
+    apply:function(){ setStep27({ base:rowsOf27(EX2_27),
+      eq:'Gauss–Jordan，一步一步', note:'寫下、向下、向上、除、讀出並檢查',
+      planeLabel:'A 搬走的平面',
+      readoutHTML:'<p>按下方按鈕，重做一次，再看它失敗的樣子。</p>' }); } }
+];
+var curStep27 = 0;
+var step27Dots = document.getElementById('step27Dots');
+STEPS27.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep27(i); });
+  step27Dots.appendChild(b);
+});
+function goStep27(i){
+  curStep27 = clamp(i, 0, STEPS27.length - 1);
+  var s = STEPS27[curStep27];
+  document.getElementById('step27Kicker').textContent = s.kicker;
+  document.getElementById('step27Title').textContent = s.title;
+  document.getElementById('step27Body').innerHTML = s.body;
+  var row = document.getElementById('preset27Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step27Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep27);
+  });
+  document.getElementById('step27Prev').disabled = curStep27 === 0;
+  document.getElementById('step27Next').textContent =
+    curStep27 === STEPS27.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step27Prev').addEventListener('click', function(){ goStep27(curStep27 - 1); });
+document.getElementById('step27Next').addEventListener('click', function(){
+  if (curStep27 === STEPS27.length - 1)
+    document.getElementById('summary27').scrollIntoView({ behavior: 'smooth' });
+  else goStep27(curStep27 + 1);
+});
+
+/* ---- 章末練習第 1 組：一步一步來（原站 STEPQ＋除以主元） ---- */
+var STEPQ27 = [
+  { rows:rowsOf27([[1,4],[2,9]]), i:1, j:0, l:2,
+    why:'2 ÷ 1 = 2。第 2 列 − 2 × 第 1 列：(2 − 2, 9 − 8 | 0 − 2, 1 − 0) = (0, 1 | −2, 1)。' },
+  { rows:[[1,4,1,0],[0,1,-2,1]], i:0, j:1, l:4,
+    why:'清掉主元上方的 4：第 1 列 − 4 × 第 2 列 = (1, 0 | 1 + 8, 0 − 4) = (1, 0 | 9, −4)。所以 A⁻¹ = [9 −4; −2 1]。' },
+  { rows:rowsOf27([[2,6],[1,4]]), i:1, j:0, l:0.5,
+    why:'1 ÷ 2 = 1/2。第 2 列 − ½ × 第 1 列：(1 − 1, 4 − 3 | 0 − ½, 1 − 0) = (0, 1 | −1/2, 1)。' }
+];
+(function stepQuiz27(){
+  var rows = [];
+  STEPQ27.forEach(function(q, qi){
+    var after = q.rows[q.i].map(function(x, c){ return x - q.l * q.rows[q.j][c]; });
+    rows.push({
+      label:'<span class="math">第 ' + (qi+1) + ' 題　在 ' + augStr27(q.rows, 2) +
+        ' 裡，清掉第 ' + (q.i+1) + ' 列第 ' + (q.j+1) + ' 行的數字。</span><br>' +
+        '<span class="math">第 ' + (q.i+1) + ' 列 − {0} × 第 ' + (q.j+1) + ' 列</span>',
+      blanks:[q.l],
+      why:'ℓ = ' + fmtCoord(q.rows[q.i][q.j]) + ' ÷ ' + fmtCoord(q.rows[q.j][q.j]) +
+        ' = ' + fmtCoord(q.l) + '。',
+      hint:'乘數是（要清掉的數字）÷（它那一行的主元）。'
+    });
+    rows.push({
+      label:'<span class="math">新的第 ' + (q.i+1) + ' 列：({0}, {1} | {2}, {3})</span>',
+      blanks:after, why:q.why,
+      hint:'把主元列的 ℓ 倍，從這一列的每一個數字減掉，線的兩邊都是。'
+    });
+  });
+  rows.push({
+    label:'<span class="math">第 4 題　在 ' + augStr27(rowsOf27([[3,0],[0,2]]), 2) +
+      ' 裡，除以主元，讀出 A⁻¹。</span><br>' +
+      '<span class="math">第 1 列 ÷ {0}，第 2 列 ÷ {1}</span>',
+    blanks:[3,2], why:'每一列除以它自己的主元。',
+    hint:'主元是左半邊對角線上的數字。'
+  });
+  rows.push({
+    label:'<span class="math">A⁻¹ 第 1 列：({0}, {1})</span>', blanks:[1/3, 0],
+    why:'(1, 0) ÷ 3 = (1/3, 0)。', hint:'第 1 列的右半邊除以 3。'
+  });
+  rows.push({
+    label:'<span class="math">A⁻¹ 第 2 列：({0}, {1})</span>', blanks:[0, 1/2],
+    why:'(0, 1) ÷ 2 = (0, 1/2)。A⁻¹ = [1/3 0; 0 1/2]。',
+    hint:'第 2 列的右半邊除以 2。'
+  });
+  blankQuiz13('stepQuiz27', rows, 'step_27_');
+})();
+
+/* ---- 章末練習第 2 組：完整的 2 × 2 反矩陣（原站 WHOLEQ） ---- */
+var WHOLEQ27 = [[[1,1],[2,3]], [[2,3],[1,2]], [[1,-2],[1,-1]],
+                [[2,2],[1,2]], [[3,0],[1,1]]];
+(function wholeQuiz27(){
+  var rows = [];
+  WHOLEQ27.forEach(function(A, qi){
+    var B = invOf27(A);
+    rows.push({
+      label:'<span class="math">第 ' + (qi+1) + ' 題　用 Gauss–Jordan（或公式）求 A = ' +
+        matBracket26(A) + ' 的 A⁻¹，並檢查。</span><br>' +
+        '<span class="math">A⁻¹ 第 1 列：({0}, {1})</span>',
+      blanks:[B[0][0], B[0][1]],
+      why:'向下、向上、除：右半邊的第 1 列。',
+      hint:'從 [A | I] 開始：清掉第一個主元下面的數字，再清掉第二個主元上面的，然後除。'
+    });
+    rows.push({
+      label:'<span class="math">A⁻¹ 第 2 列：({0}, {1})</span>',
+      blanks:[B[1][0], B[1][1]],
+      why:'A⁻¹ = ' + matBracket26(B) + '。',
+      hint:'檢查：A 乘以你的 A⁻¹ 必須得到 I。'
+    });
+  });
+  blankQuiz13('wholeQuiz27', rows, 'whole_27_');
+})();
+
+/* ---- 章末練習第 3 組：3 × 3（原站 THREEQ） ---- */
+var THREEQ27 = [
+  { A:[[2,0,0],[0,4,0],[0,0,1]],
+    why:'只有除法：第 1 列 ÷ 2，第 2 列 ÷ 4。對角矩陣一個數字一個數字還原。' },
+  { A:[[1,0,0],[-3,1,0],[0,0,1]],
+    why:'這個 E 從第 2 列減去 3 × 第 1 列；它的反矩陣把 3 加回去：同一個位置放 +3。' },
+  { A:[[1,2,0],[0,1,1],[1,2,1]],
+    why:'第 3 列 − 第 1 列，再第 2 列 − 第 3 列，再第 1 列 − 2 × 第 2 列。檢查：A 第 1 列乘以第 1 行，(1, 2, 0)·(−1, 1, −1) = 1。' }
+];
+(function threeQuiz27(){
+  var rows = [];
+  THREEQ27.forEach(function(q, qi){
+    var B = invOf27(q.A);
+    B.forEach(function(r, i){
+      rows.push({
+        label:(i === 0
+          ? '<span class="math">第 ' + (qi+1) + ' 題　求 A = ' +
+            '[' + q.A.map(function(row){ return row.map(fmtCoord).join(' '); }).join('; ') +
+            '] 的 A⁻¹。</span><br>'
+          : '') +
+          '<span class="math">A⁻¹ 第 ' + (i+1) + ' 列：({0}, {1}, {2})</span>',
+        blanks:r,
+        why: i === 2 ? q.why : '對。',
+        hint:'寫下 [A | I]；主元下方清成 0、上方清成 0，再把每一列除以它的主元。'
+      });
+    });
+  });
+  blankQuiz13('threeQuiz27', rows, 'three_27_');
+})();
+
+/* ---- 章末練習第 4 組：親手選乘數（原站 HANDQ） ---- */
+var HANDQ27 = [
+  { rows:rowsOf27([[2,1],[4,3]]), i:1, j:0, l:2, what:'主元 2 下面的 4' },
+  { rows:[[1,3,1,0],[0,1,-2,1]], i:0, j:1, l:3, what:'第二個主元上方的 3' },
+  { rows:rowsOf27([[2,1],[-4,1]]), i:1, j:0, l:-2, what:'主元 2 下面的 −4' },
+  { rows:rowsOf27([[1,0],[5,1]]), i:1, j:0, l:5, what:'主元 1 下面的 5' }
+];
+var hands27Idx = 0;
+var handsGJ27 = createGJ27(document.getElementById('handsGJ27'));
+function loadHands27(i){
+  hands27Idx = i;
+  var q = HANDQ27[i];
+  document.getElementById('hands27Task').innerHTML =
+    '<span class="big">第 ' + (i+1) + ' 題</span>　設定 ℓ，清掉' + q.what + '，看著平面。';
+  document.getElementById('hands27Feedback').className = 'feedback';
+  document.getElementById('hands27Next').hidden = true;
+  handsGJ27.set({ n:2, base:q.rows, open:[q.i, q.j], ell:0,
+    names:['A', 'I'], eq:'設定 ℓ，清掉' + q.what, note:'',
+    work:'', readoutHTML:'<p>拖 ℓ，看表格和平面。</p>',
+    showPlane:true, planeLabel:'左半邊搬動的平面',
+    rings:[[q.j, q.j], [q.i, q.j, true]], block:null, points:[], onChange:null });
+}
+function handsMsg27(){
+  var q = HANDQ27[hands27Idx];
+  var v = handsGJ27.rows()[q.i][q.j];
+  var ok = Math.abs(v) < 1e-9;
+  var hint = '第 ' + (q.i+1) + ' 列第 ' + (q.j+1) + ' 行現在是 ' + fmtCoord(v) +
+    '，不是 0。ℓ =（要清掉的數字）÷（主元）。';
+  return { ok:ok, hint:hint,
+    html: ok ? '答對了 ✓ ℓ = ' + fmtCoord(q.rows[q.i][q.j]) + ' ÷ ' +
+        fmtCoord(q.rows[q.j][q.j]) + ' = ' + fmtCoord(q.l) + '。' +
+        (hands27Idx === HANDQ27.length - 1 ? '四題都做完了。' : '')
+      : '還不對。' + hint };
+}
+document.getElementById('hands27Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands27Feedback'), r = handsMsg27();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands27Idx < HANDQ27.length - 1)
+    document.getElementById('hands27Next').hidden = false;
+});
+document.getElementById('hands27HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands27Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = '提示：' + handsMsg27().hint;
+});
+document.getElementById('hands27Ans').addEventListener('click', function(){
+  var q = HANDQ27[hands27Idx], fb = document.getElementById('hands27Feedback');
+  handsGJ27.setEll(q.l);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ℓ = ' + fmtCoord(q.rows[q.i][q.j]) + ' ÷ ' +
+    fmtCoord(q.rows[q.j][q.j]) + ' = ' + fmtCoord(q.l) + '。' +
+    (hands27Idx === HANDQ27.length - 1 ? '四題都做完了。' : '');
+  if (hands27Idx < HANDQ27.length - 1)
+    document.getElementById('hands27Next').hidden = false;
+});
+document.getElementById('hands27Next').addEventListener('click', function(){
+  if (hands27Idx < HANDQ27.length - 1) loadHands27(hands27Idx + 1);
+});
+loadHands27(0);
+
+/* ---- 自由探索（原站 Playground：選列運算、設定 ℓ、看表格與平面） ---- */
+var playGJ27 = createGJ27(document.getElementById('playGJ27'));
+function resetPlay27(){
+  playGJ27.set({ n:2, base:rowsOf27(EX2_27), open:[1,0], ell:0,
+    names:['A', 'I'], eq:'', note:'試試看：把平面帶回家 · 讓右半邊變成 A⁻¹',
+    work:'', readoutHTML:'<p>選一個列運算，拖它的 <span class="math">ℓ</span>，看著表格和平面。這裡不判對錯。</p>',
+    showPlane:true, planeLabel:'左半邊搬動的平面',
+    rings:[], block:null, points:[], onChange:null });
+  document.querySelectorAll('[data-play27-op]').forEach(function(b){
+    b.classList.toggle('on', b.dataset.play27Op === 'down');
+  });
+}
+resetPlay27();
+document.querySelectorAll('[data-play27-op]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('[data-play27-op]').forEach(function(x){
+      x.classList.remove('on');
+    });
+    b.classList.add('on');
+    var op = b.dataset.play27Op;
+    if (op === 'down') playGJ27.openOp(1, 0);
+    else if (op === 'up') playGJ27.openOp(0, 1);
+    else { playGJ27.dividePivots(); playGJ27.openOp(1, 0); }
+  });
+});
+document.getElementById('play27Reset').addEventListener('click', resetPlay27);
+goStep27(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -24828,7 +25877,10 @@ var CHAPTER_META = {
      eq:'<span>AB ≠ BA</span><span class="arrow">⇄</span><span>先 B，再 A</span>', mins:'約 10 分鐘'},
   26:{title:'反矩陣：把矩陣還原', sub:'中文互動線性代數 · 第三單元 第二十六章',
      lede:'一個矩陣把平面搬走。這一章找把平面搬回來的矩陣——A 的反矩陣 A⁻¹。伸縮、旋轉、剪切都能還原；2 × 2 有一個公式；但平面一旦壓扁，就回不來了。',
-     eq:'<span>A⁻¹A = I</span><span class="arrow">⇄</span><span>把平面搬回來</span>', mins:'約 11 分鐘'}
+     eq:'<span>A⁻¹A = I</span><span class="arrow">⇄</span><span>把平面搬回來</span>', mins:'約 11 分鐘'},
+  27:{title:'用 Gauss–Jordan 找反矩陣', sub:'中文互動線性代數 · 第三單元 第二十七章',
+     lede:'第二十六章的公式只適用於 2 × 2 矩陣。這一章的方法任何大小都管用：你已經會的消去法，兩邊同時做——把 A 和 I 並排，向下、向上、除以主元，右半邊就是 A⁻¹。',
+     eq:'<span>[ A | I ]</span><span class="arrow">→</span><span>[ I | A⁻¹ ]</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -24857,6 +25909,7 @@ function showChapter(n, scroll){
   document.getElementById('ch24View').hidden = n !== 24;
   document.getElementById('ch25View').hidden = n !== 25;
   document.getElementById('ch26View').hidden = n !== 26;
+  document.getElementById('ch27View').hidden = n !== 27;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -24865,7 +25918,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -24906,6 +25959,7 @@ if (location.hash === '#ch23' || location.hash === '#chapter23') showChapter(23,
 if (location.hash === '#ch24' || location.hash === '#chapter24') showChapter(24, false);
 if (location.hash === '#ch25' || location.hash === '#chapter25') showChapter(25, false);
 if (location.hash === '#ch26' || location.hash === '#chapter26') showChapter(26, false);
+if (location.hash === '#ch27' || location.hash === '#chapter27') showChapter(27, false);
 
 </script>
 </body>
