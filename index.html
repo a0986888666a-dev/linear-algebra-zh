@@ -541,6 +541,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="16" aria-pressed="false">第十六章 · 消去法：兩條方程式</button>
       <button type="button" data-chapter-btn="17" aria-pressed="false">第十七章 · 主元與乘數</button>
       <button type="button" data-chapter-btn="18" aria-pressed="false">第十八章 · 消去法：三條方程式</button>
+      <button type="button" data-chapter-btn="19" aria-pressed="false">第十九章 · 回代</button>
     </div>
   </header>
 
@@ -2200,15 +2201,109 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play18Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第十九章（製作中）</div>
+      <div class="k">下一章 · 第十九章</div>
       <h3>回代</h3>
       <p>做得好——這是第十八章〈消去法：三條方程式〉的結尾。下一章是回代：三角形怎麼從下往上，把答案交出來。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="17" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十七章〈主元與乘數〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="19" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈回代〉→</button><button class="btn ghost" type="button" data-goto-chapter="17" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十七章〈主元與乘數〉</button></div>
+    </div>
+  </section>
+  </div>
+    <!-- ================= 第十九章 ================= -->
+  <div id="ch19View" hidden>
+  <section class="block" id="chapter19">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">消去法留下了一座三角形。現在三角形把答案交出來，一次一個未知數，從最下面一列往上：先 <span class="math">z</span>，再 <span class="math">y</span>，再 <span class="math">x</span>。用詞和前兩章一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；顏色也一樣：第 1 列<span style="color:#2f6fb2;font-weight:900">藍色</span>、第 2 列<span style="color:#b4552d;font-weight:900">磚紅色</span>、第 3 列<span style="color:#2e8b6e;font-weight:900">綠色</span>、右邊的數字 <span style="color:var(--gold);font-weight:900">琥珀色</span>。數字可以拖，圖也可以拖著轉，手機觸控也行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step19Kicker"></div>
+          <h3 class="step-title" id="step19Title"></h3>
+          <div class="step-body" id="step19Body"></div>
+          <div class="preset-row" id="preset19Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainBack19">
+          <div id="mainTwo19"></div>
+          <div id="mainSpace19"></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step19Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step19Dots"></div>
+        <button class="nav-btn primary" id="step19Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary19">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 從最下面往上</h3><p>消去法之後，從最下面一列往上解。這就是<b>回代</b>。</p></div>
+        <div class="sum-item"><h3>2 · 一列一個新未知數</h3><p>每一列帶來一個新的未知數：代入已經知道的，再<b>除以主元</b>。</p></div>
+        <div class="sum-item"><h3>3 · 圖像：平面、線、點</h3><p>最下面一列是一張躺平的平面，上一列在它上面切出一條線，最上面一列挑出那個點。</p></div>
+        <div class="sum-item"><h3>4 · 代回原方程式檢查</h3><p>永遠把答案代回<b>原來的方程式</b>檢查，不是代回三角形。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice19">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先兩條方程式，再三條的三角形，接著消去、回代、檢查一條龍，最後選右邊的數字讓平面交在圓環上。分數寫成像 5/4 這樣就可以。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 兩條方程式，從下面往上</h3>
+      <p class="sec-intro" style="margin-bottom:6px">最下面一列先：先 <span class="math">y</span>，再 <span class="math">x</span>。</p>
+      <div id="twoQuiz19"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 三角形，從下面往上</h3>
+      <p class="sec-intro" style="margin-bottom:6px">每座三角形都從下面往上解：<span class="math">z</span>，再 <span class="math">y</span>，再 <span class="math">x</span>。</p>
+      <div id="triQuiz19"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 消去、回代、檢查</h3>
+      <p class="sec-intro" style="margin-bottom:6px">先消去成三角形，再回代，並代回原來的方程式檢查。</p>
+      <div id="fullQuiz19"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 瞄準圓環</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="aim19Task"></div>
+          <p style="color:var(--muted);margin:0">只改右邊的數字：上下拖表裡琥珀色的數字，或拖平面本身讓它滑動，直到三張平面交在金色圓環上。</p>
+          <div class="action-row">
+            <button class="btn" id="aim19Check" type="button">檢查</button>
+            <button class="btn ghost" id="aim19HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="aim19Ans" type="button">看答案</button>
+            <button class="btn ghost" id="aim19Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="aim19Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="aimSpace19"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground19">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的三角形。這裡不判對錯。試試看：移動最下面一列右邊的數字，看躺平的平面升降；再動第 2 列。改表裡的任何數字（上下拖），或拖圖轉動空間，沿著交線看過去。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playSpace19"></div>
+      <div class="action-row"><button class="btn ghost" id="play19Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第二十章（製作中）</div>
+      <h3>消去法卡住的時候</h3>
+      <p>做得好——這是第十九章〈回代〉的結尾。下一章看消去法卡住的時候：當一個 0 落在主元應該在的位置，會發生什麼事。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="18" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十八章〈消去法：三條方程式〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十八章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十九章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -2672,8 +2767,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 18){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 19){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -16454,7 +16549,16 @@ function createElim18(root){
     '<div class="space18-host"></div>' +
     '<div class="mat18-host"></div><div class="op18-host"></div>' +
     '<div class="readout"></div>';
-  var space = createSpace12(root.querySelector('.space18-host'), {});
+  var syncing18 = false;
+  var space = createSpace12(root.querySelector('.space18-host'), {
+    onChange: function(s){
+      /* 第十九章「只改右邊」模式：拖平面改了右邊的數，同步回表裡 */
+      if (!state.editableRhsOnly || syncing18) return;
+      state.base = eqsCopy12(s.eqs);
+      syncing18 = true; render(); syncing18 = false;
+      if (state.onChange) state.onChange(state);
+    }
+  });
   var matHost = root.querySelector('.mat18-host');
   var opHost = root.querySelector('.op18-host');
   var readoutEl = root.querySelector('.readout');
@@ -16463,6 +16567,7 @@ function createElim18(root){
     op: null,              /* {i: 被清的列, j: 主元列}，0 起算 */
     l: 0, opLabel: null,
     showOp: false, editableL: false, editableNums: false,
+    editableRhsOnly: false, points: [], showMeet: true,
     hlCells: [], upperTri: false, focus: null, workLine: null,
     capB: 'b', readoutHTML: null, onChange: null,
     lStep: 0.5, lMin: -6, lMax: 6
@@ -16480,12 +16585,26 @@ function createElim18(root){
   function render(){
     var eqs = curEqs();
     space.set({ eqs: eqs, focus: state.focus, visible: [true, true, true],
-      showMeet: true, meetLabel: true, showLines: true, editable: null,
-      points: [], extraLines: [], note: '', readoutText: false });
+      showMeet: state.showMeet, meetLabel: true, showLines: true,
+      editable: state.editableRhsOnly ? 'rhs' : null,
+      points: state.points, extraLines: [], note: '', readoutText: false });
     renderMat(eqs);
     renderOp();
     if (state.readoutHTML !== null){ readoutEl.innerHTML = state.readoutHTML; return; }
     var sol = solve12(eqs);
+    if (state.editableRhsOnly){
+      readoutEl.innerHTML = sol.kind === 'point'
+        ? '<p>右邊現在是 <b>(' + eqs.map(function(e){ return fmtCoord(e[3]); }).join(', ') +
+          ')</b>，三張平面相交於 <b>' + tri11(sol.p) + '</b>。上下拖右邊的數字，或拖平面本身讓它滑動。</p>'
+        : '<p>這三張平面<b>沒有共同交點</b>（或交點不只一個）。</p>';
+      return;
+    }
+    if (state.editableNums && !state.op){
+      readoutEl.innerHTML = sol.kind === 'point'
+        ? '<p>三張平面相交於 <b>' + tri11(sol.p) + '</b>：上下拖表裡的數字，平面和交點跟著動；拖圖轉動空間。</p>'
+        : '<p>這三張平面<b>沒有共同交點</b>（或交點不只一個）。上下拖表裡的數字，或拖圖轉動空間。</p>';
+      return;
+    }
     readoutEl.innerHTML = sol.kind === 'point'
       ? '<p>三張平面相交於 <b>' + tri11(sol.p) + '</b>：每一步改的都是方程式，不是答案。</p>'
       : '<p>這三張平面<b>沒有共同交點</b>（或交點不只一個）。</p>';
@@ -16499,13 +16618,14 @@ function createElim18(root){
       row.forEach(function(v, ci){
         if (ci === 3) html += '<div class="div18" aria-hidden="true"></div>';
         var key = ci === 3 ? 'b' + ri : 'a' + ri + ci;
+        var cellEd = state.editableNums && (!state.editableRhsOnly || ci === 3);
         var cls = 'cell18' + (ci === 3 ? ' bcol' : '') +
-          (state.editableNums ? ' editable' : '') +
+          (cellEd ? ' editable' : '') +
           (state.hlCells.indexOf(key) >= 0 ? ' ring18' : '') +
           (state.hlCells.indexOf(key + '!') >= 0 ? ' ring18dash' : '') +
           (state.upperTri && ci < 3 && ci >= ri ? ' tri18' : '');
         html += '<span class="' + cls + '" data-r="' + ri + '" data-c="' + ci + '"' +
-          (state.editableNums ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' +
+          (cellEd ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' +
             fmtCoord(v) + '，上下拖動或用上下鍵改"' : '') + '>' +
           (ci === 0 ? '<span class="rowbar18" style="background:' + PLANE12[ri] + '"></span>' : '') +
           fmtCoord(Math.round(v * 100) / 100) + '</span>';
@@ -17133,6 +17253,584 @@ resetPlay18();
 document.getElementById('play18Reset').addEventListener('click', resetPlay18);
 goStep18(0);
 
+/* ================= 第十九章：回代 =================
+   結構、步驟順序、範例數字與練習設計比照原站第十九章
+   Back Substitution，以繁體中文重講。
+   橫排叫「列」、直排叫「行」：三角形從最下面一列往上解，
+   先 z、再 y、再 x；最後代回原來的方程式檢查。 */
+var LEC19 = [[1,2,1,2],[3,8,1,12],[0,4,1,2]];       /* 課堂上的聯立方程式（原來的） */
+var U19 = [[1,2,1,2],[0,2,-2,6],[0,0,5,-10]];       /* 它的三角形 U 與 c（第十八章） */
+var FRAC19 = '<span class="frac17"><span class="num17">1</span><span class="den17">2</span></span>';
+function ring19(p, label){
+  return [{ p: p, ring: true, label: label || tri11(p), color: 'var(--gold)', dy: 24 }];
+}
+function at19(sol, q){
+  return sol.kind === 'point' &&
+    Math.abs(sol.p[0] - q[0]) < 1e-9 && Math.abs(sol.p[1] - q[1]) < 1e-9 &&
+    Math.abs(sol.p[2] - q[2]) < 1e-9;
+}
+var mainTwo19 = createElim16(document.getElementById('mainTwo19'));
+var mainElim19 = createElim18(document.getElementById('mainSpace19'));
+function showTwo19(two){
+  document.getElementById('mainTwo19').style.display = two ? '' : 'none';
+  document.getElementById('mainSpace19').style.display = two ? 'none' : '';
+}
+function setStep19(cfg){
+  showTwo19(false);
+  var base = { base: U19, op: null, l: 0, opLabel: null, showOp: false,
+    editableL: false, editableNums: false, editableRhsOnly: false,
+    points: [], showMeet: true, hlCells: [], upperTri: false, focus: null,
+    workLine: null, capB: 'c', readoutHTML: null, onChange: null,
+    lStep: 0.5, lMin: -6, lMax: 6, view: { yaw: 32, pitch: 24 } };
+  mainElim19.set(Object.assign(base, cfg || {}));
+}
+function setTwo19(cfg){
+  showTwo19(true);
+  var base = { A: [[1,2],[0,-2]], b: [5,-4], l: 0, showMat: true,
+    showOp: false, showMeet: false, ghost: false, pin: false,
+    thick1: false, thick2: false, hlCells: [], workLine: null,
+    editableNums: false, editableL: false, dragLines: false,
+    opLabel: null, hidePlane: false, upperTri: true,
+    note: '', readoutHTML: null, onChange: null };
+  mainTwo19.set(Object.assign(base, cfg || {}));
+}
+
+var STEPS19 = [
+  { kicker:'第 1 步 · 兩條方程式', title:'兩條方程式，從下面往上',
+    body:'<p>你已經做過一次了，在第十六章。消去法之後，兩條方程式是 <span class="math">x + 2y = 5</span> 和 <span class="math">−2y = −4</span>。</p>' +
+      '<p>最下面一列只有 <span class="math">y</span>：<span class="math">−2y = −4</span>，所以 <span class="math">y = 2</span>。圖上那就是平的線：每個點的高度都是 2。</p>' +
+      '<p>現在往上到最上面一列，把 <span class="math">y = 2</span> 代進去：<span class="math">x + 2·2 = 5</span>，<span class="math">x + 4 = 5</span>，所以 <span class="math">x = 1</span>。在平的線上，最上面的方程式挑出一個點：(1, 2)。</p>' +
+      '<p>這樣從下面往上解，叫<b>回代</b>。代入的意思，就是把一個數字放進字母的位置。</p>',
+    presets:[
+      ['兩條方程式', function(){ setTwo19({
+        readoutHTML:'<p><span class="math">x + 2y = 5</span>，<span class="math">−2y = −4</span>。消去法之後的樣子。</p>' }); }],
+      ['最下面一列只有 y', function(){ setTwo19({ thick2:true, hlCells:['a11','b1'],
+        readoutHTML:'<p>最下面一列只有 <span class="math">y</span>。</p>' }); }],
+      ['−2y = −4，y = 2', function(){ setTwo19({ thick2:true, hlCells:['a11'],
+        readoutHTML:'<p><span class="math">−2y = −4</span>，所以 <span class="math">y = 2</span>。</p>' }); }],
+      ['平的線：高度 2', function(){ setTwo19({ thick2:true,
+        readoutHTML:'<p>圖上那就是平的線：每個點的高度都是 2。</p>' }); }],
+      ['往上一列，代入 y = 2', function(){ setTwo19({ thick1:true, hlCells:['a01'],
+        readoutHTML:'<p>往上到最上面一列，把 <span class="math">y = 2</span> 代進去：<span class="math">x + 2·2 = 5</span>。</p>' }); }],
+      ['x + 4 = 5，x = 1', function(){ setTwo19({ thick1:true, hlCells:['a00'],
+        readoutHTML:'<p><span class="math">x + 4 = 5</span>，所以 <span class="math">x = 1</span>。</p>' }); }],
+      ['交點 (1, 2)', function(){ setTwo19({ showMeet:true, pin:true,
+        readoutHTML:'<p>在平的線上，最上面的方程式挑出一個點：(1, 2)。</p>' }); }],
+      ['這叫回代', function(){ setTwo19({ showMeet:true, thick1:true, thick2:true,
+        readoutHTML:'<p><b>回代</b>：解最下面一列，把答案代進上面一列。</p>' }); }]],
+    apply:function(){ setTwo19({
+      readoutHTML:'<p><span class="math">x + 2y = 5</span>，<span class="math">−2y = −4</span>。</p>' }); } },
+  { kicker:'第 2 步 · 最下面一列', title:'三條方程式：從最下面開始',
+    body:'<p>現在三條方程式：第十八章那座三角形。<span class="math">x + 2y + z = 2</span>，<span class="math">2y − 2z = 6</span>，還有 <span class="math">5z = −10</span>。</p>' +
+      '<p>從最下面開始。這一列只有一個未知數，<span class="math">z</span>：<span class="math">5z = −10</span>。兩邊除以主元 5，<span class="math">z = −10 ÷ 5 = −2</span>。</p>' +
+      '<p>在空間裡，這一列是躺平的綠色平面，在高度 −2 的地方。它上面的每個點，<span class="math">z</span> 都等於 −2。</p>',
+    presets:[
+      ['三角形三列', function(){ setStep19({ upperTri:true, showMeet:false,
+        readoutHTML:'<p><span class="math">x + 2y + z = 2</span>，<span class="math">2y − 2z = 6</span>，<span class="math">5z = −10</span>。</p>' }); }],
+      ['從最下面開始', function(){ setStep19({ upperTri:true, showMeet:false, focus:2,
+        readoutHTML:'<p>從最下面開始。</p>' }); }],
+      ['這一列只有 z', function(){ setStep19({ upperTri:true, showMeet:false, focus:2,
+        hlCells:['a22'],
+        readoutHTML:'<p>這一列只有一個未知數，<span class="math">z</span>。</p>' }); }],
+      ['5z = −10', function(){ setStep19({ upperTri:true, showMeet:false, focus:2,
+        hlCells:['a22','b2'],
+        readoutHTML:'<p><span class="math">5z = −10</span>。</p>' }); }],
+      ['除以主元 5：z = −2', function(){ setStep19({ upperTri:true, showMeet:false, focus:2,
+        hlCells:['a22'],
+        readoutHTML:'<p>兩邊除以主元 5：<span class="math">z = −10 ÷ 5 = −2</span>。</p>' }); }],
+      ['躺平的綠色平面', function(){ setStep19({ upperTri:true, showMeet:false, focus:2,
+        view:{ yaw:32, pitch:40 },
+        readoutHTML:'<p>在空間裡，這一列是躺平的綠色平面，在高度 −2 的地方。</p>' }); }],
+      ['平面上每個點 z = −2', function(){ setStep19({ upperTri:true, showMeet:false, focus:2,
+        view:{ yaw:32, pitch:40 },
+        points:[{ p:[0,0,-2], label:'z = −2', color:'var(--gold)', dy:24 }],
+        readoutHTML:'<p>它上面的每個點，<span class="math">z</span> 都等於 −2。</p>' }); }]],
+    apply:function(){ setStep19({ upperTri:true, showMeet:false,
+      readoutHTML:'<p><span class="math">x + 2y + z = 2</span>，<span class="math">2y − 2z = 6</span>，<span class="math">5z = −10</span>。</p>' }); } },
+  { kicker:'第 3 步 · 中間那一列', title:'中間那一列',
+    body:'<p>往上一列：<span class="math">2y − 2z = 6</span>。我們已經知道 <span class="math">z</span> 了，把 −2 代進去：<span class="math">2y − 2·(−2) = 6</span>。</p>' +
+      '<p><span class="math">−2 × −2</span> 是 <span class="math">+4</span>，所以 <span class="math">2y + 4 = 6</span>。兩邊都減 4：<span class="math">2y = 2</span>。除以主元 2，<span class="math">y = 1</span>。</p>' +
+      '<p>在空間裡：在躺平的平面上，這一列只留下一條線，<span class="math">y = 1</span>、<span class="math">z = −2</span> 的地方。那是磚紅色平面切過「地板」的地方。</p>',
+    presets:[
+      ['往上一列：2y − 2z = 6', function(){ setStep19({ upperTri:true, showMeet:false,
+        focus:[1,2], hlCells:['a11'],
+        readoutHTML:'<p>往上一列：<span class="math">2y − 2z = 6</span>。</p>' }); }],
+      ['代入 z = −2', function(){ setStep19({ upperTri:true, showMeet:false, focus:[1,2],
+        hlCells:['a11','a12!'],
+        readoutHTML:'<p>我們知道 <span class="math">z</span> 了，把 −2 代進去：<span class="math">2y − 2·(−2) = 6</span>。</p>' }); }],
+      ['−2 × −2 是 +4', function(){ setStep19({ upperTri:true, showMeet:false, focus:[1,2],
+        readoutHTML:'<p><span class="math">−2 × −2</span> 是 <span class="math">+4</span>，所以 <span class="math">2y + 4 = 6</span>。</p>' }); }],
+      ['兩邊減 4：2y = 2', function(){ setStep19({ upperTri:true, showMeet:false, focus:[1,2],
+        readoutHTML:'<p>兩邊都減 4：<span class="math">2y = 2</span>。</p>' }); }],
+      ['除以主元 2：y = 1', function(){ setStep19({ upperTri:true, showMeet:false, focus:[1,2],
+        hlCells:['a11'],
+        readoutHTML:'<p>除以主元 2：<span class="math">y = 1</span>。</p>' }); }],
+      ['圖上：一條線', function(){ setStep19({ upperTri:true, showMeet:false, focus:[1,2],
+        view:{ yaw:20, pitch:30 },
+        readoutHTML:'<p>在躺平的平面上，這一列只留下一條線：<span class="math">y = 1</span>、<span class="math">z = −2</span>。磚紅色平面切過「地板」的地方。</p>' }); }]],
+    apply:function(){ setStep19({ upperTri:true, showMeet:false, focus:[1,2],
+      hlCells:['a11'],
+      readoutHTML:'<p>往上一列：<span class="math">2y − 2z = 6</span>。</p>' }); } },
+  { kicker:'第 4 步 · 最上面那一列', title:'最上面那一列',
+    body:'<p>現在最上面一列：<span class="math">x + 2y + z = 2</span>。把 <span class="math">y = 1</span> 和 <span class="math">z = −2</span> 代進去：<span class="math">x + 2·1 + (−2) = 2</span>，也就是 <span class="math">x + 2 − 2 = 2</span>。</p>' +
+      '<p>所以 <span class="math">x = 2</span>。沿著那條線，藍色平面挑出一個點：(2, 1, −2)。那就是整個聯立方程式的答案。</p>',
+    presets:[
+      ['最上面一列', function(){ setStep19({ upperTri:true, showMeet:false, focus:0,
+        hlCells:['a00'],
+        readoutHTML:'<p>最上面一列：<span class="math">x + 2y + z = 2</span>。</p>' }); }],
+      ['代入 y = 1、z = −2', function(){ setStep19({ upperTri:true, showMeet:false,
+        hlCells:['a00','a01!','a02!'],
+        readoutHTML:'<p>把 <span class="math">y = 1</span> 和 <span class="math">z = −2</span> 代進去：<span class="math">x + 2·1 + (−2) = 2</span>。</p>' }); }],
+      ['x + 2 − 2 = 2，x = 2', function(){ setStep19({ upperTri:true, showMeet:false,
+        hlCells:['a00'],
+        readoutHTML:'<p><span class="math">x + 2 − 2 = 2</span>，所以 <span class="math">x = 2</span>。</p>' }); }],
+      ['交點 (2, 1, −2)', function(){ setStep19({ upperTri:true, showMeet:true,
+        readoutHTML:'<p>沿著那條線，藍色平面挑出一個點：<b>(2, 1, −2)</b>。那就是整個聯立方程式的答案。</p>' }); }]],
+    apply:function(){ setStep19({ upperTri:true, showMeet:false, focus:0,
+      hlCells:['a00'],
+      readoutHTML:'<p>最上面一列：<span class="math">x + 2y + z = 2</span>。</p>' }); } },
+  { kicker:'第 5 步 · 為什麼容易', title:'每一列，一個新未知數',
+    body:'<p>為什麼這麼容易？看這座三角形。</p>' +
+      '<p>最下面一列有一個未知數。往上一列有兩個，但其中一個我們已經知道了。最上面一列有三個，但兩個已經知道了。</p>' +
+      '<p>每一列只帶來一個新的未知數，我們除以它的主元把它找出來。這也是主元不能是 0 的另一個理由：<span class="math">÷ 0</span> 不行。</p>' +
+      '<div class="rule17">新未知數　=　（剩下的）÷（主元）</div>' +
+      '<p>對照原來的一列，<span class="math">3x + 8y + z = 12</span>：三個未知數同時出現，一個都還不知道。是三角形讓它變容易的。</p>',
+    presets:[
+      ['看這座三角形', function(){ setStep19({ upperTri:true, showMeet:true,
+        readoutHTML:'<p>看這座三角形。</p>' }); }],
+      ['最下面一列：一個未知數', function(){ setStep19({ upperTri:true, showMeet:false,
+        focus:2, hlCells:['a22'],
+        readoutHTML:'<p>最下面一列有一個未知數：<span class="math">z</span>。</p>' }); }],
+      ['上一列：兩個，一個已知', function(){ setStep19({ upperTri:true, showMeet:false,
+        focus:[1,2], hlCells:['a11','a12!'],
+        readoutHTML:'<p>往上一列有兩個未知數，但 <span class="math">z</span> 已經知道了。金色圈是新的，紅色虛線圈是已知的。</p>' }); }],
+      ['最上面：三個，兩個已知', function(){ setStep19({ upperTri:true, showMeet:false,
+        hlCells:['a00','a01!','a02!'],
+        readoutHTML:'<p>最上面一列有三個未知數，但兩個已經知道了。</p>' }); }],
+      ['新未知數 = 剩下的 ÷ 主元', function(){ setStep19({ upperTri:true, showMeet:false,
+        hlCells:['a00','a11','a22'],
+        readoutHTML:'<p>每一列只帶來一個新的未知數：<b>新未知數 =（剩下的）÷（主元）</b>。</p>' }); }],
+      ['主元 0：÷ 0 不行', function(){ setStep19({ upperTri:true, showMeet:false, focus:2,
+        hlCells:['a22!'],
+        readoutHTML:'<p><span style="color:var(--bad);font-weight:900">主元是 0：÷ 0 ✗</span>　這也是主元不能是 0 的另一個理由。</p>' }); }],
+      ['對照原來的一列', function(){ setStep19({ base:LEC19, capB:'b', showMeet:false,
+        focus:1,
+        readoutHTML:'<p><span class="math">3x + 8y + z = 12</span>：三個未知數同時出現，一個都還不知道。是三角形讓它變容易的。</p>' }); }]],
+    apply:function(){ setStep19({ upperTri:true, showMeet:true,
+      readoutHTML:'<p>為什麼這麼容易？看這座三角形。</p>' }); } },
+  { kicker:'第 6 步 · 快速檢查', title:'快速檢查：從最下面一列開始',
+    body:'<p>快速檢查。從下面往上解這座三角形：<span class="math">x + y + z = 6</span>，<span class="math">2y + z = 7</span>，<span class="math">3z = 9</span>。最下面一列先。</p><div id="q1Quiz19"></div>',
+    presets:[
+      ['最下面一列先', function(){ setStep19({ base:[[1,1,1,6],[0,2,1,7],[0,0,3,9]],
+        upperTri:true, showMeet:false, focus:2, hlCells:['a22'],
+        readoutHTML:'<p>最下面一列先：<span class="math">3z = 9</span>。</p>' }); }],
+      ['再來中間那一列', function(){ setStep19({ base:[[1,1,1,6],[0,2,1,7],[0,0,3,9]],
+        upperTri:true, showMeet:false, focus:[1,2], hlCells:['a11'],
+        readoutHTML:'<p>再來中間那一列：<span class="math">2y + z = 7</span>。</p>' }); }],
+      ['最後最上面', function(){ setStep19({ base:[[1,1,1,6],[0,2,1,7],[0,0,3,9]],
+        upperTri:true, showMeet:false, hlCells:['a00'],
+        readoutHTML:'<p>最後最上面：<span class="math">x + y + z = 6</span>。</p>' }); }]],
+    apply:function(){
+      setStep19({ base:[[1,1,1,6],[0,2,1,7],[0,0,3,9]], upperTri:true,
+        showMeet:false, focus:2, hlCells:['a22'],
+        readoutHTML:'<p>最下面一列先：<span class="math">3z = 9</span>。</p>' });
+      blankQuiz13('q1Quiz19', [
+        { label:'<span class="math">3z = 9：　z = {0}</span>', blanks:[3],
+          why:'z = 9 ÷ 3 = 3。', hint:'除以主元 3。' },
+        { label:'<span class="math">2y + z = 7：　y = {0}</span>', blanks:[2],
+          why:'2y + 3 = 7，2y = 4，y = 2。', hint:'把 z = 3 代進去：2y + 3 = 7。' },
+        { label:'<span class="math">x + y + z = 6：　x = {0}</span>', blanks:[1],
+          why:'x + 2 + 3 = 6，x = 1。三張平面交在 (1, 2, 3)。',
+          hint:'把 y = 2 和 z = 3 代進去：x + 5 = 6。' }
+      ], 'q1_19_');
+    } },
+  { kicker:'第 7 步 · 檢查', title:'代回原來的方程式檢查',
+    body:'<p>還有一步，而且很重要。把答案代回<b>原來的方程式</b>檢查，不是代回三角形。</p>' +
+      '<p>消去法算了很多算術。如果在那裡算錯，三角形就會是錯的，它的答案會符合三角形，卻不符合我們一開始的聯立方程式。</p>' +
+      '<p>檢查 (2, 1, −2)：<span class="math">x + 2y + z</span>：2 + 2 − 2 = 2 ✓；<span class="math">3x + 8y + z</span>：6 + 8 − 2 = 12 ✓；<span class="math">4y + z</span>：4 − 2 = 2 ✓。</p>' +
+      '<p>三列都成立。所以 (2, 1, −2) 真的解開了這個聯立方程式。</p>',
+    presets:[
+      ['原來的方程式', function(){ setStep19({ base:LEC19, capB:'b', showMeet:true,
+        readoutHTML:'<p>把答案代回<b>原來的方程式</b>檢查，不是代回三角形。</p>' }); }],
+      ['消去算錯，三角形就錯', function(){ setStep19({ base:LEC19, capB:'b', showMeet:true,
+        readoutHTML:'<p>消去法算了很多算術。如果在那裡算錯，三角形就是錯的，它的答案會符合三角形，卻不符合一開始的聯立方程式。</p>' }); }],
+      ['第 1 列：2 + 2 − 2 = 2 ✓', function(){ setStep19({ base:LEC19, capB:'b',
+        showMeet:true, focus:0,
+        readoutHTML:'<p>第 1 列：<span class="math">2 + 2 − 2 = 2</span> ✓</p>' }); }],
+      ['第 2 列：6 + 8 − 2 = 12 ✓', function(){ setStep19({ base:LEC19, capB:'b',
+        showMeet:true, focus:1,
+        readoutHTML:'<p>第 2 列：<span class="math">6 + 8 − 2 = 12</span> ✓</p>' }); }],
+      ['第 3 列：4 − 2 = 2 ✓', function(){ setStep19({ base:LEC19, capB:'b',
+        showMeet:true, focus:2,
+        readoutHTML:'<p>第 3 列：<span class="math">4 − 2 = 2</span> ✓</p>' }); }],
+      ['三列都成立', function(){ setStep19({ base:LEC19, capB:'b', showMeet:true,
+        readoutHTML:'<p>三列都成立。所以 (2, 1, −2) 真的解開了這個聯立方程式。</p>' }); }]],
+    apply:function(){ setStep19({ base:LEC19, capB:'b', showMeet:true,
+      readoutHTML:'<p>把答案代回<b>原來的方程式</b>檢查，不是代回三角形。</p>' }); } },
+  { kicker:'第 8 步 · 我們自己的', title:'第十八章我們自己的聯立方程式',
+    body:'<p>現在第十八章我們自己的聯立方程式。它的三角形是：<span class="math">2x + y + z = 3</span>，<span class="math">−y + z = −3</span>，還有 <span class="math">5z = −5</span>。</p>' +
+      '<p>最下面：<span class="math">5z = −5</span>，所以 <span class="math">z = −1</span>。中間：<span class="math">−y − 1 = −3</span>，所以 <span class="math">−y = −2</span>，<span class="math">y = 2</span>。</p>' +
+      '<p>最上面：<span class="math">2x + 2 − 1 = 3</span>。<span class="math">2x + 1 = 3</span>，所以 <span class="math">2x = 2</span>，<span class="math">x = 1</span>。</p>' +
+      '<p>代回原來的方程式檢查：2 + 2 − 1 = 3 ✓；4 + 2 − 3 = 3 ✓；−2 + 4 − 1 = 1 ✓。都成立。答案是 (1, 2, −1)。</p>',
+    presets:[
+      ['它的三角形', function(){ setStep19({ base:[[2,1,1,3],[0,-1,1,-3],[0,0,5,-5]],
+        upperTri:true, showMeet:false,
+        readoutHTML:'<p><span class="math">2x + y + z = 3</span>，<span class="math">−y + z = −3</span>，<span class="math">5z = −5</span>。</p>' }); }],
+      ['最下面：5z = −5，z = −1', function(){ setStep19({ base:[[2,1,1,3],[0,-1,1,-3],[0,0,5,-5]],
+        upperTri:true, showMeet:false, focus:2, hlCells:['a22'],
+        readoutHTML:'<p>最下面：<span class="math">5z = −5</span>，所以 <span class="math">z = −1</span>。</p>' }); }],
+      ['中間：−y − 1 = −3', function(){ setStep19({ base:[[2,1,1,3],[0,-1,1,-3],[0,0,5,-5]],
+        upperTri:true, showMeet:false, focus:[1,2], hlCells:['a11'],
+        readoutHTML:'<p>中間：<span class="math">−y − 1 = −3</span>，所以 <span class="math">−y = −2</span>。</p>' }); }],
+      ['y = 2', function(){ setStep19({ base:[[2,1,1,3],[0,-1,1,-3],[0,0,5,-5]],
+        upperTri:true, showMeet:false, focus:[1,2], hlCells:['a11'],
+        readoutHTML:'<p><span class="math">y = 2</span>。</p>' }); }],
+      ['最上面：2x + 2 − 1 = 3', function(){ setStep19({ base:[[2,1,1,3],[0,-1,1,-3],[0,0,5,-5]],
+        upperTri:true, showMeet:false, hlCells:['a00'],
+        readoutHTML:'<p>最上面：<span class="math">2x + 2 − 1 = 3</span>，<span class="math">2x = 2</span>。</p>' }); }],
+      ['x = 1', function(){ setStep19({ base:[[2,1,1,3],[0,-1,1,-3],[0,0,5,-5]],
+        upperTri:true, showMeet:true, hlCells:['a00'],
+        readoutHTML:'<p><span class="math">x = 1</span>。</p>' }); }],
+      ['檢查第 1 列：2 + 2 − 1 = 3 ✓', function(){ setStep19({ base:[[2,1,1,3],[4,1,3,3],[-2,2,1,1]],
+        capB:'b', showMeet:true, focus:0,
+        readoutHTML:'<p>代回原來的方程式檢查。第 1 列 <span class="math">2x + y + z = 3</span>：2 + 2 − 1 = 3 ✓</p>' }); }],
+      ['檢查第 2 列：4 + 2 − 3 = 3 ✓', function(){ setStep19({ base:[[2,1,1,3],[4,1,3,3],[-2,2,1,1]],
+        capB:'b', showMeet:true, focus:1,
+        readoutHTML:'<p>第 2 列 <span class="math">4x + y + 3z = 3</span>：4 + 2 − 3 = 3 ✓</p>' }); }],
+      ['檢查第 3 列：−2 + 4 − 1 = 1 ✓', function(){ setStep19({ base:[[2,1,1,3],[4,1,3,3],[-2,2,1,1]],
+        capB:'b', showMeet:true, focus:2,
+        readoutHTML:'<p>第 3 列 <span class="math">−2x + 2y + z = 1</span>：−2 + 4 − 1 = 1 ✓</p>' }); }],
+      ['答案 (1, 2, −1)', function(){ setStep19({ base:[[2,1,1,3],[4,1,3,3],[-2,2,1,1]],
+        capB:'b', showMeet:true,
+        readoutHTML:'<p>都成立。答案是 <b>(1, 2, −1)</b>。</p>' }); }]],
+    apply:function(){ setStep19({ base:[[2,1,1,3],[0,-1,1,-3],[0,0,5,-5]],
+      upperTri:true, showMeet:false,
+      readoutHTML:'<p><span class="math">2x + y + z = 3</span>，<span class="math">−y + z = −3</span>，<span class="math">5z = −5</span>。</p>' }); } },
+  { kicker:'第 9 步 · 分數', title:'分數，什麼都不改變',
+    body:'<p>分數什麼都不改變：<span class="math">x + y + 2z = 4</span>，<span class="math">2y + 4z = 4</span>，還有 <span class="math">4z = 2</span>。</p>' +
+      '<p><span class="math">4z = 2</span>，所以 <span class="math">z = ' + FRAC19 + '</span>。再來 <span class="math">2y + 4·' + FRAC19 + ' = 4</span>。<span class="math">4 × ' + FRAC19 + '</span> 是 2，所以 <span class="math">2y + 2 = 4</span>，<span class="math">2y = 2</span>，<span class="math">y = 1</span>。</p>' +
+      '<p>最上面：<span class="math">x + 1 + 2·' + FRAC19 + ' = 4</span>。那是 <span class="math">x + 2 = 4</span>，所以 <span class="math">x = 2</span>。答案是 (2, 1, ' + FRAC19 + ')。</p>',
+    presets:[
+      ['三列', function(){ setStep19({ base:[[1,1,2,4],[0,2,4,4],[0,0,4,2]],
+        upperTri:true, showMeet:false,
+        readoutHTML:'<p><span class="math">x + y + 2z = 4</span>，<span class="math">2y + 4z = 4</span>，<span class="math">4z = 2</span>。</p>' }); }],
+      ['4z = 2，z = 1/2', function(){ setStep19({ base:[[1,1,2,4],[0,2,4,4],[0,0,4,2]],
+        upperTri:true, showMeet:false, focus:2, hlCells:['a22'],
+        readoutHTML:'<p><span class="math">4z = 2</span>，所以 <span class="math">z = ' + FRAC19 + '</span>。</p>' }); }],
+      ['2y + 4·(1/2) = 4', function(){ setStep19({ base:[[1,1,2,4],[0,2,4,4],[0,0,4,2]],
+        upperTri:true, showMeet:false, focus:[1,2], hlCells:['a11'],
+        readoutHTML:'<p><span class="math">2y + 4·' + FRAC19 + ' = 4</span>，<span class="math">2y + 2 = 4</span>。</p>' }); }],
+      ['2y = 2，y = 1', function(){ setStep19({ base:[[1,1,2,4],[0,2,4,4],[0,0,4,2]],
+        upperTri:true, showMeet:false, focus:[1,2], hlCells:['a11'],
+        readoutHTML:'<p><span class="math">2y = 2</span>，<span class="math">y = 1</span>。</p>' }); }],
+      ['x + 1 + 2·(1/2) = 4', function(){ setStep19({ base:[[1,1,2,4],[0,2,4,4],[0,0,4,2]],
+        upperTri:true, showMeet:false, hlCells:['a00'],
+        readoutHTML:'<p>最上面：<span class="math">x + 1 + 2·' + FRAC19 + ' = 4</span>，<span class="math">x + 2 = 4</span>。</p>' }); }],
+      ['x = 2', function(){ setStep19({ base:[[1,1,2,4],[0,2,4,4],[0,0,4,2]],
+        upperTri:true, showMeet:true, hlCells:['a00'],
+        readoutHTML:'<p><span class="math">x = 2</span>。答案是 (2, 1, ' + FRAC19 + ')。</p>' }); }]],
+    apply:function(){ setStep19({ base:[[1,1,2,4],[0,2,4,4],[0,0,4,2]],
+      upperTri:true, showMeet:false,
+      readoutHTML:'<p><span class="math">x + y + 2z = 4</span>，<span class="math">2y + 4z = 4</span>，<span class="math">4z = 2</span>。</p>' }); } },
+  { kicker:'第 10 步 · 換你試試', title:'換你試試：倒著來',
+    body:'<p>換你試試，倒著來。只改右邊的數字，讓三張平面交在圓環 <b>(0, 2, 1)</b> 上。</p>' +
+      '<p>上下拖表裡琥珀色的數字，或拖平面本身讓它滑動。</p>' +
+      '<div class="action-row">' +
+      '<button class="btn" id="q2Check19" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q2Hint19" type="button">提示</button>' +
+      '<button class="btn ghost" id="q2Ans19" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q2Fb19"></div>',
+    apply:function(){
+      setStep19({ base:U19, upperTri:true, showMeet:true,
+        editableNums:true, editableRhsOnly:true, points:ring19([0,2,1]),
+        readoutHTML:null });
+      var fb = document.getElementById('q2Fb19');
+      document.getElementById('q2Check19').addEventListener('click', function(){
+        var ok = at19(solve12(mainElim19.curEqs()), [0,2,1]);
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ 右邊是 5、2、5：z = 1 給出 5z = 5；y = 2、z = 1 給出 2·2 − 2·1 = 2；再來 0 + 4 + 1 = 5。'
+          : '還沒交在圓環上。最下面一列先：z = 1 的時候，5z 是 5。再來 2y − 2z（y = 2、z = 1），最後 x + 2y + z（三個都代）。';
+      });
+      document.getElementById('q2Hint19').addEventListener('click', function(){
+        fb.className = 'feedback show no';
+        fb.innerHTML = '最下面一列先：z = 1 的時候，5z 是 5。再來 2y − 2z（y = 2、z = 1），最後 x + 2y + z（三個都代）。';
+      });
+      document.getElementById('q2Ans19').addEventListener('click', function(){
+        setStep19({ base:[[1,2,1,5],[0,2,-2,2],[0,0,5,5]], upperTri:true,
+          showMeet:true, editableNums:true, editableRhsOnly:true,
+          points:ring19([0,2,1]), readoutHTML:null });
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '答對了 ✓ 右邊是 5、2、5：z = 1 給出 5z = 5；y = 2、z = 1 給出 2·2 − 2·1 = 2；再來 0 + 4 + 1 = 5。';
+      });
+    } },
+  { kicker:'第 11 步 · 算錯被抓到', title:'算錯了，被檢查抓到',
+    body:'<p>為什麼要檢查？看一次算錯。</p>' +
+      '<p>假設消去法的最後一步，我們把 <span class="math">2 − 12</span> 算成了 −5，而不是 −10。於是 <span class="math">5z = −5</span>，<span class="math">z = −1</span>；<span class="math">2y + 2 = 6</span>，<span class="math">y = 2</span>；<span class="math">x + 4 − 1 = 2</span>，<span class="math">x = −1</span>。</p>' +
+      '<p>現在把 (−1, 2, −1) 代回原來的方程式。第 1 列：−1 + 4 − 1 = 2，成立。第 2 列：−3 + 16 − 1 = 12，又成立。第 3 列：8 − 1 = 7，不是 2。</p>' +
+      '<p>一列不成立，就夠了。真正的平面不交在圓環上，所以答案是錯的。回去找算錯的地方。</p>',
+    presets:[
+      ['假設 2 − 12 算成 −5', function(){ setStep19({ base:[[1,2,1,2],[0,2,-2,6],[0,0,5,-5]],
+        upperTri:true, showMeet:false, focus:2, hlCells:['b2!'],
+        readoutHTML:'<p><span style="color:var(--bad);font-weight:900">2 − 12 = −5 ✗</span>（其實是 −10）</p>' }); }],
+      ['5z = −5，z = −1', function(){ setStep19({ base:[[1,2,1,2],[0,2,-2,6],[0,0,5,-5]],
+        upperTri:true, showMeet:false, focus:2,
+        readoutHTML:'<p><span class="math">5z = −5</span>，<span class="math">z = −1</span>。</p>' }); }],
+      ['2y + 2 = 6，y = 2', function(){ setStep19({ base:[[1,2,1,2],[0,2,-2,6],[0,0,5,-5]],
+        upperTri:true, showMeet:false, focus:[1,2],
+        readoutHTML:'<p><span class="math">2y + 2 = 6</span>，<span class="math">y = 2</span>。</p>' }); }],
+      ['x + 4 − 1 = 2，x = −1', function(){ setStep19({ base:[[1,2,1,2],[0,2,-2,6],[0,0,5,-5]],
+        upperTri:true, showMeet:false,
+        points:ring19([-1,2,-1], '(−1, 2, −1)?'),
+        readoutHTML:'<p><span class="math">x + 4 − 1 = 2</span>，<span class="math">x = −1</span>。錯的答案：(−1, 2, −1)？</p>' }); }],
+      ['代回原來的方程式', function(){ setStep19({ base:LEC19, capB:'b', showMeet:true,
+        points:ring19([-1,2,-1], '(−1, 2, −1)?'),
+        readoutHTML:'<p>把 (−1, 2, −1) 代回原來的方程式。真正的交點在別的地方。</p>' }); }],
+      ['第 1 列：−1 + 4 − 1 = 2 ✓', function(){ setStep19({ base:LEC19, capB:'b',
+        showMeet:true, focus:0, points:ring19([-1,2,-1], '(−1, 2, −1)?'),
+        readoutHTML:'<p>第 1 列：−1 + 4 − 1 = 2 ✓　成立。</p>' }); }],
+      ['第 2 列：−3 + 16 − 1 = 12 ✓', function(){ setStep19({ base:LEC19, capB:'b',
+        showMeet:true, focus:1, points:ring19([-1,2,-1], '(−1, 2, −1)?'),
+        readoutHTML:'<p>第 2 列：−3 + 16 − 1 = 12 ✓　又成立。</p>' }); }],
+      ['第 3 列：8 − 1 = 7，不是 2 ✗', function(){ setStep19({ base:LEC19, capB:'b',
+        showMeet:true, focus:2, points:ring19([-1,2,-1], '(−1, 2, −1)?'),
+        readoutHTML:'<p>第 3 列：8 − 1 = 7，不是 2 <span style="color:var(--bad);font-weight:900">✗</span></p>' }); }],
+      ['一列不成立就夠了', function(){ setStep19({ base:LEC19, capB:'b', showMeet:true,
+        points:ring19([-1,2,-1], '(−1, 2, −1)?'),
+        readoutHTML:'<p>一列不成立，就夠了。真正的平面不交在圓環上，答案是錯的。回去找算錯的地方。</p>' }); }]],
+    apply:function(){ setStep19({ base:[[1,2,1,2],[0,2,-2,6],[0,0,5,-5]],
+      upperTri:true, showMeet:false, focus:2, hlCells:['b2!'],
+      readoutHTML:'<p><span style="color:var(--bad);font-weight:900">2 − 12 = −5 ✗</span>（其實是 −10）</p>' }); } },
+  { kicker:'第 12 步 · 快速檢查', title:'快速檢查：小心負號',
+    body:'<p>快速檢查。小心負號。</p>' +
+      '<p><span class="math">z = 2</span>。再來第 2 列，<span class="math">3y + 2z = 1</span>，給出：</p>' +
+      '<div class="opts" id="q3Opts19">' +
+      '<button type="button" data-i="0"><span class="math">y = −1</span></button>' +
+      '<button type="button" data-i="1"><span class="math">y = 5/3</span></button>' +
+      '<button type="button" data-i="2"><span class="math">y = −3</span></button>' +
+      '<button type="button" data-i="3"><span class="math">y = 1</span></button></div>' +
+      '<div class="feedback" id="q3Fb19"></div>',
+    presets:[
+      ['z = 2', function(){ setStep19({ base:[[1,-1,1,1],[0,3,2,1],[0,0,1,2]],
+        upperTri:true, showMeet:false, focus:2, hlCells:['a22'],
+        readoutHTML:'<p><span class="math">z = 2</span>。</p>' }); }],
+      ['看第 2 列：3y + 2z = 1', function(){ setStep19({ base:[[1,-1,1,1],[0,3,2,1],[0,0,1,2]],
+        upperTri:true, showMeet:false, focus:[1,2], hlCells:['a11'],
+        readoutHTML:'<p>第 2 列：<span class="math">3y + 2z = 1</span>。</p>' }); }]],
+    apply:function(){
+      setStep19({ base:[[1,-1,1,1],[0,3,2,1],[0,0,1,2]], upperTri:true,
+        showMeet:false, focus:[1,2], hlCells:['a11'],
+        readoutHTML:'<p><span class="math">z = 2</span>。第 2 列：<span class="math">3y + 2z = 1</span>。</p>' });
+      var fb = document.getElementById('q3Fb19');
+      var notes = [
+        '答對了 ✓ 3y + 4 = 1，所以 3y = −3，y = −1。',
+        '那是把 4 加到右邊去了。要減掉它：3y = 1 − 4。',
+        '3y = −3：再來除以主元 3。',
+        '檢查負號：1 − 4 是 −3，不是 3。'
+      ];
+      document.getElementById('q3Opts19').querySelectorAll('button').forEach(function(b){
+        b.addEventListener('click', function(){
+          var i = +b.dataset.i, ok = i === 0;
+          document.getElementById('q3Opts19').querySelectorAll('button').forEach(function(x){
+            x.classList.remove('right', 'wrong');
+          });
+          b.classList.add(ok ? 'right' : 'wrong');
+          fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+          fb.innerHTML = notes[i];
+          if (ok) setStep19({ base:[[1,-1,1,1],[0,3,2,1],[0,0,1,2]],
+            upperTri:true, showMeet:true,
+            readoutHTML:'<p><span class="math">y = −1</span>。再往上：<span class="math">x + 1 + 2 = 1</span>，<span class="math">x = −2</span>，交點 (−2, −1, 2)。</p>' });
+        });
+      });
+    } },
+  { kicker:'第 13 步 · 總結', title:'總結：回代的四句話',
+    body:'<p>總結一下。</p>' +
+      '<p><b>1.</b> 消去法之後，從最下面一列往上解。那就是回代。</p>' +
+      '<p><b>2.</b> 每一列帶來一個新的未知數。代入你知道的，再除以主元。</p>' +
+      '<p><b>3.</b> 圖像上：最下面一列是一張躺平的平面，上一列在它上面切出一條線，最上面一列挑出那個點。</p>' +
+      '<p><b>4.</b> 永遠把答案代回原來的方程式檢查。</p>' +
+      '<p>現在來做章末練習。</p>',
+    presets:[
+      ['從最下面往上', function(){ setStep19({ upperTri:true, showMeet:false, focus:2,
+        readoutHTML:'<p>消去法之後，從最下面一列往上解：先 z、再 y、再 x。</p>' }); }],
+      ['一列一個新未知數', function(){ setStep19({ upperTri:true, showMeet:false,
+        hlCells:['a00','a11','a22'],
+        readoutHTML:'<p>每一列帶來一個新的未知數：代入知道的，除以主元。</p>' }); }],
+      ['平面、線、點', function(){ setStep19({ upperTri:true, showMeet:true,
+        readoutHTML:'<p>最下面一列是躺平的平面，上一列切出一條線，最上面一列挑出那個點 (2, 1, −2)。</p>' }); }],
+      ['代回原方程式檢查', function(){ setStep19({ base:LEC19, capB:'b', showMeet:true,
+        readoutHTML:'<p>永遠把答案代回原來的方程式檢查。</p>' }); }]],
+    apply:function(){ setStep19({ upperTri:true, showMeet:true,
+      readoutHTML:'<p>三角形從下往上，把答案交出來。</p>' }); } }
+];
+var curStep19 = 0;
+var step19Dots = document.getElementById('step19Dots');
+STEPS19.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep19(i); });
+  step19Dots.appendChild(b);
+});
+function goStep19(i){
+  curStep19 = clamp(i, 0, STEPS19.length - 1);
+  var s = STEPS19[curStep19];
+  document.getElementById('step19Kicker').textContent = s.kicker;
+  document.getElementById('step19Title').textContent = s.title;
+  document.getElementById('step19Body').innerHTML = s.body;
+  var row = document.getElementById('preset19Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step19Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep19);
+  });
+  document.getElementById('step19Prev').disabled = curStep19 === 0;
+  document.getElementById('step19Next').textContent =
+    curStep19 === STEPS19.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step19Prev').addEventListener('click', function(){ goStep19(curStep19 - 1); });
+document.getElementById('step19Next').addEventListener('click', function(){
+  if (curStep19 === STEPS19.length - 1)
+    document.getElementById('summary19').scrollIntoView({ behavior: 'smooth' });
+  else goStep19(curStep19 + 1);
+});
+
+/* ---- 章末練習第 1 組：兩條方程式（原站 TWOQ） ---- */
+blankQuiz13('twoQuiz19', [
+  { label:'<span class="math">x + 3y = 7，2y = 4：　y = {0}，x = {1}</span>',
+    blanks:[2,1], why:'y = 4 ÷ 2 = 2；x + 6 = 7，x = 1。',
+    hint:'最下面先：2y = 4。再把 y 代進 x + 3y = 7。' },
+  { label:'<span class="math">2x − y = 5，3y = −3：　y = {0}，x = {1}</span>',
+    blanks:[-1,2], why:'y = −1；2x + 1 = 5，2x = 4，x = 2。',
+    hint:'y = −1，所以 −y = +1。' },
+  { label:'<span class="math">x + 4y = 2，−y = 1：　y = {0}，x = {1}</span>',
+    blanks:[-1,6], why:'y = −1；x − 4 = 2，x = 6。',
+    hint:'−y = 1 的意思是 y = −1。' },
+  { label:'<span class="math">3x + 2y = 1，5y = 10：　y = {0}，x = {1}</span>',
+    blanks:[2,-1], why:'y = 2；3x + 4 = 1，3x = −3，x = −1。',
+    hint:'y = 2 之後：3x + 4 = 1。' },
+  { label:'<span class="math">4x − 3y = 2，2y = 2：　y = {0}，x = {1}</span>',
+    blanks:[1,5/4], why:'y = 1；4x − 3 = 2，4x = 5，x = 5/4。',
+    hint:'y = 1 之後：4x − 3 = 2，所以 4x = 5。' }
+], 'two_19_');
+
+/* ---- 章末練習第 2 組：三條的三角形（原站 TRIQ） ---- */
+blankQuiz13('triQuiz19', [
+  { label:'<span class="math">x + y + z = 6，y + 2z = 7，3z = 9：　z = {0}，y = {1}，x = {2}</span>',
+    blanks:[3,1,2], why:'z = 3；y + 6 = 7，y = 1；x + 1 + 3 = 6，x = 2。',
+    hint:'最下面：3z = 9。中間：y + 2·3 = 7。' },
+  { label:'<span class="math">2x − y + z = 3，3y − z = 7，2z = −2：　z = {0}，y = {1}，x = {2}</span>',
+    blanks:[-1,2,3], why:'z = −1；3y + 1 = 7，y = 2；2x − 2 − 1 = 3，x = 3。',
+    hint:'z = −1，所以 −z = +1：3y + 1 = 7。' },
+  { label:'<span class="math">x + 2y − z = 0，−y + 4z = 9，−2z = −4：　z = {0}，y = {1}，x = {2}</span>',
+    blanks:[2,-1,4], why:'z = 2；−y + 8 = 9，y = −1；x − 2 − 2 = 0，x = 4。',
+    hint:'−y + 8 = 9 給出 −y = 1。' },
+  { label:'<span class="math">5x + z = 4，2y + z = 1，4z = −4：　z = {0}，y = {1}，x = {2}</span>',
+    blanks:[-1,1,1], why:'z = −1；2y − 1 = 1，y = 1；5x − 1 = 4，x = 1。',
+    hint:'第 1 列沒有 y：5x + z = 4。' }
+], 'tri_19_');
+
+/* ---- 章末練習第 3 組：消去、回代、檢查（原站 FULLQ） ---- */
+blankQuiz13('fullQuiz19', [
+  { label:'<span class="math">x + y + z = 6，2x + 3y + z = 11，x + 3y + 4z = 19：　x = {0}，y = {1}，z = {2}</span>',
+    blanks:[1,2,3],
+    why:'U：(1, 1, 1 | 6)、(0, 1, −1 | −1)、(0, 0, 5 | 15)。z = 3，y = 2，x = 1。檢查：2 + 6 + 3 = 11，1 + 6 + 12 = 19。',
+    hint:'第 1 行 ℓ = 2 和 1，再來第 2 行 ℓ = 2；5z = 15。' },
+  { label:'<span class="math">x + y + 2z = 2，2x + 3y + 5z = 4，−x + y + z = −1：　x = {0}，y = {1}，z = {2}</span>',
+    blanks:[1,-1,1],
+    why:'U：第 1 列下面是 (0, 1, 1 | 0)、(0, 0, 1 | 1)。z = 1，y = −1，x = 1。檢查：2 − 3 + 5 = 4，−1 − 1 + 1 = −1。',
+    hint:'第 1 行 ℓ = 2 和 −1，再來 ℓ = 2：z = 1。' },
+  { label:'<span class="math">2x + y + z = 5，4x + 3y + 3z = 13，2x + 3y + 4z = 13：　x = {0}，y = {1}，z = {2}</span>',
+    blanks:[1,1,2],
+    why:'U：第 1 列下面是 (0, 1, 1 | 3)、(0, 0, 1 | 2)。z = 2，y = 1，x = 1。檢查：4 + 3 + 6 = 13，2 + 3 + 8 = 13。',
+    hint:'ℓ = 2 和 1，再來 ℓ = 2：最下面一列是 z = 2。' }
+], 'full_19_');
+
+/* ---- 章末練習第 4 組：瞄準圓環（原站 AIMS） ---- */
+var AIMS19 = [
+  { A: [[1,2,1],[0,2,-2],[0,0,5]], q: [1,1,1], c: [4,0,5] },
+  { A: [[2,1,1],[0,-1,1],[0,0,5]], q: [1,-1,2], c: [3,3,10] },
+  { A: [[1,1,2],[0,2,4],[0,0,4]], q: [0,2,-1], c: [0,0,-4] }
+];
+var aim19Idx = 0;
+var aimElim19 = createElim18(document.getElementById('aimSpace19'));
+function aimEqs19(h, rhs){
+  return h.A.map(function(row, i){ return [row[0], row[1], row[2], rhs[i]]; });
+}
+function loadAim19(i){
+  aim19Idx = i;
+  var h = AIMS19[i];
+  document.getElementById('aim19Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　只改右邊的數字，讓三張平面交在圓環 <b>' +
+    tri11(h.q) + '</b> 上。';
+  document.getElementById('aim19Feedback').className = 'feedback';
+  document.getElementById('aim19Next').hidden = true;
+  aimElim19.set({ base: aimEqs19(h, [0,0,0]), op: null, l: 0, opLabel: null,
+    showOp: false, editableL: false, editableNums: true, editableRhsOnly: true,
+    points: ring19(h.q), showMeet: true, hlCells: [], upperTri: true,
+    focus: null, workLine: null, capB: 'c', readoutHTML: null, onChange: null,
+    lStep: 0.5, lMin: -6, lMax: 6, view: { yaw: 32, pitch: 24 } });
+}
+function aimMsg19(){
+  var h = AIMS19[aim19Idx];
+  var ok = at19(solve12(aimElim19.curEqs()), h.q);
+  return { ok: ok,
+    html: ok
+      ? '答對了 ✓ 右邊是 ' + tri11(h.c) + '：從最下面，z = ' + fmt(h.q[2]) +
+        '，再來 y、再來 x，正好落在圓環上。' +
+        (aim19Idx === AIMS19.length - 1 ? '三題都做完了。' : '')
+      : '還沒交在圓環上。從最下面一列往上算：把圓環的 z 代進第 3 列得到它的右邊，再把 y、z 代進第 2 列，最後三個都代進第 1 列。',
+    hint: '從最下面一列往上算：把圓環的 z 代進第 3 列得到它的右邊，再把 y、z 代進第 2 列，最後三個都代進第 1 列。' };
+}
+document.getElementById('aim19Check').addEventListener('click', function(){
+  var fb = document.getElementById('aim19Feedback');
+  var r = aimMsg19();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && aim19Idx < AIMS19.length - 1)
+    document.getElementById('aim19Next').hidden = false;
+});
+document.getElementById('aim19HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('aim19Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = aimMsg19().hint;
+});
+document.getElementById('aim19Ans').addEventListener('click', function(){
+  var h = AIMS19[aim19Idx];
+  var fb = document.getElementById('aim19Feedback');
+  aimElim19.set({ base: aimEqs19(h, h.c) });
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ 右邊是 ' + tri11(h.c) + '：從最下面，z = ' + fmt(h.q[2]) +
+    '，再來 y、再來 x，正好落在圓環上。' +
+    (aim19Idx === AIMS19.length - 1 ? '三題都做完了。' : '');
+  if (aim19Idx < AIMS19.length - 1)
+    document.getElementById('aim19Next').hidden = false;
+});
+document.getElementById('aim19Next').addEventListener('click', function(){
+  if (aim19Idx < AIMS19.length - 1) loadAim19(aim19Idx + 1);
+});
+loadAim19(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playElim19 = createElim18(document.getElementById('playSpace19'));
+function resetPlay19(){
+  playElim19.set({ base: U19, op: null, l: 0, opLabel: null, showOp: false,
+    editableL: false, editableNums: true, editableRhsOnly: false,
+    points: [], showMeet: true, hlCells: [], upperTri: true,
+    focus: null, workLine: null, capB: 'c', readoutHTML: null, onChange: null,
+    lStep: 0.5, lMin: -6, lMax: 6, view: { yaw: 32, pitch: 24 } });
+}
+resetPlay19();
+document.getElementById('play19Reset').addEventListener('click', resetPlay19);
+goStep19(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -17188,7 +17886,10 @@ var CHAPTER_META = {
      eq:'<span>ℓ = 要拿掉的數 ÷ 主元</span>', mins:'約 10 分鐘'},
   18:{title:'消去法：三條方程式', sub:'中文互動線性代數 · 第二單元 第十八章',
      lede:'同樣的那一步，現在是三條方程式、三個未知數、空間中的三張平面。先清第 1 行，再清第 2 行——每一步讓一張平面繞著門軸轉，數字做成一座三角形。',
-     eq:'<span>第 1 行先，再來第 2 行</span><span class="arrow">→</span><span>三角形 U</span>', mins:'約 11 分鐘'}
+     eq:'<span>第 1 行先，再來第 2 行</span><span class="arrow">→</span><span>三角形 U</span>', mins:'約 11 分鐘'},
+  19:{title:'回代', sub:'中文互動線性代數 · 第二單元 第十九章',
+     lede:'消去法留下了一座三角形。現在三角形把答案交出來，一次一個未知數，從最下面一列往上——先 z，再 y，再 x。',
+     eq:'<span>z</span><span class="arrow">↗</span><span>y</span><span class="arrow">↗</span><span>x</span><span class="arrow">⇄</span><span>從最下面一列往上</span>', mins:'約 11 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -17209,6 +17910,7 @@ function showChapter(n, scroll){
   document.getElementById('ch16View').hidden = n !== 16;
   document.getElementById('ch17View').hidden = n !== 17;
   document.getElementById('ch18View').hidden = n !== 18;
+  document.getElementById('ch19View').hidden = n !== 19;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -17217,7 +17919,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -17250,6 +17952,7 @@ if (location.hash === '#ch15' || location.hash === '#chapter15') showChapter(15,
 if (location.hash === '#ch16' || location.hash === '#chapter16') showChapter(16, false);
 if (location.hash === '#ch17' || location.hash === '#chapter17') showChapter(17, false);
 if (location.hash === '#ch18' || location.hash === '#chapter18') showChapter(18, false);
+if (location.hash === '#ch19' || location.hash === '#chapter19') showChapter(19, false);
 
 </script>
 </body>
