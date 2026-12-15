@@ -293,6 +293,23 @@ footer p{margin:4px 0}
 .blankcol{display:inline-flex;flex-direction:column;gap:6px;vertical-align:middle;margin:0 .18em;padding:4px 8px;border-left:3px solid var(--gold);border-right:3px solid var(--gold);border-radius:6px}
 .blankcol .blank{width:66px}
 .opts button.sel{border-color:var(--gold);background:var(--card);color:var(--coffee2);box-shadow:inset 0 0 0 2px var(--gold)}
+/* 第七章：列圖像與行圖像並排 */
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.twin.solo{grid-template-columns:minmax(0,560px);justify-content:center}
+@media (max-width:760px){.twin{grid-template-columns:1fr}}
+.twin figure{margin:0;min-width:0}
+.twin figcaption{text-align:center;font-weight:900;color:var(--muted);margin:0 0 6px}
+.sysbox{display:inline-block;text-align:left;font-family:"Noto Serif TC",serif;
+  font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:700;font-style:italic;line-height:1.5;color:var(--coffee2)}
+.sysbox .term{padding:0 .14em;border-radius:8px}
+.sysbox .hlx{background:rgba(53,160,90,.22);box-shadow:inset 0 0 0 2px #35a05a}
+.sysbox .hly{background:rgba(155,89,201,.20);box-shadow:inset 0 0 0 2px #9b59c9}
+.sysbox .hlb{background:rgba(201,138,27,.22);box-shadow:inset 0 0 0 2px var(--gold)}
+.coleq{font-family:"Noto Serif TC",serif;font-size:clamp(1.25rem,4.2vw,1.75rem);font-weight:700;
+  font-style:italic;color:var(--coffee2);line-height:1.5;margin-top:4px}
+.readcols{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}
+.readcol{text-align:center;font-weight:700}
+.readcol .cap2{display:block;margin-bottom:6px;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -321,6 +338,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="4" aria-pressed="false">第四章 · 向量：箭頭與一欄數字</button>
       <button type="button" data-chapter-btn="5" aria-pressed="false">第五章 · 向量的加法與伸縮</button>
       <button type="button" data-chapter-btn="6" aria-pressed="false">第六章 · 線性組合</button>
+      <button type="button" data-chapter-btn="7" aria-pressed="false">第七章 · 行向量圖像</button>
     </div>
   </header>
 
@@ -885,15 +903,106 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play6Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章預告 · 第七章（製作中）</div>
+      <div class="k">下一章 · 第七章</div>
       <h3>行向量圖像</h3>
       <p>這一章把兩個向量伸縮再相加。下一章，整個聯立方程式會變成一個線性組合——那就是行向量圖像。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="5" style="color:#f6e7d2;border-color:#f6e7d2">← 回第五章〈向量的加法與伸縮〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="7" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈行向量圖像〉→</button><button class="btn ghost" type="button" data-goto-chapter="5" style="color:#f6e7d2;border-color:#f6e7d2">← 回第五章〈向量的加法與伸縮〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第七章 ================= -->
+  <div id="ch7View" hidden>
+  <section class="block" id="chapter7">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">先把用詞說清楚，台灣的寫法是：橫的一排叫<b>列</b>，直的一排叫<b>行</b>（唸作「航」）。一條方程式橫著寫，就是一列；把兩條方程式上下對齊，<span style="color:#35a05a;font-weight:900">x 前面的兩個數</span>直著看，就是第一個<b>行向量</b>（簡稱行 1），<span style="color:#9b59c9;font-weight:900">y 前面的兩個數</span>是行 2，<span style="color:#c98a1b;font-weight:900">右邊的兩個數</span>叫 <b>b</b>。顏色整章固定：<span style="color:#1f7a8c;font-weight:900">第一條方程式藍綠色</span>、<span style="color:#b4552d;font-weight:900">第二條磚紅色</span>；<span style="color:#35a05a;font-weight:900">行 1 綠色</span>、<span style="color:#9b59c9;font-weight:900">行 2 紫色</span>、<span style="color:#c98a1b;font-weight:900">b 琥珀色</span>。同一個聯立方程式，這一章換一個讀法：不橫著讀每一列，而是直著讀每一行。</p>
+    <div class="card">
+      <div class="step-layout" style="grid-template-columns:1fr">
+        <div style="max-width:780px">
+          <div class="step-kicker" id="step7Kicker"></div>
+          <h3 class="step-title" id="step7Title"></h3>
+          <div class="step-body" id="step7Body"></div>
+          <div class="preset-row" id="preset7Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainPlane7"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step7Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step7Dots"></div>
+        <button class="nav-btn primary" id="step7Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary7">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 直著讀每一行</h3><p>把聯立方程式直著讀，得到一條向量方程式：<span class="math">x·（行 1）+ y·（行 2）= b</span>。</p></div>
+        <div class="sum-item"><h3>2 · 列圖像：一列一條線</h3><p>列圖像把每一列畫成一條直線；<b>解是兩條線相交的那個點</b>。</p></div>
+        <div class="sum-item"><h3>3 · 行向量圖像：一行一支箭頭</h3><p>行向量圖像把每一行畫成一支箭頭；<b>解是把兩個行向量湊成 b 的那個組合</b>。</p></div>
+        <div class="sum-item"><h3>4 · 兩張圖，永遠同一個答案</h3><p>在列圖像裡，x 和 y 是一個點；在行向量圖像裡，它們是<b>量</b>——每個行向量要取多少。兩張圖永遠給出同一個答案。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice7">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先直著讀出三個行、再找出湊成 b 的組合、再判斷給的 x 和 y 對不對、最後自己動手移動 b。答錯都有說明，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 直著讀</h3>
+      <p class="sec-intro" style="margin-bottom:6px">把每個聯立方程式直著讀：寫出 x 的行、y 的行和 b。第一條方程式的數在上面。</p>
+      <div id="readQuiz7"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 找出組合</h3>
+      <p class="sec-intro" style="margin-bottom:6px">找出湊成 b 的組合：x 份行 1 加 y 份行 2，正好等於右邊的 b。</p>
+      <div id="mixQuiz7"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 是正確的組合嗎？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">給的 x 和 y 是正確的組合嗎？算出 x·（行 1）+ y·（行 2），再和 b 比一比。</p>
+      <div id="rightQuiz7"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 移動 b</h3>
+      <div class="two-col" style="grid-template-columns:1fr">
+        <div>
+          <div class="task-box" id="move7Task"></div>
+          <p style="color:var(--muted);margin:0">移動 b：在左圖改 b 的數字或拖直線，或在右圖拖 b 的尖端。兩張圖會一起跟著走。</p>
+          <div class="action-row">
+            <button class="btn" id="move7Check" type="button">檢查</button>
+            <button class="btn ghost" id="move7Reset" type="button">重來</button>
+            <button class="btn ghost" id="move7Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="move7Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="movePlane7"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground7">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">兩張圖都交給你：改左邊任何一個數字，或拖右邊的行 1、行 2 和 b，看兩張圖一起動。這裡不判對錯。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playPlane7"></div>
+      <p style="color:var(--muted);margin:14px 0 0">試試看：讓兩條直線平行；讓兩個行向量排成一線；或把 b 放到行 1 上面。</p>
+      <div class="action-row"><button class="btn ghost" id="play7Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章預告 · 第八章（製作中）</div>
+      <h3>矩陣與 Ax = b</h3>
+      <p>這一章把兩個行向量分開看。下一章，把它們並排站好——就得到一個矩陣。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="6" style="color:#f6e7d2;border-color:#f6e7d2">← 回第六章〈線性組合〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至六章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至七章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -1357,7 +1466,7 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n === 1 || n === 2 || n === 3 || n === 4 || n === 5 || n === 6){
+      if (n === 1 || n === 2 || n === 3 || n === 4 || n === 5 || n === 6 || n === 7){
         html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
@@ -4813,6 +4922,847 @@ document.getElementById('play6Reset').addEventListener('click', function(){
 goStep6(0);
 
 
+/* ================= 第七章：行向量圖像 =================
+   結構、步驟順序、範例數字與練習設計比照原站第七章
+   The Column Picture，以繁體中文重講。
+   台灣用語：橫的一排叫「列」（row），直的一排叫「行」（column）。 */
+var COL1C = '#35a05a', COL2C = '#9b59c9';
+var LA7 = [[2,-1,0],[-1,2,3]];   /* 原站貫穿全章的聯立方程式 */
+
+/* 雙圖元件：左邊列圖像（兩條直線），右邊行向量圖像（兩個行向量的組合）。
+   改任何數字、拖 b 的尖端、拖行向量的尖端或拖直線，兩張圖即時連動。 */
+function createTwinPlane(root, opts){
+  opts = opts || {};
+  var state = {
+    eqs: (opts.eqs || LA7).map(function(e){ return {a:e[0], b:e[1], c:e[2]}; }),
+    showRow: true, showCol: true, showMix: true, latticeLine: false,
+    eqBar: 'both', hl: null, focusRow: null, dimRow: false, dimCol: false,
+    controls: opts.controls || [], drag: opts.drag || [],
+    note: '', readoutText: null, targetMeet: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="twin-eq" aria-live="polite"></div><div class="eq-note"></div></div>' +
+    '<div class="twin">' +
+      '<figure class="fig-row"><figcaption>列圖像：一列一條線</figcaption>' +
+      '<svg class="plane-svg svg-row" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="列圖像：兩條直線與交點"></svg></figure>' +
+      '<figure class="fig-col"><figcaption>行向量圖像：一行一支箭頭</figcaption>' +
+      '<svg class="plane-svg svg-col" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="行向量圖像：兩個行向量湊成 b"></svg></figure>' +
+    '</div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="controls"></div>' +
+    '<div class="readout"></div>';
+  var eqEl = root.querySelector('.twin-eq'), noteEl = root.querySelector('.eq-note');
+  var twinEl = root.querySelector('.twin');
+  var figRow = root.querySelector('.fig-row'), figCol = root.querySelector('.fig-col');
+  var svgRow = root.querySelector('.svg-row'), svgCol = root.querySelector('.svg-col');
+  var hintEl = root.querySelector('.drag-hint'), readoutEl = root.querySelector('.readout');
+
+  function buildGrid(svg){
+    var g = el('g', {}, svg);
+    for (var i = -RANGE; i <= RANGE; i++) if (i !== 0){
+      el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, g);
+      el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, g);
+    }
+    el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, g);
+    el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, g);
+    el('polygon', {points:px(RANGE)+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, g);
+    el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, g);
+    for (var t = -RANGE; t <= RANGE; t++){
+      if (t === 0) continue;
+      var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, g); tx.textContent = fmt(t);
+      var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, g); ty.textContent = fmt(t);
+    }
+    var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, g); t0.textContent = '0';
+    var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, g); xn.textContent = 'x';
+    var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, g); yn.textContent = 'y';
+    return el('g', {}, svg);
+  }
+  var gRow = buildGrid(svgRow), gCol = buildGrid(svgCol);
+
+  function derived(){
+    var e1 = state.eqs[0], e2 = state.eqs[1];
+    var col1 = [e1.a, e2.a], col2 = [e1.b, e2.b], b = [e1.c, e2.c];
+    var det = e1.a * e2.b - e2.a * e1.b;
+    var sol = null, kind = 'one';
+    if (Math.abs(det) > 1e-9){
+      sol = { x: (e1.c * e2.b - e2.c * e1.b) / det,
+              y: (e1.a * e2.c - e2.a * e1.c) / det };
+    } else {
+      kind = classifyCoincident(state.eqs) ? 'many' : 'none';
+    }
+    return { col1: col1, col2: col2, b: b, det: det, sol: sol, kind: kind };
+  }
+
+  /* 控制列：b、兩條方程式的六個數字、量 x 與 y；依 state.controls 顯示 */
+  var ctrlDefs = [
+    { key:'b', head:'b（右邊的數）', color:AMBER, rows:[
+      ['c1','b 上面的數（第一條的右邊）'], ['c2','b 下面的數（第二條的右邊）']] },
+    { key:'e1', head:'第一條方程式', color:LINE_COLORS[0], rows:[
+      ['a1','x 前面的數'], ['b1','y 前面的數'], ['c1b','右邊的數']] },
+    { key:'e2', head:'第二條方程式', color:LINE_COLORS[1], rows:[
+      ['a2','x 前面的數'], ['b2','y 前面的數'], ['c2b','右邊的數']] },
+    { key:'xy', head:'量：取多少份行向量', color:AMBER, rows:[
+      ['x','x（行 1 的量）'], ['y','y（行 2 的量）']] }
+  ];
+  var ctrlEls = {};
+  (function buildControls(){
+    var box = root.querySelector('.controls');
+    ctrlDefs.forEach(function(g){
+      var head = document.createElement('div');
+      head.className = 'ctrl-head'; head.dataset.grp = g.key;
+      head.style.color = g.color; head.textContent = g.head;
+      box.appendChild(head);
+      g.rows.forEach(function(cfg){
+        var id = cfg[0], isXY = g.key === 'xy';
+        var row = document.createElement('div');
+        row.className = 'ctrl'; row.dataset.grp = g.key;
+        row.innerHTML =
+          '<div class="lab">' + cfg[1] + '</div>' +
+          '<button type="button" class="pm" data-d="-1" aria-label="' + g.head + ' ' + cfg[1] + '減少">−</button>' +
+          '<input type="range" aria-label="調整 ' + g.head + ' ' + cfg[1] + '">' +
+          '<button type="button" class="pm" data-d="1" aria-label="' + g.head + ' ' + cfg[1] + '增加">＋</button>' +
+          '<div class="val"><span class="num-pill" style="color:' + g.color + '" title="上下拖動改數字"></span></div>';
+        box.appendChild(row);
+        var slider = row.querySelector('input'), pill = row.querySelector('.num-pill');
+        if (isXY){ slider.min = -3; slider.max = 3; slider.step = 0.5; }
+        else if (id[0] === 'c'){ slider.min = -6; slider.max = 6; slider.step = 1; }
+        else { slider.min = -4; slider.max = 4; slider.step = 1; }
+        ctrlEls[id] = { slider: slider, pill: pill, row: row, head: head, grp: g.key };
+        function getVal(){
+          var e = state.eqs;
+          if (id === 'c1' || id === 'c1b') return e[0].c;
+          if (id === 'c2' || id === 'c2b') return e[1].c;
+          if (id === 'a1') return e[0].a;
+          if (id === 'b1') return e[0].b;
+          if (id === 'a2') return e[1].a;
+          if (id === 'b2') return e[1].b;
+          var d = derived();
+          return d.sol ? d.sol[id] : 0;
+        }
+        function putVal(val){
+          var eqs = state.eqs.map(function(e){ return {a:e.a, b:e.b, c:e.c}; });
+          if (isXY){
+            var d = derived();
+            if (!d.sol) return;
+            var nx = id === 'x' ? clamp(Math.round(val * 2) / 2, -3, 3) : d.sol.x;
+            var ny = id === 'y' ? clamp(Math.round(val * 2) / 2, -3, 3) : d.sol.y;
+            eqs[0].c = clamp(nx * d.col1[0] + ny * d.col2[0], -9, 9);
+            eqs[1].c = clamp(nx * d.col1[1] + ny * d.col2[1], -9, 9);
+          } else {
+            var v = clamp(Math.round(val), id[0] === 'c' ? -6 : -4, id[0] === 'c' ? 6 : 4);
+            if (id === 'c1' || id === 'c1b') eqs[0].c = v;
+            else if (id === 'c2' || id === 'c2b') eqs[1].c = v;
+            else if (id === 'a1') eqs[0].a = v;
+            else if (id === 'b1') eqs[0].b = v;
+            else if (id === 'a2') eqs[1].a = v;
+            else if (id === 'b2') eqs[1].b = v;
+          }
+          set({ eqs: eqs });
+        }
+        row.querySelectorAll('.pm').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            putVal(getVal() + parseInt(btn.dataset.d, 10) * (isXY ? 0.5 : 1));
+          });
+        });
+        slider.addEventListener('input', function(){ putVal(parseFloat(slider.value)); });
+        pill.addEventListener('pointerdown', function(ev){
+          ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+          var startY = ev.clientY, startV = getVal();
+          function move(e){
+            var steps = Math.round((startY - e.clientY) / 16);
+            putVal(startV + steps * (isXY ? 0.5 : 1));
+          }
+          function up(){
+            pill.removeEventListener('pointermove', move);
+            pill.removeEventListener('pointerup', up);
+            pill.removeEventListener('pointercancel', up);
+          }
+          pill.addEventListener('pointermove', move);
+          pill.addEventListener('pointerup', up);
+          pill.addEventListener('pointercancel', up);
+        });
+        ctrlEls[id].getVal = getVal;
+      });
+    });
+  })();
+
+  function set(patch){
+    for (var k in patch){
+      if (k === 'eqs')
+        state.eqs = patch.eqs.map(function(e){
+          return Array.isArray(e) ? {a:e[0], b:e[1], c:e[2]} : {a:e.a, b:e.b, c:e.c};
+        });
+      else state[k] = patch[k];
+    }
+    render();
+    if (opts.onChange) opts.onChange(state, derived());
+  }
+  function svgPoint(svg, ev){
+    var r = svg.getBoundingClientRect();
+    return { x: clamp(Math.round(((ev.clientX-r.left)/r.width*SIZE - CENTER)/SCALE), -RANGE, RANGE),
+             y: clamp(Math.round((CENTER - (ev.clientY-r.top)/r.height*SIZE)/SCALE), -RANGE, RANGE) };
+  }
+  function arrow(g, x1, y1, x2, y2, color, width, labelText, opacity){
+    var gg = el('g', opacity == null ? {} : {opacity:opacity}, g);
+    if (Math.abs(x1 - x2) < 1e-9 && Math.abs(y1 - y2) < 1e-9){
+      el('circle', {cx:px(x2), cy:py(y2), r:11, fill:color, stroke:'var(--plane)', 'stroke-width':3}, gg);
+    } else {
+      var dx = px(x2) - px(x1), dy = py(y2) - py(y1), len = Math.hypot(dx, dy);
+      var ux = dx / len, uy = dy / len;
+      el('line', {x1:px(x1), y1:py(y1), x2:px(x2) - ux * 14, y2:py(y2) - uy * 14,
+        stroke:color, 'stroke-width':width || 5.5, 'stroke-linecap':'round'}, gg);
+      var hx = px(x2), hy = py(y2), s = 20, wdt = 9;
+      var bx = hx - ux * s, by = hy - uy * s;
+      el('polygon', {points: hx+','+hy+' '+(bx - uy*wdt)+','+(by + ux*wdt)+' '+(bx + uy*wdt)+','+(by - ux*wdt),
+        fill:color}, gg);
+    }
+    if (labelText){
+      var anchor = x2 > 3.4 ? 'end' : 'start';
+      var t = el('text', {x:px(x2)+(x2>3.4?-18:18), y:py(y2)+(y2>4.6?34:-16),
+        'text-anchor':anchor, 'class':'pt-label', fill:color}, gg);
+      t.textContent = labelText;
+    }
+    return gg;
+  }
+  function dirSeg7(dx, dy){
+    if (!dx && !dy) return null;
+    var t = Math.min(dx ? RANGE / Math.abs(dx) : Infinity, dy ? RANGE / Math.abs(dy) : Infinity);
+    return [[-dx * t, -dy * t], [dx * t, dy * t]];
+  }
+  function term7(coef, sym, first, hlCls){
+    var body;
+    if (coef === 0) body = '<span class="zero" style="opacity:.38">0' + sym + '</span>';
+    else if (Math.abs(coef) === 1) body = sym;
+    else body = fmt(Math.abs(coef)) + sym;
+    var sign = first ? (coef < 0 ? '−' : '') : (coef < 0 ? ' − ' : ' + ');
+    return sign + '<span class="term' + (hlCls ? ' ' + hlCls : '') + '">' + body + '</span>';
+  }
+  function sysHTML(){
+    var hl = state.hl;
+    return '<div class="sysbox">' + state.eqs.map(function(e, i){
+      var dim = state.focusRow != null && state.focusRow !== i;
+      return '<div' + (dim ? ' style="opacity:.3"' : '') + '>' +
+        term7(e.a, 'x', true, (hl === 'x' || hl === 'all') ? 'hlx' : '') +
+        term7(e.b, 'y', false, (hl === 'y' || hl === 'all') ? 'hly' : '') +
+        ' = <span class="term' + ((hl === 'b' || hl === 'all') ? ' hlb' : '') + '">' + fmt(e.c) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function colEqHTML(d){
+    var s = '<div class="coleq">x·' + colHTML(d.col1[0], d.col1[1], COL1C, true) +
+      ' + y·' + colHTML(d.col2[0], d.col2[1], COL2C, true) +
+      ' = ' + colHTML(d.b[0], d.b[1], AMBER, true) + '</div>';
+    if (state.eqBar === 'amt'){
+      if (d.sol)
+        s += '<div class="coleq">' + fmtCD(d.sol.x) + '·' + colHTML(d.col1[0], d.col1[1], COL1C, true) +
+          (d.sol.y < 0 ? ' − ' + fmtCD(-d.sol.y) : ' + ' + fmtCD(d.sol.y)) + '·' +
+          colHTML(d.col2[0], d.col2[1], COL2C, true) +
+          ' = ' + colHTML(d.b[0], d.b[1], AMBER, true) + '</div>';
+      else
+        s += '<div class="coleq" style="color:var(--bad);font-size:1.05rem;font-style:normal">' +
+          (d.kind === 'many' ? '無限多組 x、y 都湊得出 b' : '沒有一組 x、y 能湊出 b') + '</div>';
+    }
+    return s;
+  }
+
+  function render(){
+    var d = derived(), e1 = state.eqs[0], e2 = state.eqs[1];
+    if (state.eqBar === 'sys') eqEl.innerHTML = sysHTML();
+    else if (state.eqBar === 'col' || state.eqBar === 'amt') eqEl.innerHTML = colEqHTML(d);
+    else if (state.eqBar === 'both') eqEl.innerHTML = sysHTML() + colEqHTML(d);
+    else eqEl.innerHTML = '';
+    noteEl.textContent = state.note || '';
+    figRow.style.display = state.showRow ? '' : 'none';
+    figCol.style.display = state.showCol ? '' : 'none';
+    twinEl.classList.toggle('solo', !(state.showRow && state.showCol));
+    twinEl.style.display = (state.showRow || state.showCol) ? '' : 'none';
+    hintEl.textContent = state.drag.length
+      ? '拖 b 的尖端、行向量的尖端或直線，或改下方數字（吸附格點）' : '';
+    for (var id in ctrlEls){
+      var ctl = ctrlEls[id];
+      var vis = state.controls.indexOf(ctl.grp) >= 0;
+      ctl.row.style.display = vis ? '' : 'none';
+      ctl.head.style.display = vis ? '' : 'none';
+      if (vis){
+        var val = ctl.getVal();
+        ctl.slider.value = val;
+        ctl.pill.textContent = ctl.grp === 'xy' ? fmtCD(val) : fmt(val);
+      }
+    }
+
+    /* ---- 左：列圖像 ---- */
+    while (gRow.firstChild) gRow.removeChild(gRow.firstChild);
+    if (state.showRow){
+      var gR = el('g', state.dimRow ? {opacity:.35} : {}, gRow);
+      state.eqs.forEach(function(e, i){
+        var seg = clipLine(e.a, e.b, e.c);
+        if (!seg) return;
+        var dim = state.focusRow != null && state.focusRow !== i;
+        el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+          stroke:LINE_COLORS[i], 'stroke-width':5, 'stroke-linecap':'round',
+          opacity: dim ? .25 : 1}, gR);
+        var lp = seg[0].x < seg[1].x ? seg[0] : seg[1];
+        var lt = el('text', {x:px(lp.x)+14, y:py(lp.y)+(lp.y > 4.6 ? 30 : -14),
+          'class':'pt-label', fill:LINE_COLORS[i], opacity: dim ? .35 : 1}, gR);
+        lt.textContent = i === 0 ? '第一條' : '第二條';
+        if (state.drag.indexOf('lines') >= 0){
+          var hit = el('g', {'class':'drag-pt', tabindex:'0', role:'slider',
+            'aria-label': '拖動第' + (i+1) + '條直線，改變它的右邊數字'}, gR);
+          el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+            stroke:'transparent', 'stroke-width':36, 'stroke-linecap':'round'}, hit);
+          (function(idx){
+            function applyPoint(p){
+              var eqs = state.eqs.map(function(e){ return {a:e.a, b:e.b, c:e.c}; });
+              eqs[idx].c = clamp(eqs[idx].a * p.x + eqs[idx].b * p.y, -6, 6);
+              set({ eqs: eqs });
+            }
+            hit.addEventListener('pointerdown', function(ev){
+              ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+              function move(e){ applyPoint(svgPoint(svgRow, e)); }
+              function up(){
+                hit.removeEventListener('pointermove', move);
+                hit.removeEventListener('pointerup', up);
+                hit.removeEventListener('pointercancel', up);
+              }
+              hit.addEventListener('pointermove', move);
+              hit.addEventListener('pointerup', up);
+              hit.addEventListener('pointercancel', up);
+              move(ev);
+            });
+            hit.addEventListener('keydown', function(ev){
+              var delta = ev.key === 'ArrowUp' || ev.key === 'ArrowRight' ? 1
+                        : ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' ? -1 : 0;
+              if (!delta) return;
+              ev.preventDefault();
+              var eqs = state.eqs.map(function(e){ return {a:e.a, b:e.b, c:e.c}; });
+              eqs[idx].c = clamp(eqs[idx].c + delta, -6, 6);
+              set({ eqs: eqs });
+            });
+          })(i);
+        }
+      });
+      if (state.targetMeet){
+        el('circle', {cx:px(state.targetMeet[0]), cy:py(state.targetMeet[1]), r:17,
+          fill:'none', stroke:AMBER, 'stroke-width':3.5}, gR);
+        el('circle', {cx:px(state.targetMeet[0]), cy:py(state.targetMeet[1]), r:4.5, fill:AMBER}, gR);
+      }
+      if (d.sol && Math.abs(d.sol.x) <= RANGE && Math.abs(d.sol.y) <= RANGE){
+        el('circle', {cx:px(d.sol.x), cy:py(d.sol.y), r:10, fill:AMBER,
+          stroke:'var(--plane)', 'stroke-width':3}, gR);
+        var mt = el('text', {x:px(d.sol.x)+(d.sol.x>3.4?-18:18), y:py(d.sol.y)-18,
+          'text-anchor': d.sol.x>3.4 ? 'end' : 'start', 'class':'pt-label', fill:AMBER}, gR);
+        mt.textContent = '(' + fmtCD(d.sol.x) + ', ' + fmtCD(d.sol.y) + ')';
+      }
+    }
+
+    /* ---- 右：行向量圖像 ---- */
+    while (gCol.firstChild) gCol.removeChild(gCol.firstChild);
+    if (state.showCol){
+      var gC = el('g', state.dimCol ? {opacity:.35} : {}, gCol);
+      if (state.latticeLine){
+        var segL = dirSeg7(d.col1[0], d.col1[1]) || dirSeg7(d.col2[0], d.col2[1]);
+        if (segL){
+          el('line', {x1:px(segL[0][0]), y1:py(segL[0][1]), x2:px(segL[1][0]), y2:py(segL[1][1]),
+            stroke:'var(--axis)', 'stroke-width':7, opacity:.3, 'stroke-linecap':'round'}, gC);
+          var lat = el('text', {x:px(segL[0][0])+16, y:py(segL[0][1])-14,
+            'class':'pt-label', fill:'var(--muted)'}, gC);
+          lat.textContent = '所有的組合';
+        }
+      }
+      var mix = state.showMix && d.sol;
+      arrow(gC, 0, 0, d.col2[0], d.col2[1], COL2C, 4.5,
+        '行 2 (' + fmt(d.col2[0]) + ', ' + fmt(d.col2[1]) + ')', mix ? .45 : 1);
+      arrow(gC, 0, 0, d.col1[0], d.col1[1], COL1C, 4.5,
+        '行 1 (' + fmt(d.col1[0]) + ', ' + fmt(d.col1[1]) + ')', mix ? .45 : 1);
+      if (mix){
+        var cv = [d.sol.x * d.col1[0], d.sol.x * d.col1[1]];
+        arrow(gC, 0, 0, cv[0], cv[1], COL1C, 6.5, null);
+        arrow(gC, cv[0], cv[1], d.b[0], d.b[1], COL2C, 6, null);
+        arrow(gC, 0, 0, d.b[0], d.b[1], AMBER, 6.5,
+          'b (' + fmt(d.b[0]) + ', ' + fmt(d.b[1]) + ')');
+      } else {
+        arrow(gC, 0, 0, d.b[0], d.b[1], AMBER, 6.5,
+          'b (' + fmt(d.b[0]) + ', ' + fmt(d.b[1]) + ')');
+        if (state.latticeLine && !d.sol && d.kind === 'none')
+          el('circle', {cx:px(d.b[0]), cy:py(d.b[1]), r:17, fill:'none',
+            stroke:'var(--bad)', 'stroke-width':3.5}, gC);
+      }
+      /* 拖曳熱區：b 與兩個行向量的尖端 */
+      var hits = [];
+      if (state.drag.indexOf('cols') >= 0){
+        hits.push({ id:'col1', tip:d.col1, label:'行 1 的尖端' });
+        hits.push({ id:'col2', tip:d.col2, label:'行 2 的尖端' });
+      }
+      if (state.drag.indexOf('b') >= 0)
+        hits.push({ id:'b', tip:d.b, label:'b 的尖端' });
+      hits.forEach(function(h){
+        var hit = el('g', {'class':'drag-pt', tabindex:'0', role:'slider',
+          'aria-label': h.label + ' (' + fmt(h.tip[0]) + ', ' + fmt(h.tip[1]) + ')，可拖動或用方向鍵移動'}, gC);
+        el('circle', {cx:px(clamp(h.tip[0], -RANGE, RANGE)), cy:py(clamp(h.tip[1], -RANGE, RANGE)),
+          r:30, fill:'transparent'}, hit);
+        function applyPoint(p){
+          var eqs = state.eqs.map(function(e){ return {a:e.a, b:e.b, c:e.c}; });
+          if (h.id === 'b'){ eqs[0].c = p.x; eqs[1].c = p.y; }
+          else if (h.id === 'col1'){ eqs[0].a = clamp(p.x,-4,4); eqs[1].a = clamp(p.y,-4,4); }
+          else { eqs[0].b = clamp(p.x,-4,4); eqs[1].b = clamp(p.y,-4,4); }
+          set({ eqs: eqs });
+        }
+        hit.addEventListener('pointerdown', function(ev){
+          ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+          function move(e){ applyPoint(svgPoint(svgCol, e)); }
+          function up(){
+            hit.removeEventListener('pointermove', move);
+            hit.removeEventListener('pointerup', up);
+            hit.removeEventListener('pointercancel', up);
+          }
+          hit.addEventListener('pointermove', move);
+          hit.addEventListener('pointerup', up);
+          hit.addEventListener('pointercancel', up);
+          move(ev);
+        });
+        hit.addEventListener('keydown', function(ev){
+          var dx = ev.key === 'ArrowLeft' ? -1 : ev.key === 'ArrowRight' ? 1 : 0;
+          var dy = ev.key === 'ArrowUp' ? 1 : ev.key === 'ArrowDown' ? -1 : 0;
+          if (!dx && !dy) return;
+          ev.preventDefault();
+          applyPoint({ x: clamp(Math.round(h.tip[0]) + dx, -RANGE, RANGE),
+                       y: clamp(Math.round(h.tip[1]) + dy, -RANGE, RANGE) });
+        });
+      });
+    }
+
+    if (state.readoutText != null) readoutEl.innerHTML = state.readoutText;
+    else if (d.sol){
+      readoutEl.innerHTML =
+        '<p><b>x = ' + fmtCD(d.sol.x) + '，y = ' + fmtCD(d.sol.y) + '</b>。' +
+        '列圖像裡，兩條線在 <b>(' + fmtCD(d.sol.x) + ', ' + fmtCD(d.sol.y) + ')</b> 相交；' +
+        '行向量圖像裡，<b>' + fmtCD(d.sol.x) + ' 份行 1 加 ' + fmtCD(d.sol.y) + ' 份行 2</b> 正好湊成 b = ' +
+        colHTML(d.b[0], d.b[1], AMBER, true) + '。</p>';
+    } else if (d.kind === 'many'){
+      readoutEl.innerHTML = '<p>兩條方程式是<b>同一條線</b>：線上的每一點都是解。' +
+        '行向量圖像裡，兩個行向量在同一條線上，b 也在那條線上——<b>無限多組 x、y</b> 都湊得出 b。</p>';
+    } else {
+      readoutEl.innerHTML = '<p><b>沒有解</b>，兩種看法都一樣：列圖像裡兩條線<b>平行</b>、永遠不相交；' +
+        '行向量圖像裡兩個行向量在同一條線上，所有組合都只落在那條線上，而 b 不在線上——<b>沒有一組 x、y 能湊出 b</b>。</p>';
+    }
+  }
+
+  var api = { state: state, render: render, set: set, derived: derived };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var mainPlane7 = createTwinPlane(document.getElementById('mainPlane7'), { eqs: LA7 });
+function setStep7Plane(cfg){
+  var s = mainPlane7.state;
+  s.eqs = LA7.map(function(e){ return {a:e[0], b:e[1], c:e[2]}; });
+  s.showRow = true; s.showCol = true; s.showMix = true; s.latticeLine = false;
+  s.eqBar = 'both'; s.hl = null; s.focusRow = null;
+  s.dimRow = false; s.dimCol = false;
+  s.controls = []; s.drag = []; s.note = ''; s.readoutText = null; s.targetMeet = null;
+  mainPlane7.set(cfg || {});
+}
+function readColsHTML(prefix){
+  return '<div class="readcols">' +
+    '<label class="readcol"><span class="cap2" style="color:' + COL1C + '">x 的行（行 1）</span>' +
+      blankPairHTML(prefix + 'XTop', prefix + 'XBot') + '</label>' +
+    '<label class="readcol"><span class="cap2" style="color:' + COL2C + '">y 的行（行 2）</span>' +
+      blankPairHTML(prefix + 'YTop', prefix + 'YBot') + '</label>' +
+    '<label class="readcol"><span class="cap2" style="color:' + AMBER + '">b</span>' +
+      blankPairHTML(prefix + 'BTop', prefix + 'BBot') + '</label></div>';
+}
+var STEPS7 = [
+  { kicker:'第 1 步 · 列圖像', title:'列圖像：一列一條線',
+    body:'<p>這是第二章的聯立方程式：<b>2x − y = 0</b>，和 <b>−x + 2y = 3</b>。</p>' +
+      '<p>每一條方程式是一條直線。兩條線在一個點相交：<b>(1, 2)</b>。所以 <b>x = 1、y = 2</b>。</p>' +
+      '<div class="try">這種看法——<b>一列畫一條線</b>——叫作<b>列圖像</b>。解就是兩條線相交的地方。</div>',
+    presets:[
+      ['看第一條：2x − y = 0', function(){ mainPlane7.set({ focusRow:0 }); }],
+      ['看第二條：−x + 2y = 3', function(){ mainPlane7.set({ focusRow:1 }); }],
+      ['兩條一起：交點 (1, 2)', function(){ mainPlane7.set({ focusRow:null }); }]
+    ],
+    apply:function(){ setStep7Plane({ showCol:false, eqBar:'sys', focusRow:null }); } },
+  { kicker:'第 2 步 · 直著讀', title:'把數字直著讀下來',
+    body:'<p>現在把同樣的數字<b>直著</b>讀（按下方按鈕，一行一行看）。</p>' +
+      '<p>看 <b>x 前面的數</b>：第一條是 2，第二條是 −1。把它們上下站好，就成了一個行向量：' +
+      colHTML(2, -1, COL1C, true) + '。注意：<b>−x 就是 −1·x</b>，藏著一個 −1。</p>' +
+      '<p><b>y 前面的數</b>是 −1 和 2：另一個行向量 ' + colHTML(-1, 2, COL2C, true) +
+      '（−y 就是 −1·y）。<b>右邊的數</b> 0 和 3，也組成第三個行向量，我們叫它 <b>b</b>：' +
+      colHTML(0, 3, AMBER, true) + '。</p>' +
+      '<p>於是整個聯立方程式變成一條方程式：<b>x·（行 1）+ y·（行 2）= b</b>。</p>' +
+      '<p>為什麼是同一件事？看上面的數：x·2 + y·(−1)，就是 2x − y，必須等於 0——第一條方程式。再看下面的數：x·(−1) + y·2，就是 −x + 2y，必須等於 3——第二條方程式。</p>' +
+      '<div class="try"><b>同樣的兩條方程式，收進了行向量裡。</b></div>',
+    presets:[
+      ['x 的行：2 和 −1', function(){ mainPlane7.set({ hl:'x' }); }],
+      ['y 的行：−1 和 2', function(){ mainPlane7.set({ hl:'y' }); }],
+      ['b：0 和 3', function(){ mainPlane7.set({ hl:'b' }); }],
+      ['三個行一起看', function(){ mainPlane7.set({ hl:'all' }); }]
+    ],
+    apply:function(){ setStep7Plane({ showRow:false, showMix:false, eqBar:'both', hl:'x',
+      readoutText:'<p>右圖是三個行向量畫成的箭頭：<b style="color:' + COL1C + '">行 1</b>、' +
+        '<b style="color:' + COL2C + '">行 2</b> 和 <b style="color:' + AMBER + '">b</b>。' +
+        '按左邊的按鈕，看它們各自從方程式的哪裡來。</p>' }); } },
+  { kicker:'第 3 步 · 又是線性組合', title:'解，就是湊成 b 的組合',
+    body:'<p>仔細看這條方程式——你以前見過它。</p>' +
+      '<p>第六章裡，v 是 ' + colHTML(2, -1, COL1C, true) + '、w 是 ' + colHTML(-1, 2, COL2C, true) +
+      '，我們找 c 和 d，讓 c·v + d·w 等於 ' + colHTML(0, 3, AMBER, true) +
+      '。找到的是 <b>c = 1、d = 2</b>。</p>' +
+      '<p>在這裡，兩個行向量就是 v 和 w，未知數 x 和 y 扮演 c 和 d 的角色，b 是目標。</p>' +
+      '<p>所以 <b>x = 1、y = 2</b>：1 份行 1 加 2 份行 2，正好落在 b 上。</p>' +
+      '<div class="try">這就是<b>行向量圖像</b>：<b>解，是把兩個行向量湊成 b 的那個組合。</b></div>',
+    presets:[
+      ['第六章：c = 1、d = 2', function(){ mainPlane7.set({ note:'第六章：1·v + 2·w 落在 (0, 3)' }); }],
+      ['這一章：x = 1、y = 2', function(){ mainPlane7.set({ note:'這一章：1 份行 1 加 2 份行 2，正好是 b' }); }]
+    ],
+    apply:function(){ setStep7Plane({ showRow:false, eqBar:'amt' }); } },
+  { kicker:'第 4 步 · 並排看', title:'兩張圖，一個答案',
+    body:'<p>把兩張圖並排放在一起（按下方按鈕）。</p>' +
+      '<p>左邊是<b>列圖像</b>：兩條線，在 (1, 2) 相交。右邊是<b>行向量圖像</b>：1 份行 1 加 2 份行 2，到達 b。</p>' +
+      '<p>同樣的兩個數，1 和 2，回答了兩邊。在列圖像裡，它們是一個<b>點</b>；在行向量圖像裡，它們是<b>量</b>——每個行向量要取多少。</p>',
+    presets:[
+      ['左邊：列圖像的交點', function(){ mainPlane7.set({ dimRow:false, dimCol:true }); }],
+      ['右邊：行向量的組合', function(){ mainPlane7.set({ dimRow:true, dimCol:false }); }],
+      ['兩邊一起看', function(){ mainPlane7.set({ dimRow:false, dimCol:false }); }]
+    ],
+    apply:function(){ setStep7Plane({ eqBar:'amt' }); } },
+  { kicker:'第 5 步 · 再來兩個', title:'再來兩個，練習直著讀',
+    body:'<p>第一個：<b>x + 4y = 9</b>，和 <b>3x − y = 1</b>。x 前面是 1 和 3；y 前面是 4 和 −1；右邊是 9 和 1。</p>' +
+      '<p>試試 <b>x = 1、y = 2</b>：1 份行 1 加 2 份行 2，上面 1 + 8 = 9，下面 3 − 2 = 1。那正是 b。✓</p>' +
+      '<p>第二個（按下方按鈕）：<b>y = 2</b>，和 <b>x − 3y = 0</b>。第一條方程式沒有 x，所以它的 x 的數是 <b>0</b>。x 的行是 ' +
+      colHTML(0, 1, COL1C, true) + '，y 的行是 ' + colHTML(1, -3, COL2C, true) +
+      '，b 是 ' + colHTML(2, 0, AMBER, true) + '。</p>' +
+      '<div class="warn"><b>小心：</b>少了哪個字母，那個位置就是 0；字母單獨出現，就是 1（或 −1）。</div>',
+    presets:[
+      ['第一個：x + 4y = 9，3x − y = 1', function(){
+        mainPlane7.set({ eqs:[[1,4,9],[3,-1,1]], hl:'all', showMix:true }); }],
+      ['檢查：1 份行 1 + 2 份行 2', function(){
+        mainPlane7.set({ eqs:[[1,4,9],[3,-1,1]], hl:null, showMix:true,
+          note:'上面 1 + 8 = 9，下面 3 − 2 = 1：正是 b' }); }],
+      ['第二個：y = 2，x − 3y = 0', function(){
+        mainPlane7.set({ eqs:[[0,1,2],[1,-3,0]], hl:'x', showMix:false,
+          note:'第一條沒有 x：x 的行上面是 0' }); }]
+    ],
+    apply:function(){ setStep7Plane({ eqs:[[1,4,9],[3,-1,1]], showRow:false, eqBar:'both', hl:'all' }); } },
+  { kicker:'第 6 步 · 小測驗', title:'小測驗：直著讀這個聯立方程式',
+    body:'<p>把這個聯立方程式直著讀：<b>3x + y = 4</b>，和 <b>x − 2y = 6</b>。寫出 x 的行、y 的行和 b。</p>' +
+      readColsHTML('q7a') +
+      '<div class="action-row"><button class="btn" id="q7aCheck" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q7aFeedback"></div>',
+    apply:function(){
+      setStep7Plane({ eqs:[[3,1,4],[1,-2,6]], showRow:false, showCol:false, eqBar:'sys',
+        readoutText:'<p>第一條方程式的數在上面，第二條的在下面。x 單獨出現，代表 1；+ y 代表 1，− 2y 代表 −2。</p>' });
+      document.getElementById('q7aCheck').addEventListener('click', function(){
+        var fb = document.getElementById('q7aFeedback');
+        var ok = readBlank('q7aXTop') === 3 && readBlank('q7aXBot') === 1 &&
+                 readBlank('q7aYTop') === 1 && readBlank('q7aYBot') === -2 &&
+                 readBlank('q7aBTop') === 4 && readBlank('q7aBBot') === 6;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        if (ok){
+          fb.innerHTML = '答對了 ✓ x 前面是 3、再來是 1；y 前面是 1、再來是 −2；右邊是 4 和 6。' +
+            '也就是 x·' + colHTML(3, 1, COL1C, true) + ' + y·' + colHTML(1, -2, COL2C, true) +
+            ' = ' + colHTML(4, 6, AMBER, true) + '。';
+          mainPlane7.set({ showRow:true, showCol:true, eqBar:'both', readoutText:null });
+        } else {
+          fb.innerHTML = '還不對。提示：x 的行是 x 前面的數，第一條在上面——x 單獨出現代表 1。' +
+            'y 的行：+ y 代表 1，− 2y 代表 −2。b 是右邊的數，第一條在上面。';
+        }
+      });
+    } },
+  { kicker:'第 7 步 · 連動', title:'改 b，兩張圖一起跟著走',
+    body:'<p>兩張圖是連動的。改右邊的數，也就是 <b>b</b>（按下方按鈕，或自己改數字、拖 b 的尖端、拖直線）。</p>' +
+      '<p>讓 b 變成 ' + colHTML(3, 0, AMBER, true) + '：左邊兩條線都滑動，現在在 <b>(2, 1)</b> 相交；' +
+      '右邊 b 移動了，組合變成 2 份行 1 加 1 份行 2。2、1，兩張圖都一樣。</p>' +
+      '<p>讓 b 變成 ' + colHTML(1, 1, AMBER, true) + '：線在 (1, 1) 相交，每個行向量各取 1 份就到達 b。</p>' +
+      '<p>也可以在行向量圖像裡<b>拖 b</b>：把它拉到 (−3, 3)，組合變成 −1 份行 1 加 1 份行 2，' +
+      '左邊的線也跟著移動，在 (−1, 1) 相交。</p>' +
+      '<div class="try"><b>動手：</b>改 b 的數字、拖右邊 b 的尖端，或拖左邊的直線，看兩張圖一起走。</div>',
+    presets:[
+      ['起點：b = (0, 3)', function(){ mainPlane7.set({ eqs:LA7 }); }],
+      ['b 變成 (3, 0)：交點 (2, 1)', function(){ mainPlane7.set({ eqs:[[2,-1,3],[-1,2,0]] }); }],
+      ['b 變成 (1, 1)：交點 (1, 1)', function(){ mainPlane7.set({ eqs:[[2,-1,1],[-1,2,1]] }); }],
+      ['拖 b 到 (−3, 3)：交點 (−1, 1)', function(){ mainPlane7.set({ eqs:[[2,-1,-3],[-1,2,3]] }); }]
+    ],
+    apply:function(){ setStep7Plane({ eqBar:'amt', controls:['b'], drag:['b','lines'] }); } },
+  { kicker:'第 8 步 · 換你試試', title:'換你試試：移動 b',
+    body:'<p>移動 <b>b</b>（改左邊 b 的數字、拖直線，或拖右邊 b 的尖端），讓解變成 <b>x = 3、y = 2</b>。</p>' +
+      '<div class="action-row"><button class="btn" id="your7Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="your7Reset" type="button">重來</button></div>' +
+      '<div class="feedback" id="your7Feedback"></div>',
+    apply:function(){
+      setStep7Plane({ eqBar:'both', controls:['b'], drag:['b','lines'] });
+      document.getElementById('your7Reset').addEventListener('click', function(){
+        mainPlane7.set({ eqs:LA7 });
+        document.getElementById('your7Feedback').className = 'feedback';
+      });
+      document.getElementById('your7Check').addEventListener('click', function(){
+        var d = mainPlane7.derived(), fb = document.getElementById('your7Feedback');
+        var ok = d.sol && Math.abs(d.sol.x - 3) < 1e-9 && Math.abs(d.sol.y - 2) < 1e-9;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ b = ' + colHTML(4, 1, AMBER, true) +
+            '：3 份行 1 加 2 份行 2。在左邊，兩條線在 (3, 2) 相交。'
+          : (d.sol
+              ? '還沒到。現在 x = ' + fmtCD(d.sol.x) + '、y = ' + fmtCD(d.sol.y) +
+                '。b 必須是 3·' + colHTML(2, -1, COL1C, true) + ' + 2·' + colHTML(-1, 2, COL2C, true) + '。'
+              : '移動 b，讓兩條線相交。');
+      });
+    } },
+  { kicker:'第 9 步 · 第二個聯立方程式', title:'另一個聯立方程式，兩張圖',
+    body:'<p>第二個聯立方程式：第二章的那個謎題。<b>x + y = 5</b>，和 <b>x − y = 1</b>（按下方按鈕，一步一步看）。</p>' +
+      '<p>直著讀：x 的行是 ' + colHTML(1, 1, COL1C, true) + '，y 的行是 ' +
+      colHTML(1, -1, COL2C, true) + '，b 是 ' + colHTML(5, 1, AMBER, true) + '。</p>' +
+      '<p>列圖像裡，兩條線在 <b>(3, 2)</b> 相交。行向量圖像裡：3 份行 1 是 ' +
+      colHTML(3, 3, COL1C, true) + '，2 份行 2 是 ' + colHTML(2, -2, COL2C, true) +
+      '，加起來是 ' + colHTML(5, 1, AMBER, true) + '。那正是 b。</p>' +
+      '<div class="try"><b>3 和 2，兩張圖都一樣。</b></div>',
+    presets:[
+      ['直著讀：三個行', function(){
+        mainPlane7.set({ hl:'all', showMix:false, dimRow:false, dimCol:false }); }],
+      ['列圖像：交點 (3, 2)', function(){
+        mainPlane7.set({ hl:null, showMix:false, dimRow:false, dimCol:true }); }],
+      ['行向量圖像：3 份加 2 份', function(){
+        mainPlane7.set({ hl:null, showMix:true, dimRow:true, dimCol:false }); }],
+      ['兩邊一起看', function(){
+        mainPlane7.set({ hl:null, showMix:true, dimRow:false, dimCol:false }); }]
+    ],
+    apply:function(){ setStep7Plane({ eqs:[[1,1,5],[1,-1,1]], eqBar:'both', hl:'all', showMix:false }); } },
+  { kicker:'第 10 步 · 行排成一線', title:'行向量排成一線：沒有組合到得了 b',
+    body:'<p>如果兩個行向量指向同一個方向呢？取 <b>x + 2y = 3</b>，和 <b>2x + 4y = 1</b>。</p>' +
+      '<p>兩個行向量是 ' + colHTML(1, 2, COL1C, true) + ' 和 ' + colHTML(2, 4, COL2C, true) +
+      '：第二個是第一個的兩倍。它們所有的組合都落在同一條線上，而 b = ' +
+      colHTML(3, 1, AMBER, true) + ' 不在那條線上。沒有組合到得了它。</p>' +
+      '<p>列圖像說的也一樣：兩條線<b>平行</b>，永遠不相交。</p>' +
+      '<div class="try"><b>沒有解——用兩種看法都看得出來。</b></div>',
+    presets:[
+      ['行向量圖像：組合只在一條線上', function(){
+        mainPlane7.set({ dimRow:true, dimCol:false }); }],
+      ['列圖像：兩條線平行', function(){
+        mainPlane7.set({ dimRow:false, dimCol:true }); }],
+      ['兩邊一起看', function(){
+        mainPlane7.set({ dimRow:false, dimCol:false }); }]
+    ],
+    apply:function(){ setStep7Plane({ eqs:[[1,2,3],[2,4,1]], eqBar:'amt',
+      showMix:false, latticeLine:true }); } },
+  { kicker:'第 11 步 · 小測驗', title:'小測驗：湊出 b 的組合',
+    body:'<p>每個行向量要取多少，才能湊成 b？</p>' +
+      '<p class="math" style="font-size:1.15rem">x·' + colHTML(2, 1, COL1C, true) +
+      ' + y·' + colHTML(1, 3, COL2C, true) + ' = ' + colHTML(5, 5, AMBER, true) + '</p>' +
+      '<p class="qtext">x = <input class="blank" id="q7bX" inputmode="numeric" aria-label="x 的值">' +
+      '&nbsp;&nbsp; y = <input class="blank" id="q7bY" inputmode="numeric" aria-label="y 的值"></p>' +
+      '<div class="action-row"><button class="btn" id="q7bCheck" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q7bFeedback"></div>',
+    apply:function(){
+      setStep7Plane({ eqs:[[2,1,5],[1,3,5]], showRow:false, showMix:false, eqBar:'col',
+        readoutText:'<p>上面那一列：2x + y = 5。下面那一列：x + 3y = 5。先試試小的整數。</p>' });
+      document.getElementById('q7bCheck').addEventListener('click', function(){
+        var fb = document.getElementById('q7bFeedback');
+        var ok = readBlank('q7bX') === 2 && readBlank('q7bY') === 1;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        if (ok){
+          fb.innerHTML = '答對了 ✓ 2·' + colHTML(2, 1, COL1C, true) + ' + 1·' +
+            colHTML(1, 3, COL2C, true) + ' = ' + colHTML(5, 5, AMBER, true) +
+            '（上面 4 + 1 = 5，下面 2 + 3 = 5）。';
+          mainPlane7.set({ showMix:true, eqBar:'amt', readoutText:null });
+        } else {
+          fb.innerHTML = '還不對。提示：上面 2x + y = 5，下面 x + 3y = 5。試試 y = 1：上面就需要 2x = 4。';
+        }
+      });
+    } }
+];
+var curStep7 = 0;
+var step7Dots = document.getElementById('step7Dots');
+STEPS7.forEach(function(_, i){
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i+1) + ' 步');
+  b.addEventListener('click', function(){ goStep7(i); });
+  step7Dots.appendChild(b);
+});
+function goStep7(i){
+  curStep7 = clamp(i, 0, STEPS7.length - 1);
+  var s = STEPS7[curStep7];
+  document.getElementById('step7Kicker').textContent = s.kicker;
+  document.getElementById('step7Title').textContent = s.title;
+  document.getElementById('step7Body').innerHTML = s.body;
+  var row = document.getElementById('preset7Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step7Dots.querySelectorAll('button').forEach(function(b, idx){ b.classList.toggle('on', idx === curStep7); });
+  document.getElementById('step7Prev').disabled = curStep7 === 0;
+  document.getElementById('step7Next').textContent = curStep7 === STEPS7.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step7Prev').addEventListener('click', function(){ goStep7(curStep7 - 1); });
+document.getElementById('step7Next').addEventListener('click', function(){
+  if (curStep7 === STEPS7.length - 1) document.getElementById('summary7').scrollIntoView({behavior:'smooth'});
+  else goStep7(curStep7 + 1);
+});
+
+/* ---- 章末練習第 1 組：直著讀（原站 READ1） ---- */
+(function(){
+  var READ7 = [
+    { sys:'x + 3y = 5，&nbsp;&nbsp;2x − y = 3', cols:[[1,2],[3,-1],[5,3]] },
+    { sys:'4x − y = 1，&nbsp;&nbsp;x + 5y = −2', cols:[[4,1],[-1,5],[1,-2]] },
+    { sys:'y = 3，&nbsp;&nbsp;2x − y = 0', cols:[[0,2],[1,-1],[3,0]] }
+  ];
+  var host = document.getElementById('readQuiz7');
+  READ7.forEach(function(item, qi){
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext">第 ' + (qi+1) + ' 題：把這個聯立方程式直著讀——' +
+      '<span class="math">' + item.sys + '</span></div>' +
+      readColsHTML('read7_' + qi) +
+      '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+      '<div class="feedback"></div>';
+    var fb = div.querySelector('.feedback');
+    div.querySelector('button').addEventListener('click', function(){
+      var got = [
+        [readBlank('read7_' + qi + 'XTop'), readBlank('read7_' + qi + 'XBot')],
+        [readBlank('read7_' + qi + 'YTop'), readBlank('read7_' + qi + 'YBot')],
+        [readBlank('read7_' + qi + 'BTop'), readBlank('read7_' + qi + 'BBot')]
+      ];
+      var ok = got.every(function(g, j){ return g[0] === item.cols[j][0] && g[1] === item.cols[j][1]; });
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+      if (ok){
+        fb.innerHTML = '答對了 ✓ x·' + colHTML(item.cols[0][0], item.cols[0][1], COL1C, true) +
+          ' + y·' + colHTML(item.cols[1][0], item.cols[1][1], COL2C, true) +
+          ' = ' + colHTML(item.cols[2][0], item.cols[2][1], AMBER, true) + '。';
+      } else {
+        var names = ['x 的行', 'y 的行', 'b'];
+        var bad = got.map(function(g, j){
+          return (g[0] === item.cols[j][0] && g[1] === item.cols[j][1]) ? null : names[j];
+        }).filter(Boolean);
+        fb.innerHTML = '還不對，看看' + bad.join('、') + '。提示：x 的行取 x 前面的數、y 的行取 y 前面的數、' +
+          'b 取右邊的數，都是第一條方程式在上面。少了字母代表 0；字母單獨出現代表 1（或 −1）。';
+      }
+    });
+    host.appendChild(div);
+  });
+})();
+
+/* ---- 章末練習第 2 組：找出組合（原站 MIXQ） ---- */
+(function(){
+  var MIX7 = [
+    [[1,2],[3,1],2,1], [[1,0],[0,1],4,-3], [[2,1],[-1,1],2,3],
+    [[1,1],[1,-1],4,2], [[3,1],[1,2],1,2], [[2,-1],[-1,2],2,1]
+  ];
+  var host = document.getElementById('mixQuiz7');
+  MIX7.forEach(function(q, qi){
+    var a = q[0], b = q[1], x = q[2], y = q[3];
+    var B = [a[0]*x + b[0]*y, a[1]*x + b[1]*y];
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext math" style="font-style:normal;font-size:1.15rem">第 ' + (qi+1) +
+      ' 題：x·' + colHTML(a[0], a[1], COL1C, true) + ' + y·' + colHTML(b[0], b[1], COL2C, true) +
+      ' = ' + colHTML(B[0], B[1], AMBER, true) + '</div>' +
+      '<div class="qtext">x = <input class="blank" inputmode="numeric" aria-label="x 的值">' +
+      '&nbsp;&nbsp; y = <input class="blank" inputmode="numeric" aria-label="y 的值"></div>' +
+      '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+      '<div class="feedback"></div>';
+    var fb = div.querySelector('.feedback');
+    div.querySelector('button').addEventListener('click', function(){
+      var inputs = div.querySelectorAll('.blank');
+      var ok = parseVal(inputs[0].value) === x && parseVal(inputs[1].value) === y;
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = ok
+        ? '答對了 ✓ ' + fmt(x) + '·' + colHTML(a[0], a[1], COL1C, true) + ' + ' + fmt(y) + '·' +
+          colHTML(b[0], b[1], COL2C, true) + ' = ' + colHTML(B[0], B[1], AMBER, true) + '。'
+        : '還不對。提示：上面 ' + fmt(a[0]) + 'x + ' + fmt(b[0]) + 'y = ' + fmt(B[0]) +
+          '，下面 ' + fmt(a[1]) + 'x + ' + fmt(b[1]) + 'y = ' + fmt(B[1]) + '。兩個都先試試小的整數。';
+    });
+    host.appendChild(div);
+  });
+})();
+
+/* ---- 章末練習第 3 組：是正確的組合嗎（原站 RIGHTQ） ---- */
+(function(){
+  var RIGHT7 = [
+    [[1,2],[3,1],[5,5],2,1], [[2,1],[1,3],[4,7],1,2], [[1,1],[2,-1],[4,1],1,2],
+    [[3,0],[1,2],[5,4],1,2], [[1,-1],[1,1],[0,2],2,1]
+  ];
+  var host = document.getElementById('rightQuiz7');
+  RIGHT7.forEach(function(q, qi){
+    var a = q[0], b = q[1], B = q[2], x = q[3], y = q[4];
+    var got = [a[0]*x + b[0]*y, a[1]*x + b[1]*y];
+    var isRight = got[0] === B[0] && got[1] === B[1];
+    var div = document.createElement('div'); div.className = 'quiz-q';
+    div.innerHTML = '<div class="qtext math" style="font-style:normal;font-size:1.15rem">第 ' + (qi+1) +
+      ' 題：x·' + colHTML(a[0], a[1], COL1C, true) + ' + y·' + colHTML(b[0], b[1], COL2C, true) +
+      ' = ' + colHTML(B[0], B[1], AMBER, true) +
+      '&nbsp;&nbsp;&nbsp;x = ' + fmt(x) + '，y = ' + fmt(y) + '</div>' +
+      '<div class="opts"><button type="button" data-v="y">是</button>' +
+      '<button type="button" data-v="n">不是</button></div><div class="feedback"></div>';
+    var fb = div.querySelector('.feedback');
+    div.querySelectorAll('.opts button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var ok = (btn.dataset.v === 'y') === isRight;
+        div.querySelectorAll('.opts button').forEach(function(x2){ x2.classList.remove('right','wrong'); });
+        btn.classList.add(ok ? 'right' : 'wrong');
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = (ok ? '答對了 ✓ ' : '還不對。') + fmt(x) + '·' +
+          colHTML(a[0], a[1], COL1C, true) + ' + ' + fmt(y) + '·' + colHTML(b[0], b[1], COL2C, true) +
+          ' = ' + colHTML(got[0], got[1], AMBER, true) +
+          (isRight ? '：那正是 b。' : '，不是 b = ' + colHTML(B[0], B[1], AMBER, true) + '。');
+      });
+    });
+    host.appendChild(div);
+  });
+})();
+
+/* ---- 章末練習第 4 組：移動 b（原站 MOVEQ） ---- */
+var MOVEQ7 = [[-1,1],[2,0],[0,-1],[1,1]];
+var move7Idx = 0;
+var movePlane7 = createTwinPlane(document.getElementById('movePlane7'), {
+  eqs: LA7, controls:['b'], drag:['b','lines']
+});
+function loadMove7(i){
+  move7Idx = i;
+  var q = MOVEQ7[i];
+  document.getElementById('move7Task').innerHTML =
+    '<div class="big">第 ' + (i+1) + ' 題（共 ' + MOVEQ7.length + ' 題）</div>' +
+    '<div>移動 b，讓解變成 <b>x = ' + fmt(q[0]) + '、y = ' + fmt(q[1]) + '</b>。</div>';
+  document.getElementById('move7Feedback').className = 'feedback';
+  document.getElementById('move7Next').hidden = true;
+  movePlane7.set({ eqs: LA7, eqBar:'both', controls:['b'], drag:['b','lines'],
+    showRow:true, showCol:true, showMix:true, latticeLine:false,
+    hl:null, focusRow:null, dimRow:false, dimCol:false, note:'', readoutText:null, targetMeet:null });
+}
+document.getElementById('move7Reset').addEventListener('click', function(){ loadMove7(move7Idx); });
+document.getElementById('move7Next').addEventListener('click', function(){ loadMove7(move7Idx + 1); });
+document.getElementById('move7Check').addEventListener('click', function(){
+  var q = MOVEQ7[move7Idx], d = movePlane7.derived();
+  var fb = document.getElementById('move7Feedback');
+  var ok = d.sol && Math.abs(d.sol.x - q[0]) < 1e-9 && Math.abs(d.sol.y - q[1]) < 1e-9;
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  if (ok){
+    fb.innerHTML = '答對了 ✓ b = ' + colHTML(d.b[0], d.b[1], AMBER, true) + '：' +
+      fmt(q[0]) + ' 份行 1 加 ' + fmt(q[1]) + ' 份行 2。' +
+      (move7Idx === MOVEQ7.length - 1 ? ' 四題全過 ☕' : '');
+    if (move7Idx < MOVEQ7.length - 1) document.getElementById('move7Next').hidden = false;
+  } else {
+    fb.innerHTML = d.sol
+      ? '還沒到。現在 x = ' + fmtCD(d.sol.x) + '、y = ' + fmtCD(d.sol.y) +
+        '。b 必須是 ' + fmt(q[0]) + '·' + colHTML(2, -1, COL1C, true) +
+        ' + ' + fmt(q[1]) + '·' + colHTML(-1, 2, COL2C, true) + '。'
+      : '移動 b，讓兩條線相交。';
+  }
+});
+loadMove7(0);
+
+/* ---- 自由探索 ---- */
+var playPlane7 = createTwinPlane(document.getElementById('playPlane7'), {
+  eqs: LA7, controls:['e1','e2','xy'], drag:['b','cols','lines']
+});
+playPlane7.set({ eqBar:'amt' });
+document.getElementById('play7Reset').addEventListener('click', function(){
+  playPlane7.set({ eqs: LA7 });
+});
+goStep7(0);
+
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -4832,7 +5782,10 @@ var CHAPTER_META = {
      eq:'<span>v + w</span><span class="arrow">·</span><span>c·v</span><span class="arrow">⇄</span><span>數字與箭頭</span>', mins:'約 10 分鐘'},
   6:{title:'線性組合', sub:'中文互動線性代數 · 第一單元 第六章',
      lede:'把兩個向量各自伸縮，再相加：c·v + d·w。換一組 c、d 就換一個點；反過來，給一個點，也能找回 c 和 d。這一個想法貫穿整個線性代數。',
-     eq:'<span>c·v + d·w</span><span class="arrow">⇄</span><span>先伸縮，再相加</span>', mins:'約 10 分鐘'}
+     eq:'<span>c·v + d·w</span><span class="arrow">⇄</span><span>先伸縮，再相加</span>', mins:'約 10 分鐘'},
+  7:{title:'行向量圖像', sub:'中文互動線性代數 · 第一單元 第七章',
+     lede:'同一個聯立方程式，換一個讀法：不橫著讀每一列，而是直著讀每一行。解不再只是兩條線的交點，也是把兩個行向量湊成 b 的那個組合。',
+     eq:'<span>x·</span><span class="colvec sm" style="color:#7fd6a4"><span>2</span><span>−1</span></span><span> + y·</span><span class="colvec sm" style="color:#d3a6e8"><span>−1</span><span>2</span></span><span class="arrow">=</span><span class="colvec sm" style="color:#eab54d"><span>0</span><span>3</span></span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -4841,6 +5794,7 @@ function showChapter(n, scroll){
   document.getElementById('ch4View').hidden = n !== 4;
   document.getElementById('ch5View').hidden = n !== 5;
   document.getElementById('ch6View').hidden = n !== 6;
+  document.getElementById('ch7View').hidden = n !== 7;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -4849,7 +5803,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -4870,6 +5824,7 @@ if (location.hash === '#ch3' || location.hash === '#chapter3') showChapter(3, fa
 if (location.hash === '#ch4' || location.hash === '#chapter4') showChapter(4, false);
 if (location.hash === '#ch5' || location.hash === '#chapter5') showChapter(5, false);
 if (location.hash === '#ch6' || location.hash === '#chapter6') showChapter(6, false);
+if (location.hash === '#ch7' || location.hash === '#chapter7') showChapter(7, false);
 
 </script>
 </body>
