@@ -347,6 +347,15 @@ footer p{margin:4px 0}
   .matrix .entry{min-width:1.4em}
 }
 
+/* 第十二章：三個平面，一個交點 */
+.sys12{display:grid;gap:2px}
+.sys12 .eqline{font-family:"Noto Serif TC",serif;font-size:clamp(1.25rem,4.5vw,1.7rem);font-weight:700;line-height:1.55}
+.sys12 .eqline.dim{opacity:.32}
+.sys12 .coef12{padding:0 .08em;border-radius:8px}
+.sys12 .coef12.editable{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;background:rgba(201,138,44,.14)}
+.space12-svg{cursor:grab}
+.space12-svg:active{cursor:grabbing}
+
 /* 第十一章：空間中的平面 */
 .eq11 .coef11{padding:0 .1em;border-radius:8px}
 .eq11.entry-live .coef11{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -398,6 +407,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="9" aria-pressed="false">第九章 · 矩陣乘向量，兩種看法</button>
       <button type="button" data-chapter-btn="10" aria-pressed="false">第十章 · 一個矩陣移動整個平面</button>
       <button type="button" data-chapter-btn="11" aria-pressed="false">第十一章 · 三個未知數：空間中的平面</button>
+      <button type="button" data-chapter-btn="12" aria-pressed="false">第十二章 · 三個平面，一個交點</button>
     </div>
   </header>
 
@@ -1420,15 +1430,107 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play11Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章預告 · 第十二章（製作中）</div>
+      <div class="k">下一章 · 第十二章</div>
       <h3>三個平面，一個交點</h3>
       <p>這一章一條方程式是一張平面。下一章：三條方程式、三張平面，和它們共同相交的那一個點。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="10" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十章〈一個矩陣移動整個平面〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="12" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈三個平面，一個交點〉→</button><button class="btn ghost" type="button" data-goto-chapter="10" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十章〈一個矩陣移動整個平面〉</button></div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ================= 第十二章 ================= -->
+  <div id="ch12View" hidden>
+  <section class="block" id="chapter12">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">第二章裡，兩條方程式必須同時成立：每條是一條直線，答案是兩條線相交的那個點。現在換成<b>三條方程式、三個未知數</b> <span class="math">x</span>、<span class="math">y</span>、<span class="math">z</span>：每條方程式是空間中的一張<b>平面</b>，三張平面共同相交的那一個點，就是同時解開三條方程式的那一組數字。顏色整章固定：第一張平面<span style="color:#2f6fb2;font-weight:900">藍色</span>、第二張<span style="color:#b4552d;font-weight:900">磚紅色</span>、第三張<span style="color:#2e8b6e;font-weight:900">綠色</span>。圖可以拖著轉，換個角度看空間。</p>
+    <div class="card">
+      <div class="step-layout" style="grid-template-columns:1fr">
+        <div style="max-width:780px">
+          <div class="step-kicker" id="step12Kicker"></div>
+          <h3 class="step-title" id="step12Title"></h3>
+          <div class="step-body" id="step12Body"></div>
+          <div class="preset-row" id="preset12Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainSpace12"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step12Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step12Dots"></div>
+        <button class="nav-btn primary" id="step12Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary12">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 一組三元組，三條都要成立</h3><p>三條方程式、三個未知數，問的是一組三元組 <span class="math">(x, y, z)</span>，讓三條方程式<b>同時</b>成立。三條中兩條成立，不夠。</p></div>
+        <div class="sum-item"><h3>2 · 每條方程式是一張平面</h3><p>每條方程式是空間中的一張<b>平面</b>。兩張平面通常相交於<b>一條直線</b>——那條線上的每個點，都解開前兩條方程式。</p></div>
+        <div class="sum-item"><h3>3 · 第三張平面切出一個點</h3><p>第三張平面通常正好切過那條線於<b>一個點</b>：那就是解。把解代回每一條方程式檢查。</p></div>
+        <div class="sum-item"><h3>4 · 也可能沒有點，或一整條線</h3><p>三張平面也可能<b>完全不相交</b>（沒有解），或<b>共有一整條線</b>（無限多組解）。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice12">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先判斷點解不解得開整個聯立方程式、再找三張平面的交點、再判斷是一個點、沒有點還是一整條線、最後自己動手移動平面。答錯都有說明，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 這個點解得開嗎？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">聯立方程式：<span class="math">x + y + z = 6，2x − y = 0，z = 3</span>。這個點三條都解得開嗎？</p>
+      <div id="sysSQuiz12"></div>
+      <p class="sec-intro" style="margin:18px 0 6px">換一個聯立方程式：<span class="math">x = 2，y + z = 1，x + y = 0</span>。這個點三條都解得開嗎？</p>
+      <div id="sysTQuiz12"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 找交點</h3>
+      <p class="sec-intro" style="margin-bottom:6px">找出三張平面相交的那個點。先從寫出一個字母的那條方程式開始。</p>
+      <div id="meetQuiz12"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 一個點、沒有點，還是一整條線？</h3>
+      <div id="kindQuiz12"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 移動平面</h3>
+      <div class="two-col" style="grid-template-columns:1fr">
+        <div>
+          <div class="task-box" id="move12Task"></div>
+          <p style="color:var(--muted);margin:0">上下拖方程式裡亮起來的數字，或拖平面本身讓它滑動；拖圖的其他地方可以轉動空間。</p>
+          <div class="action-row">
+            <button class="btn" id="move12Check" type="button">檢查</button>
+            <button class="btn ghost" id="move12Reset" type="button">重來</button>
+            <button class="btn ghost" id="move12Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="move12Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="moveSpace12"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground12">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的三張平面。改任何數字、拖平面讓它滑動、轉動空間，看它們在哪裡相交。這裡不判對錯。試試看：把交點移到 (1, 1, 1)、讓兩張平面平行、讓三張共有一整條線。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playSpace12"></div>
+      <div class="action-row"><button class="btn ghost" id="play12Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章預告 · 第十三章（製作中）</div>
+      <h3>空間中的三個行向量</h3>
+      <p>下一章：同樣三條方程式，換個讀法——直著讀每一行，變成空間中的三支箭頭。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="11" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十一章〈三個未知數：空間中的平面〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十一章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十二章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -1892,8 +1994,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 11){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 12){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -10455,6 +10557,1031 @@ document.getElementById('play11Reset').addEventListener('click', function(){
 goStep11(0);
 
 
+
+/* ================= 第十二章：三個平面，一個交點 =================
+   結構、步驟順序、範例數字與練習設計比照原站第十二章
+   Three Planes, One Point，以繁體中文重講。
+   台灣用語：橫的一排叫「列」（row），直的一排叫「行」（column）。 */
+var PLANE12 = ['#2f6fb2', '#b4552d', '#2e8b6e'];   /* 三張平面 */
+var LEC12 = [[2,-1,0,0], [-1,2,-1,-1], [0,-3,4,4]];  /* 原站範例（Strang 第一講） */
+function eqsCopy12(eqs){ return eqs.map(function(e){ return e.slice(); }); }
+function eqHTML12(eq, idx, editable){
+  var syms = ['x', 'y', 'z'], out = '';
+  function span(j, body){
+    var ed = editable && editable(idx, j);
+    return '<span class="coef12' + (ed ? ' editable' : '') + '" data-eq="' + idx +
+      '" data-entry="' + j + '"' + (ed ? ' tabindex="0" role="button" aria-label="第 ' +
+      (idx+1) + ' 條方程式的數字，上下拖動改數字" title="上下拖動改數字"' : '') +
+      '>' + body + '</span>';
+  }
+  for (var j = 0; j < 3; j++){
+    var coef = eq[j], body;
+    if (coef === 0) body = '<span class="zero">0' + syms[j] + '</span>';
+    else if (Math.abs(coef) === 1) body = syms[j];
+    else body = fmt(Math.abs(coef)) + syms[j];
+    out += (j === 0 ? (coef < 0 ? '−' : '') : (coef < 0 ? ' − ' : ' + ')) + span(j, body);
+  }
+  out += ' = ' + span(3, fmt(eq[3]));
+  return out;
+}
+/* 解三條方程式：一個點 / 沒有點 / 一整條線（或一整張平面） */
+function solve12(eqs){
+  var M = eqs.map(function(e){ return e.slice(); }), piv = [], r = 0;
+  for (var c = 0; c < 3 && r < 3; c++){
+    var sel = -1, best = 1e-9;
+    for (var i = r; i < 3; i++)
+      if (Math.abs(M[i][c]) > best){ best = Math.abs(M[i][c]); sel = i; }
+    if (sel < 0) continue;
+    var tmp = M[r]; M[r] = M[sel]; M[sel] = tmp;
+    var d = M[r][c];
+    for (var j = c; j < 4; j++) M[r][j] /= d;
+    for (var i2 = 0; i2 < 3; i2++){
+      if (i2 === r || !M[i2][c]) continue;
+      var f = M[i2][c];
+      for (var j2 = c; j2 < 4; j2++) M[i2][j2] -= f * M[r][j2];
+    }
+    piv.push(c); r++;
+  }
+  for (var i3 = 0; i3 < 3; i3++)
+    if (!M[i3][0] && !M[i3][1] && !M[i3][2] && Math.abs(M[i3][3]) > 1e-9)
+      return { kind: 'none' };
+  if (piv.length === 3){
+    var p = [0, 0, 0];
+    piv.forEach(function(c, i){ p[c] = M[i][3]; });
+    return { kind: 'point', p: p.map(function(v){
+      return Math.round(v * 1000) / 1000; }) };
+  }
+  return { kind: piv.length === 2 ? 'line' : 'plane' };
+}
+/* 兩張平面的交線，裁進立方體 [-R,R]^3 */
+function pairLine12(e1, e2, R){
+  var n1 = e1.slice(0, 3), n2 = e2.slice(0, 3);
+  var dir = [n1[1]*n2[2]-n1[2]*n2[1], n1[2]*n2[0]-n1[0]*n2[2],
+             n1[0]*n2[1]-n1[1]*n2[0]];
+  var dl = Math.hypot(dir[0], dir[1], dir[2]);
+  if (dl < 1e-9) return null;
+  dir = dir.map(function(v){ return v / dl; });
+  /* 交線上一點：解 n1·p=d1、n2·p=d2，取離原點最近者 */
+  var a = n1[0]*n1[0]+n1[1]*n1[1]+n1[2]*n1[2],
+      b = n1[0]*n2[0]+n1[1]*n2[1]+n1[2]*n2[2],
+      c = n2[0]*n2[0]+n2[1]*n2[1]+n2[2]*n2[2],
+      det = a*c - b*b;
+  if (Math.abs(det) < 1e-9) return null;
+  var u = (e1[3]*c - e2[3]*b) / det, v = (e2[3]*a - e1[3]*b) / det;
+  var p0 = [0,1,2].map(function(j){ return u*n1[j] + v*n2[j]; });
+  var t0 = -1e9, t1 = 1e9;
+  for (var j2 = 0; j2 < 3; j2++){
+    if (Math.abs(dir[j2]) < 1e-12){
+      if (p0[j2] < -R || p0[j2] > R) return null;
+    } else {
+      var ta = (-R - p0[j2]) / dir[j2], tb = (R - p0[j2]) / dir[j2];
+      t0 = Math.max(t0, Math.min(ta, tb));
+      t1 = Math.min(t1, Math.max(ta, tb));
+    }
+  }
+  if (t0 > t1) return null;
+  return [[0,1,2].map(function(j){ return p0[j] + dir[j]*t0; }),
+          [0,1,2].map(function(j){ return p0[j] + dir[j]*t1; })];
+}
+
+/* 空間元件：三條方程式 + 三張平面。
+   改數字平面跟著動、拖平面數字跟著改、拖背景轉動空間，雙向連動。 */
+function createSpace12(root, opts){
+  opts = opts || {};
+  var state = {
+    eqs: eqsCopy12(LEC12), visible: [true, true, true], focus: null,
+    showMeet: true, meetLabel: true, showLines: true,
+    editable: null,          /* null | 'rhs' | 'all' | [[eq,entry],...] */
+    points: [], extraLines: [],
+    view: { yaw: 30, pitch: 24 },
+    note: '', readoutText: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="sys12" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<svg class="plane-svg space12-svg" viewBox="0 0 640 480" role="img" ' +
+    'aria-label="空間中的三張平面與它們的交點"></svg>' +
+    '<div class="drag-hint"></div><div class="readout"></div>';
+  var sysEl = root.querySelector('.sys12'), noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('.space12-svg'), hintEl = root.querySelector('.drag-hint');
+  var readoutEl = root.querySelector('.readout');
+  var R = 4, animToken = 0, lastPolys = [null, null, null];
+
+  function isEditable(i, j){
+    if (!state.editable) return false;
+    if (state.editable === 'all') return true;
+    if (state.editable === 'rhs') return j === 3;
+    return state.editable.some(function(k){ return k[0] === i && k[1] === j; });
+  }
+  function clampEntry(j, v){
+    return j === 3 ? clamp(Math.round(v), -12, 12)
+                   : clamp(Math.round(v), -5, 5);
+  }
+  function setEntry(i, j, val){
+    var v = clampEntry(j, val);
+    if (state.eqs[i][j] === v) return;
+    animToken++;
+    state.eqs[i][j] = v;
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  function set(patch){
+    animToken++;
+    for (var k in patch){
+      if (k === 'eqs') state.eqs = eqsCopy12(patch.eqs);
+      else if (k === 'view') state.view = { yaw: patch.view.yaw, pitch: patch.view.pitch };
+      else state[k] = patch[k];
+    }
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  function reducedMotion(){
+    return window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function animateEqs(target, dur){
+    var from = eqsCopy12(state.eqs);
+    if (reducedMotion() || !dur){ state.eqs = eqsCopy12(target); render(); return; }
+    var token = ++animToken, t0 = null;
+    function frame(ts){
+      if (token !== animToken) return;
+      if (!t0) t0 = ts;
+      var q = Math.min(1, (ts - t0) / dur);
+      var e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2) / 2;
+      state.eqs = from.map(function(eq, i){
+        return eq.map(function(v, j){ return v + (target[i][j] - v) * e; });
+      });
+      render();
+      if (q < 1) requestAnimationFrame(frame);
+      else { state.eqs = eqsCopy12(target); render(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  function animateView(target, dur){
+    var from = { yaw: state.view.yaw, pitch: state.view.pitch };
+    var to = { yaw: target.yaw != null ? target.yaw : from.yaw,
+               pitch: target.pitch != null ? target.pitch : from.pitch };
+    if (reducedMotion() || !dur){ state.view = to; render(); return; }
+    var token = ++animToken, t0 = null;
+    function frame(ts){
+      if (token !== animToken) return;
+      if (!t0) t0 = ts;
+      var q = Math.min(1, (ts - t0) / dur);
+      var e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2) / 2;
+      state.view = { yaw: from.yaw + (to.yaw - from.yaw) * e,
+                     pitch: from.pitch + (to.pitch - from.pitch) * e };
+      render();
+      if (q < 1) requestAnimationFrame(frame);
+      else { state.view = to; render(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  sysEl.addEventListener('pointerdown', function(ev){
+    var t = ev.target.closest ? ev.target.closest('[data-entry]') : null;
+    if (!t) return;
+    var i = +t.dataset.eq, j = +t.dataset.entry;
+    if (!isEditable(i, j)) return;
+    ev.preventDefault();
+    var startY = ev.clientY, startV = state.eqs[i][j];
+    function move(e){ setEntry(i, j, startV + Math.round((startY - e.clientY) / 16)); }
+    function up(){
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    }
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  });
+  sysEl.addEventListener('keydown', function(ev){
+    var t = ev.target.closest ? ev.target.closest('[data-entry]') : null;
+    if (!t) return;
+    var i = +t.dataset.eq, j = +t.dataset.entry;
+    if (!isEditable(i, j)) return;
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown'){
+      ev.preventDefault();
+      setEntry(i, j, state.eqs[i][j] + (ev.key === 'ArrowUp' ? 1 : -1));
+    }
+  });
+
+  function basis12(view){
+    var Y = view.yaw * Math.PI / 180, P = view.pitch * Math.PI / 180;
+    return [
+      [Math.cos(Y), -Math.sin(Y) * Math.sin(P)],
+      [-Math.sin(Y), -Math.cos(Y) * Math.sin(P)],
+      [0, -Math.cos(P)]
+    ];
+  }
+  function pointInPoly12(x, y, poly){
+    var inside = false;
+    for (var i = 0, k = poly.length - 1; i < poly.length; k = i++){
+      var xi = poly[i][0], yi = poly[i][1], xk = poly[k][0], yk = poly[k][1];
+      if ((yi > y) !== (yk > y) &&
+          x < (xk - xi) * (y - yi) / (yk - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+
+  /* 拖圖：拖平面本身讓它滑動（改右邊的數字），拖其他地方轉動空間 */
+  svg.addEventListener('pointerdown', function(ev){
+    ev.preventDefault();
+    svg.setPointerCapture(ev.pointerId);
+    var rect = svg.getBoundingClientRect();
+    var sx = (ev.clientX - rect.left) * 640 / rect.width;
+    var sy = (ev.clientY - rect.top) * 480 / rect.height;
+    var dragIdx = -1;
+    for (var i = 2; i >= 0; i--){
+      if (state.visible[i] && isEditable(i, 3) && lastPolys[i] &&
+          pointInPoly12(sx, sy, lastPolys[i]) &&
+          (state.eqs[i][0] || state.eqs[i][1] || state.eqs[i][2])){
+        dragIdx = i; break;
+      }
+    }
+    var startX = ev.clientX, startY = ev.clientY;
+    var startView = { yaw: state.view.yaw, pitch: state.view.pitch };
+    var startD = dragIdx >= 0 ? state.eqs[dragIdx][3] : 0;
+    var basis = basis12(state.view);
+    var n = dragIdx >= 0 ? state.eqs[dragIdx].slice(0, 3) : [0,0,0];
+    var nScreen = [0, 1].map(function(k){
+      return n[0]*basis[0][k] + n[1]*basis[1][k] + n[2]*basis[2][k];
+    });
+    var nLen2 = n[0]*n[0] + n[1]*n[1] + n[2]*n[2];
+    function move(e){
+      var dx = (e.clientX - startX) * 640 / rect.width;
+      var dy = (e.clientY - startY) * 480 / rect.height;
+      if (dragIdx >= 0){
+        var vx = nScreen[0] * 46 / nLen2, vy = nScreen[1] * 46 / nLen2;
+        var denom = vx*vx + vy*vy;
+        if (denom > 1e-6)
+          setEntry(dragIdx, 3, startD + Math.round((dx*vx + dy*vy) / denom));
+      } else {
+        state.view = { yaw: startView.yaw + dx * .35,
+                       pitch: clamp(startView.pitch + dy * .3, 2, 90) };
+        render();
+      }
+    }
+    function up(){
+      svg.removeEventListener('pointermove', move);
+      svg.removeEventListener('pointerup', up);
+      svg.removeEventListener('pointercancel', up);
+    }
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+  });
+
+  function render(){
+    sysEl.innerHTML = state.eqs.map(function(eq, i){
+      var dim = state.focus != null &&
+        [].concat(state.focus).indexOf(i) < 0;
+      return '<div class="eqline' + (dim ? ' dim' : '') +
+        '" style="color:' + PLANE12[i] + '">' +
+        eqHTML12(eq, i, isEditable) + '</div>';
+    }).join('');
+    noteEl.textContent = state.note || '';
+    var anyRhs = [0,1,2].some(function(i){ return isEditable(i, 3); });
+    hintEl.textContent = state.editable
+      ? '上下拖亮起來的數字' + (anyRhs ? '、拖平面本身讓它滑動' : '') +
+        '；拖圖的其他地方轉動空間'
+      : '拖圖可以轉動空間，換個角度看';
+    svg.style.touchAction = state.editable ? 'none' : 'pan-y';
+    if (state.readoutText != null){
+      readoutEl.style.display = state.readoutText === false ? 'none' : '';
+      if (state.readoutText !== false) readoutEl.innerHTML = state.readoutText;
+    } else {
+      readoutEl.style.display = '';
+      var sol = solve12(state.eqs);
+      if (sol.kind === 'point')
+        readoutEl.innerHTML = '<p>三張平面相交於 <b>' + tri11(sol.p) +
+          '</b>：x = ' + fmt(sol.p[0]) + '、y = ' + fmt(sol.p[1]) +
+          '、z = ' + fmt(sol.p[2]) + '。</p>';
+      else if (sol.kind === 'none')
+        readoutEl.innerHTML = '<p><b>沒有共同交點</b>：沒有任何一組 (x, y, z) 能同時滿足三條方程式。</p>';
+      else if (sol.kind === 'line')
+        readoutEl.innerHTML = '<p>三張平面<b>共有一整條線</b>：線上的每個點都是解，無限多組。</p>';
+      else
+        readoutEl.innerHTML = '<p>三張平面重合（或退化）：解有無限多組。</p>';
+    }
+    drawSpace();
+  }
+
+  function drawSpace(){
+    var basis = basis12(state.view);
+    var scale = 46, cx = 320, cy = 252;
+    function proj(p){
+      return [cx + scale * (p[0]*basis[0][0] + p[1]*basis[1][0] + p[2]*basis[2][0]),
+              cy + scale * (p[0]*basis[0][1] + p[1]*basis[1][1] + p[2]*basis[2][1])];
+    }
+    function depth(p){
+      var Y = state.view.yaw * Math.PI / 180, P = state.view.pitch * Math.PI / 180;
+      return (p[0]*Math.sin(Y) + p[1]*Math.cos(Y)) * Math.cos(P) - p[2]*Math.sin(P);
+    }
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var g = el('g', {}, svg);
+    function line3(p, q, attrs){
+      var a = proj(p), b = proj(q);
+      var at = { x1: a[0], y1: a[1], x2: b[0], y2: b[1] };
+      for (var k in attrs) at[k] = attrs[k];
+      return el('line', at, g);
+    }
+    function poly3(pts, attrs){
+      var at = { points: pts.map(function(p){
+        var s = proj(p); return s[0].toFixed(1) + ',' + s[1].toFixed(1);
+      }).join(' ') };
+      for (var k in attrs) at[k] = attrs[k];
+      return el('polygon', at, g);
+    }
+    function label3(p, text, color, dx, dy, size){
+      var s = proj(p);
+      var t = el('text', { x: s[0] + (dx || 10), y: s[1] + (dy || -10),
+        'class': 'pt-label', fill: color || 'var(--ink)' }, g);
+      if (size) t.setAttribute('style', 'font-size:' + size + 'px');
+      t.textContent = text;
+      return t;
+    }
+    /* 地板（z = 0）與格線 */
+    poly3([[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]],
+      { fill: 'var(--ink)', 'fill-opacity': .045, stroke: 'none' });
+    for (var i = -R; i <= R; i++){
+      if (!i) continue;
+      line3([i,-R,0], [i,R,0], { stroke: 'var(--grid)', 'stroke-width': 1 });
+      line3([-R,i,0], [R,i,0], { stroke: 'var(--grid)', 'stroke-width': 1 });
+    }
+    /* 立方體的邊（淡） */
+    var corners = [];
+    [-1,1].forEach(function(sx){ [-1,1].forEach(function(sy){
+      [-1,1].forEach(function(sz){ corners.push([sx*R, sy*R, sz*R]); });
+    }); });
+    for (var ci = 0; ci < 8; ci++) for (var ck = ci + 1; ck < 8; ck++){
+      var diff = 0;
+      for (var j = 0; j < 3; j++) if (corners[ci][j] !== corners[ck][j]) diff++;
+      if (diff === 1)
+        line3(corners[ci], corners[ck],
+          { stroke: 'var(--grid)', 'stroke-width': 1.2, opacity: .8 });
+    }
+    /* 額外的線（地板上的直線、書脊、角落的邊） */
+    state.extraLines.forEach(function(L){
+      var at = { stroke: L.color || 'var(--ink)',
+                 'stroke-width': L.w || 4, 'stroke-linecap': 'round' };
+      if (L.dash) at['stroke-dasharray'] = L.dash;
+      if (L.opacity != null) at.opacity = L.opacity;
+      line3(L.p, L.q, at);
+    });
+    /* 三張平面（遠的先畫） */
+    lastPolys = [null, null, null];
+    var polys = [0,1,2].map(function(i){
+      if (!state.visible[i]) return null;
+      return planePoly11(state.eqs[i], R);
+    });
+    var order = [0,1,2].filter(function(i){ return polys[i]; })
+      .sort(function(a, b){
+        function cen(i){
+          var pp = polys[i];
+          return [0,1,2].map(function(j){
+            return pp.reduce(function(s, p){ return s + p[j]; }, 0) / pp.length;
+          });
+        }
+        return depth(cen(b)) - depth(cen(a));
+      });
+    order.forEach(function(i){
+      var dim = state.focus != null && [].concat(state.focus).indexOf(i) < 0;
+      poly3(polys[i], { fill: PLANE12[i],
+        'fill-opacity': dim ? .07 : .30,
+        stroke: PLANE12[i], 'stroke-width': dim ? 1.5 : 2.5,
+        opacity: dim ? .45 : 1, 'stroke-linejoin': 'round' });
+      lastPolys[i] = polys[i].map(proj);
+    });
+    /* 兩兩交線 */
+    if (state.showLines){
+      var solKind = solve12(state.eqs).kind;
+      [[0,1],[0,2],[1,2]].forEach(function(pair){
+        if (!state.visible[pair[0]] || !state.visible[pair[1]]) return;
+        var seg = pairLine12(state.eqs[pair[0]], state.eqs[pair[1]], R);
+        if (!seg) return;
+        if (solKind === 'line')
+          line3(seg[0], seg[1], { stroke: 'var(--ink)', 'stroke-width': 5,
+            'stroke-linecap': 'round' });
+        else
+          line3(seg[0], seg[1], { stroke: 'var(--ink)', 'stroke-width': 2.5,
+            'stroke-dasharray': '7 6', opacity: .75,
+            'stroke-linecap': 'round' });
+      });
+    }
+    /* 座標軸 */
+    var axisNames = ['x', 'y', 'z'];
+    for (var aj = 0; aj < 3; aj++){
+      var from = [0,0,0], to = [0,0,0];
+      from[aj] = -R; to[aj] = R + .5;
+      line3(from, to, { stroke: AXC11[aj], 'stroke-width': 3.5,
+        'stroke-linecap': 'round', opacity: .9 });
+      var tip = proj(to);
+      var t = el('text', { x: tip[0] + 6, y: tip[1] + 6, 'class': 'axis-name',
+        fill: AXC11[aj] }, g);
+      t.textContent = axisNames[aj];
+      for (var tk = -R; tk <= R; tk++){
+        if (!tk) continue;
+        var tp = [0,0,0]; tp[aj] = tk;
+        var ts = proj(tp);
+        el('circle', { cx: ts[0], cy: ts[1], r: 2.4, fill: AXC11[aj],
+          opacity: .55 }, g);
+      }
+    }
+    /* 一般的點 */
+    state.points.slice().sort(function(a, b){
+      return depth(b.p) - depth(a.p);
+    }).forEach(function(q){
+      if (q.stem)
+        line3([q.p[0], q.p[1], 0], q.p,
+          { stroke: q.color || 'var(--muted)', 'stroke-width': 2,
+            'stroke-dasharray': '4 4', opacity: .8 });
+      var s = proj(q.p);
+      if (q.ring){
+        el('circle', { cx: s[0], cy: s[1], r: 13, fill: 'none',
+          stroke: 'var(--gold)', 'stroke-width': 3.5,
+          'stroke-dasharray': '5 5' }, g);
+        el('circle', { cx: s[0], cy: s[1], r: 4, fill: 'var(--gold)' }, g);
+      } else {
+        el('circle', { cx: s[0], cy: s[1], r: q.r || 8,
+          fill: q.color || 'var(--ink)', stroke: 'var(--plane)',
+          'stroke-width': 2.5 }, g);
+      }
+      if (q.label)
+        label3(q.p, q.label, q.color || 'var(--ink)',
+          q.dx != null ? q.dx : 11, q.dy != null ? q.dy : -11, q.size);
+    });
+    /* 交點 */
+    if (state.showMeet){
+      var sol = solve12(state.eqs);
+      if (sol.kind === 'point' &&
+          sol.p.every(function(v){ return Math.abs(v) <= R + .6; })){
+        var ms = proj(sol.p);
+        el('circle', { cx: ms[0], cy: ms[1], r: 10, fill: 'var(--ink)',
+          stroke: 'var(--plane)', 'stroke-width': 3 }, g);
+        if (state.meetLabel) label3(sol.p, tri11(sol.p), 'var(--ink)', 13, -13);
+      }
+    }
+  }
+
+  var api = { state: state, set: set, render: render,
+              animateEqs: animateEqs, animateView: animateView };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var mainSpace12 = createSpace12(document.getElementById('mainSpace12'), {});
+function setStep12Space(cfg){
+  var s = mainSpace12.state;
+  s.eqs = eqsCopy12(LEC12); s.visible = [true, true, true]; s.focus = null;
+  s.showMeet = true; s.meetLabel = true; s.showLines = true;
+  s.editable = null; s.points = []; s.extraLines = [];
+  s.view = { yaw: 30, pitch: 24 };
+  s.note = ''; s.readoutText = null;
+  mainSpace12.set(cfg || {});
+}
+var TRY12 = [
+  { p: [0,0,1], label: '(0, 0, 1)', color: 'var(--good)' },
+  { p: [1,2,4], label: '(1, 2, 4)', color: 'var(--bad)', stem: true }
+];
+
+var STEPS12 = [
+  { kicker:'第 1 步 · 三條方程式同時成立', title:'三條方程式，三個未知數',
+    body:'<p>第二章裡，兩條方程式必須同時成立。每條是一條直線，答案是兩條線相交的那個點。</p>' +
+      '<p>現在看三條方程式、三個未知數：</p>' +
+      '<p style="text-align:center" class="math"><span style="color:#2f6fb2">2x − y = 0</span><br>' +
+      '<span style="color:#b4552d">−x + 2y − z = −1</span><br>' +
+      '<span style="color:#2e8b6e">−3y + 4z = 4</span></p>' +
+      '<p>第一條沒有 z：把它讀成 <span class="math">2x − y + 0z = 0</span>。第三條沒有 x。一組<b>解</b>，必須讓<b>三條方程式同時成立</b>。</p>' +
+      '<p>試 <b>(0, 0, 1)</b>：第一條 2·0 − 0 = 0 ✓；第二條 −0 + 2·0 − 1 = −1 ✓；第三條 −3·0 + 4·1 = 4 ✓。三條都成立，所以 (0, 0, 1) 是一組解。</p>' +
+      '<p>再試 <b>(1, 2, 4)</b>：第一條 2 − 2 = 0 ✓；第二條 −1 + 4 − 4 = −1 ✓；第三條 −6 + 16 = 10，不是 4 ✗。<b>三條中兩條成立，不夠</b>——(1, 2, 4) 不是解。</p>',
+    presets:[
+      ['三條方程式', function(){
+        setStep12Space({ visible: [false,false,false], showMeet: false,
+          note: '第一條沒有 z，第三條沒有 x',
+          readoutText: '<p>一組解，必須讓三條方程式同時成立。</p>' }); }],
+      ['試 (0, 0, 1)', function(){
+        setStep12Space({ visible: [false,false,false], showMeet: false,
+          points: [TRY12[0]],
+          note: '2·0 − 0 = 0 ✓　−0 + 0 − 1 = −1 ✓　0 + 4 = 4 ✓',
+          readoutText: '<p><b style="color:var(--good)">(0, 0, 1) 是一組解</b>：三條都成立。</p>' }); }],
+      ['試 (1, 2, 4)', function(){
+        setStep12Space({ visible: [false,false,false], showMeet: false,
+          points: TRY12,
+          note: '2 − 2 = 0 ✓　−1 + 4 − 4 = −1 ✓　−6 + 16 = 10 ✗',
+          readoutText: '<p><b style="color:var(--bad)">(1, 2, 4) 不是解</b>：第三條不成立。三條中兩條，不夠。</p>' }); }]],
+    apply:function(){ setStep12Space({ visible: [false,false,false],
+      showMeet: false, note: '三條方程式、三個未知數',
+      readoutText: '<p>先用代入檢查兩個點，再看圖。</p>' }); } },
+  { kicker:'第 2 步 · 第一張平面', title:'第一張平面：一面牆',
+    body:'<p>現在看圖。每條方程式是一張平面，我們一張一張畫。</p>' +
+      '<p>第一條：<span class="math">2x − y = 0</span>。z 不見了，所以 <b>z 自由</b>，平面直立著，像一面<b>牆</b>。</p>' +
+      '<p>在地板上，它就是第一章那條過原點的直線 <span class="math">2x − y = 0</span>。把這條線<b>站起來</b>，就是第一張平面。</p>' +
+      '<p>我們試過的兩個點都在它上面：(0, 0, 1) 和 (1, 2, 4)——這正是它們都通過第一條檢查的原因。</p>',
+    presets:[
+      ['地板上的直線 2x − y = 0', function(){
+        setStep12Space({ visible: [false,false,false], showMeet: false,
+          focus: 0, view: { yaw: 30, pitch: 52 },
+          extraLines: [{ p: [-2,-4,0], q: [2,4,0], color: PLANE12[0], w: 6 }],
+          note: 'z 不見了，z 自由',
+          readoutText: '<p>在地板上：第一章那條直線 2x − y = 0。</p>' }); }],
+      ['站起來：一面牆', function(){
+        setStep12Space({ visible: [true,false,false], showMeet: false,
+          focus: 0, view: { yaw: 30, pitch: 52 },
+          note: '平面直立著，像一面牆',
+          readoutText: '<p>把直線站起來，就是第一張平面。</p>' });
+        mainSpace12.animateView({ yaw: 30, pitch: 24 }, 1800); }],
+      ['兩個點都在牆上', function(){
+        setStep12Space({ visible: [true,false,false], showMeet: false,
+          focus: 0, points: TRY12,
+          note: '(0, 0, 1) 和 (1, 2, 4) 都在第一張平面上',
+          readoutText: '<p>所以兩個點都通過第一條檢查。</p>' }); }]],
+    apply:function(){ setStep12Space({ visible: [false,false,false],
+      showMeet: false, focus: 0, view: { yaw: 30, pitch: 52 },
+      extraLines: [{ p: [-2,-4,0], q: [2,4,0], color: PLANE12[0], w: 6 }],
+      note: '第一條：2x − y = 0',
+      readoutText: '<p>先看它在地板上的樣子，再站起來。</p>' }); } },
+  { kicker:'第 3 步 · 第二張平面', title:'第二張平面：兩張平面交於一條線',
+    body:'<p>第二條：<span class="math">−x + 2y − z = −1</span>。它與座標軸交在哪裡？</p>' +
+      '<p>在 x 軸上，−x = −1，所以 x = 1；在 y 軸上，2y = −1，所以 y = −½；在 z 軸上，−z = −1，所以 z = 1。三個點，穿過它們的平面，就是第二張。</p>' +
+      '<p><b>兩張平面相交於一條直線</b>（圖上的虛線）。這條線上的每個點，都解開前兩條方程式。我們試的兩個點都在這條線上——所以它們都通過了前兩條檢查。</p>' +
+      '<p>三個未知數、兩條方程式，留下的是一<b>整條線</b>的解。我們需要第三條。</p>',
+    presets:[
+      ['與三條軸的交點', function(){
+        setStep12Space({ visible: [false,false,false], showMeet: false,
+          focus: 1,
+          points: [
+            { p: [1,0,0], label: '(1, 0, 0)', size: 16 },
+            { p: [0,-.5,0], label: '(0, −½, 0)', size: 16, dx: -96 },
+            { p: [0,0,1], label: '(0, 0, 1)', size: 16, dx: -84 } ],
+          note: 'x 軸：x = 1　y 軸：y = −½　z 軸：z = 1',
+          readoutText: '<p>三個點釘住第二張平面。</p>' }); }],
+      ['第二張平面', function(){
+        setStep12Space({ visible: [false,true,false], showMeet: false,
+          focus: 1, note: '穿過三個交點的平面',
+          readoutText: '<p>這就是 −x + 2y − z = −1。</p>' }); }],
+      ['兩張平面：一條交線', function(){
+        setStep12Space({ visible: [true,true,false], showMeet: false,
+          focus: [0,1], points: TRY12,
+          note: '虛線上的每個點，都解開前兩條方程式',
+          readoutText: '<p>兩條方程式，留下一整條線的解。需要第三條。</p>' }); }]],
+    apply:function(){ setStep12Space({ visible: [false,false,false],
+      showMeet: false, focus: 1,
+      points: [
+        { p: [1,0,0], label: '(1, 0, 0)', size: 16 },
+        { p: [0,-.5,0], label: '(0, −½, 0)', size: 16, dx: -96 },
+        { p: [0,0,1], label: '(0, 0, 1)', size: 16, dx: -84 } ],
+      note: '第二條：−x + 2y − z = −1',
+      readoutText: '<p>先找它與三條座標軸的交點。</p>' }); } },
+  { kicker:'第 4 步 · 第三張平面', title:'第三張平面：切出一個點',
+    body:'<p>第三條：<span class="math">−3y + 4z = 4</span>。x 不見了，所以這張平面沿著 x 方向直直延伸，像一條<b>斜坡</b>。它與 z 軸交於 1，與 y 軸交於 −4/3。</p>' +
+      '<p>現在看前兩張平面的交線：第三張平面正好<b>切過</b>這條線，於一個點：<b>(0, 0, 1)</b>。</p>' +
+      '<p>(1, 2, 4) 也在那條線上，但第三張平面錯過了它。只有 (0, 0, 1) 同時在三張平面上。</p>',
+    presets:[
+      ['與座標軸的交點', function(){
+        setStep12Space({ visible: [false,false,false], showMeet: false,
+          focus: 2,
+          points: [
+            { p: [0,0,1], label: '(0, 0, 1)', size: 16, dx: -84 },
+            { p: [0,-4/3,0], label: '(0, −4/3, 0)', size: 16, dx: -116 } ],
+          note: 'x 不見了：沿著 x 方向延伸，像一條斜坡',
+          readoutText: '<p>z 軸交於 1，y 軸交於 −4/3。</p>' }); }],
+      ['第三張平面切過交線', function(){
+        setStep12Space({ focus: null, points: [TRY12[1]],
+          note: '第三張平面切過交線，於 (0, 0, 1)',
+          readoutText: '<p>(1, 2, 4) 在交線上，但不在第三張平面上。</p>' }); }],
+      ['只有一個點在三張平面上', function(){
+        setStep12Space({ note: '(0, 0, 1)：在全部三張平面上',
+          readoutText: '<p><b style="color:var(--good)">三張平面相交於 (0, 0, 1)</b>——這就是解。</p>' }); }]],
+    apply:function(){ setStep12Space({ visible: [false,false,false],
+      showMeet: false, focus: 2,
+      points: [
+        { p: [0,0,1], label: '(0, 0, 1)', size: 16, dx: -84 },
+        { p: [0,-4/3,0], label: '(0, −4/3, 0)', size: 16, dx: -116 } ],
+      note: '第三條：−3y + 4z = 4',
+      readoutText: '<p>x 不見了，平面沿 x 方向延伸。</p>' }); } },
+  { kicker:'第 5 步 · 從各個角度看', title:'從各個角度看',
+    body:'<p>從各個角度看一遍：第一張平面，那面牆，穿過這個點；第二張也是；第三張也是。</p>' +
+      '<p>每一對平面相交於一條線，一共三條線，而<b>三條線都穿過同一個點</b>。</p>' +
+      '<p>那個點就是解：x = 0、y = 0、z = 1。在空間裡，三條方程式的解，就是<b>三張平面相交的那個點</b>。</p>',
+    presets:[
+      ['只看第一張', function(){
+        setStep12Space({ focus: 0, note: '牆 2x − y = 0 穿過 (0, 0, 1)' }); }],
+      ['只看第二張', function(){
+        setStep12Space({ focus: 1, note: '第二張平面也穿過它' }); }],
+      ['只看第三張', function(){
+        setStep12Space({ focus: 2, note: '第三張也穿過它' }); }],
+      ['三條交線，同一個點', function(){
+        setStep12Space({ note: '三張平面相交 → 解' });
+        mainSpace12.animateView({ yaw: 75, pitch: 28 }, 2400);
+        setTimeout(function(){
+          if (curStep12 === 4)
+            mainSpace12.animateView({ yaw: 30, pitch: 24 }, 2000);
+        }, 2600); }]],
+    apply:function(){ setStep12Space({ note: '三張平面、三條交線、一個點' }); } },
+  { kicker:'第 6 步 · 小測驗', title:'小測驗：哪些點解得開三條？',
+    body:'<p>同一個聯立方程式：<span class="math">2x − y = 0，−x + 2y − z = −1，−3y + 4z = 4</span>。哪些點三條都解得開？把每個點代進去檢查。</p>' +
+      '<div id="q12aHost"></div>',
+    apply:function(){
+      setStep12Space({ meetLabel: false,
+        note: '交點先不標名字：自己代入檢查',
+        readoutText: '<p>三條都成立，才算解。</p>' });
+      buildChoice12(document.getElementById('q12aHost'), [
+        { q: '(0, 0, 1)', ans: 'y',
+          why: '0 = 0、−1 = −1、4 = 4。它就是交點。' },
+        { q: '(1, 2, 4)', ans: 'n',
+          why: '前兩條成立，但第三條給出 −6 + 16 = 10，不是 4。' },
+        { q: '(0, 0, 0)', ans: 'n',
+          why: '第一條成立，但第二條給出 0，不是 −1。' },
+        { q: '(1, 2, 0)', ans: 'n',
+          why: '第一條成立（2 − 2 = 0），但第二條給出 −1 + 4 − 0 = 3，不是 −1。' }
+      ], [['y','是'],['n','否']]);
+    } },
+  { kicker:'第 7 步 · 房間的角落', title:'兩面牆和一張天花板',
+    body:'<p>有些聯立方程式比較好懂：<span class="math">x = 1，y = 2，z = 3</span>。</p>' +
+      '<p><span class="math">x = 1</span> 是一面牆；<span class="math">y = 2</span> 是另一面牆，橫著穿過第一面；<span class="math">z = 3</span> 是平的，像高度 3 的天花板。</p>' +
+      '<p>它們相交於一個點，像<b>房間的角落</b>：(1, 2, 3)。當每條方程式只寫出一個字母，答案直接讀出來就好。</p>',
+    presets:[
+      ['x = 1：一面牆', function(){
+        setStep12Space({ eqs: [[1,0,0,1],[0,1,0,2],[0,0,1,3]],
+          visible: [true,false,false], showMeet: false, focus: 0,
+          note: 'x = 1：一面牆',
+          readoutText: '<p>y 和 z 自由，x 必須是 1。</p>' }); }],
+      ['y = 2：另一面牆', function(){
+        setStep12Space({ eqs: [[1,0,0,1],[0,1,0,2],[0,0,1,3]],
+          visible: [true,true,false], showMeet: false, focus: 1,
+          note: 'y = 2：橫著穿過第一面牆',
+          readoutText: '<p>兩面牆相交於一條直立的線。</p>' }); }],
+      ['z = 3：一張天花板', function(){
+        setStep12Space({ eqs: [[1,0,0,1],[0,1,0,2],[0,0,1,3]],
+          focus: 2, note: 'z = 3：高度 3 的天花板',
+          readoutText: '<p>三張平面相交於 (1, 2, 3)，像房間的角落。</p>' }); }],
+      ['讀出答案', function(){
+        setStep12Space({ eqs: [[1,0,0,1],[0,1,0,2],[0,0,1,3]],
+          extraLines: [
+            { p: [1,2,3], q: [-4,2,3], color: 'var(--ink)', w: 3, dash: '2 6' },
+            { p: [1,2,3], q: [1,-4,3], color: 'var(--ink)', w: 3, dash: '2 6' },
+            { p: [1,2,3], q: [1,2,-4], color: 'var(--ink)', w: 3, dash: '2 6' } ],
+          note: '每條方程式寫一個字母：直接讀出來',
+          readoutText: '<p>x = 1、y = 2、z = 3，交點就是 (1, 2, 3)。</p>' }); }]],
+    apply:function(){ setStep12Space({ eqs: [[1,0,0,1],[0,1,0,2],[0,0,1,3]],
+      visible: [false,false,false], showMeet: false,
+      note: 'x = 1，y = 2，z = 3',
+      readoutText: '<p>一張一張把平面放進來。</p>' }); } },
+  { kicker:'第 8 步 · 一步一步找交點', title:'找交點，要多花一點功夫',
+    body:'<p>這一組要多花一點功夫：<span class="math">x + y + z = 3，x − y = 0，z = 1</span>。</p>' +
+      '<p>第三條已經說了 z = 1。第二條說 x − y = 0，所以 x 和 y 是同一個數字。把兩個都代進第一條：x + x + 1 = 3，所以 2x = 2，x = 1。而 y 和 x 一樣：1。</p>' +
+      '<p>交點是 <b>(1, 1, 1)</b>。在圖上：第十一章那張傾斜的平面、站在 x = y 那條線上的直立牆、高度 1 的地板，三張相交於 (1, 1, 1)。</p>' +
+      '<p>代回三條檢查：1 + 1 + 1 = 3 ✓、1 − 1 = 0 ✓、z = 1 ✓。</p>',
+    presets:[
+      ['z = 1', function(){
+        setStep12Space({ eqs: [[1,1,1,3],[1,-1,0,0],[0,0,1,1]],
+          visible: [false,false,true], showMeet: false, focus: 2,
+          note: '第三條已經說了：z = 1',
+          readoutText: '<p>先從寫出一個字母的那條開始。</p>' }); }],
+      ['x − y = 0，所以 x = y', function(){
+        setStep12Space({ eqs: [[1,1,1,3],[1,-1,0,0],[0,0,1,1]],
+          visible: [false,true,true], showMeet: false, focus: 1,
+          note: 'x 和 y 是同一個數字',
+          readoutText: '<p>直立的牆，站在地板上 x = y 那條線上。</p>' }); }],
+      ['x + x + 1 = 3', function(){
+        setStep12Space({ eqs: [[1,1,1,3],[1,-1,0,0],[0,0,1,1]],
+          focus: 0, note: '2x = 2，x = 1；y = x = 1',
+          readoutText: '<p>三張平面相交於 (1, 1, 1)。</p>' }); }],
+      ['代回檢查', function(){
+        setStep12Space({ eqs: [[1,1,1,3],[1,-1,0,0],[0,0,1,1]],
+          note: '1 + 1 + 1 = 3 ✓　1 − 1 = 0 ✓　z = 1 ✓',
+          readoutText: '<p>傾斜的平面、直立的牆、地板，相交於 (1, 1, 1)。</p>' });
+        mainSpace12.animateView({ yaw: 65, pitch: 26 }, 2200);
+        setTimeout(function(){
+          if (curStep12 === 7)
+            mainSpace12.animateView({ yaw: 30, pitch: 24 }, 1800);
+        }, 2400); }]],
+    apply:function(){ setStep12Space({ eqs: [[1,1,1,3],[1,-1,0,0],[0,0,1,1]],
+      visible: [false,false,false], showMeet: false,
+      note: 'x + y + z = 3，x − y = 0，z = 1',
+      readoutText: '<p>一步一步，把交點找出來。</p>' }); } },
+  { kicker:'第 9 步 · 改右邊的數字', title:'改右邊的數字，交點沿線滑動',
+    body:'<p>回到第一組聯立方程式。如果把第三條的右邊從 4 改成 10 呢？</p>' +
+      '<p>只有第三張平面會動：它滑動，前兩張留在原地。所以它們的交線也留在原地，而<b>交點沿著那條線滑動</b>，停在 (1, 2, 4)。</p>' +
+      '<p>記得 (1, 2, 4) 嗎？它只敗在第三條，因為右邊是 4。現在右邊是 10，而 −6 + 16 = 10 ✓。</p>' +
+      '<p>把右邊改回 4，交點就滑回 (0, 0, 1)。</p>',
+    presets:[
+      ['右邊改成 10', function(){
+        setStep12Space({ focus: 2, points: [
+            { p: [0,0,1], label: '(0, 0, 1)', color: 'var(--muted)', size: 16 } ],
+          note: '只有第三張平面滑動' });
+        var t = eqsCopy12(LEC12); t[2][3] = 10;
+        mainSpace12.animateEqs(t, 2200); }],
+      ['停在 (1, 2, 4)', function(){
+        var t = eqsCopy12(LEC12); t[2][3] = 10;
+        setStep12Space({ eqs: t, points: [
+            { p: [0,0,1], label: '(0, 0, 1)', color: 'var(--muted)', size: 16 } ],
+          note: '−3·2 + 4·4 = −6 + 16 = 10 ✓',
+          readoutText: '<p>交點沿著前兩張平面的交線，滑到 (1, 2, 4)。</p>' }); }],
+      ['改回 4', function(){
+        var t = eqsCopy12(LEC12); t[2][3] = 10;
+        setStep12Space({ eqs: t, note: '改回 4，交點滑回 (0, 0, 1)' });
+        mainSpace12.animateEqs(LEC12, 2000); }],
+      ['自己拖拖看', function(){
+        setStep12Space({ editable: 'rhs',
+          note: '只改右邊的數字：交點怎麼動？' }); }]],
+    apply:function(){ setStep12Space({ note: '第三條的右邊是 4',
+      readoutText: '<p>把 4 改成 10，看交點往哪裡走。</p>' }); } },
+  { kicker:'第 10 步 · 換你試試', title:'換你試試：把交點移到 (1, 1, 1)',
+    body:'<p>只改<b>右邊的數字</b>，讓三張平面相交於金色圈圈標出的 <b>(1, 1, 1)</b>。上下拖右邊的數字，或拖平面本身讓它滑動。</p>' +
+      '<div class="action-row"><button class="btn ghost" type="button" id="q12bCheck">檢查</button>' +
+      '<button class="btn ghost" type="button" id="q12bReset">重來</button></div>' +
+      '<div class="feedback" id="q12bFeedback"></div>',
+    apply:function(){
+      function load(){
+        setStep12Space({ editable: 'rhs', showMeet: true,
+          points: [{ p: [1,1,1], ring: true, label: '(1, 1, 1)',
+                     color: 'var(--gold)' }],
+          note: '目標：三張平面相交於 (1, 1, 1)',
+          readoutText: '<p>把 x = y = z = 1 代進每條方程式的左邊：算出來的，就是那張平面需要的右邊數字。</p>' });
+        document.getElementById('q12bFeedback').className = 'feedback';
+      }
+      load();
+      document.getElementById('q12bReset').addEventListener('click', load);
+      document.getElementById('q12bCheck').addEventListener('click', function(){
+        var eqs = mainSpace12.state.eqs;
+        var ok = eqs[0][3] === 1 && eqs[1][3] === 0 && eqs[2][3] === 1;
+        var fb = document.getElementById('q12bFeedback');
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ 右邊是 1、0、1：把 x = y = z = 1 代進左邊，2 − 1 = 1、−1 + 2 − 1 = 0、−3 + 4 = 1。'
+          : '還沒到。把 x = 1、y = 1、z = 1 代進每條方程式的左邊：算出來的，就是那張平面需要的右邊數字。';
+      });
+    } },
+  { kicker:'第 11 步 · 沒有交點', title:'三張平面，也可能完全不相交',
+    body:'<p>三張平面不一定相交於一個點。取 <span class="math">z = 1，z = 3，x = 0</span>：前兩張是地板，一上一下，永遠不相遇——z 不可能同時是 1 和 3。所以沒有任何點同時在三張平面上：<b>沒有解</b>。</p>' +
+      '<p>再看一個更狡猾的：<span class="math">x + z = 2，−x + z = 2，z = 0</span>。每兩張平面都相交，各交於一條線。但從端點看過去，三條線<b>並排延伸，像帳篷的邊</b>，永遠不相遇。</p>' +
+      '<p>代數也同意：前兩條合起來說 z = 2，第三條說 z = 0。又一次，沒有解。</p>',
+    presets:[
+      ['z = 1，z = 3，x = 0', function(){
+        setStep12Space({ eqs: [[0,0,1,1],[0,0,1,3],[1,0,0,0]],
+          focus: [0,1], showMeet: false,
+          note: 'z 同時是 1 和 3？永遠不可能',
+          readoutText: '<p><b style="color:var(--bad)">沒有解</b>：兩張地板永遠不相遇。</p>' }); }],
+      ['帳篷：每兩張都相交', function(){
+        setStep12Space({ eqs: [[1,0,1,2],[-1,0,1,2],[0,0,1,0]],
+          showMeet: false, note: '每兩張平面都相交於一條線',
+          readoutText: '<p>看起來好像應該有交點……</p>' }); }],
+      ['從端點看：三條線並排', function(){
+        setStep12Space({ eqs: [[1,0,1,2],[-1,0,1,2],[0,0,1,0]],
+          showMeet: false, view: { yaw: 0, pitch: 10 },
+          note: '三條線並排延伸，像帳篷的邊，永遠不相遇',
+          readoutText: '<p>前兩條合起來說 z = 2；第三條說 z = 0。<b style="color:var(--bad)">沒有解。</b></p>' }); }]],
+    apply:function(){ setStep12Space({ eqs: [[0,0,1,1],[0,0,1,3],[1,0,0,0]],
+      showMeet: false, note: 'z = 1，z = 3，x = 0',
+      readoutText: '<p>三張平面不一定相交於一個點。</p>' }); } },
+  { kicker:'第 12 步 · 一整條線', title:'三張平面共有一條線',
+    body:'<p>再一個：<span class="math">x − y = 0，y − z = 0，x − z = 0</span>。這三張平面共有一條線，像打開的書共用一條<b>書脊</b>。</p>' +
+      '<p>(1, 1, 1) 在三張平面上；(2, 2, 2) 也是，(−1, −1, −1) 也是。書脊上的每個點都解開三條方程式：<b>無限多組解</b>。</p>' +
+      '<p>所以三張平面可以相交於<b>一個點</b>、<b>完全不相交</b>，或<b>共有一整條線</b>。</p>',
+    presets:[
+      ['三張平面，一條書脊', function(){
+        setStep12Space({ eqs: [[1,-1,0,0],[0,1,-1,0],[1,0,-1,0]],
+          view: { yaw: -25, pitch: 18 }, showMeet: false,
+          note: '像打開的書，共用一條書脊',
+          readoutText: '<p>x = y = z 的那條線，在三張平面上。</p>' }); }],
+      ['沿著書脊看', function(){
+        setStep12Space({ eqs: [[1,-1,0,0],[0,1,-1,0],[1,0,-1,0]],
+          view: { yaw: -25, pitch: 18 }, showMeet: false,
+          note: '從書的端點看過去' });
+        mainSpace12.animateView({ yaw: 45, pitch: 35 }, 2400); }],
+      ['書脊上的點都是解', function(){
+        setStep12Space({ eqs: [[1,-1,0,0],[0,1,-1,0],[1,0,-1,0]],
+          view: { yaw: -25, pitch: 18 }, showMeet: false,
+          points: [
+            { p: [1,1,1], label: '(1, 1, 1)', size: 16 },
+            { p: [2,2,2], label: '(2, 2, 2)', size: 16 },
+            { p: [-1,-1,-1], label: '(−1, −1, −1)', size: 16, dx: -104 } ],
+          note: '1 − 1 = 0，1 − 1 = 0，1 − 1 = 0 ✓',
+          readoutText: '<p>一個點 · 沒有點 · 一整條線</p>' }); }]],
+    apply:function(){ setStep12Space({ eqs: [[1,-1,0,0],[0,1,-1,0],[1,0,-1,0]],
+      view: { yaw: -25, pitch: 18 }, showMeet: false,
+      note: 'x − y = 0，y − z = 0，x − z = 0',
+      readoutText: '<p>三張平面共有一條線。</p>' }); } },
+  { kicker:'第 13 步 · 小測驗', title:'小測驗：一個點、沒有點，還是一整條線？',
+    body:'<p>三張平面相交於一個點、完全不相交，還是共有一整條線？</p>' +
+      '<div id="q12cHost"></div>',
+    apply:function(){
+      setStep12Space({ eqs: [[0,0,1,1],[0,0,1,3],[1,0,0,0]],
+        showMeet: false, note: '兩張地板和一面牆：沒有共同交點',
+        readoutText: '<p>先想圖像，再選答案。</p>' });
+      buildChoice12(document.getElementById('q12cHost'), [
+        { q: 'x = 2，y = −1，z = 0', ans: 'o',
+          why: '每條寫出一個字母：交點 (2, −1, 0)。' },
+        { q: 'z = 1，z = 4，x + y = 0', ans: 'n',
+          why: '兩張地板，z = 1 和 z = 4，永遠不相遇。' },
+        { q: 'x = 0，y = 0，x + y = 0', ans: 'l',
+          why: '三面牆都穿過 z 軸：每個 (0, 0, z) 都是解。' },
+        { q: 'x + y + z = 3，x − y = 0，z = 1', ans: 'o',
+          why: '這是我們剛才的例子：(1, 1, 1)。' }
+      ], [['o','一個點'],['n','沒有點'],['l','一整條線']]);
+    } }
+];
+var curStep12 = 0;
+var step12Dots = document.getElementById('step12Dots');
+STEPS12.forEach(function(_, i){
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i+1) + ' 步');
+  b.addEventListener('click', function(){ goStep12(i); });
+  step12Dots.appendChild(b);
+});
+function goStep12(i){
+  curStep12 = clamp(i, 0, STEPS12.length - 1);
+  var s = STEPS12[curStep12];
+  document.getElementById('step12Kicker').textContent = s.kicker;
+  document.getElementById('step12Title').textContent = s.title;
+  document.getElementById('step12Body').innerHTML = s.body;
+  var row = document.getElementById('preset12Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step12Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep12);
+  });
+  document.getElementById('step12Prev').disabled = curStep12 === 0;
+  document.getElementById('step12Next').textContent =
+    curStep12 === STEPS12.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step12Prev').addEventListener('click', function(){ goStep12(curStep12 - 1); });
+document.getElementById('step12Next').addEventListener('click', function(){
+  if (curStep12 === STEPS12.length - 1)
+    document.getElementById('summary12').scrollIntoView({behavior:'smooth'});
+  else goStep12(curStep12 + 1);
+});
+
+/* ---- 選擇題元件（是/否、一個點/沒有點/一整條線） ---- */
+function buildChoice12(host, items, options){
+  host.innerHTML = '';
+  var wrap = document.createElement('div'); wrap.className = 'fit9';
+  items.forEach(function(q){
+    var row = document.createElement('div'); row.className = 'fitrow';
+    row.innerHTML = '<span class="q math">' + q.q + '</span>' +
+      options.map(function(op){
+        return '<button type="button" data-v="' + op[0] + '">' + op[1] + '</button>';
+      }).join('') +
+      '<span class="why9" hidden></span>';
+    row.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var ok = btn.dataset.v === q.ans;
+        row.querySelectorAll('button').forEach(function(b){
+          b.classList.remove('right', 'wrong');
+        });
+        btn.classList.add(ok ? 'right' : 'wrong');
+        var why = row.querySelector('.why9');
+        why.hidden = false;
+        why.textContent = (ok ? '答對了 ✓ ' : '還不對。') + q.why;
+      });
+    });
+    wrap.appendChild(row);
+  });
+  host.appendChild(wrap);
+}
+
+/* ---- 章末練習第 1 組：點解得開嗎（原站 SQ / TQ） ---- */
+buildChoice12(document.getElementById('sysSQuiz12'), [
+  { q: '(1, 2, 3)', ans: 'y', why: '1 + 2 + 3 = 6、2 − 2 = 0、z = 3。三條都成立。' },
+  { q: '(3, 0, 3)', ans: 'n', why: '第一條成立（6），但 2·3 − 0 = 6，不是 0。' },
+  { q: '(2, 4, 0)', ans: 'n', why: '2 + 4 + 0 = 6、4 − 4 = 0，但 z 是 0，不是 3。三條中兩條，不夠。' },
+  { q: '(1, 2, 0)', ans: 'n', why: '1 + 2 + 0 = 3，不是 6。' }
+], [['y','是'],['n','否']]);
+buildChoice12(document.getElementById('sysTQuiz12'), [
+  { q: '(2, −2, 3)', ans: 'y', why: 'x = 2；−2 + 3 = 1；2 + (−2) = 0。三條都成立。' },
+  { q: '(2, 0, 1)', ans: 'n', why: 'x = 2、0 + 1 = 1，但 2 + 0 = 2，不是 0。' },
+  { q: '(2, −2, 1)', ans: 'n', why: '−2 + 1 = −1，不是 1。' },
+  { q: '(0, 0, 1)', ans: 'n', why: 'x 必須是 2。' }
+], [['y','是'],['n','否']]);
+
+/* ---- 章末練習第 2 組：找交點（原站 MEETQ） ---- */
+(function(){
+  var rows = [
+    { label: 'x = 4，y = −1，z = 2：({0}, {1}, {2})', blanks: [4, -1, 2],
+      why: '每條方程式寫出一個字母：直接讀出來。',
+      hint: '每條方程式已經說了它的字母是多少。' },
+    { label: 'z = 2，y = 3，x + y + z = 6：({0}, {1}, {2})', blanks: [1, 3, 2],
+      why: 'x + 3 + 2 = 6，所以 x = 1。',
+      hint: '把 y = 3、z = 2 代進第三條：x + 5 = 6。' },
+    { label: 'x = 1，x + y = 3，y + z = 5：({0}, {1}, {2})', blanks: [1, 2, 3],
+      why: 'x = 1，所以 y = 2；再來 2 + z = 5，所以 z = 3。',
+      hint: '從 x = 1 開始。第二條給出 y，第三條給出 z。' },
+    { label: 'z = −1，y = 2z，x + y + z = 0：({0}, {1}, {2})', blanks: [3, -2, -1],
+      why: 'y = 2·(−1) = −2；x − 2 − 1 = 0，所以 x = 3。',
+      hint: 'y 是 z 的兩倍，所以 y = −2。再來 x − 2 − 1 = 0。' },
+    { label: 'x − y = 0，z = 2，x + y + z = 8：({0}, {1}, {2})', blanks: [3, 3, 2],
+      why: 'x = y，所以 x + x + 2 = 8，2x = 6，x = 3、y = 3。',
+      hint: 'x 和 y 是同一個數字。再來 x + x + 2 = 8。' }
+  ];
+  var host = document.getElementById('meetQuiz12');
+  host.innerHTML = blankRowsHTML9(rows, 'mq12_') +
+    '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+    '<div class="feedback" id="mq12fb"></div>';
+  host.querySelector('button').addEventListener('click', function(){
+    checkBlankRows9(rows, 'mq12_', 'mq12fb');
+  });
+})();
+
+/* ---- 章末練習第 3 組：一個點、沒有點、一整條線（原站 KINDQ） ---- */
+buildChoice12(document.getElementById('kindQuiz12'), [
+  { q: 'x = 1，y = 1，z = 1', ans: 'o',
+    why: '兩面牆和一張地板：一個角落，(1, 1, 1)。' },
+  { q: 'z = 0，z = 2，x = 5', ans: 'n',
+    why: 'z = 0 和 z = 2 是兩張地板，永遠不相遇。' },
+  { q: 'x = 0，y = 0，2x + 3y = 0', ans: 'l',
+    why: '三面牆都穿過 z 軸：每個 (0, 0, z) 都是解。' },
+  { q: 'x + y + z = 2，x + y + z = 5，y = 1', ans: 'n',
+    why: 'x + y + z 不可能同時是 2 和 5：前兩張平面平行。' },
+  { q: 'y = 0，z = 0，x + y + z = 4', ans: 'o',
+    why: 'y = 0、z = 0，再來 x = 4：交點 (4, 0, 0)。' },
+  { q: 'x − y = 0，y − z = 0，x − z = 0', ans: 'l',
+    why: 'x = y = z：穿過 (1, 1, 1)、(2, 2, 2)、……的那條線。' }
+], [['o','一個點'],['n','沒有點'],['l','一整條線']]);
+
+/* ---- 章末練習第 4 組：移動平面（原站 final4） ---- */
+var MOVEQ12 = [
+  { task: '只改<b>右邊的數字</b>，讓三張平面相交於 <b>(1, 0, 1)</b>。',
+    editable: 'rhs', reset: true,
+    check: function(eqs){
+      return eqs[0][3] === 2 && eqs[1][3] === -2 && eqs[2][3] === 4;
+    },
+    why: '右邊是 2、−2、4：2·1 − 0 = 2、−1 + 0 − 1 = −2、0 + 4 = 4。',
+    fail: '還沒到。把 x = 1、y = 0、z = 1 代進每條方程式的左邊。' },
+  { task: '現在讓它們相交於 <b>(2, 1, 0)</b>（一樣只改右邊的數字）。',
+    editable: 'rhs', reset: false,
+    check: function(eqs){
+      return eqs[0][3] === 3 && eqs[1][3] === 0 && eqs[2][3] === -3;
+    },
+    why: '右邊是 3、0、−3：4 − 1 = 3、−2 + 2 − 0 = 0、−3 + 0 = −3。',
+    fail: '還沒到。把 x = 2、y = 1、z = 0 代進每條方程式的左邊。' },
+  { task: '只改<b>第三條方程式裡 x、y、z 前面的數字</b>，讓沒有任何點同時在三張平面上。',
+    editable: [[2,0],[2,1],[2,2]], reset: false,
+    check: function(eqs){
+      var e = eqs[2];
+      return solve12(eqs).kind === 'none' && (e[0] || e[1] || e[2]);
+    },
+    why: '例如第三條左邊改成 2x − y + 0z：第三張平面就和第一張平行。兩條都說 2x − y 等於某個數字，但數字不同，所以永遠不相遇。',
+    fail: '還沒到。讓第三張平面和第一張平行：把第一條方程式裡 x、y、z 前面的數字抄過來。這樣兩條都說 2x − y 等於某個數字，但數字不同。' }
+];
+var move12Idx = 0;
+var moveSpace12 = createSpace12(document.getElementById('moveSpace12'), {});
+function loadMove12(i, forceReset){
+  move12Idx = i;
+  var q = MOVEQ12[i];
+  document.getElementById('move12Task').innerHTML =
+    '<div class="big">第 ' + (i+1) + ' 題（共 ' + MOVEQ12.length + ' 題）</div>' +
+    '<div>' + q.task + '</div>';
+  document.getElementById('move12Feedback').className = 'feedback';
+  document.getElementById('move12Next').hidden = true;
+  var patch = { visible: [true,true,true], focus: null, showMeet: true,
+    meetLabel: true, showLines: true, editable: q.editable,
+    points: [], extraLines: [], view: { yaw: 30, pitch: 24 },
+    note: '', readoutText: null };
+  if (q.reset || forceReset) patch.eqs = eqsCopy12(LEC12);
+  moveSpace12.set(patch);
+}
+document.getElementById('move12Reset').addEventListener('click', function(){
+  loadMove12(move12Idx, true);
+});
+document.getElementById('move12Next').addEventListener('click', function(){
+  loadMove12(move12Idx + 1, false);
+});
+document.getElementById('move12Check').addEventListener('click', function(){
+  var q = MOVEQ12[move12Idx], eqs = moveSpace12.state.eqs;
+  var ok = q.check(eqs);
+  var fb = document.getElementById('move12Feedback');
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  if (ok){
+    fb.innerHTML = '答對了 ✓ ' + q.why +
+      (move12Idx === MOVEQ12.length - 1 ? ' 三題全過 ☕' : '');
+    if (move12Idx < MOVEQ12.length - 1)
+      document.getElementById('move12Next').hidden = false;
+  } else {
+    fb.innerHTML = q.fail;
+  }
+});
+loadMove12(0, true);
+
+/* ---- 自由探索 ---- */
+var playSpace12 = createSpace12(document.getElementById('playSpace12'), {});
+playSpace12.set({ editable: 'all',
+  note: '試試看：把交點移到 (1, 1, 1)、讓兩張平面平行、讓三張共有一整條線' });
+document.getElementById('play12Reset').addEventListener('click', function(){
+  playSpace12.set({ eqs: eqsCopy12(LEC12), view: { yaw: 30, pitch: 24 },
+    note: '試試看：把交點移到 (1, 1, 1)、讓兩張平面平行、讓三張共有一整條線' });
+});
+goStep12(0);
+
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -10489,7 +11616,10 @@ var CHAPTER_META = {
      eq:'<span>A</span><span class="arrow">⇄</span><span>每一個點同時移動</span>', mins:'約 10 分鐘'},
   11:{title:'三個未知數：空間中的平面', sub:'中文互動線性代數 · 第一單元 第十一章',
      lede:'到目前為止，每條方程式都有兩個未知數，畫出來都是一條直線。多加第三個未知數，直線就變成一張平坦的紙，浮在空間裡——改一個數字，平面就滑動或傾斜。',
-     eq:'<span>x + y + z = 3</span><span class="arrow">⇄</span><span>空間中的一張平面</span>', mins:'約 12 分鐘'}
+     eq:'<span>x + y + z = 3</span><span class="arrow">⇄</span><span>空間中的一張平面</span>', mins:'約 12 分鐘'},
+  12:{title:'三個平面，一個交點', sub:'中文互動線性代數 · 第一單元 第十二章',
+     lede:'三條方程式、三個未知數，是空間中的三張平面。它們共同相交的那一個點，就是同時解開三條方程式的那一組數字——改一個數字，平面滑動，交點沿著交線跟著走。',
+     eq:'<span>三條方程式</span><span class="arrow">⇄</span><span>三張平面，一個交點</span>', mins:'約 14 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -10503,6 +11633,7 @@ function showChapter(n, scroll){
   document.getElementById('ch9View').hidden = n !== 9;
   document.getElementById('ch10View').hidden = n !== 10;
   document.getElementById('ch11View').hidden = n !== 11;
+  document.getElementById('ch12View').hidden = n !== 12;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -10511,7 +11642,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -10537,6 +11668,7 @@ if (location.hash === '#ch8' || location.hash === '#chapter8') showChapter(8, fa
 if (location.hash === '#ch9' || location.hash === '#chapter9') showChapter(9, false);
 if (location.hash === '#ch10' || location.hash === '#chapter10') showChapter(10, false);
 if (location.hash === '#ch11' || location.hash === '#chapter11') showChapter(11, false);
+if (location.hash === '#ch12' || location.hash === '#chapter12') showChapter(12, false);
 
 </script>
 </body>
