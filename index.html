@@ -605,6 +605,44 @@ footer p{margin:4px 0}
   .gj27-table{padding:8px 8px;gap:3px}
   .gj27-cell{font-size:1.15rem;min-height:40px}
 }
+/* 第三十三章：消去法要多少運算（格子、長條圖、金字塔） */
+.cost33-read{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;
+  font-family:"Noto Serif TC",serif;font-weight:900;color:var(--coffee2);font-size:1.12rem;margin:4px 0 8px}
+.cost33-read .ops33{color:var(--accent)}
+.cost33-read .dim33{color:var(--muted);font-size:.98rem}
+.cost33-npill{display:inline-block;min-width:58px;padding:2px 12px;border-radius:999px;
+  border:2px dashed var(--gold);background:var(--card);color:var(--coffee2);
+  cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center}
+.cost33-ctrl{display:grid;grid-template-columns:auto 44px 1fr 44px;gap:10px;align-items:center;
+  background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:10px 0}
+.cost33-ctrl .lab{font-weight:900;font-size:.92rem;white-space:nowrap}
+.cost33-ctrl .pm{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);
+  background:var(--card);color:var(--coffee2);font-size:1.3rem;font-weight:900;line-height:1;padding:0}
+.cost33-ctrl input[type=range]{width:100%;accent-color:var(--accent);height:36px;margin:0;min-width:0}
+.cost33-svg text{font-family:"Noto Sans TC",sans-serif}
+.cost33-svg .num33{font-family:"Noto Serif TC",serif;font-weight:700;fill:var(--coffee2)}
+.cost33-svg .lab33{fill:var(--muted);font-weight:700}
+.cost33-svg .axis33{stroke:var(--axis);stroke-width:2.5;fill:none}
+.cost33-svg .grid33{stroke:var(--grid);stroke-width:1}
+.keep33-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-family:"Noto Serif TC",serif}
+.keep33-table th,.keep33-table td{padding:8px 12px;text-align:right;background:var(--card2);font-weight:700}
+.keep33-table th{color:var(--muted);font-size:.92rem}
+.keep33-table th:first-child,.keep33-table td:first-child{text-align:left;border-radius:10px 0 0 10px}
+.keep33-table th:last-child,.keep33-table td:last-child{border-radius:0 10px 10px 0}
+.keep33-table tr.hl33 td{background:rgba(201,138,44,.22);box-shadow:inset 0 0 0 2px var(--gold)}
+.keep33-barlab{font-weight:900;color:var(--coffee2);margin:16px 0 6px}
+.keep33-barlab .tot33{color:var(--accent)}
+.keep33-bar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1.5px solid var(--line);background:var(--card2)}
+.keep33-bar .segA{background:var(--coffee);opacity:.78}
+.keep33-bar .segB{background:var(--gold)}
+.keep33-bar .segA + .segA{border-left:2px solid var(--card)}
+.keep33-bar .segB + .segB{border-left:2px solid var(--card)}
+.keep33-dim{opacity:.25}
+@media (max-width:520px){
+  .cost33-ctrl{grid-template-columns:auto 40px 1fr 40px;gap:7px;padding:8px}
+  .cost33-ctrl .pm{width:40px;height:40px}
+  .keep33-table th,.keep33-table td{padding:7px 8px;font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -659,6 +697,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="30" aria-pressed="false">第三十章 · A = LU</button>
       <button type="button" data-chapter-btn="31" aria-pressed="false">第三十一章 · 為什麼 L 乾淨、E 不乾淨</button>
       <button type="button" data-chapter-btn="32" aria-pressed="false">第三十二章 · A = LDU</button>
+      <button type="button" data-chapter-btn="33" aria-pressed="false">第三十三章 · 消去法要多少運算？</button>
     </div>
   </header>
 
@@ -3650,16 +3689,114 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play32Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第三十三章（製作中）</div>
+      <div class="k">下一章 · 第四單元 第三十三章</div>
       <h3>消去法要多少運算？</h3>
       <p>做得好——這是第三十二章〈A = LDU〉的結尾。下一章數一數：消去法到底要做多少次運算，矩陣變大時又會變成多少。</p>
       <div class="eqs">A = LDU&nbsp;&nbsp;→&nbsp;&nbsp;消去法要多少運算？</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="31" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十一章〈為什麼 L 乾淨、E 不乾淨〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="33" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈消去法要多少運算？〉→</button><button class="btn ghost" type="button" data-goto-chapter="31" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十一章〈為什麼 L 乾淨、E 不乾淨〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十三章 ================= -->
+  <div id="ch33View" hidden>
+  <section class="block" id="chapter33">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">前面幾章把消去法裝進 <span class="math">L</span>、<span class="math">D</span>、<span class="math">U</span>。這一章換一個問題：消去法到底要做<b>多少次運算</b>？先把符號說清楚：<span class="math">n × n</span> 是 n 列、n 行的正方形矩陣（橫的一排叫<b>列</b>，直的一排叫<b>行</b>）；<span class="math">n³</span> 是 n × n × n。框起來的 <span class="math">n</span> 可以左右拖，滑桿和加減按鈕也能改，手機觸控都行——圖和數字永遠一起變。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step33Kicker"></div>
+          <h3 class="step-title" id="step33Title"></h3>
+          <div class="step-body" id="step33Body"></div>
+          <div class="preset-row" id="preset33Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainCost33"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step33Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step33Dots"></div>
+        <button class="nav-btn primary" id="step33Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary33">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 一次運算</h3><p>主元下方有一個數字改變，就是一次運算：一次乘法加一次減法，或是找乘數的那次除法。</p></div>
+        <div class="sum-item"><h3>2 · 每一步與總數</h3><p><span class="math">k × k</span> 的角落花 <span class="math">(k − 1) · k</span> 次；<span class="math">n × n</span> 全部加起來是 <span class="math">(n³ − n)/3</span>。</p></div>
+        <div class="sum-item"><h3>3 · 大約三分之一個箱子</h3><p>大約 <span class="math">n³/3</span>：<span class="math">n × n × n</span> 箱子的三分之一。<span class="math">n</span> 變兩倍，運算變八倍。</p></div>
+        <div class="sum-item"><h3>4 · b 很便宜</h3><p>右邊 <span class="math">b</span> 只花 <span class="math">n²</span> 次：把 <span class="math">A</span> 分解一次，留著 <span class="math">L</span> 和 <span class="math">U</span>。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b>消去 <span class="math">A</span> 大約花 <span class="math">n³/3</span> 次運算，處理一個新的 <span class="math">b</span> 只花 <span class="math">n²</span> 次——貴的工作做一次，便宜的工作重複做。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice33">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先數一步，再數整個消去法，接著用 <span class="math">n³/3</span> 和 <span class="math">n²</span> 估計、比較 <span class="math">A</span> 與 <span class="math">b</span>，最後親手改 <span class="math">n</span> 找出答案。答錯都有提示，可以再試；「大約」的題目，接近正確值也算對。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 數一步</h3>
+      <p class="sec-intro" style="margin-bottom:6px">一步的運算次數：主元下方的列數，乘以每一列的數字個數。</p>
+      <div id="stage33"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 數整個消去法</h3>
+      <p class="sec-intro" style="margin-bottom:6px">把每一步加起來，或用 <span class="math">(n³ − n)/3</span>。</p>
+      <div id="total33"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 估計與比較</h3>
+      <p class="sec-intro" style="margin-bottom:6px">用 <span class="math">n³/3</span> 估計 <span class="math">A</span>，用 <span class="math">n²</span> 算 <span class="math">b</span>。</p>
+      <div id="grow33"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手找 n</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands33Task"></div>
+          <p style="color:var(--muted);margin:0">左右拖框起來的 <span class="math">n</span>，或拉滑桿、按加減，直到運算次數剛剛好。</p>
+          <div class="action-row">
+            <button class="btn" id="hands33Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands33HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands33Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands33Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands33Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsCost33"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground33">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。改 <span class="math">n</span>，從 2 到 60，看每一步的格子、階梯金字塔和長條圖一起長大。試試看：<span class="math">n = 2</span>；<span class="math">n = 20</span>；<span class="math">n = 60</span>。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play33Two">n = 2</button>
+        <button type="button" id="play33Twenty">n = 20</button>
+        <button type="button" id="play33Sixty">n = 60</button>
+      </div>
+      <div class="plane-wrap" id="playCost33"></div>
+      <div class="action-row"><button class="btn ghost" id="play33Reset" type="button">重設 n = 5</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第三十四章（製作中）</div>
+      <h3>PA = LU</h3>
+      <p>做得好——這是第三十三章〈消去法要多少運算？〉的結尾。下一章，列交換也加入分解：<span class="math">PA = LU</span>。</p>
+      <div class="eqs">消去法要多少運算？&nbsp;&nbsp;→&nbsp;&nbsp;PA = LU</div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="32" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十二章〈A = LDU〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十二章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十三章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -4123,7 +4260,7 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 32){
+      if (n >= 1 && n <= 33){
         html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
@@ -29504,6 +29641,947 @@ document.getElementById('play32Off').addEventListener('click', function(){
 document.getElementById('play32Reset').addEventListener('click', resetPlay32);
 goStep32(0);
 
+/* ================= 第三十三章：消去法要多少運算？ =================
+   結構、步驟順序、範例數字與練習設計比照原站第三十三章
+   "How Much Work Is Elimination?"，以繁體中文重講。第四單元第五章。
+   橫排叫「列」、直排叫「行」：一步花 (k − 1) · k 次，總數 (n³ − n)/3。
+   自家補充：高中等差級數與角錐體積的橋接、易錯提醒、一句話小結。 */
+function coTotal33(n){ return (n * n * n - n) / 3; }
+function coStage33(n, s){ return (n - s) * (n - s + 1); }
+function coStart33(n, s){ var t = 0; for (var k = 1; k < s; k++) t += coStage33(n, k); return t; }
+function fmtInt33(v){ return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtThird33(n){
+  var v = n * n * n / 3;
+  if (Math.abs(v - Math.round(v)) < 1e-9) return fmtInt33(v);
+  return v >= 1000 ? fmtInt33(v) : (Math.round(v * 10) / 10).toFixed(1);
+}
+function coCell33(n, k){
+  var s = 1;
+  while (s < n - 1 && k >= coStage33(n, s)){ k -= coStage33(n, s); s++; }
+  var w = n - s + 1;
+  return { s:s, r:s + Math.floor(k / w), j:s - 1 + k % w };
+}
+function simulate33(A, upto){
+  var a = A.map(function(r){ return r.slice(); }), ls = {}, last = null, n = A.length;
+  for (var k = 0; k < upto; k++){
+    var cell = coCell33(n, k), pr = cell.s - 1, r = cell.r, j = cell.j;
+    if (j === pr){
+      var l = a[r][j] / a[pr][pr];
+      last = { kind:'l', num:a[r][j], piv:a[pr][pr], l:l, r:r, j:j };
+      ls[r] = l; a[r][j] = 0;
+    } else {
+      var old = a[r][j], nw = old - ls[r] * a[pr][j];
+      last = { kind:'ms', old:old, l:ls[r], top:a[pr][j], nw:nw, r:r, j:j };
+      a[r][j] = nw;
+    }
+  }
+  return { a:a, last:last };
+}
+
+function createCost33(root){
+  var defaults = { mode:'chart', n:5, c:null, A:null, editableN:false, minN:2, maxN:60,
+    showThird:true, showRatio:false, showB:false, cone:false,
+    ub:null, ubLit:[], ubCount:0, ubBlank:false, keepStage:0,
+    note:'', readoutHTML:'', hint:'', onChange:null };
+  var state = Object.assign({}, defaults);
+  var rafId = null;
+  root.innerHTML =
+    '<div class="eqbar"><div class="eq-note" aria-live="polite"></div></div>' +
+    '<div class="cost33-read"></div>' +
+    '<div class="cost33-ctrl cost33-ctrl-n" hidden><span class="lab">矩陣大小 n</span>' +
+    '<button type="button" class="pm" data-d="-1" aria-label="n 減一">−</button>' +
+    '<input type="range" step="1" aria-label="矩陣大小 n">' +
+    '<button type="button" class="pm" data-d="1" aria-label="n 加一">+</button></div>' +
+    '<div class="cost33-ctrl cost33-ctrl-c" hidden><span class="lab">已數到第幾次</span>' +
+    '<button type="button" class="pm" data-d="-1" aria-label="少數一次">−</button>' +
+    '<input type="range" step="1" aria-label="已數到的運算次數">' +
+    '<button type="button" class="pm" data-d="1" aria-label="多數一次">+</button></div>' +
+    '<svg class="plane-svg cost33-svg" role="img" aria-label="消去法運算次數的圖"></svg>' +
+    '<div class="keep33-host" hidden></div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="readout"></div>';
+  var noteEl = root.querySelector('.eq-note'), readEl = root.querySelector('.cost33-read');
+  var ctrlN = root.querySelector('.cost33-ctrl-n'), ctrlC = root.querySelector('.cost33-ctrl-c');
+  var sliderN = ctrlN.querySelector('input'), sliderC = ctrlC.querySelector('input');
+  var svg = root.querySelector('svg'), keepHost = root.querySelector('.keep33-host');
+  var hintEl = root.querySelector('.drag-hint'), readoutEl = root.querySelector('.readout');
+
+  function total(){ return coTotal33(state.n); }
+  function curC(){ return state.c === null ? total() : clamp(Math.round(state.c), 0, total()); }
+  function txt(parent, str, x, y, size, cls, anchor, weight){
+    var t = el('text', { x:x, y:y, 'font-size':size, 'class':cls || 'lab33',
+      'text-anchor':anchor || 'start', 'font-weight':weight || 700 }, parent);
+    t.textContent = str; return t;
+  }
+  function drawGrid(x, y, w, withLabels){
+    var n = state.n, c = curC(), cs = w / n, T = total();
+    var cur = c < T ? coCell33(n, c).s : null;
+    var sim = (state.A && state.A.length === n) ? simulate33(state.A, c) : null;
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++){
+      var idx = coStart33(n, j + 1) + (i - (j + 1)) * (n - j) + 0;
+      var opIdx = (i > j) ? coStart33(n, j + 1) + (i - j - 1) * (n - j) : -1;
+      var fill = 'var(--card2)', op = .55;
+      if (cur && i >= cur && j >= cur - 1){ fill = 'var(--gold)'; op = .28; }
+      if (i > j && opIdx < c){ fill = 'var(--gold)'; op = .85; }
+      if (i > j && opIdx >= c && cur && j === cur - 1){ fill = 'var(--accent2)'; op = .25; }
+      el('rect', { x:x + j * cs, y:y + i * cs, width:cs, height:cs,
+        fill:fill, 'fill-opacity':op, stroke:'var(--line)', 'stroke-width':1.2 }, svg);
+      if (sim && cs >= 34){
+        var zero = i > j && opIdx < c;
+        var t = txt(svg, fmtCoord(Math.round(sim.a[i][j] * 100) / 100),
+          x + (j + .5) * cs, y + (i + .5) * cs + Math.min(15, cs * .16),
+          Math.min(34, cs * .42), 'num33', 'middle', 700);
+        if (zero) t.setAttribute('opacity', .38);
+      }
+    }
+    el('rect', { x:x, y:y, width:w, height:w, fill:'none',
+      stroke:'var(--coffee2)', 'stroke-width':2.5 }, svg);
+    if (cur){
+      el('rect', { x:x + (cur - 1) * cs, y:y + cur * cs,
+        width:(n - cur + 1) * cs, height:(n - cur) * cs, fill:'none',
+        stroke:'var(--accent)', 'stroke-width':3.5, 'stroke-dasharray':'8 6' }, svg);
+      el('rect', { x:x + (cur - 1) * cs + 3, y:y + (cur - 1) * cs + 3,
+        width:cs - 6, height:cs - 6, rx:8, fill:'none',
+        stroke:'var(--accent)', 'stroke-width':4 }, svg);
+      if (withLabels) txt(svg, '主元', x + (cur - .5) * cs, y + (cur - 1) * cs - 8, 17, 'lab33', 'middle', 900);
+    }
+    if (withLabels){
+      var lx = x + w + 26;
+      txt(svg, '每一步', lx, y + 22, 19, 'lab33', 'start', 900);
+      for (var s = 1; s < n && s <= 9; s++){
+        var done = c >= coStart33(n, s + 1), doing = cur === s;
+        var line = txt(svg, '第 ' + s + ' 步：' + (n - s) + '×' + (n - s + 1) + ' = ' + coStage33(n, s),
+          lx, y + 22 + s * 34, 18, doing ? 'num33' : 'lab33', 'start', doing ? 900 : 700);
+        if (done) line.setAttribute('opacity', .55);
+      }
+      if (n > 10) txt(svg, '⋮', lx, y + 22 + 10 * 34, 18, 'lab33', 'start', 700);
+      txt(svg, '總數 ' + fmtInt33(T), lx, y + w + 34, 20, 'num33', 'start', 900);
+      var work = '';
+      if (sim && sim.last){
+        var L = sim.last;
+        work = L.kind === 'l'
+          ? 'ℓ = ' + fmtCoord(L.num) + ' ÷ ' + fmtCoord(L.piv) + ' = ' + fmtCoord(L.l) + '，所以它變成 0'
+          : fmtCoord(L.old) + ' − ' + fmtCoord(L.l) + ' × ' + fmtCoord(L.top) + ' = ' + fmtCoord(L.nw);
+        work += '　（第 ' + (L.r + 1) + ' 列、第 ' + (L.j + 1) + ' 行）';
+      } else if (c > 0 && c < T){
+        var cell = coCell33(n, c - 1);
+        work = '第 ' + cell.s + ' 步：第 ' + (cell.r + 1) + ' 列、第 ' + (cell.j + 1) + ' 行改變';
+      } else if (c >= T && T > 0){
+        work = '數完了：共 ' + fmtInt33(T) + ' 次運算';
+      }
+      if (work) txt(svg, work, x, y + w + 34, 20, 'num33', 'start', 700);
+    }
+  }
+  function drawChart(x, y, w, h, N0){
+    var n = state.n, c = curC(), xm = Math.max(N0 || 10, n);
+    var top = Math.pow(xm + .3, 3) / 3;
+    var e = Math.pow(10, Math.floor(Math.log10(top / 4))), stp = 10 * e;
+    [1, 2, 2.5, 5, 10].forEach(function(m){ if (m * e >= top / 4 && m * e < stp) stp = m * e; });
+    var ym = Math.ceil(top / stp) * stp;
+    function X(m){ return x + w * m / (xm + .6); }
+    function Y(v){ return y - h * v / ym; }
+    for (var k = 1; k * stp <= ym + 1e-9; k++){
+      el('line', { x1:x, y1:Y(k * stp), x2:x + w, y2:Y(k * stp), 'class':'grid33' }, svg);
+      txt(svg, fmtInt33(k * stp), x - 10, Y(k * stp) + 6, 16, 'lab33', 'end', 700);
+    }
+    var bw = Math.max(2, w / (xm + .6) * .62);
+    for (var m = 2; m <= n; m++){
+      var v = m === n ? Math.min(c, coTotal33(n)) : coTotal33(m);
+      el('rect', { x:X(m) - bw / 2, y:Y(v), width:bw, height:Math.max(0, y - Y(v)),
+        fill:m === n ? 'var(--accent)' : 'var(--gold)',
+        'fill-opacity':m === n ? .92 : .45 }, svg);
+    }
+    var d = '';
+    for (var q = 0; q <= 120; q++){
+      var mm = (xm + .3) * q / 120;
+      d += (q ? 'L' : 'M') + X(mm).toFixed(1) + ' ' + Y(Math.pow(mm, 3) / 3).toFixed(1);
+    }
+    el('path', { d:d, fill:'none', stroke:'var(--coffee2)', 'stroke-width':3,
+      'stroke-dasharray':'9 7' }, svg);
+    el('path', { d:'M' + x + ' ' + (y - h - 8) + 'V' + y + 'H' + (x + w + 8), 'class':'axis33' }, svg);
+    var every = xm <= 12 ? 1 : xm <= 30 ? 5 : 10;
+    for (var m2 = 1; m2 <= xm; m2++)
+      if (m2 % every === 0) txt(svg, String(m2), X(m2), y + 26, 16, 'lab33', 'middle', 700);
+    txt(svg, 'n', x + w + 16, y + 6, 20, 'lab33', 'start', 900);
+    txt(svg, '運算次數', x, y - h - 18, 17, 'lab33', 'start', 900);
+    txt(svg, 'n³/3', Math.min(X(xm + .3) + 6, x + w - 34), Y(Math.pow(xm + .3, 3) / 3) + 30, 19, 'num33', 'start', 900);
+    var cv = Math.min(c, coTotal33(n));
+    txt(svg, fmtInt33(cv), X(n), Math.max(24, Y(cv) - 12), 21, 'num33',
+      n > xm * .78 ? 'end' : 'middle', 900);
+  }
+  function drawPyr(ox, oy, size){
+    var n = state.n, c = curC(), u = size / n, K = .36, KD = .21;
+    function P(cc, dd, hh){ return [ox + cc * u - dd * u * K, oy - dd * u * KD - hh * u]; }
+    function poly(pts, fill, op, stroke, dash){
+      var p = el('polygon', { points:pts.map(function(q){ var r = P(q[0], q[1], q[2]); return r[0].toFixed(1) + ',' + r[1].toFixed(1); }).join(' '),
+        fill:fill || 'none', 'fill-opacity':op === undefined ? 1 : op,
+        stroke:stroke || 'var(--plane)', 'stroke-width':1.2 }, svg);
+      if (dash) p.setAttribute('stroke-dasharray', dash);
+      return p;
+    }
+    function seg(a, b, stroke, width, dash){
+      var A = P(a[0], a[1], a[2]), B = P(b[0], b[1], b[2]);
+      var l = el('line', { x1:A[0], y1:A[1], x2:B[0], y2:B[1],
+        stroke:stroke, 'stroke-width':width || 2 }, svg);
+      if (dash) l.setAttribute('stroke-dasharray', dash);
+      return l;
+    }
+    poly([[0,0,0],[n,0,0],[n,n,0],[0,n,0]], 'var(--card2)', .8, 'var(--line)');
+    if (n <= 14) for (var k = 1; k < n; k++){
+      seg([k,0,0],[k,n,0],'var(--grid)',1); seg([0,k,0],[n,k,0],'var(--grid)',1);
+    }
+    for (var st = 1; st < n; st++){
+      var s0 = coStart33(n, st), done = Math.min(Math.max(c - s0, 0), coStage33(n, st));
+      if (done <= 0) break;
+      var L = st - 1, D = n - st, lo = st - 1, hi = st;
+      poly([[L,0,lo],[L,D,lo],[L,D,hi],[L,0,hi]], 'var(--accent2)', .38);
+      poly([[L,0,lo],[n,0,lo],[n,0,hi],[L,0,hi]], 'var(--coffee)', .42);
+      poly([[L,0,hi],[n,0,hi],[n,D,hi],[L,D,hi]], 'var(--gold)', .5);
+      if (n <= 14){
+        var w = n - st + 1;
+        for (var q = 0; q < Math.floor(done); q++){
+          var r = st + Math.floor(q / w), j = L + q % w, d0 = n - r - 1;
+          poly([[j,d0,hi],[j+1,d0,hi],[j+1,d0+1,hi],[j,d0+1,hi]],
+            'var(--gold)', .95);
+        }
+      }
+    }
+    var B = [[0,0,n],[n,0,n],[n,n,n],[0,n,n]];
+    for (var i = 0; i < 4; i++){
+      seg(B[i], B[(i + 1) % 4], 'var(--muted)', 2, '6 7');
+      seg([B[i][0], B[i][1], 0], B[i], 'var(--muted)', 2, '6 7');
+    }
+    if (state.cone){
+      var apex = [n, 0, n];
+      [[0,0,0],[0,n,0],[n,n,0],[n,0,0]].forEach(function(corner){
+        seg(corner, apex, 'var(--accent)', 3, '12 8');
+      });
+      var ap = P(apex[0], apex[1], apex[2]);
+      txt(svg, '角錐', ap[0] + 10, ap[1] + 6, 18, 'num33', 'start', 900);
+    }
+    txt(svg, n + ' × ' + n + ' × ' + n + ' 的箱子', ox, oy + 34, 18, 'lab33', 'start', 900);
+  }
+  function drawUB(){
+    var U = state.ub, n = U.length, cs = n === 3 ? 96 : 84;
+    var x0 = (560 - (n * cs + 24 + cs)) / 2, y0 = 46;
+    var subs = '₁₂₃₄';
+    for (var i = 0; i < n; i++) for (var j = 0; j <= n; j++){
+      var x = x0 + j * cs + (j === n ? 24 : 0), y = y0 + i * cs;
+      var lit = state.ubLit.indexOf(i + '' + j) >= 0;
+      el('rect', { x:x, y:y, width:cs, height:cs,
+        fill:lit ? 'var(--gold)' : (j === n ? 'var(--accent)' : 'var(--card2)'),
+        'fill-opacity':lit ? .75 : (j === n ? .16 : (i > j ? .35 : .8)),
+        stroke:'var(--line)', 'stroke-width':1.5 }, svg);
+      var lab = null;
+      if (j === n) lab = 'b' + subs[i];
+      else if (!(state.ubBlank && i <= j)) lab = fmtCoord(U[i][j]);
+      if (lab){
+        var t = txt(svg, lab, x + cs / 2, y + cs / 2 + 12, 32, 'num33', 'middle', 700);
+        if (j === n) t.setAttribute('fill', 'var(--accent)');
+        if (i > j) t.setAttribute('opacity', .4);
+      }
+    }
+    el('line', { x1:x0 + n * cs + 12, y1:y0 - 8, x2:x0 + n * cs + 12, y2:y0 + n * cs + 8,
+      stroke:'var(--muted)', 'stroke-width':2.5, 'stroke-dasharray':'6 6' }, svg);
+    txt(svg, 'U', x0 + n * cs / 2, y0 - 16, 22, 'num33', 'middle', 900);
+    txt(svg, 'b', x0 + n * cs + 24 + cs / 2, y0 - 16, 22, 'num33', 'middle', 900);
+    txt(svg, 'b 的運算：' + state.ubCount + ' 次', x0, y0 + n * cs + 52, 24, 'num33', 'start', 900);
+  }
+  function drawKeep(){
+    var st = state.keepStage;
+    var rows = [['n', 'A：(n³ − n)/3', 'b：n²'], ['10', '330', '100'],
+      ['100', '333,300', '10,000'], ['1,000', '333,333,000', '1,000,000']];
+    var html = '<table class="keep33-table">' + rows.map(function(row, i){
+      var tag = i === 0 ? 'th' : 'td';
+      var cls = (st >= 1 && i === 2) ? ' class="hl33"' : '';
+      return '<tr' + cls + '>' + row.map(function(cell){
+        return '<' + tag + '>' + cell + '</' + tag + '>';
+      }).join('') + '</tr>';
+    }).join('') + '</table>';
+    var scale = 3433000;
+    function pct(v){ return (v / scale * 100).toFixed(3) + '%'; }
+    html += '<div class="' + (st >= 2 ? '' : 'keep33-dim') + '">' +
+      '<div class="keep33-barlab">分解 A 一次，再來 10 個右邊：' +
+      (st >= 2 ? '333,300' : '？') +
+      (st >= 3 ? ' + 10 × 10,000 = <span class="tot33">433,300</span>' : '') + '</div>' +
+      '<div class="keep33-bar">' +
+      (st >= 2 ? '<div class="segA" style="width:' + pct(333300) + '"></div>' : '') +
+      (st >= 3 ? '<div class="segB" style="width:' + pct(100000) + '"></div>' : '') +
+      '</div></div>';
+    html += '<div class="' + (st >= 4 ? '' : 'keep33-dim') + '">' +
+      '<div class="keep33-barlab">每個 b 都從頭來：' +
+      (st >= 4 ? '10 × 343,300 = <span class="tot33">3,433,000</span>' : '？') + '</div>' +
+      '<div class="keep33-bar">' +
+      (st >= 4 ? Array(10).fill(0).map(function(){
+        return '<div class="segA" style="width:' + pct(333300) + '"></div>' +
+          '<div class="segB" style="width:' + pct(10000) + '"></div>';
+      }).join('') : '') +
+      '</div></div>';
+    keepHost.innerHTML = html;
+  }
+  function render(){
+    noteEl.textContent = state.note || '';
+    hintEl.textContent = state.hint || '';
+    readoutEl.innerHTML = state.readoutHTML || '';
+    readoutEl.hidden = !state.readoutHTML;
+    var n = state.n, c = curC();
+    if (state.mode === 'keep'){
+      readEl.innerHTML = '<span>例子：<span class="math">n = 100</span>，10 個右邊 <span class="math">b</span></span>';
+    } else if (state.mode === 'ub'){
+      readEl.innerHTML = '<span><span class="math">n = ' + n + '</span></span>' +
+        '<span class="ops33">b 花 ' + state.ubCount + ' 次</span>' +
+        '<span class="dim33">目標 n² = ' + (n * n) + ' 次</span>';
+    } else {
+      var html = '<span><span class="math">n</span> = <span class="cost33-npill" role="slider" tabindex="0" aria-label="矩陣大小 n" aria-valuemin="' + state.minN + '" aria-valuemax="' + state.maxN + '" aria-valuenow="' + n + '">' + n + '</span></span>' +
+        '<span class="ops33">運算 ' + fmtInt33(Math.min(c, total())) + ' 次</span>';
+      if (state.showThird) html += '<span class="dim33"><span class="math">n³/3</span> ≈ ' + fmtThird33(n) + '</span>';
+      if (state.showRatio) html += '<span class="dim33">比值 ' + (Math.min(c, total()) / (n * n * n / 3)).toFixed(3) + '</span>';
+      if (state.showB) html += '<span class="dim33"><span class="math">b</span> 花 <span class="math">n²</span> = ' + fmtInt33(n * n) + ' 次</span>';
+      readEl.innerHTML = html;
+      var pill = readEl.querySelector('.cost33-npill');
+      if (pill && state.editableN){
+        pill.addEventListener('pointerdown', function(ev){
+          ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+          var startX = ev.clientX, from = state.n;
+          function move(e){ setN(from + Math.round((e.clientX - startX) / 14)); }
+          function up(){
+            pill.removeEventListener('pointermove', move);
+            pill.removeEventListener('pointerup', up);
+            pill.removeEventListener('pointercancel', up);
+          }
+          pill.addEventListener('pointermove', move);
+          pill.addEventListener('pointerup', up);
+          pill.addEventListener('pointercancel', up);
+        });
+        pill.addEventListener('keydown', function(ev){
+          var d = { ArrowUp:1, ArrowRight:1, ArrowDown:-1, ArrowLeft:-1, PageUp:10, PageDown:-10 }[ev.key];
+          if (!d) return;
+          ev.preventDefault(); setN(state.n + d);
+        });
+      }
+    }
+    ctrlN.hidden = !state.editableN;
+    if (state.editableN){
+      sliderN.min = state.minN; sliderN.max = state.maxN; sliderN.value = n;
+    }
+    ctrlC.hidden = state.mode !== 'grid';
+    if (state.mode === 'grid'){
+      sliderC.min = 0; sliderC.max = total(); sliderC.value = c;
+    }
+    if (state.mode === 'keep') svg.setAttribute('hidden', '');
+    else svg.removeAttribute('hidden');
+    keepHost.hidden = state.mode !== 'keep';
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (state.mode === 'grid'){
+      svg.setAttribute('viewBox', '0 0 560 680');
+      drawGrid(56, 44, 300, true);
+      drawChart(86, 622, 390, 168, 5);
+    } else if (state.mode === 'chart'){
+      svg.setAttribute('viewBox', '0 0 560 520');
+      drawChart(86, 452, 400, 352, 10);
+    } else if (state.mode === 'pyr'){
+      svg.setAttribute('viewBox', '0 0 560 560');
+      drawPyr(150, 478, 330);
+    } else if (state.mode === 'ub'){
+      svg.setAttribute('viewBox', '0 0 560 500');
+      drawUB();
+    } else if (state.mode === 'play'){
+      svg.setAttribute('viewBox', '0 0 560 790');
+      txt(svg, '每一步的格子', 36, 30, 18, 'lab33', 'start', 900);
+      drawGrid(36, 44, 216, false);
+      txt(svg, '階梯金字塔', 330, 30, 18, 'lab33', 'start', 900);
+      drawPyr(330, 262, 180);
+      drawChart(86, 722, 400, 330, 10);
+    } else if (state.mode === 'keep'){
+      drawKeep();
+    }
+  }
+  function emit(){ if (state.onChange) state.onChange(state); }
+  function setN(v){
+    var nv = clamp(Math.round(v), state.minN, state.maxN);
+    if (nv === state.n) return;
+    state.n = nv; state.c = null;
+    if (state.A && state.A.length !== nv) state.A = null;
+    render(); emit();
+  }
+  function setC(v){
+    state.c = clamp(Math.round(v), 0, total());
+    render(); emit();
+  }
+  function stopAnim(){ if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function animateValue(from, to, dur, apply){
+    stopAnim();
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      apply(to); return;
+    }
+    var t0 = null;
+    function frame(ts){
+      if (t0 === null) t0 = ts;
+      var q = clamp((ts - t0) / (dur || 1600), 0, 1);
+      apply(from + (to - from) * q);
+      if (q < 1) rafId = requestAnimationFrame(frame);
+      else { rafId = null; apply(to); }
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  ctrlN.querySelectorAll('.pm').forEach(function(b){
+    b.addEventListener('click', function(){ setN(state.n + parseInt(b.dataset.d, 10)); });
+  });
+  sliderN.addEventListener('input', function(){ setN(parseInt(sliderN.value, 10)); });
+  ctrlC.querySelectorAll('.pm').forEach(function(b){
+    b.addEventListener('click', function(){ setC(curC() + parseInt(b.dataset.d, 10)); });
+  });
+  sliderC.addEventListener('input', function(){ setC(parseInt(sliderC.value, 10)); });
+  render();
+  return {
+    state:function(){ return state; },
+    set:function(cfg){
+      stopAnim();
+      state = Object.assign({}, defaults, cfg || {});
+      render();
+    },
+    animateC:function(to, dur){
+      var from = curC();
+      animateValue(from, to, dur || Math.max(700, Math.abs(to - from) * 160), function(v){ setC(v); });
+    },
+    animateN:function(to, dur){
+      var from = state.n;
+      animateValue(from, to, dur || Math.max(800, Math.abs(to - from) * 220), function(v){ setN(v); });
+    }
+  };
+}
+var mainCost33 = createCost33(document.getElementById('mainCost33'));
+function setStep33(cfg){ mainCost33.set(cfg || {}); }
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var A2_33 = [[2,1],[8,7]];
+var A3_33 = [[2,1,1],[4,3,3],[8,7,9]];
+var STEPS33 = [
+  { kicker:'第 1 步 · 消去法要多少運算？', title:'數一數每一次運算',
+    body:'<p>第三十三章：消去法要多少運算？我們把每一次運算都數出來。</p>' +
+      '<p>對一個 <span class="math">n × n</span> 矩陣，運算次數大約以 <span class="math">n³</span> 除以 3 的速度成長。右邊的長條圖先給你一個感覺：<span class="math">n</span> 只要變大一點，長條就竄得很高。</p>' +
+      '<p>這一章把這個「大約」數精確：先定義什麼是一次運算，再一步一步數，最後看右邊的 <span class="math">b</span> 為什麼便宜得多。</p>' +
+      '<div class="try"><b>先猜猜看：</b><span class="math">10 × 10</span> 的消去法，大概要做幾百次、幾千次，還是幾萬次運算？按左邊按鈕揭曉。</div>',
+    presets:[
+      ['n = 2', function(){ setStep33({ mode:'chart', n:2, editableN:true, maxN:30,
+        note:'n × n：大約 n³/3 次運算',
+        readoutHTML:'<p><span class="math">2 × 2</span>：2 次運算。拖 <span class="math">n</span>，看長條怎麼長。</p>' }); }],
+      ['n = 5', function(){ mainCost33.animateN(5); }],
+      ['n = 10', function(){ mainCost33.animateN(10); }],
+      ['大約 n³/3', function(){ setStep33({ mode:'chart', n:10, editableN:true, maxN:30, showRatio:true,
+        note:'10 × 10：330 次運算',
+        readoutHTML:'<p><span class="math">10 × 10</span> 是 330 次，大約 <span class="math">10³/3 ≈ 333</span>。為什麼是三分之一？這一章會數給你看。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'chart', n:2, editableN:true, maxN:30,
+      hint:'左右拖框起來的 n，或拉滑桿；長條和數字一起變',
+      note:'數每一次運算：大約 n³/3',
+      readoutHTML:'<p>按左邊按鈕，把 <span class="math">n</span> 從 2 拉到 10。</p>' }); } },
+  { kicker:'第 2 步 · 一次運算', title:'什麼是一次運算？',
+    body:'<p>數之前，先決定什麼叫<b>一次運算</b>。</p>' +
+      '<p>拿第三十章的矩陣：<span class="math">(2, 1)</span>、<span class="math">(8, 7)</span>。消去法改變第 2 列。先看那個 8：找乘數，<span class="math">ℓ = 8 ÷ 主元 2 = 4</span>，8 變成 0。那花一次除法。</p>' +
+      '<p>再看那個 7：<span class="math">7 − 4 × 1 = 3</span>。那是一次乘法加一次減法——我們把這一對算作<b>一次運算</b>。</p>' +
+      '<p>第 2 列有兩個數字改變，所以總數是 2。規則很簡單：<b>主元下方每有一個數字改變，就花一次運算</b>。</p>' +
+      '<div class="warn"><b>易錯提醒：</b>主元那一列本身不改變，不用數；要數的是它下方每一列的每一個數字，包括變成 0 的那個。</div>',
+    presets:[
+      ['先看那個 8：ℓ = 4', function(){
+        setStep33({ mode:'grid', n:2, c:0, A:A2_33, note:'第三十章的矩陣：(2, 1)，(8, 7)',
+          readoutHTML:'<p>消去法改變第 2 列。先找乘數。</p>' });
+        mainCost33.animateC(1, 900); }],
+      ['再看那個 7：變成 3', function(){
+        setStep33({ mode:'grid', n:2, c:1, A:A2_33, note:'一次乘法加一次減法：算一次運算',
+          readoutHTML:'<p><span class="math">7 − 4 × 1 = 3</span>：乘法和減法這一對，算一次。</p>' });
+        mainCost33.animateC(2, 900); }],
+      ['規則', function(){ setStep33({ mode:'grid', n:2, c:2, A:A2_33,
+        note:'主元下方每個改變的數字：1 次運算',
+        readoutHTML:'<p>兩個數字改變，總數是 2。右邊下方的圖在替我們記分。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'grid', n:2, c:0, A:A2_33,
+      hint:'拉「已數到第幾次」滑桿，一格一格數；數字跟著變',
+      note:'什麼是一次運算？',
+      readoutHTML:'<p>按左邊按鈕，一次運算一次運算地看。</p>' }); } },
+  { kicker:'第 3 步 · 三乘三', title:'數一數 3 × 3',
+    body:'<p>現在數 <span class="math">3 × 3</span>。這是一個三列的矩陣：<span class="math">(2, 1, 1)</span>、<span class="math">(4, 3, 3)</span>、<span class="math">(8, 7, 9)</span>，主元會是 2、1、2。</p>' +
+      '<p>第一個主元是 2。它下方有兩列，每列三個數字。第 2 列：4 變成 0，<span class="math">3 − 2 × 1 = 1</span>，<span class="math">3 − 2 × 1 = 1</span>。第 3 列：8 變成 0，<span class="math">7 − 4 × 1 = 3</span>，<span class="math">9 − 4 × 1 = 5</span>。兩列乘以三個數字：<b>6 次運算</b>。</p>' +
+      '<p>現在主元是中間那個 1。它下方有一列、兩個數字：3 變成 0，<span class="math">5 − 3 × 1 = 2</span>。一列乘以兩個數字：<b>2 次運算</b>。</p>' +
+      '<p><span class="math">6 + 2 = 8</span>：<span class="math">3 × 3</span> 共 8 次。每一步都在一個更小的角落裡工作：先 <span class="math">3 × 3</span>，再 <span class="math">2 × 2</span>。</p>',
+    presets:[
+      ['第 1 步：2 列 × 3 個數字', function(){
+        setStep33({ mode:'grid', n:3, c:0, A:A3_33, note:'第一個主元是 2',
+          readoutHTML:'<p>它下方兩列、每列三個數字。</p>' });
+        mainCost33.animateC(6, 2200); }],
+      ['第 2 步：1 列 × 2 個數字', function(){
+        setStep33({ mode:'grid', n:3, c:6, A:A3_33, note:'現在主元是中間那個 1',
+          readoutHTML:'<p>它下方一列、兩個數字。</p>' });
+        mainCost33.animateC(8, 1200); }],
+      ['總數 6 + 2 = 8', function(){ setStep33({ mode:'grid', n:3, c:8, A:A3_33,
+        note:'每一步：一個更小的角落',
+        readoutHTML:'<p><span class="math">6 + 2 = 8</span> 次。先 <span class="math">3 × 3</span> 的角落，再 <span class="math">2 × 2</span>。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'grid', n:3, c:0, A:A3_33,
+      hint:'拉滑桿逐格數，或按左邊按鈕一步一步來',
+      note:'數一數 3 × 3',
+      readoutHTML:'<p>主元會是 2、1、2。按左邊按鈕開始數。</p>' }); } },
+  { kicker:'第 4 步 · 四乘四', title:'數一數 4 × 4',
+    body:'<p><span class="math">4 × 4</span>，這次不寫數字，只數格子。</p>' +
+      '<p>第一個主元下方：三列、每列四個數字，<span class="math">3 × 4 = 12</span> 次。第二個主元下方：兩列、每列三個，<span class="math">2 × 3 = 6</span> 次。第三個主元下方：一列、兩個，<span class="math">1 × 2 = 2</span> 次。</p>' +
+      '<p><span class="math">12 + 6 + 2 = 20</span>。看出規律了嗎？一個 <span class="math">k × k</span> 的角落，花 <span class="math">(k − 1) · k</span> 次——幾乎是 <span class="math">k²</span>。</p>' +
+      '<p>矩陣很大時，總數接近 <span class="math">n² + (n − 1)² + … + 1²</span>。</p>' +
+      '<div class="try"><b>和高中接起來：</b>高中學過平方和 <span class="math">1² + 2² + … + n² = n(n+1)(2n+1)/6</span>，大約是 <span class="math">n³/3</span>。三分之一就是從這裡來的——等一下用金字塔再看一次。</div>',
+    presets:[
+      ['第 1 步：3 × 4 = 12', function(){
+        setStep33({ mode:'grid', n:4, c:0, note:'第一個主元下方：三列、四個數字',
+          readoutHTML:'<p><span class="math">3 × 4 = 12</span> 次。</p>' });
+        mainCost33.animateC(12, 2000); }],
+      ['第 2 步：2 × 3 = 6', function(){
+        setStep33({ mode:'grid', n:4, c:12, note:'第二個主元下方：兩列、三個數字',
+          readoutHTML:'<p><span class="math">2 × 3 = 6</span> 次。</p>' });
+        mainCost33.animateC(18, 1400); }],
+      ['第 3 步：1 × 2 = 2', function(){
+        setStep33({ mode:'grid', n:4, c:18, note:'第三個主元下方：一列、兩個數字',
+          readoutHTML:'<p><span class="math">1 × 2 = 2</span> 次。總數 <span class="math">12 + 6 + 2 = 20</span>。</p>' });
+        mainCost33.animateC(20, 900); }],
+      ['規律：(k − 1) · k ≈ k²', function(){ setStep33({ mode:'grid', n:4, c:20,
+        note:'k × k 的角落：(k − 1) · k ≈ k²',
+        readoutHTML:'<p>總數接近 <span class="math">n² + (n − 1)² + … + 1²</span>，大約 <span class="math">n³/3</span>。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'grid', n:4, c:0,
+      hint:'拉滑桿逐格數，看角落一層一層縮小',
+      note:'數一數 4 × 4（不寫數字）',
+      readoutHTML:'<p>按左邊按鈕，一步一步數。</p>' }); } },
+  { kicker:'第 5 步 · 小測驗', title:'小測驗：數 5 × 5',
+    body:'<p>一步一步，數一數 <span class="math">5 × 5</span> 的運算次數。</p>' +
+      '<div id="q1_33Host"></div>' + dragBtns21('q1_33'),
+    apply:function(){
+      setStep33({ mode:'grid', n:5, c:0,
+        hint:'填好左邊的空，按「檢查」；答對後格子會自己數完',
+        note:'5 × 5：一步一步數',
+        readoutHTML:'<p>每一步：主元下方的列數，乘以每一列的數字個數。</p>' });
+      blankStep21([
+        { label:'<span class="math">第 1 步：{0} 列 × {1} 個數字 = {2}</span>',
+          blanks:[4,5,20], why:'主元下方四列，每列五個數字。',
+          hint:'主元那一列不算；它下方每一列、每個數字都改變。' },
+        { label:'<span class="math">第 2、3、4 步：{0} + {1} + {2}，　總數 {3}</span>',
+          blanks:[12,6,2,40], why:'角落 4 × 4、3 × 3、2 × 2：12 + 6 + 2；加上第 1 步，20 + 12 + 6 + 2 = 40。',
+          hint:'每個角落小一號：(k − 1) · k。然後四步全加起來。' }
+      ], 'q1_33', function(){ mainCost33.animateC(40, 2600); });
+      textInputs29('#q1_33Host input');
+    } },
+  { kicker:'第 6 步 · 長條圖', title:'把次數畫在圖上',
+    body:'<p>把這些次數畫在圖上。<span class="math">2 × 2</span>：2 次。<span class="math">3 × 3</span>：8 次。<span class="math">4 × 4</span>：20 次。<span class="math">5 × 5</span>：40 次。一路到 <span class="math">10 × 10</span>：330 次。</p>' +
+      '<p>虛線曲線是 <span class="math">n³/3</span>。長條一直貼在它正下方。把次數除以 <span class="math">n³/3</span>：<span class="math">n = 10</span> 時是 0.990。<span class="math">n</span> 越大，比值越接近 1。</p>' +
+      '<p>精確的總數是 <span class="math">(n³ − n)/3</span>。<span class="math">n = 10</span> 時：<span class="math">(1000 − 10)/3 = 990 ÷ 3 = 330</span>。</p>' +
+      '<div class="warn"><b>易錯提醒：</b><span class="math">n³/3</span> 是估計，<span class="math">(n³ − n)/3</span> 才是精確值。兩者只差 <span class="math">n/3</span>，<span class="math">n</span> 越大相對差越小。</div>',
+    presets:[
+      ['2、8、20、40', function(){
+        setStep33({ mode:'chart', n:2, editableN:true, maxN:30, showRatio:true,
+          note:'把次數畫在圖上',
+          readoutHTML:'<p><span class="math">2 × 2</span>：2 次。往上拉 <span class="math">n</span>。</p>' });
+        mainCost33.animateN(5, 1800); }],
+      ['一路到 10 × 10', function(){
+        setStep33({ mode:'chart', n:5, editableN:true, maxN:30, showRatio:true,
+          note:'虛線是 n³/3，長條貼在它正下方',
+          readoutHTML:'<p>長條一直貼在虛線正下方。</p>' });
+        mainCost33.animateN(10, 2200); }],
+      ['比值 0.990', function(){ setStep33({ mode:'chart', n:10, editableN:true, maxN:30, showRatio:true,
+        note:'運算次數 ÷ n³/3 = 0.990',
+        readoutHTML:'<p><span class="math">n</span> 越大，比值越接近 1。拖 <span class="math">n</span> 到 30 看看。</p>' }); }],
+      ['精確值 (n³ − n)/3', function(){ setStep33({ mode:'chart', n:10, editableN:true, maxN:30, showRatio:true,
+        note:'(n³ − n)/3：(1000 − 10)/3 = 330',
+        readoutHTML:'<p><span class="math">(1000 − 10)/3 = 990 ÷ 3 = 330</span>。精確值只比 <span class="math">n³/3</span> 少 <span class="math">n/3</span>。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'chart', n:2, editableN:true, maxN:30, showRatio:true,
+      hint:'左右拖 n，看長條貼著虛線 n³/3 長大',
+      note:'把次數畫在圖上',
+      readoutHTML:'<p>按左邊按鈕，把次數一個一個放上圖。</p>' }); } },
+  { kicker:'第 7 步 · 為什麼是三分之一', title:'為什麼是三分之一？',
+    body:'<p>為什麼是三分之一？把每一步疊在矩陣上面，一步一層，用 <span class="math">6 × 6</span> 來看。</p>' +
+      '<p>第一層蓋住第一步工作的角落：<span class="math">5 × 6 = 30</span>，上面每個小方格是一次運算。第二層疊在上面，每邊小一號：<span class="math">4 × 5 = 20</span>。接著第三層、第四層，一直到最後一小步：12、6、2。全部 70 次。</p>' +
+      '<p>這些層在一個 <span class="math">6 × 6 × 6</span> 的箱子裡，堆出一座階梯。階梯貼著一座角錐（金字塔）：底是 <span class="math">6 × 6</span>，高是 6。</p>' +
+      '<p>角錐的體積是箱子的三分之一：底面積乘以高，再除以 3，<span class="math">(1/3) · 6² · 6 = 72</span>。那就是 <span class="math">n³/3</span>。階梯在有些地方凸出角錐、有些地方缺一角，合起來剛好少 <span class="math">n/3</span>：70 對 72。</p>' +
+      '<div class="try"><b>和高中接起來：</b>高中學過角錐體積 = (1/3) × 底面積 × 高。消去法的每一步是一層，疊起來就是這座角錐——三分之一不是巧合，是幾何。</div>',
+    presets:[
+      ['第 1 層：5 × 6 = 30', function(){
+        setStep33({ mode:'pyr', n:6, c:0, note:'把每一步疊成一層',
+          readoutHTML:'<p>第一層蓋住第一步的角落，每個小方格是一次運算。</p>' });
+        mainCost33.animateC(30, 2200); }],
+      ['第 2 層：4 × 5 = 20', function(){
+        setStep33({ mode:'pyr', n:6, c:30, note:'第二層：每邊小一號',
+          readoutHTML:'<p><span class="math">4 × 5 = 20</span>。接著 12、6、2。</p>' });
+        mainCost33.animateC(50, 1600); }],
+      ['全部 70 次', function(){
+        setStep33({ mode:'pyr', n:6, c:50, note:'階梯堆在 6 × 6 × 6 的箱子裡',
+          readoutHTML:'<p>箱子是 <span class="math">6 × 6 × 6 = 216</span>。</p>' });
+        mainCost33.animateC(70, 1600); }],
+      ['角錐：箱子的三分之一', function(){ setStep33({ mode:'pyr', n:6, c:70, cone:true,
+        note:'角錐體積 = (1/3) · 底面積 · 高 = 72',
+        readoutHTML:'<p><span class="math">(1/3) · 6² · 6 = 72</span>，那就是 <span class="math">n³/3</span>。階梯共 70 次，少了 <span class="math">n/3 = 2</span>。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'pyr', n:6, c:0,
+      hint:'按左邊按鈕，一層一層疊上去',
+      note:'為什麼是三分之一？',
+      readoutHTML:'<p>用 <span class="math">6 × 6</span> 把每一步疊成一層。</p>' }); } },
+  { kicker:'第 8 步 · 換你試試', title:'換你試試：超過 1,000 次',
+    body:'<p>換你試試。改變 <span class="math">n</span>，直到消去法需要<b>超過 1,000 次</b>運算，而且 <span class="math">n</span> 盡可能小。</p>' +
+      dragBtns21('q2_33'),
+    apply:function(){
+      setStep33({ mode:'chart', n:4, editableN:true, maxN:30, showRatio:true,
+        hint:'左右拖框起來的 n，或拉滑桿；長條和次數一起變',
+        note:'找最小的 n：運算超過 1,000 次',
+        readoutHTML:'<p>現在 <span class="math">n = 4</span>，20 次。往上拉。</p>' });
+      dragStep21('q2_33',
+        function(){ return mainCost33.state().n === 15; },
+        '答對了 ✓ n = 15：(3375 − 15)/3 = 1,120 次。n = 14 只要 910 次，還沒超過。',
+        function(){
+          var n = mainCost33.state().n;
+          return n < 15
+            ? '還沒到。n = ' + n + ' 需要 ' + fmtInt33(coTotal33(n)) + ' 次，還沒超過 1,000。'
+            : '超過了，但還能更小。n = ' + n + ' 需要 ' + fmtInt33(coTotal33(n)) + ' 次；往下找找看。';
+        },
+        function(){ mainCost33.animateN(15, 1800); });
+    } },
+  { kicker:'第 9 步 · 兩倍大、三倍大', title:'兩倍大，八倍工作',
+    body:'<p>矩陣變成兩倍大，會怎樣？<span class="math">10 × 10</span>：330 次。<span class="math">20 × 20</span>：2,660 次。<span class="math">2660 ÷ 330 ≈ 8</span>，因為 <span class="math">2³ = 8</span>。大小變兩倍，工作變八倍。</p>' +
+      '<p>從小一點的起點檢查：<span class="math">5 × 5</span> 是 40 次，<span class="math">10 × 10</span> 是 330 次，<span class="math">330 ÷ 40 ≈ 8</span>，又是大約八倍。</p>' +
+      '<p>三倍大呢？<span class="math">3³ = 27</span>。<span class="math">30 × 30</span> 是 8,990 次，<span class="math">8990 ÷ 330 ≈ 27</span>，大約是 <span class="math">10 × 10</span> 的二十七倍。</p>' +
+      '<p><span class="math">1000 × 1000</span> 大約要三億三千三百萬次運算，電腦遠不到一秒就做完。但一百萬乘以一百萬，會讓一台快的電腦忙上好幾天。</p>' +
+      '<div class="warn"><b>易錯提醒：</b><span class="math">n</span> 變兩倍，運算不是變兩倍、也不是四倍，而是八倍——因為次數跟著 <span class="math">n³</span> 走。</div>',
+    presets:[
+      ['10 → 20：約八倍', function(){
+        setStep33({ mode:'chart', n:10, editableN:true, maxN:60, showRatio:true,
+          note:'10 × 10：330 次',
+          readoutHTML:'<p>把 <span class="math">n</span> 變兩倍。</p>' });
+        mainCost33.animateN(20, 2200); }],
+      ['2660 ÷ 330 ≈ 8 = 2³', function(){ setStep33({ mode:'chart', n:20, editableN:true, maxN:60, showRatio:true,
+        note:'大小變兩倍：工作變八倍',
+        readoutHTML:'<p><span class="math">2660 ÷ 330 ≈ 8 = 2³</span>。</p>' }); }],
+      ['5 → 10：再檢查一次', function(){
+        setStep33({ mode:'chart', n:5, editableN:true, maxN:60, showRatio:true,
+          note:'5 × 5：40 次',
+          readoutHTML:'<p>從小一點的起點檢查。</p>' });
+        mainCost33.animateN(10, 1600); }],
+      ['10 → 30：約二十七倍', function(){
+        setStep33({ mode:'chart', n:10, editableN:true, maxN:60, showRatio:true,
+          note:'三倍大：3³ = 27',
+          readoutHTML:'<p><span class="math">30 × 30</span> 是 8,990 次。</p>' });
+        mainCost33.animateN(30, 2400); }],
+      ['1000 × 1000 與一百萬', function(){ setStep33({ mode:'chart', n:30, editableN:true, maxN:60, showRatio:true,
+        note:'1000 × 1000：大約三億三千三百萬次',
+        readoutHTML:'<p>電腦遠不到一秒做完。但一百萬乘以一百萬，要忙上好幾天。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'chart', n:10, editableN:true, maxN:60, showRatio:true,
+      hint:'左右拖 n，盯著運算次數跳多快',
+      note:'兩倍大，會怎樣？',
+      readoutHTML:'<p><span class="math">10 × 10</span>：330 次。按左邊按鈕變兩倍。</p>' }); } },
+  { kicker:'第 10 步 · 右邊的 b', title:'右邊的 b 呢？',
+    body:'<p>那右邊的 <span class="math">b</span> 呢？每一步，主元下方每一列只有<b>一個</b> <span class="math">b</span> 的數字改變。</p>' +
+      '<p><span class="math">3 × 3</span> 時：第一步改變兩個數字，第二步改變一個。向前共 <span class="math">2 + 1 = 3</span> 次。</p>' +
+      '<p>然後回代，從最下面往上。第 3 列：一次除法。第 2 列：一次乘減，再一次除法。第 1 列：兩次乘減，再一次除法。回代共 <span class="math">1 + 2 + 3 = 6</span> 次。</p>' +
+      '<p><span class="math">3 + 6 = 9</span> 次運算——那是 <span class="math">3²</span>。</p>',
+    presets:[
+      ['向前第 1 步：2 個數字', function(){ setStep33({ mode:'ub', n:3,
+        ub:[[2,1,1],[0,1,1],[0,0,2]], ubLit:['13','23'], ubCount:2,
+        note:'每一步，每列只有一個 b 的數字改變',
+        readoutHTML:'<p>第一步：<span class="math">b</span> 的兩個數字改變。</p>' }); }],
+      ['向前第 2 步：共 3 次', function(){ setStep33({ mode:'ub', n:3,
+        ub:[[2,1,1],[0,1,1],[0,0,2]], ubLit:['23'], ubCount:3,
+        note:'向前：2 + 1 = 3',
+        readoutHTML:'<p>第二步改變一個。向前共 3 次。</p>' }); }],
+      ['回代第 3 列：1 次', function(){ setStep33({ mode:'ub', n:3,
+        ub:[[2,1,1],[0,1,1],[0,0,2]], ubLit:['22','23'], ubCount:4,
+        note:'回代，從最下面往上',
+        readoutHTML:'<p>第 3 列：一次除法。</p>' }); }],
+      ['回代第 2 列：2 次', function(){ setStep33({ mode:'ub', n:3,
+        ub:[[2,1,1],[0,1,1],[0,0,2]], ubLit:['11','12','13'], ubCount:6,
+        note:'第 2 列：一次乘減、一次除法',
+        readoutHTML:'<p>第 2 列花 2 次。</p>' }); }],
+      ['回代第 1 列：共 9 = 3²', function(){ setStep33({ mode:'ub', n:3,
+        ub:[[2,1,1],[0,1,1],[0,0,2]], ubLit:['00','01','02','03'], ubCount:9,
+        note:'3 + 6 = 9 = 3²',
+        readoutHTML:'<p>回代 <span class="math">1 + 2 + 3 = 6</span> 次。全部 <span class="math">3 + 6 = 9 = 3²</span>。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'ub', n:3,
+      ub:[[2,1,1],[0,1,1],[0,0,2]], ubLit:[], ubCount:0,
+      hint:'按左邊按鈕，看 b 的數字一個一個改變',
+      note:'右邊的 b 呢？',
+      readoutHTML:'<p>消去 <span class="math">A</span> 花 <span class="math">(n³ − n)/3</span> 次。<span class="math">b</span> 花多少？</p>' }); } },
+  { kicker:'第 11 步 · 4 × 4 的 b', title:'4 × 4 的右邊',
+    body:'<p>在 <span class="math">4 × 4</span> 上檢查一次。向前：第一步 <span class="math">b</span> 的三個數字改變，第二步兩個，第三步一個，<span class="math">3 + 2 + 1 = 6</span> 次。</p>' +
+      '<p>回代，從最下面往上：一、二、三、四，<span class="math">1 + 2 + 3 + 4 = 10</span> 次。</p>' +
+      '<p><span class="math">6 + 10 = 16 = 4²</span>。對任何 <span class="math">n</span>，右邊花 <span class="math">n²</span> 次。</p>' +
+      '<div class="try"><b>和高中接起來：</b>向前是 <span class="math">(n−1) + … + 1</span>，回代是 <span class="math">1 + … + n</span>，兩個等差級數相加，每一對都湊成 <span class="math">n</span>，共 <span class="math">n</span> 對——正好 <span class="math">n²</span>。</div>',
+    presets:[
+      ['向前：3 + 2 + 1 = 6', function(){ setStep33({ mode:'ub', n:4, ubBlank:true,
+        ub:[[1,1,1,1],[0,1,1,1],[0,0,1,1],[0,0,0,1]], ubLit:['14','24','34'], ubCount:3,
+        note:'向前第一步：三個數字改變',
+        readoutHTML:'<p>接著兩個、一個：<span class="math">3 + 2 + 1 = 6</span> 次。</p>' }); }],
+      ['回代：1 + 2 + 3 + 4 = 10', function(){ setStep33({ mode:'ub', n:4, ubBlank:true,
+        ub:[[1,1,1,1],[0,1,1,1],[0,0,1,1],[0,0,0,1]],
+        ubLit:['00','01','02','03','04'], ubCount:16,
+        note:'回代：一、二、三、四',
+        readoutHTML:'<p>回代 <span class="math">1 + 2 + 3 + 4 = 10</span> 次。</p>' }); }],
+      ['6 + 10 = 16 = 4²', function(){ setStep33({ mode:'ub', n:4, ubBlank:true,
+        ub:[[1,1,1,1],[0,1,1,1],[0,0,1,1],[0,0,0,1]],
+        ubLit:['04','14','24','34'], ubCount:16,
+        note:'n × n：b 花 n² 次',
+        readoutHTML:'<p><span class="math">6 + 10 = 16 = 4²</span>。對任何 <span class="math">n</span>，右邊花 <span class="math">n²</span> 次。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'ub', n:4, ubBlank:true,
+      ub:[[1,1,1,1],[0,1,1,1],[0,0,1,1],[0,0,0,1]], ubLit:[], ubCount:0,
+      hint:'按左邊按鈕，向前再回代數一次',
+      note:'4 × 4 的右邊',
+      readoutHTML:'<p>在 <span class="math">4 × 4</span> 上檢查 <span class="math">b</span> 的次數。</p>' }); } },
+  { kicker:'第 12 步 · 留著 L 和 U', title:'分解一次，留著 L 和 U',
+    body:'<p>所以一個新的右邊很便宜：<span class="math">n²</span> 次，對上 <span class="math">A</span> 的 <span class="math">n³/3</span> 次。</p>' +
+      '<p>假設 <span class="math">A</span> 是 <span class="math">100 × 100</span>，有十個不同的右邊進來。把 <span class="math">A</span> 分解一次：大約 333,300 次。然後每個 <span class="math">b</span> 花 10,000 次，十個就是 100,000 次，全部 433,300 次。</p>' +
+      '<p>如果每個 <span class="math">b</span> 都從頭來，你要為 <span class="math">A</span> 付十次錢：大約三百四十三萬次，八倍的工作。</p>' +
+      '<p>這就是為什麼我們留著 <span class="math">L</span> 和 <span class="math">U</span>：把 <span class="math">A</span> 分解一次——貴的那部分——之後每個新的 <span class="math">b</span> 只花 <span class="math">n²</span> 次。</p>',
+    presets:[
+      ['b 便宜：n² 對 n³/3', function(){ setStep33({ mode:'keep', keepStage:0,
+        note:'新的右邊很便宜',
+        readoutHTML:'<p><span class="math">b</span> 花 <span class="math">n²</span> 次，<span class="math">A</span> 花大約 <span class="math">n³/3</span> 次。</p>' }); }],
+      ['例子：100 × 100，十個 b', function(){ setStep33({ mode:'keep', keepStage:1,
+        note:'A 是 100 × 100，十個右邊進來',
+        readoutHTML:'<p>看 <span class="math">n = 100</span> 那一列：<span class="math">A</span> 要 333,300 次，<span class="math">b</span> 只要 10,000 次。</p>' }); }],
+      ['分解 A 一次', function(){ setStep33({ mode:'keep', keepStage:2,
+        note:'分解 A 一次：333,300 次',
+        readoutHTML:'<p>貴的工作，只做一次。</p>' }); }],
+      ['十個 b：433,300', function(){ setStep33({ mode:'keep', keepStage:3,
+        note:'每個 b 花 10,000 次',
+        readoutHTML:'<p>十個 <span class="math">b</span> 共 100,000 次。全部 433,300 次。</p>' }); }],
+      ['每個 b 都從頭來', function(){ setStep33({ mode:'keep', keepStage:4,
+        note:'從頭來：3,433,000 次，八倍工作',
+        readoutHTML:'<p>為 <span class="math">A</span> 付十次錢。留著 <span class="math">L</span> 和 <span class="math">U</span>，每個新的 <span class="math">b</span> 只花 <span class="math">n²</span> 次。</p>' }); }]],
+    apply:function(){ setStep33({ mode:'keep', keepStage:0,
+      hint:'按左邊按鈕，比較兩條長條的長度（同比例）',
+      note:'分解一次，留著 L 和 U',
+      readoutHTML:'<p>一個新的右邊很便宜。便宜多少？</p>' }); } },
+  { kicker:'第 13 步 · 小測驗', title:'小測驗：數 6 × 6',
+    body:'<p>數一數 <span class="math">6 × 6</span> 矩陣：消去 <span class="math">A</span> 多少次，<span class="math">b</span> 向前加回代多少次，<span class="math">n³/3</span> 又是多少？</p>' +
+      '<div id="q3_33Host"></div>' + dragBtns21('q3_33'),
+    apply:function(){
+      setStep33({ mode:'grid', n:6, c:0,
+        hint:'填好左邊的空，按「檢查」；答對後格子會自己數完',
+        note:'6 × 6：數一數',
+        readoutHTML:'<p>精確值用 <span class="math">(n³ − n)/3</span>，<span class="math">b</span> 用 <span class="math">n²</span>。</p>' });
+      blankStep21([
+        { label:'<span class="math">消去 A：(6³ − 6)/3 = {0}</span>',
+          blanks:[70], why:'(216 − 6)/3 = 70：30 + 20 + 12 + 6 + 2。',
+          hint:'6³ = 216。' },
+        { label:'<span class="math">b 向前加回代：{0}，　n³/3 = {1}</span>',
+          blanks:[36,72], why:'b 花 n² = 36 次（向前 15、回代 21）；216 ÷ 3 = 72，剛好在精確值 70 上方一點。',
+          hint:'b 花 n 的平方；n³/3 是 6³ ÷ 3。' }
+      ], 'q3_33', function(){ mainCost33.animateC(70, 2800); });
+      textInputs29('#q3_33Host input');
+    } }
+];
+var curStep33 = 0;
+var step33Dots = document.getElementById('step33Dots');
+STEPS33.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep33(i); });
+  step33Dots.appendChild(b);
+});
+function goStep33(i){
+  curStep33 = clamp(i, 0, STEPS33.length - 1);
+  var s = STEPS33[curStep33];
+  document.getElementById('step33Kicker').textContent = s.kicker;
+  document.getElementById('step33Title').textContent = s.title;
+  document.getElementById('step33Body').innerHTML = s.body;
+  var row = document.getElementById('preset33Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step33Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep33);
+  });
+  document.getElementById('step33Prev').disabled = curStep33 === 0;
+  document.getElementById('step33Next').textContent =
+    curStep33 === STEPS33.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step33Prev').addEventListener('click', function(){ goStep33(curStep33 - 1); });
+document.getElementById('step33Next').addEventListener('click', function(){
+  if (curStep33 === STEPS33.length - 1)
+    document.getElementById('summary33').scrollIntoView({ behavior:'smooth' });
+  else goStep33(curStep33 + 1);
+});
+
+/* ---- 章末練習（原站四組；「大約」題容許 1% 誤差） ---- */
+function blankQuiz33(hostId, rows, prefix){
+  var host = document.getElementById(hostId);
+  host.innerHTML = blankRowsHTML9(rows, prefix) +
+    '<div class="action-row"><button class="btn ghost" type="button">檢查</button></div>' +
+    '<div class="feedback" id="' + prefix + 'fb"></div>';
+  host.querySelector('button').addEventListener('click', function(){
+    var fb = document.getElementById(prefix + 'fb'), bad = [];
+    function read(id){
+      var s = String(document.getElementById(id).value).trim()
+        .replace(/−/g, '-').replace(/[,\s]/g, '');
+      if (!s) return NaN;
+      var m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+      if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+      return parseFloat(s);
+    }
+    rows.forEach(function(r, i){
+      var ok = r.blanks.every(function(w, j){
+        var tol = (r.tol && r.tol[j]) ? r.tol[j] : 1e-9;
+        return Math.abs(read(prefix + i + '_' + j) - w) <= tol;
+      });
+      if (!ok) bad.push(i);
+    });
+    fb.className = 'feedback show ' + (bad.length ? 'no' : 'ok');
+    fb.innerHTML = bad.length
+      ? '還不對。' + bad.map(function(i){ return rows[i].hint; }).join(' ')
+      : '答對了 ✓ ' + rows.map(function(r){ return r.why; }).join(' ');
+  });
+  textInputs29('#' + hostId + ' input');
+}
+blankQuiz33('stage33', [
+  { label:'<span class="math">5 × 5，第 1 步：{0} 列 × {1} 個數字 = {2}</span>',
+    blanks:[4,5,20], why:'主元下方四列，每列五個數字。',
+    hint:'除了主元那一列，每一列都改變；列裡每個數字都改變。' },
+  { label:'<span class="math">6 × 6，第 1 步：{0} 次運算</span>',
+    blanks:[30], why:'5 列 × 6 個數字 = 30。',
+    hint:'主元下方的列數，乘以一列的數字個數。' },
+  { label:'<span class="math">6 × 6，第 3 步：角落是 {0} × 4，所以 {1} 次運算</span>',
+    blanks:[4,12], why:'兩步之後剩 4 × 4 的角落：3 列 × 4 個數字 = 12。',
+    hint:'每一步留下的角落小一號。' },
+  { label:'<span class="math">7 × 7，最後一步：{0} 次運算</span>',
+    blanks:[2], why:'最後的角落是 2 × 2：1 列 × 2 個數字。',
+    hint:'最後一步在 2 × 2 的角落裡工作。' },
+  { label:'<span class="math">10 × 10，第 1 步：{0} 次運算</span>',
+    blanks:[90], why:'9 列 × 10 個數字。',
+    hint:'(k − 1) × k，k = 10。' }
+], 'stage33_');
+blankQuiz33('total33', [
+  { label:'<span class="math">3 × 3：{0}</span>',
+    blanks:[8], why:'6 + 2 = 8；(27 − 3)/3 = 8。',
+    hint:'兩步是 3 × 2 和 2 × 1。' },
+  { label:'<span class="math">5 × 5：{0}</span>',
+    blanks:[40], why:'20 + 12 + 6 + 2 = 40；(125 − 5)/3 = 40。',
+    hint:'把每一步加起來，或用 (n³ − n)/3。' },
+  { label:'<span class="math">6 × 6：{0}</span>',
+    blanks:[70], why:'30 + 20 + 12 + 6 + 2 = 70；(216 − 6)/3 = 70。',
+    hint:'6³ = 216。' },
+  { label:'<span class="math">7 × 7：{0}</span>',
+    blanks:[112], why:'(343 − 7)/3 = 336/3 = 112。',
+    hint:'7³ = 343。' },
+  { label:'<span class="math">10 × 10：{0}</span>',
+    blanks:[330], why:'(1000 − 10)/3 = 330。',
+    hint:'10³ = 1000。' }
+], 'total33_');
+blankQuiz33('grow33', [
+  { label:'<span class="math">n = 30：大約 n³/3 = {0} 次運算</span>',
+    blanks:[9000], tol:[90], why:'30³ = 27,000，三分之一是 9,000（精確值 8,990）。',
+    hint:'30³ = 27,000。' },
+  { label:'<span class="math">n 變兩倍：工作大約乘以 {0}</span>',
+    blanks:[8], why:'(2n)³ = 8n³。',
+    hint:'2³ 是多少？' },
+  { label:'<span class="math">n 變三倍：工作大約乘以 {0}</span>',
+    blanks:[27], why:'(3n)³ = 27n³。',
+    hint:'3³ 是多少？' },
+  { label:'<span class="math">n = 4：b 花 {0} 次運算</span>',
+    blanks:[16], why:'b 花 n² = 16 次（向前 6、回代 10）。',
+    hint:'b 花 n 的平方。' },
+  { label:'<span class="math">n = 100：b 花 {0} 次，A 大約 {1} 次</span>',
+    blanks:[10000,333333], tol:[0,3333], why:'n² = 10,000；n³/3 ≈ 333,333（精確值 333,300）。',
+    hint:'100² 和 100³/3。' }
+], 'grow33_');
+
+/* ---- 章末練習第 4 組：親手找 n ---- */
+var HANDS33 = [
+  { ans:7, prompt:'找出消去法剛好需要 112 次運算的 n。',
+    why:'n = 7：(343 − 7)/3 = 112。',
+    hint:function(n){ return 'n = ' + n + ' 需要 ' + fmtInt33(coTotal33(n)) + ' 次。'; } },
+  { ans:25, prompt:'找出需要超過 5,000 次運算的最小 n。',
+    why:'n = 25：5,200 次。n = 24 只要 4,600 次。',
+    hint:function(n){
+      return n < 25
+        ? 'n = ' + n + '：' + fmtInt33(coTotal33(n)) + ' 次，還沒超過 5,000。'
+        : 'n = ' + n + '：' + fmtInt33(coTotal33(n)) + ' 次。更小的 n 就夠了。';
+    } },
+  { ans:32, prompt:'找出需要超過 10,000 次運算的最小 n。',
+    why:'n = 32：10,912 次。n = 31 需要 9,920 次。',
+    hint:function(n){
+      return n < 32
+        ? 'n = ' + n + '：' + fmtInt33(coTotal33(n)) + ' 次，還沒超過 10,000。'
+        : 'n = ' + n + '：' + fmtInt33(coTotal33(n)) + ' 次。更小的 n 就夠了。';
+    } }
+];
+var hands33Idx = 0;
+var handsCost33 = createCost33(document.getElementById('handsCost33'));
+function loadHands33(i){
+  hands33Idx = i;
+  var h = HANDS33[i];
+  document.getElementById('hands33Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.prompt;
+  document.getElementById('hands33Feedback').className = 'feedback';
+  document.getElementById('hands33Next').hidden = true;
+  handsCost33.set({ mode:'chart', n:4, editableN:true, maxN:40, showRatio:true,
+    hint:'左右拖框起來的 n，或拉滑桿；長條和次數一起變',
+    note:'親手找 n',
+    readoutHTML:'<p>現在 <span class="math">n = 4</span>，20 次。</p>' });
+}
+function handsMsg33(){
+  var h = HANDS33[hands33Idx], n = handsCost33.state().n;
+  var ok = n === h.ans;
+  return { ok:ok, hint:h.hint(n),
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands33Idx === HANDS33.length - 1 ? '三題都做完了。' : '')
+      : '還沒到。' + h.hint(n) };
+}
+document.getElementById('hands33Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands33Feedback');
+  var r = handsMsg33();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands33Idx < HANDS33.length - 1)
+    document.getElementById('hands33Next').hidden = false;
+});
+document.getElementById('hands33HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands33Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg33().hint;
+});
+document.getElementById('hands33Ans').addEventListener('click', function(){
+  var h = HANDS33[hands33Idx], fb = document.getElementById('hands33Feedback');
+  handsCost33.animateN(h.ans, 1800);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands33Idx === HANDS33.length - 1 ? '三題都做完了。' : '');
+  if (hands33Idx < HANDS33.length - 1)
+    document.getElementById('hands33Next').hidden = false;
+});
+document.getElementById('hands33Next').addEventListener('click', function(){
+  if (hands33Idx < HANDS33.length - 1) loadHands33(hands33Idx + 1);
+});
+loadHands33(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playCost33 = createCost33(document.getElementById('playCost33'));
+function playButtons33(activeId){
+  ['play33Two', 'play33Twenty', 'play33Sixty'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function resetPlay33(){
+  playButtons33(null);
+  playCost33.set({ mode:'play', n:5, editableN:true, maxN:60,
+    showRatio:true, showB:true,
+    hint:'左右拖框起來的 n，或拉滑桿；格子、金字塔、長條圖一起長大',
+    note:'自由探索：改 n，看每一步、階梯和長條圖',
+    readoutHTML:'<p>這裡不判對錯。試試 <span class="math">n = 2</span>、<span class="math">n = 20</span>、<span class="math">n = 60</span>。</p>' });
+}
+resetPlay33();
+document.getElementById('play33Two').addEventListener('click', function(){
+  playButtons33('play33Two'); playCost33.animateN(2, 1200);
+});
+document.getElementById('play33Twenty').addEventListener('click', function(){
+  playButtons33('play33Twenty'); playCost33.animateN(20, 2400);
+});
+document.getElementById('play33Sixty').addEventListener('click', function(){
+  playButtons33('play33Sixty'); playCost33.animateN(60, 3000);
+});
+document.getElementById('play33Reset').addEventListener('click', resetPlay33);
+goStep33(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -29601,7 +30679,10 @@ var CHAPTER_META = {
      eq:'<span>E 的 (3,1) = −ℓ₃₁ + ℓ₃₂ℓ₂₁</span><span class="arrow">⇄</span><span>L 只裝乘數</span>', mins:'約 11 分鐘'},
   32:{title:'A = LDU', sub:'中文互動線性代數 · 第四單元 第三十二章',
      lede:'消去之後，主元坐在 U 的對角線上，L 的對角線是 1。把主元拿出來、放進對角矩陣 D，L 和 U 就長得像了：兩個都只滑動，所有伸縮都收進 D。',
-     eq:'<span>A = LDU</span><span class="arrow">⇄</span><span>滑動 · 伸縮 · 滑動</span>', mins:'約 11 分鐘'}
+     eq:'<span>A = LDU</span><span class="arrow">⇄</span><span>滑動 · 伸縮 · 滑動</span>', mins:'約 11 分鐘'},
+  33:{title:'消去法要多少運算？', sub:'中文互動線性代數 · 第四單元 第三十三章',
+     lede:'把每一次運算都數出來：n × n 的消去法精確花 (n³ − n)/3 次，大約是 n³/3——一座角錐的體積。右邊的 b 只花 n² 次，所以把 A 分解一次，留著 L 和 U。',
+     eq:'<span>(n³ − n)/3</span><span class="arrow">≈</span><span>n³/3</span><span class="arrow">⇄</span><span>b 只花 n²</span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -29636,6 +30717,7 @@ function showChapter(n, scroll){
   document.getElementById('ch30View').hidden = n !== 30;
   document.getElementById('ch31View').hidden = n !== 31;
   document.getElementById('ch32View').hidden = n !== 32;
+  document.getElementById('ch33View').hidden = n !== 33;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -29644,7 +30726,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -29691,6 +30773,7 @@ if (location.hash === '#ch29' || location.hash === '#chapter29') showChapter(29,
 if (location.hash === '#ch30' || location.hash === '#chapter30') showChapter(30, false);
 if (location.hash === '#ch31' || location.hash === '#chapter31') showChapter(31, false);
 if (location.hash === '#ch32' || location.hash === '#chapter32') showChapter(32, false);
+if (location.hash === '#ch33' || location.hash === '#chapter33') showChapter(33, false);
 
 </script>
 </body>
