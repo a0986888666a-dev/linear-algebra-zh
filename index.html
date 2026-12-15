@@ -537,6 +537,22 @@ footer p{margin:4px 0}
   .emat21 .rowbar21{left:-15px}
   .emat21-op{font-size:1.25rem;padding-top:22px}
 }
+/* 第二十二章：列交換也是矩陣 P · [A | b] / A · P */
+.six22{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.mini22{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.mini22-mat{display:grid;grid-template-columns:repeat(3,34px);gap:2px;justify-content:center;
+  padding:6px 8px;border-left:3px solid var(--coffee2);border-right:3px solid var(--coffee2);
+  border-radius:8px;width:fit-content;margin:0 auto}
+.mini22-mat span{font-family:"Noto Serif TC",serif;font-size:1.15rem;font-weight:700;line-height:1.5}
+.mini22-mat .zero22{opacity:.38}
+.mini22-name{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--accent);margin-top:8px}
+.mini22-order{font-size:.82rem;color:var(--muted);font-weight:700}
+.tf22-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.tf22-q{flex:1;min-width:220px}
+.tf22-btns{display:flex;gap:8px}
+.tf22-btns button{min-height:44px;padding:8px 22px;border-radius:999px;border:2px solid var(--coffee);
+  background:transparent;color:var(--coffee);font-weight:700}
+.tf22-btns button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
 </style>
 </head>
 <body>
@@ -580,6 +596,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="19" aria-pressed="false">第十九章 · 回代</button>
       <button type="button" data-chapter-btn="20" aria-pressed="false">第二十章 · 消去法卡住的時候</button>
       <button type="button" data-chapter-btn="21" aria-pressed="false">第二十一章 · 消去矩陣</button>
+      <button type="button" data-chapter-btn="22" aria-pressed="false">第二十二章 · 列交換也是矩陣</button>
     </div>
   </header>
 
@@ -2519,15 +2536,106 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play21Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第二十二章（製作中）</div>
+      <div class="k">下一章 · 第二十二章</div>
       <h3>列交換也是矩陣</h3>
       <p>做得好——這是第二十一章〈消去矩陣〉的結尾。下一章，列交換也變成矩陣。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="20" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十章〈消去法卡住的時候〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="22" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈列交換也是矩陣〉→</button><button class="btn ghost" type="button" data-goto-chapter="20" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十章〈消去法卡住的時候〉</button></div>
+    </div>
+  </section>
+  </div>
+    <!-- ================= 第二十二章 ================= -->
+  <div id="ch22View" hidden>
+  <section class="block" id="chapter22">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">第二十章我們交換了兩列。現在，那次交換本身變成一個矩陣——而且我們會遇見把三列排好順序的每一種方式。用詞和前面一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；顏色也一樣：第 1 列<span style="color:#2f6fb2;font-weight:900">藍色</span>、第 2 列<span style="color:#b4552d;font-weight:900">磚紅色</span>、三條方程式時第 3 列<span style="color:#2e8b6e;font-weight:900">綠色</span>、右邊的數字 <span style="color:var(--gold);font-weight:900">琥珀色</span>。框起來的數字可以上下拖，圖也可以拖著轉，手機觸控也行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step22Kicker"></div>
+          <h3 class="step-title" id="step22Title"></h3>
+          <div class="step-body" id="step22Body"></div>
+          <div class="preset-row" id="preset22Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainPmat22"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step22Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step22Dots"></div>
+        <button class="nav-btn primary" id="step22Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary22">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 排列矩陣</h3><p>排列矩陣 <span class="math">P</span> 是單位矩陣把它的列換了新順序。</p></div>
+        <div class="sum-item"><h3>2 · PA 換列，圖不動</h3><p><span class="math">PA</span> 把 <span class="math">A</span> 的列放進那個順序：直線和平面都不移動。</p></div>
+        <div class="sum-item"><h3>3 · AP 換行，圖翻面</h3><p><span class="math">AP</span> 重新排列各行：未知數交換位置，圖像翻面。</p></div>
+        <div class="sum-item"><h3>4 · 交換兩次回原點</h3><p>一次交換自己還原自己，<span class="math">PP = I</span>；三列有 6 種順序、6 個排列矩陣。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice22">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：找出 1 放哪裡，接著用 P 重新排列，再判斷對錯，最後親手改 P 的數字把矩陣建出來。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 找出 1 放哪裡</h3>
+      <p class="sec-intro" style="margin-bottom:6px"><span class="math">P</span> 的每一列都有一個 1。說出它坐在哪一行。</p>
+      <div id="whereQuiz22"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 用 P 重新排列</h3>
+      <p class="sec-intro" style="margin-bottom:6px">用 <span class="math">P</span> 重新排列。各列寫成（<span class="math">A</span> 的數字 | 右邊）。</p>
+      <div id="orderQuiz22"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 對還是錯？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">每一句，選「對」或「錯」，再按檢查。</p>
+      <div id="tfQuiz22"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手建 P</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands22Task"></div>
+          <p style="color:var(--muted);margin:0">上下拖 P 裡框起來的數字（或點它用上下鍵），答案和平面會即時跟著變。拖圖可以轉動空間。</p>
+          <div class="action-row">
+            <button class="btn" id="hands22Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands22HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands22Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands22Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands22Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsPmat22"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground22">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的矩陣。這裡不判對錯。改 <span class="math">P</span> 或 <span class="math">A | b</span> 的任何數字、轉動空間，看各列怎麼移動、平面卻留著。試試看：六種順序全部試一遍；把一個 1 換成 2；同一列放兩個 1。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playPmat22"></div>
+      <div class="action-row"><button class="btn ghost" id="play22Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第二十三章（製作中）· 第三單元</div>
+      <h3>矩陣乘矩陣</h3>
+      <p>做得好——這是第二十二章〈列交換也是矩陣〉的結尾，也是第二單元的結尾。下一站是第三單元：矩陣乘以矩陣，還有怎麼把矩陣還原。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="21" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十一章〈消去矩陣〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十一章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十二章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -2991,7 +3099,7 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 21){
+      if (n >= 1 && n <= 22){
         html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
@@ -19513,6 +19621,994 @@ resetPlay21();
 document.getElementById('play21Reset').addEventListener('click', resetPlay21);
 goStep21(0);
 
+/* ================= 第二十二章：列交換也是矩陣 =================
+   結構、步驟順序、範例數字與練習設計比照原站第二十二章
+   Row Exchanges as Matrices，以繁體中文重講。
+   橫排叫「列」、直排叫「行」：左邊的 P 換「列」，
+   右邊的 P 換「行」。第二單元最後一章。 */
+function prod22(P, A, b, side){
+  if (side === 'right'){
+    return A.map(function(row, i){
+      var out = P[0].map(function(_, j){
+        return row.reduce(function(s, a, k){ return s + a * P[k][j]; }, 0);
+      });
+      if (b) out.push(b[i]);
+      return out;
+    });
+  }
+  return prod21(P, A, b);
+}
+function colStr22(M, j){
+  return '(' + M.map(function(r){ return fmtCoord(Math.round(r[j] * 100) / 100); }).join(', ') + ')';
+}
+function isPerm22(P){
+  var n = P.length, ok = function(x){ return x === 0 || x === 1; };
+  for (var i = 0; i < n; i++){
+    var rs = 0, cs = 0;
+    for (var j = 0; j < n; j++){
+      if (!ok(P[i][j])) return false;
+      rs += P[i][j]; cs += P[j][i];
+    }
+    if (rs !== 1 || cs !== 1) return false;
+  }
+  return true;
+}
+var SIX22 = [
+  [[1,0,0],[0,1,0],[0,0,1]], [[0,1,0],[1,0,0],[0,0,1]], [[0,0,1],[0,1,0],[1,0,0]],
+  [[1,0,0],[0,0,1],[0,1,0]], [[0,0,1],[1,0,0],[0,1,0]], [[0,1,0],[0,0,1],[1,0,0]]
+];
+var SIXNAME22 = ['I', 'P₁₂', 'P₁₃', 'P₂₃', '每列都動', '每列都動'];
+var SIXORDER22 = ['第 1、2、3 列', '第 2、1、3 列', '第 3、2、1 列',
+                  '第 1、3、2 列', '第 3、1、2 列', '第 2、3、1 列'];
+
+/* ---- 元件：P · [A | b] = [PA | Pb]，或 [A | b] 右邊乘 P ---- */
+function createPmat22(root){
+  var state = {
+    n: 2, P: ident21(2), A: [[0,2],[3,1]], b: [4,5], noB: false, side: 'left',
+    plane: '2d', editableP: null, editableA: false, dragLines: false,
+    focusRow: null, focusCol: null, ringP: null, upperTri: false, ghost: false,
+    pin: false, pinPoint: null, diag: false, thickRow: null,
+    workRow: null, workCol: null,
+    nameP: 'P', nameA: 'A', nameR: 'PA',
+    note: '', readoutHTML: null, onChange: null,
+    view: { yaw: 32, pitch: 24 }
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<div class="emat21-plane"></div>' +
+    '<div class="emat21-space"></div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="emat21-mats"></div>' +
+    '<div class="emat21-work"></div>' +
+    '<div class="readout"></div>';
+  var eqsEl = root.querySelector('.emat21-eqs'), noteEl = root.querySelector('.eq-note');
+  var planeHost = root.querySelector('.emat21-plane');
+  var spaceHost = root.querySelector('.emat21-space');
+  var hintEl = root.querySelector('.drag-hint');
+  var matsEl = root.querySelector('.emat21-mats');
+  var workEl = root.querySelector('.emat21-work');
+  var readoutEl = root.querySelector('.readout');
+  var space = createSpace12(spaceHost, {});
+  ['.eqbar', '.drag-hint', '.readout'].forEach(function(sel){
+    var e = spaceHost.querySelector(sel); if (e) e.style.display = 'none';
+  });
+  planeHost.innerHTML =
+    '<svg class="plane-svg" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="座標平面與方程式的直線"></svg>';
+  var svg = planeHost.querySelector('svg');
+  var gStatic = el('g', {}, svg);
+  for (var i = -RANGE; i <= RANGE; i++) if (i !== 0){
+    el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, gStatic);
+    el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, gStatic);
+  }
+  el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, gStatic);
+  el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, gStatic);
+  el('polygon', {points:px(RANGE)+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, gStatic);
+  el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, gStatic);
+  for (var t = -RANGE; t <= RANGE; t++){
+    if (t === 0) continue;
+    var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, gStatic); tx.textContent = fmt(t);
+    var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, gStatic); ty.textContent = fmt(t);
+  }
+  var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, gStatic); t0.textContent = '0';
+  var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, gStatic); xn.textContent = 'x';
+  var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, gStatic); yn.textContent = 'y';
+  var gDyn = el('g', {}, svg);
+  var rafId = null;
+  function cancelAnim(){ if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function product(){ return prod22(state.P, state.A, state.noB ? null : state.b, state.side); }
+  function augA(){
+    return state.A.map(function(r, i){ return state.noB ? r.slice() : r.concat([state.b[i]]); });
+  }
+  function editableKey(key){
+    if (key[0] === 'e'){
+      if (!state.editableP) return false;
+      return state.editableP === 'all' || state.editableP.indexOf(key) >= 0;
+    }
+    return !!state.editableA;
+  }
+  function getKey(key){
+    var i = +key[1];
+    if (key[0] === 'e') return state.P[i][+key[2]];
+    if (key[0] === 'a') return state.A[i][+key[2]];
+    return state.b[i];
+  }
+  function setKey(key, v){
+    v = clamp(Math.round(v), -12, 12);
+    if (getKey(key) === v) return;
+    if (key[0] === 'e') state.P[+key[1]][+key[2]] = v;
+    else if (key[0] === 'a') state.A[+key[1]][+key[2]] = v;
+    else state.b[+key[1]] = v;
+    render();
+    if (state.onChange) state.onChange(state);
+  }
+  function isRing(ri, ci){
+    return state.ringP && state.ringP.some(function(r){ return r[0] === ri && r[1] === ci; });
+  }
+  function matHTML(rows, kind, cap, hasB, rowBars){
+    var cols = rows[0].length, cw = state.n === 3 ? 46 : 54;
+    var tmpl = [];
+    for (var j = 0; j < cols; j++){
+      if (hasB && j === cols - 1) tmpl.push('12px');
+      tmpl.push(cw + 'px');
+    }
+    var html = '<div class="emat21-one"><div class="emat21-cap">' + cap + '</div>' +
+      '<div class="emat21" style="grid-template-columns:' + tmpl.join(' ') + '" role="group" aria-label="' + cap + '">';
+    rows.forEach(function(row, ri){
+      row.forEach(function(v, ci){
+        if (hasB && ci === cols - 1) html += '<div class="div21" aria-hidden="true"></div>';
+        var key = kind === 'e' ? 'e' + ri + ci
+                : kind === 'a' ? (hasB && ci === cols - 1 ? 'b' + ri : 'a' + ri + ci)
+                : '';
+        var ed = key && editableKey(key);
+        var dim = false, foc = false;
+        if (state.focusRow !== null && (kind === 'e' || kind === 'p')){
+          foc = ri === state.focusRow; dim = !foc;
+        }
+        if (state.focusCol !== null && ci < state.n && (kind === 'e' || kind === 'p')){
+          foc = ci === state.focusCol; dim = !foc;
+        }
+        var cls = 'cell21' + (hasB && ci === cols - 1 ? ' bcol' : '') +
+          (ed ? ' editable' : '') +
+          (kind === 'e' && isRing(ri, ci) ? ' ring21dash' : '') +
+          (kind === 'p' && state.upperTri && ci < state.n && ci >= ri ? ' tri21' : '') +
+          (foc ? ' focus21' : '') + (dim ? ' dim21' : '');
+        html += '<span class="' + cls + '"' + (key ? ' data-key="' + key + '"' : '') +
+          (ed ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' + fmtCoord(v) + '，上下拖動或用上下鍵改"' : '') +
+          '>' + (ci === 0 && rowBars ? '<span class="rowbar21" style="background:' + ROW21[ri] + '"></span>' : '') +
+          fmtCoord(Math.round(v * 100) / 100) + '</span>';
+      });
+    });
+    return html + '</div></div>';
+  }
+  function renderMats(R){
+    var pMat = matHTML(state.P, 'e', state.nameP, false, false);
+    var aMat = matHTML(state.side === 'right' ? state.A : augA(), 'a',
+      state.nameA + (state.side === 'right' || state.noB ? '' : ' | b'),
+      state.side !== 'right' && !state.noB, true);
+    var rMat = matHTML(R, 'p',
+      state.nameR + (state.noB ? '' : state.side === 'right' ? ' | b' : ' | Pb'),
+      !state.noB, true);
+    matsEl.innerHTML = state.side === 'right'
+      ? aMat + '<div class="emat21-op">·</div>' + pMat + '<div class="emat21-op">=</div>' + rMat
+      : pMat + '<div class="emat21-op">·</div>' + aMat + '<div class="emat21-op">=</div>' + rMat;
+    matsEl.querySelectorAll('.cell21.editable').forEach(function(cellEl){
+      var key = cellEl.dataset.key;
+      cellEl.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); cellEl.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = getKey(key);
+        function move(e){ setKey(key, startV + Math.round((startY - e.clientY) / 16)); }
+        function up(){
+          cellEl.removeEventListener('pointermove', move);
+          cellEl.removeEventListener('pointerup', up);
+          cellEl.removeEventListener('pointercancel', up);
+        }
+        cellEl.addEventListener('pointermove', move);
+        cellEl.addEventListener('pointerup', up);
+        cellEl.addEventListener('pointercancel', up);
+      });
+      cellEl.addEventListener('keydown', function(ev){
+        if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        ev.preventDefault();
+        setKey(key, getKey(key) + (ev.key === 'ArrowUp' ? 1 : -1));
+      });
+    });
+  }
+  function renderWork(R){
+    if (state.workCol !== null && state.side === 'right'){
+      var c = state.workCol, terms = [];
+      state.P.forEach(function(prow, k){
+        var e = prow[c];
+        var scaled = state.A.map(function(r){ return e * r[k]; });
+        terms.push(fmtCoord(e) + ' × ' + state.nameA + ' 第 ' + (k + 1) + ' 行 ' +
+          colStr22(state.A, k) + ' = (' +
+          scaled.map(function(v){ return fmtCoord(Math.round(v * 100) / 100); }).join(', ') + ')');
+      });
+      workEl.innerHTML = '<span class="lab21">答案第 ' + (c + 1) + ' 行：</span>' +
+        terms.join('<br>') + '<br>加起來 = <b>' + colStr22(R, c) + '</b>';
+      return;
+    }
+    if (state.workRow === null){ workEl.innerHTML = ''; return; }
+    var r = state.workRow, aug = augA(), terms2 = [];
+    state.P[r].forEach(function(e, k){
+      var scaled = aug[k].map(function(v){ return e * v; });
+      terms2.push(fmtCoord(e) + ' × ' + rowStr21(aug[k], !state.noB) +
+                 ' = ' + rowStr21(scaled, !state.noB));
+    });
+    workEl.innerHTML = '<span class="lab21" style="color:' + ROW21[r] + '">答案第 ' + (r + 1) +
+      ' 列：</span>' + terms2.join('<br>') +
+      '<br>加起來 = <b>' + rowStr21(R[r], !state.noB) + '</b>';
+  }
+  function svgPoint(ev){
+    var r = svg.getBoundingClientRect();
+    return { x: clamp(Math.round(((ev.clientX-r.left)/r.width*SIZE - CENTER)/SCALE), -RANGE, RANGE),
+             y: clamp(Math.round((CENTER - (ev.clientY-r.top)/r.height*SIZE)/SCALE), -RANGE, RANGE) };
+  }
+  function renderPlane(R){
+    while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+    if (state.diag){
+      el('line', {x1:px(-RANGE), y1:py(-RANGE), x2:px(RANGE), y2:py(RANGE),
+        stroke:'var(--muted)', 'stroke-width':3, 'stroke-dasharray':'10 10',
+        opacity:.8, 'stroke-linecap':'round'}, gDyn);
+      var dl = el('text', {x:px(4.6), y:py(4.6)-12, 'class':'pt-label', fill:'var(--muted)'}, gDyn);
+      dl.textContent = 'y = x';
+    }
+    if (state.ghost){
+      state.A.forEach(function(row, ri){
+        var seg = clipLine(row[0], row[1], state.b[ri]);
+        var same = R[ri] && Math.abs(R[ri][0] - row[0]) < 1e-9 &&
+                   Math.abs(R[ri][1] - row[1]) < 1e-9 && Math.abs(R[ri][2] - state.b[ri]) < 1e-9;
+        if (!seg || same) return;
+        el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+          stroke:ROW21[ri], 'stroke-width':3, 'stroke-dasharray':'10 10', opacity:.45,
+          'stroke-linecap':'round'}, gDyn);
+      });
+    }
+    R.forEach(function(row, ri){
+      var seg = clipLine(row[0], row[1], row[2]);
+      if (!seg) return;
+      if (state.dragLines){
+        var hit = el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+          stroke:'transparent', 'stroke-width':36, 'stroke-linecap':'round',
+          style:'cursor:grab;touch-action:none'}, gDyn);
+        hit.addEventListener('pointerdown', function(ev){
+          ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+          function move(e){
+            var p = svgPoint(e), cur = product()[ri];
+            var want = cur[0] * p.x + cur[1] * p.y;
+            var diag = state.P[ri][ri];
+            if (Math.abs(diag) < 1e-9) return;
+            var nb = Math.round(state.b[ri] + (want - cur[2]) / diag);
+            if (nb !== state.b[ri]) setKey('b' + ri, nb);
+          }
+          function up(){
+            hit.removeEventListener('pointermove', move);
+            hit.removeEventListener('pointerup', up);
+            hit.removeEventListener('pointercancel', up);
+          }
+          hit.addEventListener('pointermove', move);
+          hit.addEventListener('pointerup', up);
+          hit.addEventListener('pointercancel', up);
+          move(ev);
+        });
+      }
+      el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+        stroke:ROW21[ri], 'stroke-width': state.thickRow === ri ? 9 : 5,
+        'stroke-linecap':'round', 'pointer-events':'none'}, gDyn);
+    });
+    if (state.pinPoint){
+      el('circle', {cx:px(state.pinPoint[0]), cy:py(state.pinPoint[1]), r:24, fill:'none',
+        stroke:'var(--gold)', 'stroke-width':3.5, 'stroke-dasharray':'6 5'}, gDyn);
+    }
+    var m = meetOf({a:R[0][0], b:R[0][1], c:R[0][2]}, {a:R[1][0], b:R[1][1], c:R[1][2]});
+    if (m && Math.abs(m.x) <= RANGE && Math.abs(m.y) <= RANGE){
+      if (state.pin) el('circle', {cx:px(m.x), cy:py(m.y), r:22, fill:'none',
+        stroke:'var(--gold)', 'stroke-width':3.5, 'stroke-dasharray':'6 5'}, gDyn);
+      el('circle', {cx:px(m.x), cy:py(m.y), r:13, fill:'var(--ink)', stroke:'var(--plane)',
+        'stroke-width':3.5}, gDyn);
+      var lab = el('text', {x:px(m.x) + (m.x > 3.4 ? -16 : 16),
+        y:py(m.y) + (m.y > 4.6 ? 38 : -14),
+        'text-anchor': m.x > 3.4 ? 'end' : 'start',
+        'class':'pt-label', fill:'var(--ink)'}, gDyn);
+      lab.textContent = fmtMeet(m);
+    }
+    return m;
+  }
+  function render(){
+    var R = product();
+    eqsEl.innerHTML = state.noB ? '' : R.map(function(row, ri){
+      return '<div class="emat21-eq" style="color:' + ROW21[ri] + '">' +
+        '<span class="rowlab">第 ' + (ri + 1) + ' 列</span>' + eqHTML21(row) + '</div>';
+    }).join('');
+    noteEl.textContent = state.note || '';
+    hintEl.textContent = state.plane === '3d' ? '拖圖轉動空間；上下拖框起來的數字'
+      : state.dragLines ? '拖任何一條線平移、上下拖矩陣裡的數字'
+      : state.editableP ? '上下拖 P 裡框起來的數字，看答案和圖怎麼變'
+      : '按左邊按鈕，一步一步看';
+    planeHost.style.display = state.plane === '2d' ? '' : 'none';
+    spaceHost.style.display = state.plane === '3d' ? '' : 'none';
+    var meet = null;
+    if (state.plane === '2d') meet = renderPlane(R);
+    if (state.plane === '3d'){
+      space.set({ eqs: R, focus: state.focusRow, visible: [true, true, true],
+        showMeet: true, meetLabel: true, showLines: true, editable: null,
+        points: [], extraLines: [], note: '', readoutText: false, view: state.view });
+    }
+    renderMats(R);
+    renderWork(R);
+    if (state.readoutHTML !== null){ readoutEl.innerHTML = state.readoutHTML; return; }
+    var html = '';
+    if (!state.noB){
+      html += state.side === 'right'
+        ? '<p><span class="math">' + state.nameP + '</span> 在右邊：它重新排列 <span class="math">' +
+          state.nameA + '</span> 的各<b>行</b>，未知數跟著交換位置。</p>'
+        : '<p>答案的每一列，都是 <span class="math">' + state.nameA +
+          ' | b</span> 的一列：<span class="math">' + state.nameP +
+          '</span> 的那一列說要拿哪一列。</p>';
+      if (state.plane === '2d' && meet)
+        html += '<p>交點 <b>' + fmtMeet(meet) + '</b>。</p>';
+      else if (state.plane === '2d' && !meet)
+        html += '<p>這兩條線<b>沒有交點</b>（平行或重合）。</p>';
+    }
+    readoutEl.innerHTML = html;
+  }
+  var api = {
+    state: state, render: render, product: product,
+    set: function(cfg){
+      cancelAnim(); cfg = cfg || {};
+      if (cfg.P) cfg.P = copy21(cfg.P);
+      if (cfg.A) cfg.A = copy21(cfg.A);
+      if (cfg.b) cfg.b = cfg.b.slice();
+      Object.assign(state, cfg);
+      render();
+    },
+    animateP: function(target, dur){
+      cancelAnim();
+      var from = copy21(state.P), keys = Object.keys(target);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        keys.forEach(function(k){ state.P[+k[1]][+k[2]] = target[k]; });
+        render(); return;
+      }
+      var t0 = null; dur = dur || 1500;
+      function frame(ts){
+        if (t0 === null) t0 = ts;
+        var q = clamp((ts - t0) / dur, 0, 1);
+        var e = 1 - Math.pow(1 - q, 3);
+        keys.forEach(function(k){
+          state.P[+k[1]][+k[2]] = from[+k[1]][+k[2]] + (target[k] - from[+k[1]][+k[2]]) * e;
+        });
+        render();
+        if (q < 1) rafId = requestAnimationFrame(frame);
+        else {
+          rafId = null;
+          keys.forEach(function(k){ state.P[+k[1]][+k[2]] = target[k]; });
+          render();
+          if (state.onChange) state.onChange(state);
+        }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var ZERO22 = { A: [[0,2],[3,1]], b: [4,5] };
+var AF22 = { A: [[1,2,1],[0,0,1],[0,1,2]], b: [1,1,1] };
+var LEC22 = { A: [[1,2,1],[3,8,1],[0,4,1]], b: [2,12,2] };
+var P12_22 = [[0,1],[1,0]];
+var P23_22 = [[1,0,0],[0,0,1],[0,1,0]];
+var P13_22 = [[0,0,1],[0,1,0],[1,0,0]];
+var CYC22 = [[0,0,1],[1,0,0],[0,1,0]];
+var mainPmat22 = createPmat22(document.getElementById('mainPmat22'));
+function setStep22(cfg){
+  var base = { n: 2, P: ident21(2), A: ZERO22.A, b: ZERO22.b, noB: false, side: 'left',
+    plane: '2d', editableP: null, editableA: false, dragLines: false,
+    focusRow: null, focusCol: null, ringP: null, upperTri: false, ghost: false,
+    pin: false, pinPoint: null, diag: false, thickRow: null,
+    workRow: null, workCol: null, nameP: 'P', nameA: 'A', nameR: 'PA',
+    note: '', readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } };
+  mainPmat22.set(Object.assign(base, cfg || {}));
+}
+function animStep22(cfg, target){
+  setStep22(cfg);
+  mainPmat22.animateP(target);
+}
+function blankStep22(rows, prefix, reveal){
+  document.getElementById(prefix + 'Host').innerHTML = blankRowsHTML9(rows, prefix + '_');
+  var fb = document.getElementById(prefix + 'Fb');
+  document.getElementById(prefix + 'Check').addEventListener('click', function(){
+    if (blankCheck13(rows, prefix + '_', prefix + 'Fb') && reveal) reveal();
+  });
+  document.getElementById(prefix + 'Hint').addEventListener('click', function(){
+    fb.className = 'feedback show no';
+    fb.innerHTML = rows.map(function(r){ return r.hint; }).join(' ');
+  });
+  document.getElementById(prefix + 'Ans').addEventListener('click', function(){
+    rows.forEach(function(r, i){
+      r.blanks.forEach(function(w, j){
+        document.getElementById(prefix + '_' + i + '_' + j).value = w;
+      });
+    });
+    fb.className = 'feedback show ok';
+    fb.innerHTML = '答對了 ✓ ' + rows.map(function(r){ return r.why; }).join(' ');
+    if (reveal) reveal();
+  });
+}
+function dragStep22(prefix, okFn, okHtml, hintFn, ansFn){
+  var fb = document.getElementById(prefix + 'Fb');
+  document.getElementById(prefix + 'Check').addEventListener('click', function(){
+    var ok = okFn();
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = ok ? okHtml : hintFn();
+  });
+  document.getElementById(prefix + 'Hint').addEventListener('click', function(){
+    fb.className = 'feedback show no';
+    fb.innerHTML = hintFn();
+  });
+  document.getElementById(prefix + 'Ans').addEventListener('click', function(){
+    ansFn();
+    fb.className = 'feedback show ok';
+    fb.innerHTML = okHtml;
+  });
+}
+var dragBtns22 = function(prefix){
+  return '<div class="action-row">' +
+    '<button class="btn" id="' + prefix + 'Check" type="button">檢查</button>' +
+    '<button class="btn ghost" id="' + prefix + 'Hint" type="button">提示</button>' +
+    '<button class="btn ghost" id="' + prefix + 'Ans" type="button">看答案</button></div>' +
+    '<div class="feedback" id="' + prefix + 'Fb"></div>';
+};
+function sixHTML22(){
+  var html = '<div class="six22">';
+  SIX22.forEach(function(P, k){
+    html += '<div class="mini22"><div class="mini22-mat">';
+    P.forEach(function(row){
+      row.forEach(function(v){
+        html += '<span class="' + (v ? 'one22' : 'zero22') + '">' + v + '</span>';
+      });
+    });
+    html += '</div><div class="mini22-name">' + SIXNAME22[k] + '</div>' +
+      '<div class="mini22-order">答案順序：' + SIXORDER22[k] + '</div></div>';
+  });
+  return html + '</div>';
+}
+
+var STEPS22 = [
+  { kicker:'第 1 步 · 回顧第二十章', title:'交換，寫成一個矩陣',
+    body:'<p>還記得第二十章這個聯立方程式嗎？<span class="math">0x + 2y = 4</span>，<span class="math">3x + y = 5</span>。主元的位置有一個 0，所以我們交換了兩列。</p>' +
+      '<p>哪一個矩陣乘在左邊，會做那次交換？從單位矩陣開始：它讓每一列留在原地。現在把單位矩陣自己的列交換。</p>' +
+      '<p>這就是 <span class="math">P</span>：上面 <span class="math">(0, 1)</span>，下面 <span class="math">(1, 0)</span>。<span class="math">P</span> 的第 1 列是 <span class="math">(0, 1)</span>：第 1 列一點都不拿，第 2 列全部拿走。所以第 2 列到最上面。<span class="math">P</span> 的第 2 列是 <span class="math">(1, 0)</span>：第 1 列全部拿走，第 2 列一點都不拿。所以第 1 列到底部。</p>' +
+      '<p>兩列交換了位置。圖上什麼都沒動；兩條線只是交換了顏色。現在主元是 3。</p>',
+    presets:[
+      ['第二十章的聯立方程式', function(){ setStep22({ nameP:'I', ringP:[[0,0]],
+        note:'0x + 2y = 4，　3x +  y = 5',
+        readoutHTML:'<p>主元的位置有一個 0（第二十章），所以我們交換了兩列。</p>' }); }],
+      ['從單位矩陣開始', function(){ setStep22({ nameP:'I', note:'單位矩陣：每一列留在原地',
+        readoutHTML:'<p>單位矩陣 <span class="math">I</span> 讓每一列留在原地。</p>' }); }],
+      ['交換單位矩陣的列', function(){ animStep22({ nameP:'P', note:'交換單位矩陣自己的列',
+        readoutHTML:'<p>這就是 <span class="math">P</span>：上面 <span class="math">(0, 1)</span>，下面 <span class="math">(1, 0)</span>。</p>' },
+        { e00: 0, e01: 1, e10: 1, e11: 0 }); }],
+      ['P 的第 1 列 (0, 1)', function(){ setStep22({ P:P12_22, focusRow:0, workRow:0,
+        note:'P 的第 1 列 (0, 1)：第 2 列到最上面',
+        readoutHTML:'<p>第 1 列一點都不拿，第 2 列全部拿走：<span class="math">(3, 1 | 5)</span> 到最上面。</p>' }); }],
+      ['P 的第 2 列 (1, 0)', function(){ setStep22({ P:P12_22, focusRow:1, workRow:1,
+        note:'P 的第 2 列 (1, 0)：第 1 列到底部',
+        readoutHTML:'<p>第 1 列全部拿走，第 2 列一點都不拿：<span class="math">(0, 2 | 4)</span> 到底部。</p>' }); }],
+      ['圖不動，主元是 3', function(){ setStep22({ P:P12_22, pin:true, ringP:[[0,0]],
+        note:'兩列交換位置；圖上什麼都沒動',
+        readoutHTML:'<p>兩條線只是交換了顏色，交點還在 (1, 2)。現在主元是 3。</p>' }); }]],
+    apply:function(){ setStep22({ nameP:'I', note:'0x + 2y = 4，　3x +  y = 5',
+      readoutHTML:'<p>哪一個矩陣乘在左邊，會交換這兩列？</p>' }); } },
+  { kicker:'第 2 步 · 排列矩陣', title:'排列矩陣',
+    body:'<p>像這樣的矩陣，叫<b>排列矩陣</b>。排列，就是順序的改變。</p>' +
+      '<p>它是單位矩陣，把它的列換了新順序。每一列恰好有一個 1，每一行也恰好有一個 1。</p>' +
+      '<p>第 1 列裡的 1，說出哪一列到最上面。這裡它坐在第 2 行，所以第 2 列到最上面。</p>' +
+      '<p>這一個我們叫它 <span class="math">P₁₂</span>，因為它交換第 1、2 列。</p>' +
+      '<div class="try"><b>排列矩陣：</b>單位矩陣的列換了新順序；每一列、每一行恰好一個 1。</div>',
+    presets:[
+      ['排列 = 順序的改變', function(){ setStep22({ P:P12_22, note:'排列 = 順序的改變',
+        readoutHTML:'<p>像這樣的矩陣，叫<b>排列矩陣</b>。</p>' }); }],
+      ['單位矩陣，列換新順序', function(){ setStep22({ P:P12_22, note:'單位矩陣，列換了新順序',
+        readoutHTML:'<p>把單位矩陣的兩列交換，就得到 <span class="math">P</span>。</p>' }); }],
+      ['每一列、每一行一個 1', function(){ setStep22({ P:P12_22, ringP:[[0,1],[1,0]],
+        note:'每一列恰好一個 1，每一行也恰好一個 1',
+        readoutHTML:'<p>兩個 1 圈起來了：每一列一個，每一行也一個。</p>' }); }],
+      ['1 在第 2 行', function(){ setStep22({ P:P12_22, focusRow:0, workRow:0, ringP:[[0,1]],
+        note:'第 1 列的 1 在第 2 行：第 2 列到最上面',
+        readoutHTML:'<p>第 1 列裡的 1 說出哪一列到最上面。</p>' }); }],
+      ['它叫 P₁₂', function(){ setStep22({ P:P12_22, nameP:'P₁₂', note:'P₁₂：交換第 1、2 列',
+        readoutHTML:'<p><span class="math">P₁₂</span>：交換第 1、2 列。</p>' }); }]],
+    apply:function(){ setStep22({ P:P12_22, note:'0x + 2y = 4，　3x +  y = 5',
+      readoutHTML:'<p>像這樣的矩陣，有一個名字。</p>' }); } },
+  { kicker:'第 3 步 · 三條方程式', title:'三維裡的 P₂₃',
+    body:'<p>現在三條方程式。這是第二十章清完第 1 行之後的聯立方程式：<span class="math">x + 2y + z = 1</span>，<span class="math">z = 1</span>，<span class="math">y + 2z = 1</span>。第二個主元的位置有一個 0，但第 3 列在它下面有一個 1。</p>' +
+      '<p>要交換第 2、3 列，就拿 3 × 3 單位矩陣，交換它的第 2、3 列。那就是 <span class="math">P₂₃</span>。</p>' +
+      '<p><span class="math">P</span> 的第 1 列是 <span class="math">(1, 0, 0)</span>：第 1 列留在最上面。第 2 列是 <span class="math">(0, 0, 1)</span>：它拿第 3 列。第 3 列是 <span class="math">(0, 1, 0)</span>：它拿第 2 列。</p>' +
+      '<p>現在這張表是一座三角形。而且平面完全沒有移動：同樣的三條方程式，換了新順序。</p>',
+    presets:[
+      ['清完第 1 行之後', function(){ setStep22({ n:3, P:ident21(3), A:AF22.A, b:AF22.b, plane:'3d',
+        nameP:'I', ringP:[[1,1]], note:'清完第 1 行：x + 2y + z = 1，　z = 1，　y + 2z = 1',
+        readoutHTML:'<p>第二個主元的位置有一個 0，但第 3 列在它下面有一個 1。</p>' }); }],
+      ['交換 I 的第 2、3 列', function(){ animStep22({ n:3, P:ident21(3), A:AF22.A, b:AF22.b, plane:'3d',
+        nameP:'P₂₃', note:'拿 3 × 3 單位矩陣，交換它的第 2、3 列',
+        readoutHTML:'<p>那就是 <span class="math">P₂₃</span>。</p>' },
+        { e11: 0, e12: 1, e21: 1, e22: 0 }); }],
+      ['第 1 列 (1, 0, 0)', function(){ setStep22({ n:3, P:P23_22, A:AF22.A, b:AF22.b, plane:'3d',
+        nameP:'P₂₃', focusRow:0, workRow:0, note:'P 的第 1 列 (1, 0, 0)：第 1 列留在最上面',
+        readoutHTML:'<p>第 1 列留在最上面。</p>' }); }],
+      ['第 2 列 (0, 0, 1)', function(){ setStep22({ n:3, P:P23_22, A:AF22.A, b:AF22.b, plane:'3d',
+        nameP:'P₂₃', focusRow:1, workRow:1, note:'P 的第 2 列 (0, 0, 1)：它拿第 3 列',
+        readoutHTML:'<p>第 3 列 <span class="math">(0, 1, 2 | 1)</span> 上到第 2 列的位置。</p>' }); }],
+      ['第 3 列 (0, 1, 0)', function(){ setStep22({ n:3, P:P23_22, A:AF22.A, b:AF22.b, plane:'3d',
+        nameP:'P₂₃', focusRow:2, workRow:2, note:'P 的第 3 列 (0, 1, 0)：它拿第 2 列',
+        readoutHTML:'<p>第 2 列 <span class="math">(0, 0, 1 | 1)</span> 下到底部。</p>' }); }],
+      ['三角形，平面不動', function(){ setStep22({ n:3, P:P23_22, A:AF22.A, b:AF22.b, plane:'3d',
+        nameP:'P₂₃', upperTri:true, note:'現在這張表是一座三角形',
+        readoutHTML:'<p>平面完全沒有移動：同樣的三條方程式，換了新順序。</p>' }); }]],
+    apply:function(){ setStep22({ n:3, P:ident21(3), A:AF22.A, b:AF22.b, plane:'3d',
+      nameP:'I', note:'清完第 1 行：x + 2y + z = 1，　z = 1，　y + 2z = 1',
+      readoutHTML:'<p>三條方程式，第二個主元的位置卡住了。</p>' }); } },
+  { kicker:'第 4 步 · 小測驗', title:'小測驗：建 P₁₃',
+    body:'<p>小測驗。建 <span class="math">P₁₃</span>，交換第 1、3 列的那個矩陣。聯立方程式是課堂上的：<span class="math">x + 2y + z = 2</span>，<span class="math">3x + 8y + z = 12</span>，<span class="math">4y + z = 2</span>。</p>' +
+      '<div id="q1_22Host"></div>' + dragBtns22('q1_22'),
+    apply:function(){
+      setStep22({ n:3, P:ident21(3), A:LEC22.A, b:LEC22.b, plane:'3d', nameP:'P₁₃',
+        note:'x + 2y + z = 2，　3x + 8y + z = 12，　4y + z = 2',
+        readoutHTML:'<p>建 <span class="math">P₁₃</span>：交換第 1、3 列。</p>' });
+      blankStep22([
+        { label:'<span class="math">P₁₃ 的第 1、2 列：({0} {1} {2})，({3} {4} {5})</span>',
+          blanks:[0,0,1,0,1,0],
+          why:'第 1 列拿第 3 列；第 2 列留在原地。',
+          hint:'交換單位矩陣的第 1、3 列：第 1 列變成 (0, 0, 1)。' },
+        { label:'<span class="math">P₁₃ 的第 3 列：({0} {1} {2})</span>', blanks:[1,0,0],
+          why:'第 3 列拿第 1 列。平面留著；它們的順序上下顛倒了。',
+          hint:'P 的第 3 列必須拿 A 的第 1 列。' }
+      ], 'q1_22', function(){
+        animStep22({ n:3, P:ident21(3), A:LEC22.A, b:LEC22.b, plane:'3d', nameP:'P₁₃',
+          note:'x + 2y + z = 2，　3x + 8y + z = 12，　4y + z = 2',
+          readoutHTML:'<p>答案順序：第 3、2、1 列。平面留著，順序上下顛倒。</p>' },
+          { e00: 0, e02: 1, e20: 1, e22: 0 });
+      });
+    } },
+  { kicker:'第 5 步 · 交換兩次', title:'交換兩次',
+    body:'<p>交換兩次，會怎樣？把答案放回去，再乘以 <span class="math">P₁₂</span> 一次。</p>' +
+      '<p><span class="math">P</span> 的第 1 列拿第 2 列，而第 2 列現在是舊的第 1 列。一切都回到起點。</p>' +
+      '<p>所以 <span class="math">PP = I</span>：一次交換自己還原自己。我們也可以在 <span class="math">P</span> 自己身上檢查：<span class="math">P</span> 的第 1 列 <span class="math">(0, 1)</span> 拿 <span class="math">P</span> 的第 2 列，也就是 <span class="math">(1, 0)</span>；<span class="math">P</span> 的第 2 列 <span class="math">(1, 0)</span> 拿 <span class="math">P</span> 的第 1 列，也就是 <span class="math">(0, 1)</span>。答案是單位矩陣。</p>',
+    presets:[
+      ['交換一次', function(){ setStep22({ P:P12_22, nameP:'P₁₂', pin:true,
+        note:'交換一次：答案是 PA | Pb',
+        readoutHTML:'<p>把答案放回去，再乘以 <span class="math">P₁₂</span> 一次。</p>' }); }],
+      ['再交換一次', function(){ setStep22({ P:P12_22, nameP:'P₁₂',
+        A:[[3,1],[0,2]], b:[5,4], nameA:'PA', nameR:'P(PA)', pin:true, focusRow:0, workRow:0,
+        note:'P 的第 1 列拿第 2 列——現在是舊的第 1 列',
+        readoutHTML:'<p>一切都回到起點。</p>' }); }],
+      ['PP = I', function(){ setStep22({ P:P12_22, nameP:'P', A:P12_22, b:null, noB:true,
+        plane:'none', nameA:'P', nameR:'PP', focusRow:0, workRow:0,
+        note:'在 P 自己身上檢查：PP = I',
+        readoutHTML:'<p><span class="math">P</span> 的第 1 列 <span class="math">(0, 1)</span> 拿 <span class="math">P</span> 的第 2 列 <span class="math">(1, 0)</span>。</p>' }); }],
+      ['答案是單位矩陣', function(){ setStep22({ P:P12_22, nameP:'P', A:P12_22, b:null, noB:true,
+        plane:'none', nameA:'P', nameR:'PP', ringP:[[0,0],[1,1]],
+        note:'PP = I：一次交換自己還原自己',
+        readoutHTML:'<p>答案是單位矩陣：一次交換自己還原自己。</p>' }); }]],
+    apply:function(){ setStep22({ P:P12_22, nameP:'P₁₂', pin:true,
+      note:'0x + 2y = 4，　3x +  y = 5',
+      readoutHTML:'<p>交換兩次，會怎樣？</p>' }); } },
+  { kicker:'第 6 步 · 全部六個', title:'三列：六種順序',
+    body:'<p>三列有幾種排法？任何一列都可以到最上面。然後剩下兩列裡的任何一列排第二，最後一列填底部。</p>' +
+      '<p><span class="math">3 · 2 · 1 = 6</span>：六種順序，所以六個排列矩陣。</p>' +
+      sixHTML22() +
+      '<p>單位矩陣保持順序。三個交換一對：第 1、2 列，第 1、3 列，或第 2、3 列。還有兩個讓每一列都動：每一列往下移一個位置、底部那列到最上面，或反過來。那兩個，每一個都是一次交換接著另一次交換。</p>',
+    presets:[
+      ['最上面：3 種選擇', function(){ setStep22({ n:3, P:ident21(3), A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'I', note:'最上面：任何一列都可以，3 種選擇',
+        readoutHTML:'<p>任何一列都可以到最上面。</p>' }); }],
+      ['第二：2 種，底部：1 種', function(){ setStep22({ n:3, P:ident21(3), A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'I', note:'第二：剩下 2 種選擇；底部：最後 1 種',
+        readoutHTML:'<p><span class="math">3 · 2 · 1 = 6</span>：六種順序，六個排列矩陣。</p>' }); }],
+      ['I：保持順序', function(){ setStep22({ n:3, P:SIX22[0], A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'I', note:'I：答案順序第 1、2、3 列',
+        readoutHTML:'<p>單位矩陣保持順序。</p>' }); }],
+      ['交換一對：P₁₂、P₁₃、P₂₃', function(){ setStep22({ n:3, P:SIX22[1], A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P₁₂', note:'交換一對：P₁₂ 的答案順序第 2、1、3 列',
+        readoutHTML:'<p>三個交換一對：<span class="math">P₁₂</span>、<span class="math">P₁₃</span>、<span class="math">P₂₃</span>。按下一步的按鈕看另外兩個。</p>' }); }],
+      ['P₁₃：順序上下顛倒', function(){ setStep22({ n:3, P:SIX22[2], A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P₁₃', note:'P₁₃：答案順序第 3、2、1 列',
+        readoutHTML:'<p>交換第 1、3 列。</p>' }); }],
+      ['P₂₃：交換第 2、3 列', function(){ setStep22({ n:3, P:SIX22[3], A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P₂₃', note:'P₂₃：答案順序第 1、3、2 列',
+        readoutHTML:'<p>交換第 2、3 列。</p>' }); }],
+      ['每一列都動（一）', function(){ setStep22({ n:3, P:SIX22[4], A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P', note:'每一列都動：答案順序第 3、1、2 列',
+        readoutHTML:'<p>每一列往下移一個位置，底部那列到最上面。</p>' }); }],
+      ['每一列都動（二）', function(){ setStep22({ n:3, P:SIX22[5], A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P', note:'每一列都動：答案順序第 2、3、1 列',
+        readoutHTML:'<p>反過來動。那兩個，每一個都是一次交換接著另一次交換。</p>' }); }]],
+    apply:function(){ setStep22({ n:3, P:ident21(3), A:LEC22.A, b:LEC22.b, plane:'3d',
+      nameP:'I', note:'三列：幾種順序？',
+      readoutHTML:'<p>三列有幾種排法？</p>' }); } },
+  { kicker:'第 7 步 · 每一列都動', title:'一個讓每一列都動的 P',
+    body:'<p>來建那兩個讓每一列都動的其中一個。我們要第 3 列在最上面，然後第 1 列，然後第 2 列。</p>' +
+      '<p>從單位矩陣開始，交換它的第 1、3 列。然後交換它的第 2、3 列。那是一次交換接著另一次交換。</p>' +
+      '<p>現在讀 <span class="math">P</span> 的各列：第 1 列是 <span class="math">(0, 0, 1)</span>：它拿第 3 列。第 2 列是 <span class="math">(1, 0, 0)</span>：它拿第 1 列。第 3 列是 <span class="math">(0, 1, 0)</span>：它拿第 2 列。答案從 <span class="math">4y + z = 2</span> 開始，平面沒有移動。</p>' +
+      '<p>現在把答案放回去，再乘以這個 <span class="math">P</span> 一次。每一列再往下移一個位置。那不是起點：這個 <span class="math">P</span> 不會自己還原自己。第三次，每一列都回家了。所以 <span class="math">PPP = I</span>。</p>',
+    presets:[
+      ['想要：第 3、1、2 列', function(){ setStep22({ n:3, P:ident21(3), A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'I', note:'想要：答案順序第 3、1、2 列',
+        readoutHTML:'<p>我們要第 3 列在最上面，然後第 1 列，然後第 2 列。</p>' }); }],
+      ['先交換 I 的第 1、3 列', function(){ animStep22({ n:3, P:ident21(3), A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P₁₃', note:'從單位矩陣開始，交換它的第 1、3 列',
+        readoutHTML:'<p>答案順序先變成第 3、2、1 列。</p>' },
+        { e00: 0, e02: 1, e20: 1, e22: 0 }); }],
+      ['再交換第 2、3 列', function(){ animStep22({ n:3, P:P13_22, A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P', note:'然後交換它的第 2、3 列',
+        readoutHTML:'<p>一次交換接著另一次交換：答案順序第 3、1、2 列。</p>' },
+        { e10: 1, e11: 0, e12: 0, e20: 0, e21: 1 }); }],
+      ['讀 P 的各列', function(){ setStep22({ n:3, P:CYC22, A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P', focusRow:0, workRow:0, note:'P 的第 1 列 (0, 0, 1)：它拿第 3 列',
+        readoutHTML:'<p>答案從 <span class="math">4y + z = 2</span> 開始，平面沒有移動。</p>' }); }],
+      ['P 一次', function(){ setStep22({ n:3, P:CYC22, A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P', note:'P 一次：答案順序第 3、1、2 列',
+        readoutHTML:'<p>第 2 列 <span class="math">(1, 0, 0)</span> 拿第 1 列；第 3 列 <span class="math">(0, 1, 0)</span> 拿第 2 列。</p>' }); }],
+      ['P 兩次：還沒回家', function(){ setStep22({ n:3, P:CYC22, plane:'3d', nameP:'P',
+        A:[[0,4,1],[1,2,1],[3,8,1]], b:[2,2,12], nameA:'PA', nameR:'P(PA)',
+        note:'P 兩次：答案順序第 2、3、1 列',
+        readoutHTML:'<p>每一列再往下移一個位置。那不是起點：這個 <span class="math">P</span> 不會自己還原自己。</p>' }); }],
+      ['三次：回家，PPP = I', function(){ setStep22({ n:3, P:CYC22, plane:'3d', nameP:'P',
+        A:[[3,8,1],[0,4,1],[1,2,1]], b:[12,2,2], nameA:'P²A', nameR:'P³A',
+        note:'三次：每一列都回家，PPP = I',
+        readoutHTML:'<p>第三次，每一列都回家了。所以 <span class="math">PPP = I</span>。</p>' }); }]],
+    apply:function(){ setStep22({ n:3, P:ident21(3), A:LEC22.A, b:LEC22.b, plane:'3d',
+      nameP:'I', note:'x + 2y + z = 2，　3x + 8y + z = 12，　4y + z = 2',
+      readoutHTML:'<p>來建那兩個讓每一列都動的其中一個。</p>' }); } },
+  { kicker:'第 8 步 · 換你試試', title:'換你試試：把表變成三角形',
+    body:'<p>換你試試。上下拖 <span class="math">P</span> 的數字，直到 <span class="math">PA</span> 是一座三角形（每個主元位置都不是 0，下面都是 0）。這是清完第 1 行之後的表：<span class="math">x + 2y + z = 1</span>，<span class="math">z = 1</span>，<span class="math">y + 2z = 1</span>。</p>' +
+      dragBtns22('q2_22'),
+    apply:function(){
+      setStep22({ n:3, P:ident21(3), A:AF22.A, b:AF22.b, plane:'3d',
+        editableP:'all', upperTri:true,
+        note:'清完第 1 行：x + 2y + z = 1，　z = 1，　y + 2z = 1',
+        readoutHTML:'<p>上下拖 <span class="math">P</span> 裡框起來的數字，直到答案是一座三角形。</p>' });
+      dragStep22('q2_22',
+        function(){
+          var R = mainPmat22.product();
+          return isPerm22(mainPmat22.state.P) &&
+            Math.abs(R[1][0]) + Math.abs(R[2][0]) + Math.abs(R[2][1]) < 1e-9 &&
+            R[1][1] !== 0 && R[2][2] !== 0;
+        },
+        '答對了 ✓ P₂₃ = (1, 0, 0)，(0, 0, 1)，(0, 1, 0)：第 2、3 列交換位置，主元是 1、1、1。',
+        function(){
+          return isPerm22(mainPmat22.state.P)
+            ? '還不是三角形。哪兩列必須交換位置？'
+            : '讓 P 保持是排列矩陣：只有 0 和 1，每一列、每一行恰好一個 1。';
+        },
+        function(){
+          mainPmat22.animateP({ e00:1, e01:0, e02:0, e10:0, e11:0, e12:1, e20:0, e21:1, e22:0 });
+        });
+    } },
+  { kicker:'第 9 步 · P 在右邊', title:'P 在右邊，交換各行',
+    body:'<p>到現在為止，<span class="math">P</span> 都站在左邊。現在把它放到 <span class="math">A</span> 的右邊，聯立方程式是 <span class="math">x + 2y = 5</span>，<span class="math">3x + 4y = 11</span>。</p>' +
+      '<p>在右邊，<span class="math">P</span> 混的是 <span class="math">A</span> 的各<b>行</b>，不是各列。<span class="math">P</span> 的第 1 行是 <span class="math">(0, 1)</span>：<span class="math">A</span> 的第 1 行一點都不拿，第 2 行全部拿走。所以新的第 1 行是 <span class="math">A</span> 的第 2 行。新的第 2 行是 <span class="math">A</span> 的第 1 行。各行交換了位置。</p>' +
+      '<p>現在方程式讀作 <span class="math">2x + y = 5</span>，<span class="math">4x + 3y = 11</span>。<span class="math">x</span> 和 <span class="math">y</span> 前面的數字交換了，所以 <span class="math">x</span> 和 <span class="math">y</span> 交換角色。交點從 (1, 2) 移到 (2, 1)。整張圖沿著對角線、也就是 <span class="math">x = y</span> 那條線，翻了面。</p>' +
+      '<div class="try"><b>PA：</b>各列交換，什麼都不動。<b>AP：</b>各行交換，x 和 y 交換。</div>',
+    presets:[
+      ['x + 2y = 5，3x + 4y = 11', function(){ setStep22({ side:'right', nameP:'I', nameR:'AP',
+        A:[[1,2],[3,4]], b:[5,11], note:'x + 2y = 5，　3x + 4y = 11',
+        readoutHTML:'<p>到現在為止，<span class="math">P</span> 都站在左邊。現在把它放到 <span class="math">A</span> 的右邊。</p>' }); }],
+      ['各行交換位置', function(){ animStep22({ side:'right', nameP:'P', nameR:'AP', ghost:true,
+        A:[[1,2],[3,4]], b:[5,11], note:'在右邊，P 混的是 A 的各行',
+        readoutHTML:'<p>虛線是舊的線。各行交換了位置。</p>' },
+        { e00: 0, e01: 1, e10: 1, e11: 0 }); }],
+      ['新的第 1 行', function(){ setStep22({ side:'right', P:P12_22, nameP:'P', nameR:'AP', ghost:true,
+        A:[[1,2],[3,4]], b:[5,11], focusCol:0, workCol:0, ringP:[[0,0],[1,0]],
+        note:'P 的第 1 行 (0, 1)：新的第 1 行是 A 的第 2 行',
+        readoutHTML:'<p><span class="math">A</span> 的第 1 行一點都不拿，第 2 行全部拿走。</p>' }); }],
+      ['新的第 2 行', function(){ setStep22({ side:'right', P:P12_22, nameP:'P', nameR:'AP', ghost:true,
+        A:[[1,2],[3,4]], b:[5,11], focusCol:1, workCol:1,
+        note:'新的第 2 行是 A 的第 1 行',
+        readoutHTML:'<p>各行交換了位置。</p>' }); }],
+      ['2x + y = 5，4x + 3y = 11', function(){ setStep22({ side:'right', P:P12_22, nameP:'P', nameR:'AP', ghost:true,
+        A:[[1,2],[3,4]], b:[5,11], thickRow:0,
+        note:'2x + y = 5，　4x + 3y = 11',
+        readoutHTML:'<p><span class="math">x</span> 和 <span class="math">y</span> 前面的數字交換了。</p>' }); }],
+      ['x 和 y 交換：(1, 2) → (2, 1)', function(){ setStep22({ side:'right', P:P12_22, nameP:'P', nameR:'AP', ghost:true,
+        A:[[1,2],[3,4]], b:[5,11], pinPoint:[1,2], pin:true,
+        note:'x 和 y 交換位置：(1, 2) → (2, 1)',
+        readoutHTML:'<p>交點從 (1, 2) 移到 (2, 1)。</p>' }); }],
+      ['沿 y = x 翻面', function(){ setStep22({ side:'right', P:P12_22, nameP:'P', nameR:'AP', ghost:true, diag:true,
+        A:[[1,2],[3,4]], b:[5,11], note:'整張圖沿著 y = x 那條線翻了面',
+        readoutHTML:'<p><span class="math">PA</span>：各列交換，什麼都不動。<span class="math">AP</span>：各行交換，<span class="math">x</span> 和 <span class="math">y</span> 交換。</p>' }); }]],
+    apply:function(){ setStep22({ side:'right', nameP:'I', nameR:'AP',
+      A:[[1,2],[3,4]], b:[5,11], note:'x + 2y = 5，　3x + 4y = 11',
+      readoutHTML:'<p>這次 <span class="math">P</span> 站在右邊。</p>' }); } },
+  { kicker:'第 10 步 · 右邊再來一個', title:'再來一個：一條留著的線',
+    body:'<p>右邊再來一個。<span class="math">x + y = 4</span>，<span class="math">x − 2y = 1</span>。它們交於 (3, 1)。</p>' +
+      '<p>把 <span class="math">P₁₂</span> 放到 <span class="math">A</span> 的右邊：<span class="math">A</span> 的各行交換位置。方程式變成 <span class="math">x + y = 4</span>，<span class="math">−2x + y = 1</span>。</p>' +
+      '<p>看藍色的線。它的兩個數字是 1 和 1，交換它們什麼都不改變，它留著原地。它是自己在對角線裡的鏡像。磚紅色的線沿著對角線翻面。</p>' +
+      '<p>所以交點從 (3, 1) 移到 (1, 3)。檢查一下：<span class="math">1 + 3 = 4</span>，<span class="math">−2 + 3 = 1</span>。✓</p>',
+    presets:[
+      ['x + y = 4，x − 2y = 1', function(){ setStep22({ side:'right', nameP:'I', nameR:'AP',
+        A:[[1,1],[1,-2]], b:[4,1], pinPoint:[3,1], note:'x + y = 4，　x − 2y = 1：交於 (3, 1)',
+        readoutHTML:'<p>它們交於 (3, 1)。</p>' }); }],
+      ['P₁₂ 放到右邊', function(){ animStep22({ side:'right', nameP:'P₁₂', nameR:'AP', ghost:true,
+        A:[[1,1],[1,-2]], b:[4,1], note:'把 P₁₂ 放到 A 的右邊：各行交換位置',
+        readoutHTML:'<p>方程式變成 <span class="math">x + y = 4</span>，<span class="math">−2x + y = 1</span>。</p>' },
+        { e00: 0, e01: 1, e10: 1, e11: 0 }); }],
+      ['藍色的線留著', function(){ setStep22({ side:'right', P:P12_22, nameP:'P₁₂', nameR:'AP', ghost:true, diag:true,
+        A:[[1,1],[1,-2]], b:[4,1], thickRow:0,
+        note:'x + y = 4：它的數字 1 和 1 交換，什麼都不改變',
+        readoutHTML:'<p>藍色的線是自己在對角線裡的鏡像，留著原地。</p>' }); }],
+      ['磚紅色的線翻面', function(){ setStep22({ side:'right', P:P12_22, nameP:'P₁₂', nameR:'AP', ghost:true, diag:true,
+        A:[[1,1],[1,-2]], b:[4,1], thickRow:1,
+        note:'磚紅色的線沿著 y = x 翻面',
+        readoutHTML:'<p>磚紅色的線沿著對角線翻面。</p>' }); }],
+      ['(3, 1) → (1, 3)，檢查 ✓', function(){ setStep22({ side:'right', P:P12_22, nameP:'P₁₂', nameR:'AP', ghost:true,
+        A:[[1,1],[1,-2]], b:[4,1], pinPoint:[3,1], pin:true,
+        note:'(3, 1) → (1, 3)：1 + 3 = 4，　−2 + 3 = 1 ✓',
+        readoutHTML:'<p>檢查一下：<span class="math">1 + 3 = 4</span>，<span class="math">−2 + 3 = 1</span>。✓</p>' }); }]],
+    apply:function(){ setStep22({ side:'right', nameP:'I', nameR:'AP',
+      A:[[1,1],[1,-2]], b:[4,1], note:'x + y = 4，　x − 2y = 1',
+      readoutHTML:'<p>右邊再來一個。</p>' }); } },
+  { kicker:'第 11 步 · 換你試試', title:'換你試試：P 在右邊',
+    body:'<p>換你試試。上下拖 <span class="math">P</span>（在 <span class="math">A</span> 的右邊）的數字，直到兩條線交於圈起來的 (2, 1)。聯立方程式是 <span class="math">x + 3y = 7</span>，<span class="math">2x + y = 4</span>。</p>' +
+      dragBtns22('q3_22'),
+    apply:function(){
+      setStep22({ side:'right', nameP:'P', nameR:'AP', ghost:true, pinPoint:[2,1],
+        A:[[1,3],[2,1]], b:[7,4], editableP:'all',
+        note:'x + 3y = 7，　2x + y = 4',
+        readoutHTML:'<p>上下拖 <span class="math">P</span> 裡框起來的數字，直到兩條線交於圈起來的 (2, 1)。</p>' });
+      dragStep22('q3_22',
+        function(){
+          var R = mainPmat22.product();
+          var d = R[0][0] * R[1][1] - R[0][1] * R[1][0];
+          return Math.abs(d) > 1e-9 &&
+            Math.abs(R[0][0] * 2 + R[0][1] - R[0][2]) < 1e-9 &&
+            Math.abs(R[1][0] * 2 + R[1][1] - R[1][2]) < 1e-9;
+        },
+        '答對了 ✓ P = (0, 1)，(1, 0)：各行交換，3x + y = 7 和 x + 2y = 4 交於 (2, 1)。舊的答案是 (1, 2)。',
+        function(){
+          return '還沒到 (2, 1)。兩條線交於 (1, 2)：哪一個 P 讓 x 和 y 交換位置？';
+        },
+        function(){ mainPmat22.animateP({ e00: 0, e01: 1, e10: 1, e11: 0 }); });
+    } },
+  { kicker:'第 12 步 · 總結', title:'總結：列交換的四句話',
+    body:'<p>總結一下。</p>' +
+      '<p><b>1.</b> 排列矩陣 <span class="math">P</span> 是單位矩陣把它的列換了新順序。</p>' +
+      '<p><b>2.</b> <span class="math">PA</span> 把 <span class="math">A</span> 的列放進那個順序：直線和平面都不移動。</p>' +
+      '<p><b>3.</b> <span class="math">AP</span> 重新排列各行：未知數交換位置，圖像翻面。</p>' +
+      '<p><b>4.</b> 一次交換自己還原自己，<span class="math">PP = I</span>；三列有 6 種順序、6 個排列矩陣。</p>' +
+      '<p>現在來做章末練習。</p>',
+    presets:[
+      ['排列矩陣', function(){ setStep22({ P:P12_22, nameP:'P₁₂', ringP:[[0,1],[1,0]],
+        note:'排列矩陣：單位矩陣的列換了新順序',
+        readoutHTML:'<p>每一列、每一行恰好一個 1。</p>' }); }],
+      ['PA：列換順序，圖不動', function(){ setStep22({ n:3, P:P23_22, A:AF22.A, b:AF22.b, plane:'3d',
+        nameP:'P₂₃', upperTri:true, note:'PA：各列換順序，直線和平面都不移動',
+        readoutHTML:'<p>同樣的方程式，換了新順序。</p>' }); }],
+      ['AP：行換順序，圖翻面', function(){ setStep22({ side:'right', P:P12_22, nameP:'P', nameR:'AP',
+        ghost:true, diag:true, A:[[1,2],[3,4]], b:[5,11],
+        note:'AP：各行換順序，未知數交換，圖像翻面',
+        readoutHTML:'<p>交點 (1, 2) → (2, 1)，沿著 <span class="math">y = x</span> 翻面。</p>' }); }],
+      ['PP = I；六種順序', function(){ setStep22({ n:3, P:CYC22, A:LEC22.A, b:LEC22.b, plane:'3d',
+        nameP:'P', note:'PP = I（一次交換）；三列 6 種順序、6 個排列矩陣',
+        readoutHTML:'<p>一次交換自己還原自己；讓每一列都動的那個，三次才回家。</p>' }); }]],
+    apply:function(){ setStep22({ P:P12_22, nameP:'P₁₂', pin:true,
+      note:'交換兩列，寫成一個矩陣',
+      readoutHTML:'<p>列交換，也是矩陣。</p>' }); } }
+];
+var curStep22 = 0;
+var step22Dots = document.getElementById('step22Dots');
+STEPS22.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep22(i); });
+  step22Dots.appendChild(b);
+});
+function goStep22(i){
+  curStep22 = clamp(i, 0, STEPS22.length - 1);
+  var s = STEPS22[curStep22];
+  document.getElementById('step22Kicker').textContent = s.kicker;
+  document.getElementById('step22Title').textContent = s.title;
+  document.getElementById('step22Body').innerHTML = s.body;
+  var row = document.getElementById('preset22Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step22Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep22);
+  });
+  document.getElementById('step22Prev').disabled = curStep22 === 0;
+  document.getElementById('step22Next').textContent =
+    curStep22 === STEPS22.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step22Prev').addEventListener('click', function(){ goStep22(curStep22 - 1); });
+document.getElementById('step22Next').addEventListener('click', function(){
+  if (curStep22 === STEPS22.length - 1)
+    document.getElementById('summary22').scrollIntoView({ behavior: 'smooth' });
+  else goStep22(curStep22 + 1);
+});
+
+/* ---- 章末練習第 1 組：找出 1 放哪裡（原站 WHEREQ） ---- */
+blankQuiz13('whereQuiz22', [
+  { label:'<span class="math">P₁₃（交換第 1、3 列）：第 1 列的 1 → 第 {0} 行，　第 2 列 → 第 {1} 行，　第 3 列 → 第 {2} 行</span>',
+    blanks:[3,2,1], why:'第 1 列拿第 3 列，第 2 列留著，第 3 列拿第 1 列。',
+    hint:'交換單位矩陣的第 1、3 列。' },
+  { label:'<span class="math">P₂₃：第 1 列 → 第 {0} 行，　第 2 列 → 第 {1} 行，　第 3 列 → 第 {2} 行</span>',
+    blanks:[1,3,2], why:'第 1 列留著；第 2、3 列互相拿對方。',
+    hint:'交換單位矩陣的第 2、3 列。' },
+  { label:'<span class="math">2 × 2，P₁₂：第 1 列 → 第 {0} 行，　第 2 列 → 第 {1} 行</span>',
+    blanks:[2,1], why:'P = (0, 1)，(1, 0)。',
+    hint:'P 的第 1 列必須拿第 2 列。' },
+  { label:'<span class="math">順序第 3、1、2 列：第 1 列 → 第 {0} 行，　第 2 列 → 第 {1} 行，　第 3 列 → 第 {2} 行</span>',
+    blanks:[3,1,2], why:'第 k 列的 1，坐在落在那裡的那一列的行裡：3，然後 1，然後 2。',
+    hint:'A 的哪一列到最上面？把第 1 列的 1 放進那一行。' },
+  { label:'<span class="math">順序第 2、3、1 列：第 1 列 → 第 {0} 行，　第 2 列 → 第 {1} 行，　第 3 列 → 第 {2} 行</span>',
+    blanks:[2,3,1], why:'讀順序：2、3、1。',
+    hint:'P 的第 1 列拿 A 的第 2 列。' }
+], 'where_22_');
+
+/* ---- 章末練習第 2 組：用 P 重新排列（原站 ORDERQ） ---- */
+blankQuiz13('orderQuiz22', [
+  { label:'<span class="math">P 的各列 (0, 1, 0)，(0, 0, 1)，(1, 0, 0)；　A 的各列 (1, 2)，(3, 4)，(5, 6)：　PA 的第 1 列 = ({0}, {1})</span>',
+    blanks:[3,4], why:'P 的第 1 列，1 在第 2 行：它拿 A 的第 2 列。',
+    hint:'P 第 1 列的 1 在哪裡？A 的那一列就來。' },
+  { label:'<span class="math">同一個 P 和 A：　PA 的第 2 列 = ({0}, {1})，　第 3 列 = ({2}, {3})</span>',
+    blanks:[5,6,1,2], why:'第 2 列拿第 3 列，第 3 列拿第 1 列。',
+    hint:'P 的第 2 列是 (0, 0, 1)；第 3 列是 (1, 0, 0)。' },
+  { label:'<span class="math">P₁₂ 作用在 A | b 的各列 (2, 1 | 3)，(0, 4 | 8)：　({0}, {1} | {2})，({3}, {4} | {5})</span>',
+    blanks:[0,4,8,2,1,3], why:'兩列交換位置，右邊也一起。',
+    hint:'交換兩列，右邊跟著一起換。' },
+  { label:'<span class="math">A 的各列 (1, 2)，(3, 4)，P₁₂ 在右邊：　AP = ({0}, {1})，({2}, {3})</span>',
+    blanks:[2,1,4,3], why:'在右邊，P 交換各行：(1, 3) 和 (2, 4) 交換位置。',
+    hint:'在右邊 P 混各行：AP 的第 1 行是 A 的第 2 行。' },
+  { label:'<span class="math">P 的各列 (0, 1, 0)，(0, 0, 1)，(1, 0, 0)：　PP 的第 1 列 = ({0}, {1}, {2})</span>',
+    blanks:[0,0,1], why:'P 的第 1 列拿 P 的第 2 列，也就是 (0, 0, 1)。所以 PP 是另一個循環，不是 I。',
+    hint:'左邊 P 的第 1 列是 (0, 1, 0)：它拿右邊 P 的第 2 列。' }
+], 'order_22_');
+
+/* ---- 章末練習第 3 組：對還是錯（原站 TFQ） ---- */
+var TFQ22 = [
+  { q:'<span class="math">P₂₃P₂₃ = I</span>', ans:true,
+    why:'交換第 2、3 列兩次，它們就回到原位。' },
+  { q:'<span class="math">PAx = Pb</span> 和 <span class="math">Ax = b</span> 有同一個解', ans:true,
+    why:'同樣的方程式，換了新順序：直線和平面都不移動。' },
+  { q:'<span class="math">AP</span> 交換 <span class="math">A</span> 的各列', ans:false,
+    why:'在右邊，P 交換的是各行。' },
+  { q:'排列矩陣的每一行恰好有一個 1', ans:true,
+    why:'A 的每一列恰好落在一個位置。' },
+  { q:'3 × 3 的排列矩陣有 6 個', ans:true,
+    why:'3 · 2 · 1 = 6 種順序。' },
+  { q:'循環 (0, 1, 0)，(0, 0, 1)，(1, 0, 0) 乘以自己是 I', ans:false,
+    why:'每一列往下移一個位置，移兩次不是起點：那是另一個循環。移三次才回到 I。' }
+];
+(function tfQuiz22(){
+  var host = document.getElementById('tfQuiz22');
+  var picked = TFQ22.map(function(){ return null; });
+  var html = TFQ22.map(function(item, i){
+    return '<div class="tf22-row"><div class="tf22-q">' + (i + 1) + '. ' + item.q + '</div>' +
+      '<div class="tf22-btns">' +
+      '<button type="button" data-tf="' + i + '" data-val="1" aria-pressed="false">對</button>' +
+      '<button type="button" data-tf="' + i + '" data-val="0" aria-pressed="false">錯</button>' +
+      '</div></div>';
+  }).join('') +
+    '<div class="action-row"><button class="btn ghost" type="button" id="tf22Check">檢查</button></div>' +
+    '<div class="feedback" id="tf22Fb"></div>';
+  host.innerHTML = html;
+  host.querySelectorAll('[data-tf]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = +b.dataset.tf;
+      picked[i] = b.dataset.val === '1';
+      host.querySelectorAll('[data-tf="' + i + '"]').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
+    });
+  });
+  document.getElementById('tf22Check').addEventListener('click', function(){
+    var fb = document.getElementById('tf22Fb');
+    var bad = [];
+    TFQ22.forEach(function(item, i){ if (picked[i] !== item.ans) bad.push(i); });
+    fb.className = 'feedback show ' + (bad.length ? 'no' : 'ok');
+    fb.innerHTML = bad.length
+      ? '還不對。' + bad.map(function(i){
+          return '第 ' + (i + 1) + ' 句' + (picked[i] === null ? '還沒選' : '答錯了') +
+            '：' + TFQ22[i].why;
+        }).join(' ')
+      : '答對了 ✓ ' + TFQ22.map(function(item){ return item.why; }).join(' ');
+  });
+})();
+
+/* ---- 章末練習第 4 組：親手建 P（原站 HANDS） ---- */
+var HANDS22 = [
+  { P: CYC22, task:'把第 3 列放最上面，然後第 1 列，然後第 2 列。',
+    why:'各列 (0, 0, 1)，(1, 0, 0)，(0, 1, 0)：P 的第 1 列拿第 3 列，第 2 列拿第 1 列，第 3 列拿第 2 列。' },
+  { P: P13_22, task:'把順序上下顛倒：第 3、2、1 列。',
+    why:'P₁₃：交換單位矩陣的第 1、3 列。' }
+];
+var hands22Idx = 0;
+var handsPmat22 = createPmat22(document.getElementById('handsPmat22'));
+function loadHands22(i){
+  hands22Idx = i;
+  var h = HANDS22[i];
+  document.getElementById('hands22Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands22Feedback').className = 'feedback';
+  document.getElementById('hands22Next').hidden = true;
+  handsPmat22.set({ n: 3, P: ident21(3), A: LEC22.A, b: LEC22.b, noB: false, side: 'left',
+    plane: '3d', editableP: 'all', editableA: false, dragLines: false,
+    focusRow: null, focusCol: null, ringP: null, upperTri: false, ghost: false,
+    pin: false, pinPoint: null, diag: false, thickRow: null,
+    workRow: null, workCol: null, nameP: 'P', nameA: 'A', nameR: 'PA',
+    note: 'x + 2y + z = 2，　3x + 8y + z = 12，　4y + z = 2',
+    readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } });
+}
+function handsMsg22(){
+  var h = HANDS22[hands22Idx], P = handsPmat22.state.P;
+  var ok = h.P.every(function(row, i){
+    return row.every(function(v, j){ return P[i][j] === v; });
+  });
+  var hint = isPerm22(P)
+    ? '另一種順序。第 1 列的 1，坐在到最上面那一列的行裡。'
+    : '讓 P 保持是排列矩陣：只有 0 和 1，每一列、每一行恰好一個 1。';
+  return { ok: ok,
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands22Idx === HANDS22.length - 1 ? '兩題都做完了。' : '')
+      : '還沒到。' + hint,
+    hint: hint };
+}
+document.getElementById('hands22Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands22Feedback');
+  var r = handsMsg22();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands22Idx < HANDS22.length - 1)
+    document.getElementById('hands22Next').hidden = false;
+});
+document.getElementById('hands22HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands22Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg22().hint;
+});
+document.getElementById('hands22Ans').addEventListener('click', function(){
+  var h = HANDS22[hands22Idx], fb = document.getElementById('hands22Feedback');
+  var target = {};
+  h.P.forEach(function(row, i){ row.forEach(function(v, j){ target['e' + i + j] = v; }); });
+  handsPmat22.animateP(target);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands22Idx === HANDS22.length - 1 ? '兩題都做完了。' : '');
+  if (hands22Idx < HANDS22.length - 1)
+    document.getElementById('hands22Next').hidden = false;
+});
+document.getElementById('hands22Next').addEventListener('click', function(){
+  if (hands22Idx < HANDS22.length - 1) loadHands22(hands22Idx + 1);
+});
+loadHands22(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playPmat22 = createPmat22(document.getElementById('playPmat22'));
+function resetPlay22(){
+  playPmat22.set({ n: 3, P: ident21(3), A: LEC22.A, b: LEC22.b, noB: false, side: 'left',
+    plane: '3d', editableP: 'all', editableA: true, dragLines: false,
+    focusRow: null, focusCol: null, ringP: null, upperTri: false, ghost: false,
+    pin: false, pinPoint: null, diag: false, thickRow: null,
+    workRow: null, workCol: null, nameP: 'P', nameA: 'A', nameR: 'PA',
+    note: '試試看：六種順序；把一個 1 換成 2；同一列放兩個 1',
+    readoutHTML: null, onChange: null, view: { yaw: 32, pitch: 24 } });
+}
+resetPlay22();
+document.getElementById('play22Reset').addEventListener('click', resetPlay22);
+goStep22(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -19577,7 +20673,10 @@ var CHAPTER_META = {
      eq:'<span>主元位置的 0</span><span class="arrow">⇄</span><span>交換兩列，或 0 = 0、0 = 4</span>', mins:'約 11 分鐘'},
   21:{title:'消去矩陣', sub:'中文互動線性代數 · 第二單元 第二十一章',
      lede:'每一步消去，都是一次乘法：一個矩陣乘在左邊。改那個矩陣的一個數字，那一步就發生了——左邊的矩陣混「列」，兩步還能裝進一個矩陣。',
-     eq:'<span>E₃₂E₂₁A</span><span class="arrow">=</span><span>U</span><span class="arrow">⇄</span><span>每一步消去，都是一個矩陣</span>', mins:'約 11 分鐘'}
+     eq:'<span>E₃₂E₂₁A</span><span class="arrow">=</span><span>U</span><span class="arrow">⇄</span><span>每一步消去，都是一個矩陣</span>', mins:'約 11 分鐘'},
+  22:{title:'列交換也是矩陣', sub:'中文互動線性代數 · 第二單元 第二十二章',
+     lede:'第二十章我們交換了兩列。現在，那次交換本身變成一個矩陣——把單位矩陣的列換新順序，就得到排列矩陣；三列的六種順序，我們一個一個遇見。第二單元在這一章收尾。',
+     eq:'<span>P₁₂ · [A | b]</span><span class="arrow">⇄</span><span>兩列交換，線不動</span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -19601,6 +20700,7 @@ function showChapter(n, scroll){
   document.getElementById('ch19View').hidden = n !== 19;
   document.getElementById('ch20View').hidden = n !== 20;
   document.getElementById('ch21View').hidden = n !== 21;
+  document.getElementById('ch22View').hidden = n !== 22;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -19609,7 +20709,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -19645,6 +20745,7 @@ if (location.hash === '#ch18' || location.hash === '#chapter18') showChapter(18,
 if (location.hash === '#ch19' || location.hash === '#chapter19') showChapter(19, false);
 if (location.hash === '#ch20' || location.hash === '#chapter20') showChapter(20, false);
 if (location.hash === '#ch21' || location.hash === '#chapter21') showChapter(21, false);
+if (location.hash === '#ch22' || location.hash === '#chapter22') showChapter(22, false);
 
 </script>
 </body>
