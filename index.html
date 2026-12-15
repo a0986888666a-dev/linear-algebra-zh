@@ -563,6 +563,17 @@ footer p{margin:4px 0}
 .emat21 .cell21.col23-2{color:#2f6fb2}
 .emat21 .cell21.bad23{color:#c0392b;background:rgba(192,57,43,.14)}
 .emat21 .cell21.hide23{opacity:.45}
+/* 第二十四章：乘法的四種看法 */
+.emat21 .cell21.row24-0{color:#2f6fb2}
+.emat21 .cell21.row24-1{color:#d95f43}
+.ways24{margin:14px 0;padding:0;list-style:none;display:grid;gap:8px}
+.ways24 li{background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.why24{border-collapse:separate;border-spacing:8px;margin:14px auto;font-family:"Noto Serif TC",serif;font-size:clamp(1rem,3.8vw,1.35rem);font-weight:700}
+.why24 td{border:2px solid transparent;border-radius:12px;padding:10px 14px;text-align:center;background:var(--card2)}
+.why24 td.box24{border-color:var(--gold);background:rgba(201,138,44,.16)}
+.why24 .g24{color:#2e8b6e}
+.why24 .v24{color:#8e44ad}
+.why24 .dim24{opacity:.32}
 </style>
 </head>
 <body>
@@ -608,6 +619,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="21" aria-pressed="false">第二十一章 · 消去矩陣</button>
       <button type="button" data-chapter-btn="22" aria-pressed="false">第二十二章 · 列交換也是矩陣</button>
       <button type="button" data-chapter-btn="23" aria-pressed="false">第二十三章 · 矩陣乘矩陣</button>
+      <button type="button" data-chapter-btn="24" aria-pressed="false">第二十四章 · 乘法的四種看法</button>
     </div>
   </header>
 
@@ -2730,15 +2742,108 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play23Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第二十四章（製作中）</div>
+      <div class="k">下一章 · 第二十四章</div>
       <h3>乘法的四種看法</h3>
       <p>做得好——這是第二十三章〈矩陣乘矩陣〉的結尾。下一章：乘法的四種看法，同一個乘積算四次。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="22" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十二章〈列交換也是矩陣〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="24" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈乘法的四種看法〉→</button><button class="btn ghost" type="button" data-goto-chapter="22" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十二章〈列交換也是矩陣〉</button></div>
+    </div>
+  </section>
+  </div>
+    <!-- ================= 第二十四章 ================= -->
+  <div id="ch24View" hidden>
+  <section class="block" id="chapter24">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">同一個乘積 <span class="math">AB</span>，用四種不同的方法算出來，每一種都給出同一個答案，也各有各的用處。用詞和前面一樣：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；<span class="math">A</span> 的第 1 行<span style="color:#2e8b6e;font-weight:900">綠色</span>、第 2 行<span style="color:#8e44ad;font-weight:900">紫色</span>，<span class="math">B</span> 的第 1 列<span style="color:#2f6fb2;font-weight:900">藍色</span>、第 2 列<span style="color:#d95f43;font-weight:900">珊瑚色</span>，答案<span style="color:var(--gold);font-weight:900">琥珀色</span>。框起來的數字可以上下拖，圖上的圈和箭頭也可以拖，手機觸控也行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step24Kicker"></div>
+          <h3 class="step-title" id="step24Title"></h3>
+          <div class="step-body" id="step24Body"></div>
+          <div class="preset-row" id="preset24Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainMm24"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step24Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step24Dots"></div>
+        <button class="nav-btn primary" id="step24Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary24">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 元素：列乘行</h3><p><span class="math">AB</span> 的第 (<span class="math">i, j</span>) 個元素，是 <span class="math">A</span> 的第 <span class="math">i</span> 列乘以 <span class="math">B</span> 的第 <span class="math">j</span> 行。只要一個數字時用它。</p></div>
+        <div class="sum-item"><h3>2 · 行：A 乘以每一行</h3><p><span class="math">AB</span> 的第 <span class="math">j</span> 行，是 <span class="math">A</span> 乘以 <span class="math">B</span> 的第 <span class="math">j</span> 行，是 <span class="math">A</span> 各行的一個混合。想看 <span class="math">A</span> 對向量做什麼時用它。</p></div>
+        <div class="sum-item"><h3>3 · 列：每一列乘以 B</h3><p><span class="math">AB</span> 的第 <span class="math">i</span> 列，是 <span class="math">A</span> 的第 <span class="math">i</span> 列乘以 <span class="math">B</span>，是 <span class="math">B</span> 各列的一個混合。消去法混的是列，就用它。</p></div>
+        <div class="sum-item"><h3>4 · 分塊：行乘列相加</h3><p><span class="math">AB</span> =（第 1 行）（第 1 列）+（第 2 行）（第 2 列）+ …，每一塊的每一列都是同一個列的倍數。把乘積拆成簡單的塊時用它。</p></div>
+      </div>
+      <p style="color:var(--muted);margin:16px 0 0">四種看法用的是同一批乘積，只是相加的順序不同，所以答案不可能不同。</p>
+    </div>
+  </section>
+
+  <section class="block" id="practice24">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：用列的看法算，接著分塊，再分辨是哪一種看法並數一數，最後親手拖列去打中目標。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 用列的看法算 AB</h3>
+      <p class="sec-intro" style="margin-bottom:6px">用列的看法算出 <span class="math">AB</span>：<span class="math">A</span> 的每一列，混 <span class="math">B</span> 的各列。</p>
+      <div id="rowQuiz24"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 分塊：行乘列</h3>
+      <p class="sec-intro" style="margin-bottom:6px">現在分塊：一行乘以一列，一塊一塊加起來。</p>
+      <div id="pieceQuiz24"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 是哪一種看法？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">下面每一個算法，是四種看法中的哪一種？選完再數一數大小。</p>
+      <div id="wayQuiz24"></div>
+      <div id="countQuiz24" style="margin-top:18px"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 用列打中目標</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands24Task"></div>
+          <p style="color:var(--muted);margin:0">拖圖上的圈 <span class="math">x</span>、列箭頭，或上下拖框起來的數字，答案會即時跟著變。</p>
+          <div class="action-row">
+            <button class="btn" id="hands24Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands24HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands24Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands24Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands24Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsMm24"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground24">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">列的看法，即時版：箭頭是 <span class="math">B</span> 的各列，圈是 <span class="math">A</span> 的一列。這裡不判對錯。改任何數字、拖列箭頭或圈，看 <span class="math">AB</span> 的各列跟著變。試試看：<span class="math">B</span> 的兩列一樣；<span class="math">A</span> 有一列全是 0；<span class="math">A</span> 是單位矩陣。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playMm24"></div>
+      <div class="action-row"><button class="btn ghost" id="play24Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第二十五章（製作中）</div>
+      <h3>矩陣運算規則</h3>
+      <p>做得好——這是第二十四章〈乘法的四種看法〉的結尾。下一章：矩陣運算的規則，還有為什麼 <span class="math">AB</span> 通常不等於 <span class="math">BA</span>。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="23" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二十三章〈矩陣乘矩陣〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十三章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至二十四章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -3202,7 +3307,7 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 23){
+      if (n >= 1 && n <= 24){
         html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
@@ -21589,6 +21694,929 @@ resetPlay23();
 document.getElementById('play23Reset').addEventListener('click', resetPlay23);
 goStep23(0);
 
+/* ================= 第二十四章：乘法的四種看法 ================= */
+var ROWCOL24 = ['#2f6fb2', '#d95f43'];
+function piece24(A, B, k){
+  return A.map(function(row){ return B[k].map(function(v){ return row[k] * v; }); });
+}
+/* ---- 元件：A · B = AB，四種看法（元素／行／列／分塊） ---- */
+function createMm24(root){
+  var state = {
+    A: [[2,1],[1,1]], B: [[1,-1],[2,1]],
+    nameA: 'A', nameB: 'B', nameC: 'AB',
+    editable: 'none', mode: 'cols', focus: 0,
+    hideCols: [], hideRows: [], plane: true, target: null,
+    tintA: true, tintB: false, rowCtl: false,
+    note: '', readoutHTML: null, onChange: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="emat21-eqs" aria-live="polite"></div>' +
+    '<div class="eq-note"></div></div>' +
+    '<div class="mm23-plane"></div>' +
+    '<div class="drag-hint"></div>' +
+    '<div class="emat21-mats"></div>' +
+    '<div class="mm23-sizebar"></div>' +
+    '<div class="emat21-work"></div>' +
+    '<div class="readout"></div>';
+  var eqsEl = root.querySelector('.emat21-eqs'), noteEl = root.querySelector('.eq-note');
+  var planeHost = root.querySelector('.mm23-plane');
+  var hintEl = root.querySelector('.drag-hint');
+  var matsEl = root.querySelector('.emat21-mats');
+  var ctlEl = root.querySelector('.mm23-sizebar');
+  var workEl = root.querySelector('.emat21-work');
+  var readoutEl = root.querySelector('.readout');
+  planeHost.innerHTML =
+    '<svg class="plane-svg" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="座標平面：箭頭、圈 x 與答案箭頭"></svg>';
+  var svg = planeHost.querySelector('svg');
+  var gStatic = el('g', {}, svg);
+  for (var i = -RANGE; i <= RANGE; i++) if (i !== 0){
+    el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, gStatic);
+    el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, gStatic);
+  }
+  el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, gStatic);
+  el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, gStatic);
+  el('polygon', {points:px(RANGE)+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, gStatic);
+  el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, gStatic);
+  for (var t = -RANGE; t <= RANGE; t++){
+    if (t === 0) continue;
+    var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, gStatic); tx.textContent = fmt(t);
+    var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, gStatic); ty.textContent = fmt(t);
+  }
+  var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, gStatic); t0.textContent = '0';
+  var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, gStatic); xn.textContent = 'x';
+  var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, gStatic); yn.textContent = 'y';
+  var gDyn = el('g', {}, svg);
+  var rafId = null;
+  function cancelAnim(){ if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; } }
+  function product(){ return prod23(state.A, state.B); }
+  function editableKey(key){
+    var e = state.editable;
+    if (e === 'none') return false;
+    if (e === 'both') return true;
+    if (e === 'A') return key[0] === 'a';
+    if (e === 'B') return key[0] === 'b';
+    return e.indexOf(key) >= 0;
+  }
+  function getKey(key){
+    return key[0] === 'a' ? state.A[+key[1]][+key[2]] : state.B[+key[1]][+key[2]];
+  }
+  function setKey(key, v){
+    v = clamp(Math.round(v), -12, 12);
+    if (getKey(key) === v) return;
+    if (key[0] === 'a') state.A[+key[1]][+key[2]] = v;
+    else state.B[+key[1]][+key[2]] = v;
+    render();
+    if (state.onChange) state.onChange(state);
+  }
+  function cellHidden(kind, ri, ci){
+    if (kind !== 'c') return false;
+    return state.hideCols.indexOf(ci) >= 0 || state.hideRows.indexOf(ri) >= 0;
+  }
+  function matHTML(rows, kind, cap){
+    var cols = rows[0].length, cw = cols >= 3 ? 46 : 54;
+    var tmpl = [];
+    for (var j = 0; j < cols; j++) tmpl.push(cw + 'px');
+    var html = '<div class="emat21-one"><div class="emat21-cap">' + cap + '</div>' +
+      '<div class="emat21" style="grid-template-columns:' + tmpl.join(' ') + '" role="group" aria-label="' + cap + '">';
+    rows.forEach(function(row, ri){
+      row.forEach(function(v, ci){
+        var key = (kind === 'a' || kind === 'b') ? kind + ri + ci : '';
+        var ed = key && editableKey(key);
+        var cls = 'cell21' + (ed ? ' editable' : '');
+        if (kind === 'a' && state.tintA) cls += ' col23-' + (ci % 3);
+        if (kind === 'b' && state.tintB) cls += ' row24-' + (ri % 2);
+        var m = state.mode, f = state.focus;
+        if (m === 'entry' && f){
+          if (kind === 'a' && ri === f[0]) cls += ' focus21';
+          if (kind === 'b' && ci === f[1]) cls += ' focus21';
+          if (kind === 'c' && ri === f[0] && ci === f[1]) cls += ' ring21';
+        } else if (m === 'cols'){
+          if ((kind === 'b' || kind === 'c') && ci === f) cls += ' focus21';
+        } else if (m === 'rows'){
+          if ((kind === 'a' || kind === 'c') && ri === f) cls += ' focus21';
+        } else if (m === 'outer'){
+          if (kind === 'a' && ci === f) cls += ' focus21';
+          if (kind === 'b' && ri === f) cls += ' focus21';
+        }
+        var hid = cellHidden(kind, ri, ci);
+        if (hid) cls += ' hide23';
+        var shown = hid ? '?' : fmtCoord(Math.round(v * 100) / 100);
+        html += '<span class="' + cls + '"' + (key ? ' data-key="' + key + '"' : '') +
+          (ed ? ' tabindex="0" role="slider" aria-label="矩陣數字 ' + fmtCoord(v) + '，上下拖動或用上下鍵改"' : '') +
+          '>' + shown + '</span>';
+      });
+    });
+    return html + '</div></div>';
+  }
+  function bindCells(){
+    matsEl.querySelectorAll('.cell21.editable').forEach(function(cellEl){
+      var key = cellEl.dataset.key;
+      cellEl.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); cellEl.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = getKey(key);
+        function move(e){ setKey(key, startV + Math.round((startY - e.clientY) / 16)); }
+        function up(){
+          cellEl.removeEventListener('pointermove', move);
+          cellEl.removeEventListener('pointerup', up);
+          cellEl.removeEventListener('pointercancel', up);
+        }
+        cellEl.addEventListener('pointermove', move);
+        cellEl.addEventListener('pointerup', up);
+        cellEl.addEventListener('pointercancel', up);
+      });
+      cellEl.addEventListener('keydown', function(ev){
+        if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        ev.preventDefault();
+        setKey(key, getKey(key) + (ev.key === 'ArrowUp' ? 1 : -1));
+      });
+    });
+  }
+  function renderMats(C){
+    if (state.mode === 'sum' && C){
+      var p1 = piece24(state.A, state.B, 0), p2 = piece24(state.A, state.B, 1);
+      matsEl.innerHTML = matHTML(p1, 'p', '第 1 塊') + '<div class="emat21-op">+</div>' +
+        matHTML(p2, 'p', '第 2 塊') + '<div class="emat21-op">=</div>' +
+        matHTML(C, 'c', state.nameC);
+    } else if (state.mode === 'outer' && C){
+      var pk = piece24(state.A, state.B, state.focus);
+      matsEl.innerHTML = matHTML(state.A, 'a', state.nameA) + '<div class="emat21-op">·</div>' +
+        matHTML(state.B, 'b', state.nameB) + '<div class="emat21-op">=</div>' +
+        matHTML(pk, 'c', '第 ' + (state.focus + 1) + ' 塊');
+    } else {
+      matsEl.innerHTML = matHTML(state.A, 'a', state.nameA) + '<div class="emat21-op">·</div>' +
+        matHTML(state.B, 'b', state.nameB) + '<div class="emat21-op">=</div>' +
+        (C ? matHTML(C, 'c', state.nameC)
+           : '<div class="emat21-one"><div class="emat21-cap">' + state.nameC + '</div>' +
+             '<div class="emat21" style="grid-template-columns:120px"><span class="cell21 bad23">沒有定義</span></div></div>');
+    }
+    bindCells();
+  }
+  function renderCtl(){
+    if (!state.rowCtl){ ctlEl.innerHTML = ''; return; }
+    ctlEl.innerHTML =
+      '<button type="button" data-row24="0">看 ' + state.nameC + ' 第 1 列</button>' +
+      '<button type="button" data-row24="1">看 ' + state.nameC + ' 第 2 列</button>';
+    ctlEl.querySelectorAll('[data-row24]').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.focus = +b.dataset.row24; render();
+      });
+    });
+  }
+  function renderWork(C){
+    if (!C){ workEl.innerHTML = ''; return; }
+    var m = state.mode, f = state.focus, html = '';
+    if (m === 'entry' && f){
+      var i = f[0], j = f[1];
+      var terms = state.A[i].map(function(a, k){
+        return paren23(a) + '·' + paren23(state.B[k][j]);
+      }).join(' + ');
+      html = '<span class="lab21">第 (' + (i + 1) + ', ' + (j + 1) + ') 個元素：</span>' +
+        state.nameA + ' 第 ' + (i + 1) + ' 列 · ' + state.nameB + ' 第 ' + (j + 1) + ' 行 = ' +
+        terms + ' = <b>' + fmtCoord(C[i][j]) + '</b>';
+    } else if (m === 'cols'){
+      var mix = state.B.map(function(row, k){
+        return paren23(row[f]) + '·' + vecStr23(colOf23(state.A, k));
+      }).join(' + ');
+      html = '<span class="lab21">' + state.nameC + ' 第 ' + (f + 1) + ' 行：</span>' +
+        mix + ' = <b>' + vecStr23(colOf23(C, f)) + '</b>';
+    } else if (m === 'rows'){
+      var mixr = state.A[f].map(function(a, k){
+        return paren23(a) + '·' + vecStr23(state.B[k]);
+      }).join(' + ');
+      html = '<span class="lab21">' + state.nameC + ' 第 ' + (f + 1) + ' 列：</span>' +
+        mixr + ' = <b>' + vecStr23(C[f]) + '</b>';
+    } else if (m === 'outer'){
+      var pk = piece24(state.A, state.B, f);
+      html = '<span class="lab21">第 ' + (f + 1) + ' 塊：</span>(' + state.nameA + ' 第 ' + (f + 1) +
+        ' 行)(' + state.nameB + ' 第 ' + (f + 1) + ' 列)，各列 ' + matStr23(pk) +
+        '，每一列都是 ' + vecStr23(state.B[f]) + ' 的倍數';
+    } else if (m === 'sum'){
+      html = '<span class="lab21">兩塊相加：</span>第 1 塊 + 第 2 塊 = <b>' + state.nameC +
+        '</b>，各列 ' + matStr23(C);
+    }
+    workEl.innerHTML = html;
+  }
+  function arrow(x1, y1, x2, y2, color, w, dash){
+    var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 1e-9) return;
+    var ux = dx / len, uy = dy / len, head = 16;
+    el('line', {x1:px(x1), y1:py(y1), x2:px(x2) - ux * head * .7, y2:py(y2) + uy * head * .7,
+      stroke:color, 'stroke-width':w, 'stroke-linecap':'round',
+      'stroke-dasharray':dash || 'none', 'pointer-events':'none'}, gDyn);
+    var bx = px(x2) - ux * head, by = py(y2) + uy * head;
+    var nx = -uy * 7, ny = -ux * 7;
+    el('polygon', {points:px(x2) + ',' + py(y2) + ' ' + (bx + nx) + ',' + (by + ny) + ' ' +
+      (bx - nx) + ',' + (by - ny), fill:color, 'pointer-events':'none'}, gDyn);
+  }
+  function label(x, y, str, color, anchor){
+    var e = el('text', {x:px(x), y:py(y), 'text-anchor':anchor || 'middle',
+      'class':'pt-label', fill:color, 'pointer-events':'none'}, gDyn);
+    e.textContent = str;
+  }
+  function svgPoint(ev){
+    var r = svg.getBoundingClientRect();
+    return { x: clamp(Math.round(((ev.clientX-r.left)/r.width*SIZE - CENTER)/SCALE), -RANGE, RANGE),
+             y: clamp(Math.round((CENTER - (ev.clientY-r.top)/r.height*SIZE)/SCALE), -RANGE, RANGE) };
+  }
+  function dragCircle(x, y, onMove){
+    var hit = el('circle', {cx:px(x), cy:py(y), r:30, fill:'transparent',
+      style:'cursor:grab;touch-action:none'}, gDyn);
+    hit.addEventListener('pointerdown', function(ev){
+      ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+      function move(e){ var p = svgPoint(e); onMove(p); }
+      function up(){
+        hit.removeEventListener('pointermove', move);
+        hit.removeEventListener('pointerup', up);
+        hit.removeEventListener('pointercancel', up);
+      }
+      hit.addEventListener('pointermove', move);
+      hit.addEventListener('pointerup', up);
+      hit.addEventListener('pointercancel', up);
+    });
+  }
+  function renderPlane(C){
+    var show = state.plane && C && state.A.length === 2 && state.B.length === 2 &&
+      (state.mode === 'cols' || state.mode === 'rows');
+    planeHost.style.display = show ? '' : 'none';
+    if (!show){ hintEl.textContent = ''; return; }
+    while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+    if (state.target){
+      el('circle', {cx:px(state.target[0]), cy:py(state.target[1]), r:17, fill:'none',
+        stroke:'var(--gold)', 'stroke-width':3, 'stroke-dasharray':'5 5'}, gDyn);
+      label(state.target[0] + (state.target[0] > 3 ? -0.3 : 0.3), state.target[1] - 0.75,
+        '目標 (' + fmtCoord(state.target[0]) + ', ' + fmtCoord(state.target[1]) + ')',
+        'var(--gold)', state.target[0] > 3 ? 'end' : 'start');
+    }
+    if (state.mode === 'cols'){
+      var c = state.focus;
+      var x = colOf23(state.B, c), ans = colOf23(C, c);
+      var mid = [x[0] * state.A[0][0], x[0] * state.A[1][0]];
+      if (Math.abs(x[0]) > 1e-9) arrow(0, 0, mid[0], mid[1], COL23[0], 4, '2 7');
+      if (Math.abs(x[1]) > 1e-9) arrow(mid[0], mid[1], ans[0], ans[1], COL23[1], 4, '2 7');
+      [0, 1].forEach(function(k){
+        var v = colOf23(state.A, k);
+        arrow(0, 0, v[0], v[1], COL23[k], 6);
+        label(v[0] + 0.25, v[1] + 0.35, state.nameA + ' 第 ' + (k + 1) + ' 行', COL23[k], 'start');
+        if (editableKey('a0' + k) || editableKey('a1' + k)){
+          dragCircle(v[0], v[1], function(p){ setKey('a0' + k, p.x); setKey('a1' + k, p.y); });
+        }
+      });
+      arrow(0, 0, ans[0], ans[1], '#c98a1b', 6);
+      el('circle', {cx:px(ans[0]), cy:py(ans[1]), r:8, fill:'#c98a1b'}, gDyn);
+      label(ans[0] + 0.25, ans[1] - 0.35, vecStr23(ans), '#c98a1b', 'start');
+      el('circle', {cx:px(x[0]), cy:py(x[1]), r:15, fill:'none',
+        stroke:'var(--coffee2)', 'stroke-width':4}, gDyn);
+      label(x[0], x[1] + 0.72, 'x ' + vecStr23(x), 'var(--coffee2)');
+      if (editableKey('b0' + c) || editableKey('b1' + c)){
+        dragCircle(x[0], x[1], function(p){ setKey('b0' + c, p.x); setKey('b1' + c, p.y); });
+        hintEl.textContent = '拖圈 x（' + state.nameB + ' 的第 ' + (c + 1) +
+          ' 行），或上下拖框起來的數字；琥珀色箭頭就是 ' + state.nameC + ' 的第 ' + (c + 1) + ' 行。';
+      } else {
+        hintEl.textContent = '圈 x 是 ' + state.nameB + ' 的第 ' + (c + 1) +
+          ' 行；琥珀色箭頭是 ' + state.nameC + ' 的第 ' + (c + 1) + ' 行。';
+      }
+    } else {
+      var r = state.focus;
+      var xr = state.A[r], ansr = C[r];
+      var midr = [xr[0] * state.B[0][0], xr[0] * state.B[0][1]];
+      if (Math.abs(xr[0]) > 1e-9) arrow(0, 0, midr[0], midr[1], ROWCOL24[0], 4, '2 7');
+      if (Math.abs(xr[1]) > 1e-9) arrow(midr[0], midr[1], ansr[0], ansr[1], ROWCOL24[1], 4, '2 7');
+      [0, 1].forEach(function(k){
+        var v = state.B[k];
+        arrow(0, 0, v[0], v[1], ROWCOL24[k], 6);
+        label(v[0] + 0.25, v[1] + 0.35, state.nameB + ' 第 ' + (k + 1) + ' 列', ROWCOL24[k], 'start');
+        if (editableKey('b' + k + '0') || editableKey('b' + k + '1')){
+          dragCircle(v[0], v[1], function(p){ setKey('b' + k + '0', p.x); setKey('b' + k + '1', p.y); });
+        }
+      });
+      arrow(0, 0, ansr[0], ansr[1], '#c98a1b', 6);
+      el('circle', {cx:px(ansr[0]), cy:py(ansr[1]), r:8, fill:'#c98a1b'}, gDyn);
+      label(ansr[0] + 0.25, ansr[1] - 0.35, vecStr23(ansr), '#c98a1b', 'start');
+      el('circle', {cx:px(xr[0]), cy:py(xr[1]), r:15, fill:'none',
+        stroke:'var(--coffee2)', 'stroke-width':4}, gDyn);
+      label(xr[0], xr[1] + 0.72, 'x ' + vecStr23(xr), 'var(--coffee2)');
+      var canDrag = editableKey('a' + r + '0') || editableKey('a' + r + '1') ||
+        editableKey('b00') || editableKey('b10');
+      if (editableKey('a' + r + '0') || editableKey('a' + r + '1')){
+        dragCircle(xr[0], xr[1], function(p){ setKey('a' + r + '0', p.x); setKey('a' + r + '1', p.y); });
+      }
+      hintEl.textContent = canDrag
+        ? '拖圈 x（' + state.nameA + ' 的第 ' + (r + 1) + ' 列）、列箭頭，或上下拖框起來的數字；琥珀色箭頭就是 ' + state.nameC + ' 的第 ' + (r + 1) + ' 列。'
+        : '箭頭是 ' + state.nameB + ' 的各列，圈 x 是 ' + state.nameA + ' 的第 ' + (r + 1) +
+          ' 列；琥珀色箭頭是 ' + state.nameC + ' 的第 ' + (r + 1) + ' 列。';
+    }
+  }
+  function render(){
+    var C = product();
+    eqsEl.innerHTML = '<div class="emat21-eq">' + state.nameA + ' · ' + state.nameB +
+      ' = ' + (C ? state.nameC : '<span style="color:#c0392b">沒有定義</span>') + '</div>';
+    noteEl.textContent = state.note || '';
+    renderPlane(C);
+    renderMats(C);
+    renderCtl();
+    renderWork(C);
+    readoutEl.innerHTML = state.readoutHTML || '';
+  }
+  var api = {
+    state: state, render: render, product: product,
+    set: function(cfg){
+      cancelAnim();
+      Object.keys(cfg).forEach(function(k){ state[k] = cfg[k]; });
+      if (cfg.A) state.A = copyM23(cfg.A);
+      if (cfg.B) state.B = copyM23(cfg.B);
+      render();
+    },
+    animateTo: function(target){
+      cancelAnim();
+      var from = {}, keys = Object.keys(target);
+      keys.forEach(function(k){ from[k] = getKey(k); });
+      var t0 = performance.now(), dur = 900;
+      function frame(now){
+        var u = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - u, 3);
+        keys.forEach(function(k){
+          var v = Math.round(from[k] + (target[k] - from[k]) * e);
+          if (k[0] === 'a') state.A[+k[1]][+k[2]] = v;
+          else state.B[+k[1]][+k[2]] = v;
+        });
+        render();
+        if (u < 1) rafId = requestAnimationFrame(frame);
+        else { rafId = null; if (state.onChange) state.onChange(state); }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var mainMm24 = createMm24(document.getElementById('mainMm24'));
+var A0_24 = [[2,1],[1,1]], B0_24 = [[1,-1],[2,1]];
+function setStep24(cfg){
+  var base = { A: A0_24, B: B0_24, nameA:'A', nameB:'B', nameC:'AB',
+    editable:'none', mode:'cols', focus:0, hideCols:[], hideRows:[],
+    plane:true, target:null, tintA:true, tintB:false, rowCtl:false,
+    note:'', readoutHTML:null, onChange:null };
+  Object.keys(cfg || {}).forEach(function(k){ base[k] = cfg[k]; });
+  mainMm24.set(base);
+}
+var STEPS24 = [
+  { kicker:'第 1 步 · 一對，四種看法', title:'一對，四種看法',
+    body:'<p>這是這一章一直用的那一對。<span class="math">A</span> 第 1 列是 2、1，第 2 列是 1、1。<span class="math">B</span> 第 1 列是 1、−1，第 2 列是 2、1。<span class="math">AB</span> 第 1 列是 4、−1，第 2 列是 3、0。</p>' +
+      '<ul class="ways24">' +
+      '<li>1　元素：一列乘以一行</li>' +
+      '<li>2　行：<span class="math">A</span> 乘以 <span class="math">B</span> 的每一行</li>' +
+      '<li>3　列：<span class="math">A</span> 的每一列乘以 <span class="math">B</span></li>' +
+      '<li>4　分塊：行乘以列，再相加</li></ul>' +
+      '<p>前兩種我們在第二十三章遇過。第三種用列，第四種把整塊一塊一塊加起來。</p>' +
+      '<p>按下方按鈕，先各看一眼。</p>',
+    presets:[
+      ['看法 1：元素', function(){ setStep24({ mode:'entry', focus:[0,0], plane:false,
+        note:'看法 1：一次一個元素，一列乘以一行',
+        readoutHTML:'<p>第二十三章遇過。</p>' }); }],
+      ['看法 2：行', function(){ setStep24({ mode:'cols', focus:0,
+        note:'看法 2：A 乘以 B 的每一行',
+        readoutHTML:'<p>第二十三章遇過。</p>' }); }],
+      ['看法 3：列', function(){ setStep24({ mode:'rows', focus:0, tintA:false, tintB:true,
+        note:'看法 3：A 的每一列乘以 B',
+        readoutHTML:'<p>這一章的新看法之一。</p>' }); }],
+      ['看法 4：分塊', function(){ setStep24({ mode:'outer', focus:0, plane:false, tintB:true,
+        note:'看法 4：一行乘以一列，整塊相加',
+        readoutHTML:'<p>這一章的新看法之二。</p>' }); }]],
+    apply:function(){ setStep24({ mode:'entry', focus:[0,0], plane:false, hideCols:[0,1],
+      note:'這一章一直用的那一對',
+      readoutHTML:'<p>AB 第 1 列 4、−1，第 2 列 3、0。四種看法都算出它。</p>' }); } },
+  { kicker:'第 2 步 · 看法 1：元素', title:'看法 1：元素，一列乘以一行',
+    body:'<p>看法 1：元素。</p>' +
+      '<p><span class="math">A</span> 第 1 列乘以 <span class="math">B</span> 第 1 行：2·1 + 1·2。2 + 2 是 <b>4</b>。</p>' +
+      '<p>第 1 列乘以第 2 行：2·(−1) + 1·1。−2 + 1 是 <b>−1</b>。</p>' +
+      '<p>第 2 列乘以第 1 行：1·1 + 1·2，是 <b>3</b>。第 2 列乘以第 2 行：1·(−1) + 1·1，是 <b>0</b>。</p>' +
+      '<p>四個元素，每一個需要兩次乘法：一共八次乘法。</p>' +
+      '<div class="try"><b>只要 <span class="math">AB</span> 的一個數字時，這種看法最方便。</b></div>',
+    presets:[
+      ['第 (1, 1) 個：4', function(){ setStep24({ mode:'entry', focus:[0,0], plane:false, hideCols:[1], hideRows:[1],
+        note:'第 1 列 · 第 1 行：2·1 + 1·2',
+        readoutHTML:'<p>2 + 2 = <b>4</b>。</p>' }); }],
+      ['第 (1, 2) 個：−1', function(){ setStep24({ mode:'entry', focus:[0,1], plane:false, hideRows:[1],
+        note:'第 1 列 · 第 2 行：2·(−1) + 1·1',
+        readoutHTML:'<p>−2 + 1 = <b>−1</b>。</p>' }); }],
+      ['第 (2, 1) 個：3', function(){ setStep24({ mode:'entry', focus:[1,0], plane:false,
+        note:'第 2 列 · 第 1 行：1·1 + 1·2',
+        readoutHTML:'<p>1 + 2 = <b>3</b>。</p>' }); }],
+      ['第 (2, 2) 個：0', function(){ setStep24({ mode:'entry', focus:[1,1], plane:false,
+        note:'第 2 列 · 第 2 行：1·(−1) + 1·1',
+        readoutHTML:'<p>−1 + 1 = <b>0</b>。</p>' }); }],
+      ['數一數：八次乘法', function(){ setStep24({ mode:'none', plane:false,
+        note:'4 個元素 × 2 個乘積 = 8 次乘法',
+        readoutHTML:'<p>只要一個數字時，用看法 1。</p>' }); }]],
+    apply:function(){ setStep24({ mode:'entry', focus:[0,0], plane:false, hideCols:[0,1],
+      note:'看法 1：元素',
+      readoutHTML:'<p>按下方按鈕，一個元素一個元素算。</p>' }); } },
+  { kicker:'第 3 步 · 看法 2：行', title:'看法 2：A 乘以 B 的每一行',
+    body:'<p>看法 2：行。</p>' +
+      '<p><span class="math">A</span> 乘以 <span class="math">B</span> 的第 1 行 (1, 2)：一份 <span class="math">A</span> 的第 1 行，加上兩份第 2 行。(2, 1) + (2, 2) 是 <b>(4, 3)</b>。圖上，<span class="math">A</span> 把點 (1, 2) 搬到 (4, 3)。</p>' +
+      '<p><span class="math">A</span> 乘以 <span class="math">B</span> 的第 2 行 (−1, 1)：負一份第 1 行，加一份第 2 行。(−2, −1) + (1, 1) 是 <b>(−1, 0)</b>。點 (−1, 1) 落在 (−1, 0)。</p>' +
+      '<p>所以 <span class="math">AB</span> 的每一行，都是 <span class="math">A</span> 各行的一個混合。</p>' +
+      '<div class="try"><b>想看 <span class="math">A</span> 做什麼時，這種看法最方便：它搬動 <span class="math">B</span> 的每一行。</b></div>',
+    presets:[
+      ['B 第 1 行 (1, 2) → (4, 3)', function(){ setStep24({ mode:'cols', focus:0, hideCols:[1],
+        note:'1·第 1 行 + 2·第 2 行',
+        readoutHTML:'<p>(2, 1) + (2, 2) = <b>(4, 3)</b>。A 把 (1, 2) 搬到 (4, 3)。</p>' }); }],
+      ['B 第 2 行 (−1, 1) → (−1, 0)', function(){ setStep24({ mode:'cols', focus:1,
+        note:'(−1)·第 1 行 + 1·第 2 行',
+        readoutHTML:'<p>(−2, −1) + (1, 1) = <b>(−1, 0)</b>。點 (−1, 1) 落在 (−1, 0)。</p>' }); }]],
+    apply:function(){ setStep24({ mode:'cols', focus:0, hideCols:[0,1],
+      note:'看法 2：行',
+      readoutHTML:'<p>按下方按鈕，一行一行算。</p>' }); } },
+  { kicker:'第 4 步 · 兩種看法', title:'再來一對，兩種看法',
+    body:'<p>再來一對，兩種看法都算。<span class="math">A</span> 第 1 列是 1、−1，第 2 列是 1、2。它的各行是 (1, 1) 和 (−1, 2)。<span class="math">B</span> 第 1 列是 1、2，第 2 列是 1、−1。</p>' +
+      '<p>看法 2，<span class="math">B</span> 的第 1 行是 (1, 1)：一份 <span class="math">A</span> 的第 1 行，加一份第 2 行。(1, 1) + (−1, 2) 是 <b>(0, 3)</b>。</p>' +
+      '<p><span class="math">B</span> 的第 2 行是 (2, −1)：兩份第 1 行，負一份第 2 行。(2, 2) + (1, −2) 是 <b>(3, 0)</b>。所以 <span class="math">AB</span> 第 1 列是 0、3，第 2 列是 3、0。</p>' +
+      '<p>現在用看法 1 檢查一個數字：第 2 行上面那個。<span class="math">A</span> 第 1 列 (1, −1) 乘以 <span class="math">B</span> 第 2 行 (2, −1)：1·2 + (−1)·(−1)，2 + 1 是 <b>3</b>。</p>' +
+      '<div class="try"><b>3，兩種看法同一個數字。</b></div>',
+    presets:[
+      ['B 第 1 行 (1, 1) → (0, 3)', function(){ setStep24({ A:[[1,-1],[1,2]], B:[[1,2],[1,-1]],
+        mode:'cols', focus:0, hideCols:[1],
+        note:'1·(1, 1) + 1·(−1, 2)',
+        readoutHTML:'<p>(1, 1) + (−1, 2) = <b>(0, 3)</b>。</p>' }); }],
+      ['B 第 2 行 (2, −1) → (3, 0)', function(){ setStep24({ A:[[1,-1],[1,2]], B:[[1,2],[1,-1]],
+        mode:'cols', focus:1,
+        note:'2·(1, 1) + (−1)·(−1, 2)',
+        readoutHTML:'<p>(2, 2) + (1, −2) = <b>(3, 0)</b>。AB 第 1 列 0、3，第 2 列 3、0。</p>' }); }],
+      ['看法 1 檢查第 (1, 2) 個：3', function(){ setStep24({ A:[[1,-1],[1,2]], B:[[1,2],[1,-1]],
+        mode:'entry', focus:[0,1], plane:false,
+        note:'第 1 列 (1, −1) · 第 2 行 (2, −1)：1·2 + (−1)·(−1)',
+        readoutHTML:'<p>2 + 1 = <b>3</b>。看法 1 和看法 2，同一個數字。</p>' }); }]],
+    apply:function(){ setStep24({ A:[[1,-1],[1,2]], B:[[1,2],[1,-1]],
+      mode:'cols', focus:0, hideCols:[0,1],
+      note:'再來一對，兩種看法',
+      readoutHTML:'<p>A 的各行是 (1, 1) 和 (−1, 2)。</p>' }); } },
+  { kicker:'第 5 步 · 小測驗', title:'小測驗：一個元素，一整行',
+    body:'<p>用看法 1 算一個數字，用看法 2 算一整行。</p>' +
+      '<div id="q1Quiz24"></div>',
+    apply:function(){
+      setStep24({ A:[[1,3],[2,1]], B:[[2,0],[1,1]], mode:'none', plane:false, hideCols:[0,1],
+        note:'小測驗：一個元素，一整行',
+        readoutHTML:'<p>填好按檢查，答案會揭曉。</p>' });
+      blankQuiz13('q1Quiz24', [
+        { label:'<span class="math">AB 的第 (2, 1) 個元素 = {0}</span>', blanks:[5],
+          why:'A 第 2 列乘以 B 第 1 行：2·2 + 1·1 = 5。',
+          hint:'A 第 2 列是 (2, 1)；B 第 1 行是 (2, 1)。' },
+        { label:'<span class="math">AB 的第 2 行 = ({0}, {1})</span>', blanks:[3,1],
+          why:'0·(1, 2) + 1·(3, 1) = (3, 1)。',
+          hint:'B 第 2 行是 (0, 1)：A 第 1 行一份都不要，第 2 行一份。' }
+      ], 'q1_24_');
+      var host = document.getElementById('q1Quiz24');
+      host.querySelector('button').addEventListener('click', function(){
+        mainMm24.state.hideCols = [];
+        mainMm24.state.mode = 'cols';
+        mainMm24.state.focus = 1;
+        mainMm24.state.plane = true;
+        mainMm24.render();
+      });
+    } },
+  { kicker:'第 6 步 · 看法 3：列', title:'看法 3：A 的每一列乘以 B',
+    body:'<p>看法 3：列。現在 <span class="math">A</span> 的每一列，對整個 <span class="math">B</span> 工作。</p>' +
+      '<p><span class="math">A</span> 第 1 列是 (2, 1)。它說：取兩份 <span class="math">B</span> 的第 1 列，加一份第 2 列。2·(1, −1) 是 (2, −2)，加上 (2, 1)，是 <b>(4, −1)</b>：<span class="math">AB</span> 的第 1 列。</p>' +
+      '<p>圖上，箭頭現在是 <span class="math">B</span> 的各列：<span style="color:#2f6fb2;font-weight:900">藍色是第 1 列</span>，<span style="color:#d95f43;font-weight:900">珊瑚色是第 2 列</span>。兩步藍色、一步珊瑚色，落在 (4, −1)。</p>' +
+      '<p><span class="math">A</span> 第 2 列是 (1, 1)：<span class="math">B</span> 的每一列各一份。(1, −1) + (2, 1) 是 <b>(3, 0)</b>：<span class="math">AB</span> 的第 2 列。</p>' +
+      '<div class="try"><b>所以 <span class="math">AB</span> 的每一列，都是 <span class="math">B</span> 各列的一個混合。</b></div>',
+    presets:[
+      ['A 第 1 列 (2, 1) → (4, −1)', function(){ setStep24({ mode:'rows', focus:0, tintA:false, tintB:true, hideRows:[1],
+        note:'2·B 第 1 列 + 1·B 第 2 列',
+        readoutHTML:'<p>(2, −2) + (2, 1) = <b>(4, −1)</b>。兩步藍色、一步珊瑚色。</p>' }); }],
+      ['A 第 2 列 (1, 1) → (3, 0)', function(){ setStep24({ mode:'rows', focus:1, tintA:false, tintB:true,
+        note:'1·B 第 1 列 + 1·B 第 2 列',
+        readoutHTML:'<p>(1, −1) + (2, 1) = <b>(3, 0)</b>。</p>' }); }]],
+    apply:function(){ setStep24({ mode:'rows', focus:0, tintA:false, tintB:true, hideRows:[0,1],
+      note:'看法 3：列',
+      readoutHTML:'<p>按下方按鈕，一列一列算。箭頭是 B 的各列。</p>' }); } },
+  { kicker:'第 7 步 · 列的看法就是消去法', title:'列的看法就是消去法',
+    body:'<p>這個我們見過了。第二十一章，左邊的一個矩陣 <span class="math">E</span> 混了各列。</p>' +
+      '<p><span class="math">E</span> 第 1 列是 1、0，第 2 列是 −3、1。<span class="math">A</span> 第 1 列是 1、2，第 2 列是 3、4。</p>' +
+      '<p><span class="math">E</span> 第 1 列是 (1, 0)：就是 <span class="math">A</span> 的第 1 列 (1, 2)。</p>' +
+      '<p><span class="math">E</span> 第 2 列是 (−3, 1)：負三倍第 1 列，加第 2 列。(−3, −6) + (3, 4) 是 <b>(0, −2)</b>。那就是消去法那一步：第 2 列減 3 倍第 1 列。</p>' +
+      '<div class="try"><b>所以消去法要用列的看法。</b></div>',
+    presets:[
+      ['E 第 1 列 (1, 0) → (1, 2)', function(){ setStep24({ A:[[1,0],[-3,1]], B:[[1,2],[3,4]],
+        nameA:'E', nameB:'A', nameC:'EA', mode:'rows', focus:0, tintA:false, tintB:true, hideRows:[1],
+        note:'1·A 第 1 列 + 0·A 第 2 列',
+        readoutHTML:'<p>就是 A 的第 1 列 <b>(1, 2)</b>。</p>' }); }],
+      ['E 第 2 列 (−3, 1) → (0, −2)', function(){ setStep24({ A:[[1,0],[-3,1]], B:[[1,2],[3,4]],
+        nameA:'E', nameB:'A', nameC:'EA', mode:'rows', focus:1, tintA:false, tintB:true,
+        note:'(−3)·A 第 1 列 + 1·A 第 2 列',
+        readoutHTML:'<p>(−3, −6) + (3, 4) = <b>(0, −2)</b>。消去法那一步：第 2 列 − 3 × 第 1 列。</p>' }); }]],
+    apply:function(){ setStep24({ A:[[1,0],[-3,1]], B:[[1,2],[3,4]],
+      nameA:'E', nameB:'A', nameC:'EA', mode:'rows', focus:0, tintA:false, tintB:true, hideRows:[0,1],
+      note:'第二十一章：左邊的數字混各列',
+      readoutHTML:'<p>按下方按鈕，一列一列看。</p>' }); } },
+  { kicker:'第 8 步 · 換你試試', title:'換你試試：用列打中目標',
+    body:'<p>改變 <span class="math">A</span> 的第 2 列（拖圈 <span class="math">x</span>，或它的數字），讓 <span class="math">AB</span> 的第 2 列落在目標 (5, −2) 上。</p>' +
+      '<div class="action-row"><button class="btn" id="q2Check24" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q2Reset24" type="button">重來</button></div>' +
+      '<div class="feedback" id="q2Fb24"></div>',
+    apply:function(){
+      setStep24({ A:[[2,1],[1,0]], mode:'rows', focus:1, tintA:false, tintB:true,
+        editable:['a10','a11'], target:[5,-2],
+        note:'換你試試：讓 AB 的第 2 列落在 (5, −2)',
+        readoutHTML:'<p>拖圈 x，或上下拖 A 第 2 列的數字。</p>' });
+      document.getElementById('q2Reset24').addEventListener('click', function(){
+        STEPS24[curStep24].apply();
+      });
+      document.getElementById('q2Check24').addEventListener('click', function(){
+        var C = mainMm24.product(), A = mainMm24.state.A;
+        var fb = document.getElementById('q2Fb24');
+        var ok = C[1][0] === 5 && C[1][1] === -2;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ A 第 2 列 = (3, 1)：3·(1, −1) + 1·(2, 1) = (5, −2)。'
+          : '還沒落在目標上。AB 的第 2 列現在是 (' + fmtCoord(C[1][0]) + ', ' +
+            fmtCoord(C[1][1]) + ')：' + fmtCoord(A[1][0]) + ' 份藍色列，加 ' +
+            fmtCoord(A[1][1]) + ' 份珊瑚色列。';
+      });
+    } },
+  { kicker:'第 9 步 · 看法 4：行乘列', title:'看法 4：一行乘以一列',
+    body:'<p>看法 4 是驚喜。先看：一行乘以一列。</p>' +
+      '<p>取一行 (2, 1)，和一列 (1, −1)。那是 2 × 1 乘以 1 × 2。裡面的數字是 1 和 1：它們一樣。答案是 2 × 2。</p>' +
+      '<p>每一個元素都是單獨一個乘積：2·1 是 2，2·(−1) 是 −2，1·1 是 1，1·(−1) 是 −1。看它的各列：(2, −2) 正好是 (1, −1) 的兩倍。<b>每一列都是同一個列的倍數。</b></p>' +
+      '<p>現在回到我們那一對。<span class="math">A</span> 第 1 行乘以 <span class="math">B</span> 第 1 列：正是我們剛做好的那一塊。<span class="math">A</span> 第 2 行 (1, 1) 乘以 <span class="math">B</span> 第 2 列 (2, 1)：各列 (2, 1) 和 (2, 1)。</p>' +
+      '<p>把兩塊相加：2 + 2 是 4，−2 + 1 是 −1，1 + 2 是 3，−1 + 1 是 0。4、−1、3、0。</p>' +
+      '<div class="try"><b>同一個 <span class="math">AB</span>，又一次。</b></div>',
+    presets:[
+      ['一行 (2, 1) 乘以一列 (1, −1)', function(){ setStep24({ A:[[2],[1]], B:[[1,-1]],
+        mode:'outer', focus:0, plane:false, tintB:true,
+        note:'2 × 1 乘以 1 × 2：裡面的 1 和 1 一樣，答案 2 × 2',
+        readoutHTML:'<p>各列 (2, −2) 和 (1, −1)：每一列都是 (1, −1) 的倍數。</p>' }); }],
+      ['第 1 塊：A 第 1 行 × B 第 1 列', function(){ setStep24({ mode:'outer', focus:0, plane:false, tintB:true,
+        note:'第 1 塊，正是剛做好的那一塊',
+        readoutHTML:'<p>各列 (2, −2) 和 (1, −1)。</p>' }); }],
+      ['第 2 塊：A 第 2 行 × B 第 2 列', function(){ setStep24({ mode:'outer', focus:1, plane:false, tintB:true,
+        note:'(1, 1) 乘以 (2, 1)',
+        readoutHTML:'<p>各列 (2, 1) 和 (2, 1)。</p>' }); }],
+      ['兩塊相加', function(){ setStep24({ mode:'sum', plane:false, tintB:true,
+        note:'2 + 2、−2 + 1、1 + 2、−1 + 1',
+        readoutHTML:'<p>4、−1、3、0。同一個 AB，又一次。</p>' }); }]],
+    apply:function(){ setStep24({ A:[[2],[1]], B:[[1,-1]],
+      mode:'outer', focus:0, plane:false, tintB:true, hideCols:[0,1],
+      note:'看法 4 是驚喜：先看一行乘以一列',
+      readoutHTML:'<p>按下方按鈕，一塊一塊來。</p>' }); } },
+  { kicker:'第 10 步 · 再分一次塊', title:'分塊，數字大一點',
+    body:'<p>再來一次，用第二十三章那對大一點的：1、2、3、4 乘以 5、6、7、8。</p>' +
+      '<p><span class="math">A</span> 第 1 行 (1, 3) 乘以 <span class="math">B</span> 第 1 列 (5, 6)：各列 (5, 6) 和 (15, 18)。</p>' +
+      '<p>第 2 行 (2, 4) 乘以第 2 列 (7, 8)：各列 (14, 16) 和 (28, 32)。</p>' +
+      '<p>相加：19、22、43、50。</p>' +
+      '<div class="try"><b>正是第二十三章一個元素一個元素算出的答案。</b></div>',
+    presets:[
+      ['第 1 塊：(1, 3) × (5, 6)', function(){ setStep24({ A:[[1,2],[3,4]], B:[[5,6],[7,8]],
+        mode:'outer', focus:0, plane:false, tintB:true,
+        note:'A 第 1 行乘以 B 第 1 列',
+        readoutHTML:'<p>各列 (5, 6) 和 (15, 18)。</p>' }); }],
+      ['第 2 塊：(2, 4) × (7, 8)', function(){ setStep24({ A:[[1,2],[3,4]], B:[[5,6],[7,8]],
+        mode:'outer', focus:1, plane:false, tintB:true,
+        note:'A 第 2 行乘以 B 第 2 列',
+        readoutHTML:'<p>各列 (14, 16) 和 (28, 32)。</p>' }); }],
+      ['兩塊相加', function(){ setStep24({ A:[[1,2],[3,4]], B:[[5,6],[7,8]],
+        mode:'sum', plane:false, tintB:true,
+        note:'19、22、43、50',
+        readoutHTML:'<p>第二十三章一個元素一個元素算：[19 22; 43 50]。一模一樣。</p>' }); }]],
+    apply:function(){ setStep24({ A:[[1,2],[3,4]], B:[[5,6],[7,8]],
+      mode:'outer', focus:0, plane:false, tintB:true, hideCols:[0,1],
+      note:'分塊，數字大一點',
+      readoutHTML:'<p>按下方按鈕，一塊一塊來。</p>' }); } },
+  { kicker:'第 11 步 · 為什麼一致', title:'同樣的八個乘積',
+    body:'<p>為什麼四種看法一致？</p>' +
+      '<p>這裡把 <span class="math">AB</span> 的每一個元素都寫出來：每一個都是兩個乘積的和。一共八個乘積。</p>' +
+      '<table class="why24" id="why24Table">' +
+      '<tr><td><span class="g24">2·1</span> + <span class="v24">1·2</span></td>' +
+      '<td><span class="g24">2·(−1)</span> + <span class="v24">1·1</span></td></tr>' +
+      '<tr><td><span class="g24">1·1</span> + <span class="v24">1·2</span></td>' +
+      '<td><span class="g24">1·(−1)</span> + <span class="v24">1·1</span></td></tr></table>' +
+      '<p id="why24Lab">按下方按鈕，看每一種看法怎麼分這八個乘積。</p>' +
+      '<p>永遠是同樣的八個乘積。只有相加的順序改變，所以答案不可能改變。</p>',
+    presets:[
+      ['看法 1：一個元素', function(){ why24Show('e'); }],
+      ['看法 2：一整行', function(){ why24Show('c'); }],
+      ['看法 3：一整列', function(){ why24Show('r'); }],
+      ['看法 4：綠色的乘積', function(){ why24Show('g'); }],
+      ['看法 4：紫色的乘積', function(){ why24Show('v'); }]],
+    apply:function(){ setStep24({ mode:'none', plane:false,
+      note:'AB 的每一個元素，寫出來',
+      readoutHTML:'<p>每一個元素都是兩個乘積的和：一共八個乘積。</p>' }); } },
+  { kicker:'第 12 步 · 小測驗', title:'小測驗：分塊算 AB',
+    body:'<p>把 <span class="math">AB</span> 算成兩塊：<span class="math">A</span> 第 1 行乘以 <span class="math">B</span> 第 1 列，加上第 2 行乘以第 2 列。</p>' +
+      '<div id="q3Quiz24"></div>',
+    apply:function(){
+      setStep24({ A:[[1,2],[0,1]], B:[[3,1],[1,2]], mode:'outer', focus:0, plane:false,
+        tintB:true, hideCols:[0,1],
+        note:'小測驗：把 AB 算成兩塊',
+        readoutHTML:'<p>填好按檢查，答案會揭曉。</p>' });
+      blankQuiz13('q3Quiz24', [
+        { label:'<span class="math">第 1 塊 = [{0} {1}; {2} {3}]</span>', blanks:[3,1,0,0],
+          why:'(1, 0) 乘以 (3, 1)：各列 (3, 1) 和 (0, 0)。',
+          hint:'A 第 1 行是 (1, 0)；B 第 1 列是 (3, 1)。' },
+        { label:'<span class="math">第 2 塊 = [{0} {1}; {2} {3}]</span>', blanks:[2,4,1,2],
+          why:'(2, 1) 乘以 (1, 2)：各列 (2, 4) 和 (1, 2)。',
+          hint:'A 第 2 行是 (2, 1)；B 第 2 列是 (1, 2)。' },
+        { label:'<span class="math">AB = [{0} {1}; {2} {3}]</span>', blanks:[5,5,1,2],
+          why:'兩塊相加；和第二十三章小測驗的答案一樣。',
+          hint:'把兩塊一個數字一個數字相加。' }
+      ], 'q3_24_');
+      var host = document.getElementById('q3Quiz24');
+      host.querySelector('button').addEventListener('click', function(){
+        mainMm24.state.hideCols = [];
+        mainMm24.state.mode = 'sum';
+        mainMm24.render();
+      });
+    } },
+  { kicker:'第 13 步 · 哪一種，什麼時候', title:'哪一種，什麼時候用？',
+    body:'<ul class="ways24">' +
+      '<li>1　元素——你只要 <span class="math">AB</span> 的一個數字</li>' +
+      '<li>2　行——看 <span class="math">A</span> 對向量做什麼（那張圖）</li>' +
+      '<li>3　列——消去法：各列被混在一起</li>' +
+      '<li>4　分塊——把 <span class="math">AB</span> 拆成簡單的塊（這門課後面會用到）</li></ul>' +
+      '<p>看法 4 把乘積拆成簡單的塊，每一塊的各列都步調一致。我們在這門課很後面會需要它。</p>',
+    presets:[
+      ['1 元素', function(){ setStep24({ mode:'entry', focus:[0,0], plane:false,
+        note:'只要一個數字：看法 1，一列乘以一行',
+        readoutHTML:'<p>2·1 + 1·2 = 4。</p>' }); }],
+      ['2 行', function(){ setStep24({ mode:'cols', focus:0,
+        note:'看 A 對向量做什麼：看法 2，用行',
+        readoutHTML:'<p>A 把 B 的每一行搬過去。</p>' }); }],
+      ['3 列', function(){ setStep24({ mode:'rows', focus:0, tintA:false, tintB:true,
+        note:'消去法，各列被混：看法 3，用列',
+        readoutHTML:'<p>左邊的數字混右邊的各列。</p>' }); }],
+      ['4 分塊', function(){ setStep24({ mode:'sum', plane:false, tintB:true,
+        note:'把 AB 拆成簡單的塊：看法 4，行乘以列',
+        readoutHTML:'<p>這門課很後面會需要它。</p>' }); }]],
+    apply:function(){ setStep24({ mode:'entry', focus:[0,0], plane:false,
+      note:'哪一種，什麼時候用？',
+      readoutHTML:'<p>按下方按鈕，一種一種對照。</p>' }); } },
+  { kicker:'第 14 步 · 小結', title:'小結',
+    body:'<p>我們來總結。</p>' +
+      '<p><b>1.</b> 元素：第 (<span class="math">i, j</span>) 個元素，是 <span class="math">A</span> 第 <span class="math">i</span> 列乘以 <span class="math">B</span> 第 <span class="math">j</span> 行。</p>' +
+      '<p><b>2.</b> 行：<span class="math">AB</span> 的每一行，是 <span class="math">A</span> 乘以 <span class="math">B</span> 的一行，是 <span class="math">A</span> 各行的一個混合。</p>' +
+      '<p><b>3.</b> 列：<span class="math">AB</span> 的每一列，是 <span class="math">A</span> 的一列乘以 <span class="math">B</span>，是 <span class="math">B</span> 各列的一個混合。</p>' +
+      '<p><b>4.</b> 行乘以列：<span class="math">AB</span> 是第 1 行乘以第 1 列，加上第 2 行乘以第 2 列，依此類推。</p>' +
+      '<p>四種看法用的是同一批乘積。現在來做章末練習。</p>',
+    presets:[
+      ['1 元素', function(){ setStep24({ mode:'entry', focus:[0,0], plane:false,
+        note:'第 (i, j) 個元素 = A 第 i 列 · B 第 j 行',
+        readoutHTML:'<p>2·1 + 1·2 = 4。</p>' }); }],
+      ['2 行', function(){ setStep24({ mode:'cols', focus:0,
+        note:'AB 第 j 行 = A 乘以 B 第 j 行',
+        readoutHTML:'<p>A 各行的一個混合。</p>' }); }],
+      ['3 列', function(){ setStep24({ mode:'rows', focus:0, tintA:false, tintB:true,
+        note:'AB 第 i 列 = A 第 i 列乘以 B',
+        readoutHTML:'<p>B 各列的一個混合。</p>' }); }],
+      ['4 分塊', function(){ setStep24({ mode:'sum', plane:false, tintB:true,
+        note:'AB =（第 1 行）（第 1 列）+（第 2 行）（第 2 列）',
+        readoutHTML:'<p>同一批乘積，相加順序不同。</p>' }); }]],
+    apply:function(){ setStep24({ mode:'entry', focus:[0,0], plane:false,
+      note:'小結：乘法的四種看法',
+      readoutHTML:'<p>按下方按鈕，複習四句話。</p>' }); } }
+];
+function why24Show(which){
+  var table = document.getElementById('why24Table');
+  var lab = document.getElementById('why24Lab');
+  if (!table) return;
+  var cells = table.querySelectorAll('td');
+  cells.forEach(function(td){ td.classList.remove('box24'); });
+  table.querySelectorAll('.g24,.v24').forEach(function(s){ s.classList.remove('dim24'); });
+  if (which === 'e'){ cells[0].classList.add('box24'); lab.textContent = '看法 1：一次加一個元素裡的兩個乘積。'; }
+  if (which === 'c'){ cells[0].classList.add('box24'); cells[2].classList.add('box24'); lab.textContent = '看法 2：一次拿一整行。'; }
+  if (which === 'r'){ cells[0].classList.add('box24'); cells[1].classList.add('box24'); lab.textContent = '看法 3：一次拿一整列。'; }
+  if (which === 'g'){
+    table.querySelectorAll('.v24').forEach(function(s){ s.classList.add('dim24'); });
+    lab.textContent = '看法 4：所有綠色的乘積 = 第 1 塊。';
+  }
+  if (which === 'v'){
+    table.querySelectorAll('.g24').forEach(function(s){ s.classList.add('dim24'); });
+    lab.textContent = '……所有紫色的乘積 = 第 2 塊。只有相加的順序改變。';
+  }
+  setStep24({ mode:'none', plane:false,
+    note:'同樣的八個乘積',
+    readoutHTML:'<p>只有相加的順序改變，所以答案不可能改變。</p>' });
+}
+var curStep24 = 0;
+var step24Dots = document.getElementById('step24Dots');
+STEPS24.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep24(i); });
+  step24Dots.appendChild(b);
+});
+function goStep24(i){
+  curStep24 = clamp(i, 0, STEPS24.length - 1);
+  var s = STEPS24[curStep24];
+  document.getElementById('step24Kicker').textContent = s.kicker;
+  document.getElementById('step24Title').textContent = s.title;
+  document.getElementById('step24Body').innerHTML = s.body;
+  var row = document.getElementById('preset24Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step24Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep24);
+  });
+  document.getElementById('step24Prev').disabled = curStep24 === 0;
+  document.getElementById('step24Next').textContent =
+    curStep24 === STEPS24.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step24Prev').addEventListener('click', function(){ goStep24(curStep24 - 1); });
+document.getElementById('step24Next').addEventListener('click', function(){
+  if (curStep24 === STEPS24.length - 1)
+    document.getElementById('summary24').scrollIntoView({ behavior: 'smooth' });
+  else goStep24(curStep24 + 1);
+});
+
+/* ---- 章末練習第 1 組：用列的看法算（原站 ROWQ） ---- */
+var ROWQ24 = [
+  { A: [[1,2],[0,1]], B: [[1,1],[2,-1]], C: [[5,-1],[2,-1]] },
+  { A: [[3,-1],[1,1]], B: [[1,0],[2,2]], C: [[1,-2],[3,2]] },
+  { A: [[1,0],[-2,1]], B: [[2,1],[4,5]], C: [[2,1],[0,3]] },
+  { A: [[1,1],[2,0]], B: [[1,2,3],[0,1,-1]], C: [[1,3,2],[2,4,6]] }
+];
+(function rowQuiz24(){
+  var rows = [];
+  ROWQ24.forEach(function(q, qi){
+    q.C.forEach(function(r, i){
+      rows.push({
+        label: (i === 0 ? '<span class="math">第 ' + (qi + 1) + ' 題　A 的各列 ' + matStr23(q.A) +
+          '；　B 的各列 ' + matStr23(q.B) + '：</span><br>' : '') +
+          '<span class="math">AB 的第 ' + (i + 1) + ' 列 = (' +
+          r.map(function(_, j){ return '{' + j + '}'; }).join(', ') + ')</span>',
+        blanks: r.slice(),
+        why: paren23(q.A[i][0]) + '·' + vecStr23(q.B[0]) + ' + ' +
+          paren23(q.A[i][1]) + '·' + vecStr23(q.B[1]) + ' = ' + vecStr23(r) + '。',
+        hint: 'A 第 ' + (i + 1) + ' 列是 ' + vecStr23(q.A[i]) +
+          '：那麼多份 B 的第 1 列，加那麼多份第 2 列。'
+      });
+    });
+  });
+  blankQuiz13('rowQuiz24', rows, 'row_24_');
+})();
+
+/* ---- 章末練習第 2 組：分塊（原站 PIECEQ） ---- */
+blankQuiz13('pieceQuiz24', [
+  { label:'<span class="math">第 1 題　一行乘以一列：(2, 3) 這一行，乘以 (1, 4) 這一列</span><br>' +
+      '<span class="math">第 1 列 = ({0}, {1})</span>', blanks:[2,8],
+    why:'2·1 = 2，2·4 = 8。', hint:'第 1 列：那一行的上面那個數 2，乘以那一列 (1, 4)。' },
+  { label:'<span class="math">第 2 列 = ({0}, {1})</span>', blanks:[3,12],
+    why:'3·1 = 3，3·4 = 12：同一列的 3 倍。', hint:'第 2 列：那一列 (1, 4) 的 3 倍。' },
+  { label:'<span class="math">第 2 題　一行乘以一列，2 × 1 乘以 1 × 3：(1, −1) 乘以 (2, 1, 3)</span><br>' +
+      '<span class="math">第 1 列 = ({0}, {1}, {2})</span>', blanks:[2,1,3],
+    why:'那一列的 1 倍。', hint:'每一列都是那一行的上面那個數，乘以 (2, 1, 3)。' },
+  { label:'<span class="math">第 2 列 = ({0}, {1}, {2})</span>', blanks:[-2,-1,-3],
+    why:'那一列的 −1 倍：每個正負號都翻過來。', hint:'第 2 列是 (2, 1, 3) 的 −1 倍。' },
+  { label:'<span class="math">第 3 題　AB 分塊。A 的各列 (1, 0)，(2, 1)；B 的各列 (3, 1)，(1, 4)：</span><br>' +
+      '<span class="math">第 1 塊 =（第 1 行）（第 1 列）= [{0} {1}; {2} {3}]</span>', blanks:[3,1,6,2],
+    why:'(1, 2) 乘以 (3, 1)：各列 (3, 1) 和 (6, 2)。',
+    hint:'A 第 1 行是 (1, 2)；B 第 1 列是 (3, 1)。' },
+  { label:'<span class="math">第 2 塊 =（第 2 行）（第 2 列）= [{0} {1}; {2} {3}]</span>', blanks:[0,0,1,4],
+    why:'(0, 1) 乘以 (1, 4)：各列 (0, 0) 和 (1, 4)。',
+    hint:'A 第 2 行是 (0, 1)；B 第 2 列是 (1, 4)。' },
+  { label:'<span class="math">AB = [{0} {1}; {2} {3}]</span>', blanks:[3,1,7,6],
+    why:'兩塊相加：[3 1; 7 6]。一個元素一個元素看：3 + 0、1 + 0、6 + 1、2 + 4。',
+    hint:'把兩塊一個數字一個數字相加。' },
+  { label:'<span class="math">第 4 題　第二十三章第一對，分塊。A 的各列 (2, 1)，(1, 3)；B 的各列 (1, 2)，(1, −1)：</span><br>' +
+      '<span class="math">第 1 塊 = [{0} {1}; {2} {3}]</span>', blanks:[2,4,1,2],
+    why:'(2, 1) 乘以 (1, 2)。', hint:'A 第 1 行乘以 B 第 1 列。' },
+  { label:'<span class="math">第 2 塊 = [{0} {1}; {2} {3}]</span>', blanks:[1,-1,3,-3],
+    why:'(1, 3) 乘以 (1, −1)。', hint:'A 第 2 行乘以 B 第 2 列。' },
+  { label:'<span class="math">AB = [{0} {1}; {2} {3}]</span>', blanks:[3,3,4,-1],
+    why:'和第二十三章的 AB 一樣。', hint:'把兩塊相加。' }
+], 'piece_24_');
+
+/* ---- 章末練習第 3 組：是哪一種看法＋數一數（原站 WAYQ） ---- */
+(function wayQuiz24(){
+  var items = [
+    ['1·5 + 2·7 = 19', 'e'], ['5·(A 第 1 行) + 7·(A 第 2 行)', 'c'],
+    ['1·(B 第 1 列) + 2·(B 第 2 列)', 'r'],
+    ['(A 第 1 行)(B 第 1 列) + (A 第 2 行)(B 第 2 列)', 'p'],
+    ['A 第 2 列乘以 B 第 1 行：一個數字', 'e'],
+    ['E 的第 2 列混 A 的各列（消去法）', 'r']
+  ];
+  var why = { e:'一個元素：一列乘以一行。', c:'A 各行的一個混合：AB 的一行。',
+    r:'右邊矩陣各列的一個混合：答案的一列。', p:'塊相加：行乘以列。' };
+  var names = { e:'元素', c:'行', r:'列', p:'分塊' };
+  buildQuiz2(document.getElementById('wayQuiz24'), items.map(function(it, i){
+    return {
+      q: '第 ' + (i + 1) + ' 題：<span class="math">' + it[0] + '</span>',
+      opts: ['e','c','r','p'].map(function(k){ return [names[k], k === it[1]]; }),
+      ok: why[it[1]],
+      no: '再想想：' + why[it[1]] + '所以是「' + names[it[1]] + '」。'
+    };
+  }));
+})();
+blankQuiz13('countQuiz24', [
+  { label:'<span class="math">A 是 3 × 2，B 是 2 × 4。AB 是 {0} 塊（行乘以列）的和</span>', blanks:[2],
+    why:'A 的每一行（也是 B 的每一列）給一塊：2 塊。',
+    hint:'A 第 k 行配 B 第 k 列。A 有幾行？' },
+  { label:'<span class="math">每一塊是 {0} × {1}</span>', blanks:[3,4],
+    why:'3 × 1 的一行乘以 1 × 4 的一列，是 3 × 4，就是 AB 的大小。',
+    hint:'A 的一行有 3 個數字，B 的一列有 4 個。' },
+  { label:'<span class="math">AB 有 {0} 個元素，每一個是 {1} 個乘積的和</span>', blanks:[12,2],
+    why:'3 × 4 = 12 個元素；每一個是 A 的一列（2 個數字）乘以 B 的一行。',
+    hint:'AB 是 3 × 4。A 的一列有 2 個數字。' }
+], 'count_24_');
+
+/* ---- 章末練習第 4 組：用列打中目標（原站 HANDS） ---- */
+var HANDS24 = [
+  { A: [[1,0],[0,1]], B: [[1,-1],[2,1]], row: 0, tgt: [3,0],
+    ans: { a00: 1, a01: 1 },
+    task: '移動 A 的第 1 列（圈 x，或它的數字），讓 AB 的第 1 列落在目標 (3, 0) 上。',
+    why: 'A 第 1 列 = (1, 1)：(1, −1) + (2, 1) = (3, 0)。' },
+  { A: [[1,0],[0,1]], B: [[1,0],[1,1]], row: 1, tgt: [-1,2],
+    ans: { a10: -3, a11: 2 },
+    task: 'B 的各列換了。讓 AB 的第 2 列落在目標 (−1, 2) 上。',
+    why: 'A 第 2 列 = (−3, 2)：−3·(1, 0) + 2·(1, 1) = (−1, 2)。' },
+  { A: [[1,0],[0,1]], B: [[1,0],[0,1]], row: 0, tgt: null,
+    ans: { b00: 1, b01: 2, b10: 3, b11: 1 },
+    task: 'A 是單位矩陣。改變 B（它的數字，或拖列箭頭），讓 AB = 各列 (1, 2)，(3, 1)。',
+    why: 'A = I，所以 AB 的每一列就是 B 的一列：B = 各列 (1, 2)，(3, 1)。' }
+];
+var hands24Idx = 0;
+var handsMm24 = createMm24(document.getElementById('handsMm24'));
+function loadHands24(i){
+  hands24Idx = i;
+  var h = HANDS24[i];
+  document.getElementById('hands24Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands24Feedback').className = 'feedback';
+  document.getElementById('hands24Next').hidden = true;
+  handsMm24.set({ A: h.A, B: h.B, nameA:'A', nameB:'B', nameC:'AB',
+    editable: h.tgt ? ['a' + h.row + '0', 'a' + h.row + '1'] : 'B',
+    mode:'rows', focus: h.row, hideCols:[], hideRows:[],
+    plane:true, target: h.tgt, tintA:false, tintB:true, rowCtl:false,
+    note: h.tgt ? '讓 AB 的第 ' + (h.row + 1) + ' 列落在目標上' : 'A = I：AB 就是 B',
+    readoutHTML:null, onChange:null });
+}
+function handsMsg24(){
+  var h = HANDS24[hands24Idx];
+  var C = handsMm24.product();
+  var ok = h.tgt
+    ? (C[h.row][0] === h.tgt[0] && C[h.row][1] === h.tgt[1])
+    : (C[0][0] === 1 && C[0][1] === 2 && C[1][0] === 3 && C[1][1] === 1);
+  var hint = h.tgt
+    ? 'AB 的第 ' + (h.row + 1) + ' 列現在是 (' + fmtCoord(C[h.row][0]) + ', ' +
+      fmtCoord(C[h.row][1]) + ')。B 各列的哪個混合給出 (' + fmtCoord(h.tgt[0]) + ', ' +
+      fmtCoord(h.tgt[1]) + ')？'
+    : 'AB 現在各列是 ' + matStr23(C) + '。A = I 時，AB 就是 B 本身。';
+  return { ok: ok,
+    html: ok ? '答對了 ✓ ' + h.why +
+        (hands24Idx === HANDS24.length - 1 ? '三題都做完了。' : '')
+      : '還沒落在目標上。' + hint,
+    hint: hint };
+}
+document.getElementById('hands24Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands24Feedback');
+  var r = handsMsg24();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands24Idx < HANDS24.length - 1)
+    document.getElementById('hands24Next').hidden = false;
+});
+document.getElementById('hands24HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands24Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg24().hint;
+});
+document.getElementById('hands24Ans').addEventListener('click', function(){
+  var h = HANDS24[hands24Idx], fb = document.getElementById('hands24Feedback');
+  handsMm24.animateTo(h.ans);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '答對了 ✓ ' + h.why +
+    (hands24Idx === HANDS24.length - 1 ? '三題都做完了。' : '');
+  if (hands24Idx < HANDS24.length - 1)
+    document.getElementById('hands24Next').hidden = false;
+});
+document.getElementById('hands24Next').addEventListener('click', function(){
+  if (hands24Idx < HANDS24.length - 1) loadHands24(hands24Idx + 1);
+});
+loadHands24(0);
+
+/* ---- 自由探索（原站 Playground：列的看法） ---- */
+var playMm24 = createMm24(document.getElementById('playMm24'));
+function resetPlay24(){
+  playMm24.set({ A: A0_24, B: B0_24, nameA:'A', nameB:'B', nameC:'AB',
+    editable:'both', mode:'rows', focus:0, hideCols:[], hideRows:[],
+    plane:true, target:null, tintA:false, tintB:true, rowCtl:true,
+    note:'試試看：B 的兩列一樣；A 有一列全是 0；A 是單位矩陣',
+    readoutHTML:'<p>列的看法，即時版：箭頭是 B 的各列，圈是 A 的一列。改任何數字、拖列箭頭或圈，看 AB 的各列跟著變。這裡不判對錯。</p>',
+    onChange:null });
+}
+resetPlay24();
+document.getElementById('play24Reset').addEventListener('click', resetPlay24);
+goStep24(0);
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -21659,7 +22687,10 @@ var CHAPTER_META = {
      eq:'<span>P₁₂ · [A | b]</span><span class="arrow">⇄</span><span>兩列交換，線不動</span>', mins:'約 10 分鐘'},
   23:{title:'矩陣乘矩陣', sub:'中文互動線性代數 · 第三單元 第二十三章',
      lede:'第三單元開始。矩陣 B 不過是幾行並排站著；A 乘以 B，就是 A 依序乘以 B 的每一行。改一個數字，答案跟著變；拖動圈 x，數字也跟著改。',
-     eq:'<span>AB</span><span class="arrow">=</span><span>A 乘以 B 的每一行</span>', mins:'約 10 分鐘'}
+     eq:'<span>AB</span><span class="arrow">=</span><span>A 乘以 B 的每一行</span>', mins:'約 10 分鐘'},
+  24:{title:'乘法的四種看法', sub:'中文互動線性代數 · 第三單元 第二十四章',
+     lede:'同一個乘積 AB，用四種不同的方法算出來：一個元素一個元素、一行一行、一列一列，還有一塊一塊。每種看法都給出同一個答案，也各有各的用處。',
+     eq:'<span>AB</span><span class="arrow">=</span><span>元素 · 行 · 列 · 分塊</span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -21685,6 +22716,7 @@ function showChapter(n, scroll){
   document.getElementById('ch21View').hidden = n !== 21;
   document.getElementById('ch22View').hidden = n !== 22;
   document.getElementById('ch23View').hidden = n !== 23;
+  document.getElementById('ch24View').hidden = n !== 24;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -21693,7 +22725,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -21731,6 +22763,7 @@ if (location.hash === '#ch20' || location.hash === '#chapter20') showChapter(20,
 if (location.hash === '#ch21' || location.hash === '#chapter21') showChapter(21, false);
 if (location.hash === '#ch22' || location.hash === '#chapter22') showChapter(22, false);
 if (location.hash === '#ch23' || location.hash === '#chapter23') showChapter(23, false);
+if (location.hash === '#ch24' || location.hash === '#chapter24') showChapter(24, false);
 
 </script>
 </body>
