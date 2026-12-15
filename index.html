@@ -659,6 +659,25 @@ footer p{margin:4px 0}
 .drag-pt35{cursor:grab;touch-action:none;outline:none}
 .drag-pt35:active{cursor:grabbing}
 .drag-pt35:focus{stroke:var(--gold);stroke-width:4}
+/* 第三十八章：平面的子空間（集合直線、綠／紅圓圈） */
+.plane-svg .drag-pt line{cursor:grab}
+/* 第三十九章：空間的子空間（平面／直線、綠／紅圓圈） */
+.space39-svg{touch-action:none;cursor:grab}
+.space39-svg:active{cursor:grabbing}
+/* 第四十章：行空間（C(A) 平面／直線、列的圖像三線） */
+.space40-svg{touch-action:none;cursor:grab}
+.space40-svg:active{cursor:grabbing}
+.mini40{display:inline-grid;grid-template-columns:auto auto;gap:1px 14px;vertical-align:middle;margin:2px 6px;padding:4px 12px;
+  border-left:3px solid var(--coffee);border-right:3px solid var(--coffee);border-radius:8px;
+  font-family:"Noto Serif TC",serif;font-weight:700;text-align:center;line-height:1.5}
+.eqs40{display:inline-flex;flex-direction:column;gap:2px;text-align:left}
+.eq40line{border-left:5px solid;padding-left:10px;font-family:"Noto Serif TC",serif;font-style:italic}
+.rows40{max-width:360px;margin:10px auto 0}
+.rows40-cap{text-align:center;color:var(--muted);font-size:.9rem;font-weight:700;margin-bottom:4px}
+.vec-cols.vec40{font-size:clamp(1.02rem,4.4vw,1.45rem);min-height:2em}
+.vec-cols.vec40 .one{flex-wrap:wrap;justify-content:center;row-gap:0}
+.rows40-svg{width:100%;height:auto;display:block;background:var(--plane);
+  border:2px solid var(--line);border-radius:18px}
 /* 第三十七章：什麼是向量空間？（判斷列、空間箭頭） */
 .grid37-btns button{padding:8px 16px}
 .space37-svg{width:100%;height:auto;display:block;background:var(--plane);
@@ -724,6 +743,9 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="35" aria-pressed="false">第三十五章 · 轉置矩陣</button>
       <button type="button" data-chapter-btn="36" aria-pressed="false">第三十六章 · 對稱矩陣</button>
       <button type="button" data-chapter-btn="37" aria-pressed="false">第三十七章 · 什麼是向量空間？</button>
+      <button type="button" data-chapter-btn="38" aria-pressed="false">第三十八章 · 平面的子空間</button>
+      <button type="button" data-chapter-btn="39" aria-pressed="false">第三十九章 · 空間的子空間</button>
+      <button type="button" data-chapter-btn="40" aria-pressed="false">第四十章 · 行空間</button>
     </div>
   </header>
 
@@ -4225,16 +4247,315 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play37Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章 · 第五單元 第三十八章（製作中）</div>
+      <div class="k">下一章 · 第五單元 第三十八章</div>
       <h3>平面的子空間</h3>
       <p>做得好——這是第三十七章〈什麼是向量空間？〉的結尾。下一章看平面裡的小世界：通過原點的直線，它們自己就是向量空間。</p>
       <div class="eqs">向量空間&nbsp;&nbsp;→&nbsp;&nbsp;通過原點的直線</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="36" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十六章〈對稱矩陣〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="38" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈平面的子空間〉→</button><button class="btn ghost" type="button" data-goto-chapter="36" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十六章〈對稱矩陣〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十八章 ================= -->
+  <div id="ch38View" hidden>
+  <section class="block" id="chapter38">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">上一章的向量空間可以很大——整個平面 <span class="math">R²</span>。這一章問：平面裡面，有沒有更小的世界，自己就遵守兩條規則？先把符號說清楚：<span class="math">u</span>、<span class="math">w</span> 是集合裡的兩個向量，<span class="math">c</span>、<span class="math">d</span> 是任意實數；直線寫成 <span class="math">ax + by = k</span>，<span class="math">k</span> 是等號右邊的數字。框起來的數字、箭頭尖端和直線本身都可以拖，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step38Kicker"></div>
+          <h3 class="step-title" id="step38Title"></h3>
+          <div class="step-body" id="step38Body"></div>
+          <div class="preset-row" id="preset38Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainPlane38"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step38Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step38Dots"></div>
+        <button class="nav-btn primary" id="step38Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary38">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 子空間</h3><p>子空間是住在大空間裡面的集合，自己遵守兩條規則：任意兩個向量相加還在裡面，任意一個乘以任意數字還在裡面。檢驗時挑 <span class="math">u</span>、<span class="math">w</span>，看和與每個倍數；一次跑出去，就不是子空間。</p></div>
+        <div class="sum-item"><h3>2 · 通過原點的直線</h3><p>通過原點的直線是子空間：線上的向量代入左邊都得到 0，所以和得到 <span class="math">0 + 0</span>，倍數得到 <span class="math">c · 0</span>，永遠是 0，永遠留在線上。</p></div>
+        <div class="sum-item"><h3>3 · 錯過原點的直線</h3><p>錯過原點的直線不是子空間：它不裝零向量，而且和會離開——<span class="math">x + y = 4</span> 上兩個向量各給出 4，和給出 <span class="math">4 + 4 = 8</span>。直線是子空間，恰好就是它通過原點（右邊是 0）的時候。</p></div>
+        <div class="sum-item"><h3>4 · 平面的子空間就這些</h3><p><span class="math">R²</span> 的子空間只有三種：只有零向量、每條通過原點的直線、整個平面。沒有中間地帶——一個非零向量帶來整條線，再加一個線外的向量，就填滿整個平面。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b>先找零向量——不在裡面立刻出局；但在裡面還不夠，每個和、每個倍數都要通過。下一章把同樣的問題搬到三維空間。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice38">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先判斷集合是不是子空間，再把線上的向量相加並代入左邊，接著用「給出多少」的規則算，最後親手做。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 是 <span class="math">R²</span> 的子空間嗎？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">任意兩個相加、任意一個乘以任意數字：還留在裡面嗎？先找零向量，再想負的倍數。</p>
+      <div id="sets38"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 相加，再代入左邊</h3>
+      <p class="sec-intro" style="margin-bottom:6px"><span class="math">u</span> 和 <span class="math">w</span> 都在線上。把它們相加，再把和代入方程式的左邊。</p>
+      <div id="sums38"></div>
+      <p class="sec-intro" style="margin:18px 0 6px">所以，這些直線裡面，哪些是子空間？</p>
+      <div id="lines38"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 用規則算：每個向量給出多少</h3>
+      <p class="sec-intro" style="margin-bottom:6px">線上的向量代入左邊，得到右邊那個數字；和給出兩者之和，倍數給出倍數。</p>
+      <div id="rule38"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手做</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands38Task"></div>
+          <p style="color:var(--muted);margin:0">拖直線、箭頭尖端，或改下方數字。圖下方會即時告訴你組合落在哪裡。</p>
+          <div class="action-row">
+            <button class="btn" id="hands38Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands38HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands38Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands38Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands38Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsPlane38"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground38">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。你的直線、<span class="math">u</span>、<span class="math">w</span> 和組合 <span class="math">cu + dw</span>：改任何數字、拖直線、或沿線拖尖端，組合還在線上時圓圈是綠的，離開就變紅。試試看：把直線滑離原點；讓 <span class="math">c</span> 變負的；把直線轉個方向。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play38Slide">滑離原點</button>
+        <button type="button" id="play38Neg">負的 c</button>
+        <button type="button" id="play38Turn">轉個方向</button>
+      </div>
+      <div class="plane-wrap" id="playPlane38"></div>
+      <div class="action-row"><button class="btn ghost" id="play38Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第五單元 第三十九章</div>
+      <h3>空間的子空間</h3>
+      <p>做得好——這是第三十八章〈平面的子空間〉的結尾。下一章把同樣的問題搬到三維空間：通過原點的直線和平面，會是那裡的子空間。</p>
+      <div class="eqs">平面的子空間&nbsp;&nbsp;→&nbsp;&nbsp;空間的子空間</div>
+      <div class="action-row"><button class="btn" type="button" data-goto-chapter="39">前往第三十九章〈空間的子空間〉→</button><button class="btn ghost" type="button" data-goto-chapter="37" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十七章〈什麼是向量空間？〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第三十九章 ================= -->
+  <div id="ch39View" hidden>
+  <section class="block" id="chapter39">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">上一章在平面 <span class="math">R²</span> 裡找到子空間。這一章把同樣的檢驗搬到三維空間 <span class="math">R³</span>：向量有三個數字 <span class="math">x</span>、<span class="math">y</span>、<span class="math">z</span>。先把符號說清楚：<span class="math">u</span>、<span class="math">w</span> 是集合裡的兩個向量，<span class="math">c</span>、<span class="math">d</span> 是任意實數；平面寫成 <span class="math">ax + by + cz = k</span>，<span class="math">k</span> 是等號右邊的數字；直線寫成起點加上 <span class="math">t</span> 乘以一個方向向量。拖圖可以轉動空間，拖平面可以讓它滑動，改下方數字也行，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step39Kicker"></div>
+          <h3 class="step-title" id="step39Title"></h3>
+          <div class="step-body" id="step39Body"></div>
+          <div class="preset-row" id="preset39Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainSpace39"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step39Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step39Dots"></div>
+        <button class="nav-btn primary" id="step39Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary39">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 檢驗法不變</h3><p>空間裡的檢驗和平面裡一樣：挑集合裡的 <span class="math">u</span>、<span class="math">w</span>，每個和、每個倍數都必須留在裡面。一次跑出去，就不是子空間。</p></div>
+        <div class="sum-item"><h3>2 · 通過原點的平面</h3><p>通過原點的平面是子空間：平面上的向量代入左邊都得到 0，所以和得到 <span class="math">0 + 0</span>，倍數得到 <span class="math">c · 0</span>，永遠留在平面上。這是三維空間多出來的一種子空間。</p></div>
+        <div class="sum-item"><h3>3 · 錯過原點的平面或直線</h3><p>錯過原點的平面或直線都不是子空間：它們不裝零向量，而且和會離開——<span class="math">x + y + z = 3</span> 上兩個向量各給出 3，和給出 <span class="math">3 + 3 = 6</span>。平面或直線是子空間，恰好就是它通過原點的時候。</p></div>
+        <div class="sum-item"><h3>4 · 空間的子空間就這些</h3><p><span class="math">R³</span> 的子空間只有四種：只有零向量、每條通過原點的直線、每張通過原點的平面、整個空間。一個非零向量帶來整條線，再加一個線外的向量帶來整張平面，再加第三個平面外的向量，就填滿整個空間。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b>先找零向量——不在裡面立刻出局；但在裡面還不夠，每個和、每個倍數都要通過。點、線、平面，或全部。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice39">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先判斷集合是不是 <span class="math">R³</span> 的子空間，再把平面上的向量相加並代入左邊，接著用兩條規則算，最後親手做。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 是 <span class="math">R³</span> 的子空間嗎？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">任意兩個相加、任意一個乘以任意數字：還留在裡面嗎？先找零向量，再想負的倍數。</p>
+      <div id="sets39"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 相加，再代入左邊</h3>
+      <p class="sec-intro" style="margin-bottom:6px"><span class="math">u</span> 和 <span class="math">w</span> 都在平面上。把它們相加，再把和代入方程式的左邊。</p>
+      <div id="sums39"></div>
+      <p class="sec-intro" style="margin:18px 0 6px">所以，這些平面裡面，哪些是子空間？</p>
+      <div id="planes39"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 用規則算：和與倍數</h3>
+      <p class="sec-intro" style="margin-bottom:6px">和與倍數都留在子空間裡。把它們算出來。</p>
+      <div id="rule39"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手做</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands39Task"></div>
+          <p style="color:var(--muted);margin:0">拖圖轉動空間、拖平面，或改下方數字。圖下方會即時告訴你組合落在哪裡。</p>
+          <div class="action-row">
+            <button class="btn" id="hands39Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands39HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands39Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands39Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands39Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsSpace39"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground39">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。你的平面、<span class="math">u</span>、<span class="math">w</span> 和組合 <span class="math">cu + dw</span>：改任何數字、拖平面、拖箭頭尖端，或拖圖轉動空間。組合還在平面上時圓圈是綠的，離開就變紅。試試看：把平面滑離原點；把它傾斜；讓 <span class="math">c</span> 變負的。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play39Slide">滑離原點</button>
+        <button type="button" id="play39Tilt">傾斜平面</button>
+        <button type="button" id="play39Neg">負的 c</button>
+      </div>
+      <div class="plane-wrap" id="playSpace39"></div>
+      <div class="action-row"><button class="btn ghost" id="play39Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章 · 第五單元 第四十章（全書最後一章）</div>
+      <h3>行空間</h3>
+      <p>做得好——這是第三十九章〈空間的子空間〉的結尾。最後一章把子空間和矩陣接起來：一個矩陣的各行，組成的正是空間裡的一個子空間。</p>
+      <div class="eqs">空間的子空間&nbsp;&nbsp;→&nbsp;&nbsp;行空間</div>
+      <div class="action-row"><button class="btn" type="button" data-goto-chapter="40">前往第四十章〈行空間〉→</button><button class="btn ghost" type="button" data-goto-chapter="38" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十八章〈平面的子空間〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第四十章 ================= -->
+  <div id="ch40View" hidden>
+  <section class="block" id="chapter40">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">全書最後一章。每個矩陣都帶著一個子空間：它的各<b>行</b>（直著讀的那一欄）所有可能的組合。先把符號說清楚：<span class="math">A</span> 是矩陣，<span class="math">x</span>、<span class="math">y</span> 是混合的份量，<span class="math">b</span> 是等號右邊的目標向量，<span class="math">b₁</span>、<span class="math">b₂</span>、<span class="math">b₃</span> 是 <span class="math">b</span> 的三個數字。台灣用語提醒：橫排叫「列」、直排叫「行」——這一章的主角是直排的<b>行</b>。拖圖可以轉動空間，拖箭頭尖端或改下方數字也行，手機觸控都行。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step40Kicker"></div>
+          <h3 class="step-title" id="step40Title"></h3>
+          <div class="step-body" id="step40Body"></div>
+          <div class="preset-row" id="preset40Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainSpace40"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step40Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step40Dots"></div>
+        <button class="nav-btn primary" id="step40Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary40">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 行空間 C(A)</h3><p>矩陣 <span class="math">A</span> 的<b>行空間</b> <span class="math">C(A)</span>，就是 <span class="math">A</span> 的各行所有可能的組合：每一個 <span class="math">x·</span>第 1 行 <span class="math">+ y·</span>第 2 行。講義的 <span class="math">A</span> 兩行是 <span class="math">(1, 2, 4)</span> 和 <span class="math">(3, 3, 1)</span>。</p></div>
+        <div class="sum-item"><h3>2 · 永遠是子空間</h3><p><span class="math">C(A)</span> 永遠是子空間：組合的和還是組合（份量相加），組合的倍數還是組合（份量同乘），零向量也在裡面。不用逐一檢驗——它天生通過。</p></div>
+        <div class="sum-item"><h3>3 · Ax = b 有解的條件</h3><p><span class="math">Ax = b</span> 有解，<b>恰好就是 <span class="math">b</span> 在 <span class="math">C(A)</span> 裡</b>的時候。因為 <span class="math">Ax</span> 本身就是各行的一個組合；<span class="math">b</span> 若是組合，那組份量就是解。</p></div>
+        <div class="sum-item"><h3>4 · 四種形狀</h3><p><span class="math">C(A)</span> 可以是一個點、一條通過原點的直線、一張通過原點的平面，或整個空間。講義的 <span class="math">A</span> 兩行方向不同，所以 <span class="math">C(A)</span> 是 <span class="math">R³</span> 裡一張通過原點的平面——空間中大多數向量不在它上面。</p></div>
+      </div>
+      <div class="try"><b>一句話記住：</b>先問 <span class="math">b</span> 在不在行空間裡，再談解。判斷法：解前兩列、檢驗第三列。</div>
+    </div>
+  </section>
+
+  <section class="block" id="practice40">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先算 <span class="math">Ax</span>（每個答案都是 <span class="math">C(A)</span> 裡的向量），再判斷 <span class="math">b</span> 在不在 <span class="math">C(A)</span> 裡，接著找混合，最後親手移動 <span class="math">b</span>。答錯都有提示，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 算 Ax：C(A) 裡的向量</h3>
+      <p class="sec-intro" style="margin-bottom:6px"><span class="math">A</span> 的兩行是 <span class="math">(1, 2, 4)</span> 和 <span class="math">(3, 3, 1)</span>。算 <span class="math">Ax = x·</span>第 1 行 <span class="math">+ y·</span>第 2 行。</p>
+      <div id="ax40"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · b 在 C(A) 裡嗎？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">同一個 <span class="math">A</span>。解前兩列（<span class="math">x = b₂ − b₁</span>，再由第一列得 <span class="math">y</span>），檢驗第三列 <span class="math">4x + y = b₃</span>。</p>
+      <div id="in40"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 找混合 x、y</h3>
+      <p class="sec-intro" style="margin-bottom:6px">找 <span class="math">x</span>、<span class="math">y</span>，讓 <span class="math">x·</span>第 1 行 <span class="math">+ y·</span>第 2 行 <span class="math">= b</span>。</p>
+      <div id="mix40"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 親手做：移動 b</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="hands40Task"></div>
+          <p style="color:var(--muted);margin:0">拖圖轉動空間、拖 <span class="math">b</span> 的尖端，或改下方數字。圖下方會即時告訴你 <span class="math">b</span> 在不在 <span class="math">C(A)</span> 裡。</p>
+          <div class="action-row">
+            <button class="btn" id="hands40Check" type="button">檢查</button>
+            <button class="btn ghost" id="hands40HintBtn" type="button">提示</button>
+            <button class="btn ghost" id="hands40Ans" type="button">看答案</button>
+            <button class="btn ghost" id="hands40Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="hands40Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="handsSpace40"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground40">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">這裡不判對錯。你的行空間：改任何數字、拖 <span class="math">b</span> 或某一行的尖端、轉動圖；下方三條線是列的圖像。試試看：把 <span class="math">b</span> 抬離平面；讓第 2 行變成第 1 行的 2 倍，看平面塌成一條線。</p>
+    <div class="card">
+      <div class="preset-row" style="margin:0 0 14px">
+        <button type="button" id="play40Lift">把 b 抬離平面</button>
+        <button type="button" id="play40Line">第 2 行 = 2 × 第 1 行</button>
+        <button type="button" id="play40Floor">地板的行</button>
+      </div>
+      <div class="plane-wrap" id="playSpace40"></div>
+      <div class="action-row"><button class="btn ghost" id="play40Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">全書完 · 第五單元 第四十章</div>
+      <h3>行空間——也是整本書的收尾</h3>
+      <p>做得好，這是第四十章〈行空間〉的結尾，也是全書的最後一章。回頭看我們走過的路：<b>第一單元</b>從一條方程式、一條直線出發，學會用行向量看 <span class="math">Ax = b</span>；<b>第二單元</b>用消去法一步一步解它；<b>第三單元</b>把乘法看透、找到反矩陣；<b>第四單元</b>把消去法打包成 <span class="math">A = LU</span>、<span class="math">PA = LU</span>；<b>第五單元</b>翻出轉置與對稱，再把向量空間、子空間一路走到今天的行空間 <span class="math">C(A)</span>。</p>
+      <p>最後留一句話給你：<b>每個矩陣都帶著一個子空間，而那個子空間，恰好告訴你哪些 <span class="math">b</span> 解得出來。</b>咖啡喝完，書也讀完了——謝謝你陪向宇老師走到這裡。</p>
+      <div class="eqs">一條直線&nbsp;&nbsp;→&nbsp;&nbsp;Ax = b&nbsp;&nbsp;→&nbsp;&nbsp;A = LU&nbsp;&nbsp;→&nbsp;&nbsp;C(A)</div>
+      <div class="action-row"><button class="btn" type="button" data-goto-chapter="1">↺ 回第一章〈一條方程式，一條直線〉再走一次</button><button class="btn ghost" type="button" data-goto-chapter="39" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三十九章〈空間的子空間〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至三十七章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至四十章 · 全書完）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -4698,8 +5019,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 37){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : n === 35 ? 11 : n === 36 ? 11 : n === 37 ? 13 : 10) + ' 分鐘</span></a>';
+      if (n >= 1 && n <= 40){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : n === 15 ? 9 : n === 16 ? 12 : n === 18 ? 11 : n === 19 ? 11 : n === 20 ? 11 : n === 21 ? 11 : n === 26 ? 11 : n === 27 ? 11 : n === 28 ? 11 : n === 30 ? 11 : n === 31 ? 11 : n === 32 ? 11 : n === 34 ? 11 : n === 35 ? 11 : n === 36 ? 11 : n === 37 ? 13 : n === 38 ? 11 : n === 39 ? 11 : n === 40 ? 12 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -34194,6 +34515,3109 @@ document.getElementById('play37Zero').addEventListener('click', function(){
 document.getElementById('play37Reset').addEventListener('click', resetPlay37);
 resetPlay37();
 
+/* ================= 第三十八章：平面的子空間 =================
+   原站 ch38 Subspaces of the Plane（11 分鐘）：回顧兩條規則與子空間定義、檢驗法；
+   檢驗 1 直線 x−2y=0（u=(2,1)、w=(−4,−2)，和 (−2,−1)，3u、−u、0u）與為什麼永遠成立
+   （0+0、c·0）；檢驗 2 直線 3x+y=0（u=(1,−3)、w=(−2,6)，和 (−1,3)，2u）；
+   小測驗 2x+y=0（u=(2,−4)、w=(−1,2)）；檢驗 3 直線 x+y=4（u=(1,3)、w=(3,1)，和給出 8）；
+   原點快速檢驗（右邊 2、0、−2 滑動）；換你試試把 2x−y=6 滑成子空間；
+   最小（只有零向量）與最大（整個平面）；四分之一平面有零向量仍失敗（u=(2,1)、w=(1,3)，−u 出局）；
+   換你試試 c、d 都非零讓 cu+dw 回到 x+y=4（c+d=1）；平面的子空間清單
+   （零向量、通過原點的直線、整個平面，沒有中間地帶）；小測驗四選一；
+   章末練習四組（判斷集合、相加代入、用規則算、親手做兩題）；自由探索。
+   在原站骨架上加入自家補充：高中直線方程式的橋接、易錯提醒、一句話小結。 */
+var BLUE38 = '#2f6fb2';
+function pair38(p){ return '(' + fmtCD(p[0]) + ', ' + fmtCD(p[1]) + ')'; }
+function combo38Name(c, d){
+  function term(k, n){
+    if (k === 1) return n;
+    if (k === -1) return '−' + n;
+    return fmtCD(k) + n;
+  }
+  if (!c && !d) return '0';
+  if (!d) return term(c, 'u');
+  if (!c) return term(d, 'w');
+  return term(c, 'u') + (d < 0 ? ' − ' + term(-d, 'w') : ' + ' + term(d, 'w'));
+}
+function combo38HTML(c, d){
+  return combo38Name(c, d).replace('u', nameHTML('u', GREEN6))
+    .replace('w', nameHTML('w', VIOLET6));
+}
+
+/* 子空間平面：集合（直線／整個平面／只有零向量／四分之一）＋ u、w、cu、dw、組合。
+   改數字、拖尖端或拖直線，組合與「在不在集合裡」的圓圈即時連動。 */
+function createSub38(root, opts){
+  opts = opts || {};
+  var state = {
+    kind: opts.kind || 'line', a: 1, b: -2, k: 0,
+    u: (opts.u || [2, 1]).slice(), w: (opts.w || [-4, -2]).slice(),
+    c: 1, d: 1,
+    show: { u: true, w: true, cu: true, dw: true, sum: true },
+    dimUW: true, expr: 'combo', lattice: false, target: null,
+    note: '', readoutText: null, controls: opts.controls || [],
+    drag: opts.drag || []
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="eq" aria-live="polite"></div>' +
+    '<div class="vec-cols" aria-live="polite"></div><div class="eq-note"></div></div>' +
+    '<svg class="plane-svg" viewBox="0 0 ' + SIZE + ' ' + SIZE +
+    '" role="img" aria-label="座標平面、集合與向量組合"></svg>' +
+    '<div class="drag-hint"></div><div class="controls"></div><div class="readout"></div>';
+  var eqEl = root.querySelector('.eq'), colsEl = root.querySelector('.vec-cols');
+  var noteEl = root.querySelector('.eq-note'), svg = root.querySelector('svg');
+  var hintEl = root.querySelector('.drag-hint'), readoutEl = root.querySelector('.readout');
+  var gStatic = el('g', {}, svg);
+  for (var i = -RANGE; i <= RANGE; i++) if (i !== 0){
+    el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, gStatic);
+    el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, gStatic);
+  }
+  el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, gStatic);
+  el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, gStatic);
+  el('polygon', {points:px(RANGE)+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, gStatic);
+  el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, gStatic);
+  for (var t = -RANGE; t <= RANGE; t++){
+    if (t === 0) continue;
+    var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, gStatic);
+    tx.textContent = fmt(t);
+    var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, gStatic);
+    ty.textContent = fmt(t);
+  }
+  var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, gStatic);
+  t0.textContent = '0';
+  var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, gStatic);
+  xn.textContent = 'x';
+  var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, gStatic);
+  yn.textContent = 'y';
+  var gDyn = el('g', {}, svg);
+
+  function fval(p){ return state.a * p[0] + state.b * p[1]; }
+  function inSet(p){
+    if (state.kind === 'all') return true;
+    if (state.kind === 'zero') return Math.hypot(p[0], p[1]) < 1e-9;
+    if (state.kind === 'quarter') return p[0] >= -1e-9 && p[1] >= -1e-9;
+    return Math.abs(fval(p) - state.k) < 1e-9;
+  }
+  function derived(){
+    var cu = [state.c * state.u[0], state.c * state.u[1]];
+    var dw = [state.d * state.w[0], state.d * state.w[1]];
+    var sum = [cu[0] + dw[0], cu[1] + dw[1]];
+    return { cu: cu, dw: dw, sum: sum, ok: inSet(sum),
+             fu: fval(state.u), fw: fval(state.w), fs: fval(sum) };
+  }
+  function set(patch){
+    for (var key in patch){
+      if (key === 'show'){ for (var j in patch.show) state.show[j] = patch.show[j]; }
+      else state[key] = patch[key];
+    }
+    render();
+    if (opts.onChange) opts.onChange(state, derived());
+  }
+  function svgPoint(ev){
+    var r = svg.getBoundingClientRect();
+    return { x: clamp(Math.round(((ev.clientX-r.left)/r.width*SIZE - CENTER)/SCALE), -RANGE, RANGE),
+             y: clamp(Math.round((CENTER - (ev.clientY-r.top)/r.height*SIZE)/SCALE), -RANGE, RANGE) };
+  }
+  function arrow(x1, y1, x2, y2, color, width, labelText, opacity){
+    var g = el('g', opacity == null ? {} : {opacity:opacity}, gDyn);
+    if (Math.abs(x1 - x2) < 1e-9 && Math.abs(y1 - y2) < 1e-9){
+      el('circle', {cx:px(x2), cy:py(y2), r:11, fill:color,
+        stroke:'var(--plane)', 'stroke-width':3}, g);
+    } else {
+      var dx = px(x2) - px(x1), dy = py(y2) - py(y1), len = Math.hypot(dx, dy);
+      var ux = dx / len, uy = dy / len;
+      el('line', {x1:px(x1), y1:py(y1), x2:px(x2) - ux * 14, y2:py(y2) - uy * 14,
+        stroke:color, 'stroke-width':width || 5.5, 'stroke-linecap':'round'}, g);
+      var hx = px(x2), hy = py(y2), s = 20, wdt = 9;
+      var bx = hx - ux * s, by = hy - uy * s;
+      el('polygon', {points: hx+','+hy+' '+(bx - uy*wdt)+','+(by + ux*wdt)+' '+
+        (bx + uy*wdt)+','+(by - ux*wdt), fill:color}, g);
+    }
+    if (labelText){
+      var anchor = x2 > 3.4 ? 'end' : 'start';
+      var tt = el('text', {x:px(x2)+(x2>3.4?-18:18), y:py(y2)+(y2>4.6?34:-16),
+        'text-anchor':anchor, 'class':'pt-label', fill:color}, g);
+      tt.textContent = labelText;
+    }
+    return g;
+  }
+
+  /* 控制列：a、b、k、c、d、u、w，依 state.controls 顯示 */
+  var ctrlDefs = [
+    { key:'a', head:'直線的數字 a（x 的係數）', color:BLUE38, min:-4, max:4, step:1 },
+    { key:'b', head:'直線的數字 b（y 的係數）', color:BLUE38, min:-4, max:4, step:1 },
+    { key:'k', head:'右邊的數字 k', color:BLUE38, min:-8, max:8, step:1 },
+    { key:'c', head:'純量 c（伸縮 u）', color:GREEN6, min:-3, max:3, step:0.5 },
+    { key:'d', head:'純量 d（伸縮 w）', color:VIOLET6, min:-3, max:3, step:0.5 },
+    { key:'ux', head:'向量 u 上面的數', color:GREEN6, min:-6, max:6, step:1 },
+    { key:'uy', head:'向量 u 下面的數', color:GREEN6, min:-6, max:6, step:1 },
+    { key:'wx', head:'向量 w 上面的數', color:VIOLET6, min:-6, max:6, step:1 },
+    { key:'wy', head:'向量 w 下面的數', color:VIOLET6, min:-6, max:6, step:1 }
+  ];
+  var ctrlEls = {};
+  (function buildControls(){
+    var box = root.querySelector('.controls');
+    ctrlDefs.forEach(function(cfg){
+      var row = document.createElement('div');
+      row.className = 'ctrl';
+      row.innerHTML =
+        '<div class="lab">' + cfg.head + '</div>' +
+        '<button type="button" class="pm" data-d="-1" aria-label="' + cfg.head + '減少">−</button>' +
+        '<input type="range" min="' + cfg.min + '" max="' + cfg.max + '" step="' + cfg.step +
+          '" aria-label="調整' + cfg.head + '">' +
+        '<button type="button" class="pm" data-d="1" aria-label="' + cfg.head + '增加">＋</button>' +
+        '<div class="val"><span class="num-pill" style="color:' + cfg.color +
+          '" title="上下拖動改數字"></span></div>';
+      box.appendChild(row);
+      var slider = row.querySelector('input'), pill = row.querySelector('.num-pill');
+      ctrlEls[cfg.key] = { slider: slider, pill: pill, row: row, cfg: cfg };
+      function getVal(){
+        if (cfg.key === 'ux') return state.u[0];
+        if (cfg.key === 'uy') return state.u[1];
+        if (cfg.key === 'wx') return state.w[0];
+        if (cfg.key === 'wy') return state.w[1];
+        return state[cfg.key];
+      }
+      function putVal(val){
+        val = clamp(Math.round(val / cfg.step) * cfg.step, cfg.min, cfg.max);
+        var patch = {};
+        if (cfg.key[0] === 'u' && cfg.key.length === 2){
+          var nu = state.u.slice(); nu[cfg.key === 'ux' ? 0 : 1] = val; patch.u = nu;
+        } else if (cfg.key[0] === 'w' && cfg.key.length === 2){
+          var nw = state.w.slice(); nw[cfg.key === 'wx' ? 0 : 1] = val; patch.w = nw;
+        } else patch[cfg.key] = val;
+        set(patch);
+      }
+      row.querySelectorAll('.pm').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          putVal(getVal() + parseInt(btn.dataset.d, 10) * cfg.step);
+        });
+      });
+      slider.addEventListener('input', function(){ putVal(parseFloat(slider.value)); });
+      pill.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = getVal();
+        function move(e){
+          putVal(startV + Math.round((startY - e.clientY) / 16) * cfg.step);
+        }
+        function up(){
+          pill.removeEventListener('pointermove', move);
+          pill.removeEventListener('pointerup', up);
+          pill.removeEventListener('pointercancel', up);
+        }
+        pill.addEventListener('pointermove', move);
+        pill.addEventListener('pointerup', up);
+        pill.addEventListener('pointercancel', up);
+      });
+    });
+  })();
+
+  function render(){
+    var d = derived(), u = state.u, w = state.w, c = state.c, dd = state.d;
+    if (state.kind === 'line') eqEl.innerHTML = eqHTML(state.a, state.b, state.k);
+    else if (state.kind === 'all') eqEl.innerHTML = '整個平面 R²';
+    else if (state.kind === 'zero') eqEl.innerHTML = '只有零向量';
+    else eqEl.innerHTML = 'x ≥ 0 且 y ≥ 0';
+    if (state.expr === 'uw'){
+      colsEl.innerHTML = '<span class="one">' + nameHTML('u', GREEN6) + ' = ' +
+        colHTML(u[0], u[1], GREEN6) + '&nbsp;&nbsp;' + nameHTML('w', VIOLET6) +
+        ' = ' + colHTML(w[0], w[1], VIOLET6) + '</span>';
+    } else if (state.expr === 'cu'){
+      colsEl.innerHTML = '<span class="one">' + fmtCD(c) + nameHTML('u', GREEN6) +
+        ' = ' + colCD(d.sum[0], d.sum[1], AMBER) + '</span>';
+    } else {
+      colsEl.innerHTML = '<span class="one">' + fmtCD(c) + nameHTML('u', GREEN6) +
+        (dd < 0 ? ' − ' + fmtCD(-dd) : ' + ' + fmtCD(dd)) + nameHTML('w', VIOLET6) +
+        ' = ' + colCD(d.sum[0], d.sum[1], AMBER) + '</span>';
+    }
+    noteEl.textContent = state.note || '';
+    hintEl.textContent = state.drag.length
+      ? '拖箭頭尖端' + (state.drag.indexOf('line') >= 0 ? '或拖直線本身' : '') +
+        '，或改下方數字（吸附格點）'
+      : '先看組合的尖端落在哪裡';
+    ctrlDefs.forEach(function(cfg){
+      var ctl = ctrlEls[cfg.key];
+      var vis = state.controls.indexOf(cfg.key) >= 0;
+      ctl.row.style.display = vis ? '' : 'none';
+      var val = cfg.key === 'ux' ? u[0] : cfg.key === 'uy' ? u[1]
+              : cfg.key === 'wx' ? w[0] : cfg.key === 'wy' ? w[1] : state[cfg.key];
+      ctl.slider.value = val;
+      ctl.pill.textContent = fmtCD(val);
+    });
+
+    while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+
+    /* 集合底圖 */
+    if (state.kind === 'all' || state.lattice)
+      el('rect', {x:px(-RANGE), y:py(RANGE), width:SIZE, height:SIZE,
+        fill:BLUE38, opacity:.10}, gDyn);
+    if (state.kind === 'quarter'){
+      el('rect', {x:px(0), y:py(RANGE), width:px(RANGE)-px(0),
+        height:py(0)-py(RANGE), fill:BLUE38, opacity:.16}, gDyn);
+      el('path', {d:'M'+px(0)+' '+py(RANGE)+'V'+py(0)+'H'+px(RANGE), stroke:BLUE38,
+        'stroke-width':4, 'stroke-opacity':.65, fill:'none'}, gDyn);
+    }
+    if (state.kind === 'zero')
+      el('circle', {cx:px(0), cy:py(0), r:16, fill:'none', stroke:BLUE38,
+        'stroke-width':4}, gDyn);
+    var seg = null;
+    if (state.kind === 'line' && (state.a || state.b)){
+      seg = clipLine(state.a, state.b, state.k);
+      if (seg)
+        el('line', {x1:px(seg[0].x), y1:py(seg[0].y), x2:px(seg[1].x), y2:py(seg[1].y),
+          stroke:BLUE38, 'stroke-width':6, 'stroke-linecap':'round', opacity:.85}, gDyn);
+    }
+    if (state.lattice){
+      for (var ci = -4; ci <= 4; ci++) for (var di = -4; di <= 4; di++){
+        var lx = ci * u[0] + di * w[0], ly = ci * u[1] + di * w[1];
+        if (Math.abs(lx) > RANGE || Math.abs(ly) > RANGE) continue;
+        el('circle', {cx:px(lx), cy:py(ly), r:5, fill:AMBER, opacity:.8}, gDyn);
+      }
+    }
+    if (state.target){
+      el('circle', {cx:px(state.target[0]), cy:py(state.target[1]), r:17, fill:'none',
+        stroke:AMBER, 'stroke-width':3.5, 'stroke-dasharray':'5 5'}, gDyn);
+      var tg = el('text', {x:px(state.target[0])+24, y:py(state.target[1])-20,
+        'class':'pt-label', fill:AMBER}, gDyn);
+      tg.textContent = '(' + fmt(state.target[0]) + ', ' + fmt(state.target[1]) + ')';
+    }
+    /* 原點標記：子空間一定要裝著它 */
+    el('circle', {cx:px(0), cy:py(0), r:5, fill:'var(--ink)'}, gDyn);
+
+    if (state.show.w) arrow(0, 0, w[0], w[1], VIOLET6, 4.5,
+      'w (' + fmtCD(w[0]) + ', ' + fmtCD(w[1]) + ')', state.dimUW ? .45 : 1);
+    if (state.show.u) arrow(0, 0, u[0], u[1], GREEN6, 4.5,
+      'u (' + fmtCD(u[0]) + ', ' + fmtCD(u[1]) + ')', state.dimUW ? .45 : 1);
+    if (state.show.cu)
+      arrow(0, 0, d.cu[0], d.cu[1], GREEN6, 6.5, combo38Name(c, 0));
+    if (state.show.dw)
+      arrow(d.cu[0], d.cu[1], d.sum[0], d.sum[1], VIOLET6, 6, combo38Name(0, dd));
+    if (state.show.sum){
+      arrow(0, 0, d.sum[0], d.sum[1], AMBER, 6.5,
+        combo38Name(c, dd) + ' (' + fmtCD(d.sum[0]) + ', ' + fmtCD(d.sum[1]) + ')');
+      el('circle', {cx:px(clamp(d.sum[0], -RANGE, RANGE)),
+        cy:py(clamp(d.sum[1], -RANGE, RANGE)), r:19, fill:'none',
+        stroke: d.ok ? 'var(--good)' : 'var(--bad)', 'stroke-width':4}, gDyn);
+    }
+
+    /* 拖曳熱區 */
+    var hits = [];
+    if (seg && state.drag.indexOf('line') >= 0)
+      hits.push({ id:'line', seg:seg, label:'直線本身，拖動可平行滑動' });
+    if (state.show.u) hits.push({ id:'u', tip:u, label:'向量 u 的尖端' });
+    if (state.show.w) hits.push({ id:'w', tip:w, label:'向量 w 的尖端' });
+    if (state.show.cu) hits.push({ id:'cu', tip:d.cu, label:'箭頭 ' + combo38Name(c, 0) + ' 的尖端' });
+    if (state.show.dw) hits.push({ id:'dw', tip:d.sum, label:'接在後面的箭頭 ' + combo38Name(0, dd) + ' 的尖端' });
+    hits.filter(function(h){ return state.drag.indexOf(h.id) >= 0; }).forEach(function(h){
+      var hit = el('g', {'class':'drag-pt', tabindex:'0', role:'slider',
+        'aria-label': h.label + '，可拖動'}, gDyn);
+      if (h.id === 'line'){
+        el('line', {x1:px(h.seg[0].x), y1:py(h.seg[0].y),
+          x2:px(h.seg[1].x), y2:py(h.seg[1].y), stroke:'transparent',
+          'stroke-width':44, 'stroke-linecap':'round'}, hit);
+      } else {
+        el('circle', {cx:px(clamp(h.tip[0], -RANGE, RANGE)),
+          cy:py(clamp(h.tip[1], -RANGE, RANGE)), r:30, fill:'transparent'}, hit);
+      }
+      function snapCD(val){ return clamp(Math.round(val * 2) / 2, -3, 3); }
+      function applyPoint(p){
+        var cur = derived();
+        if (h.id === 'u') set({ u:[p.x, p.y] });
+        else if (h.id === 'w') set({ w:[p.x, p.y] });
+        else if (h.id === 'line')
+          set({ k: clamp(Math.round(state.a * p.x + state.b * p.y), -8, 8) });
+        else if (h.id === 'cu'){
+          var den = u[0]*u[0] + u[1]*u[1];
+          if (den) set({ c: snapCD((p.x * u[0] + p.y * u[1]) / den) });
+        } else if (h.id === 'dw'){
+          var den2 = w[0]*w[0] + w[1]*w[1];
+          if (den2) set({ d: snapCD(((p.x - cur.cu[0]) * w[0] +
+            (p.y - cur.cu[1]) * w[1]) / den2) });
+        }
+      }
+      hit.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+        function move(e){ applyPoint(svgPoint(e)); }
+        function up(){
+          hit.removeEventListener('pointermove', move);
+          hit.removeEventListener('pointerup', up);
+          hit.removeEventListener('pointercancel', up);
+        }
+        hit.addEventListener('pointermove', move);
+        hit.addEventListener('pointerup', up);
+        hit.addEventListener('pointercancel', up);
+        move(ev);
+      });
+      hit.addEventListener('keydown', function(ev){
+        var dx = ev.key === 'ArrowLeft' ? -1 : ev.key === 'ArrowRight' ? 1 : 0;
+        var dy = ev.key === 'ArrowUp' ? 1 : ev.key === 'ArrowDown' ? -1 : 0;
+        if (!dx && !dy) return;
+        ev.preventDefault();
+        if (h.id === 'line'){ set({ k: clamp(state.k + dy - dx, -8, 8) }); return; }
+        var cur = derived();
+        var tip = h.id === 'u' ? u : h.id === 'w' ? w
+                : h.id === 'cu' ? cur.cu : cur.sum;
+        applyPoint({ x: clamp(Math.round(tip[0]) + dx, -RANGE, RANGE),
+                     y: clamp(Math.round(tip[1]) + dy, -RANGE, RANGE) });
+      });
+    });
+
+    if (state.readoutText != null) readoutEl.innerHTML = state.readoutText;
+    else if (state.kind === 'line'){
+      readoutEl.innerHTML =
+        '<p>' + nameHTML('u', GREEN6) + ' 代入左邊得到 <b>' + fmtCD(d.fu) + '</b>；' +
+        nameHTML('w', VIOLET6) + ' 得到 <b>' + fmtCD(d.fw) + '</b>。</p>' +
+        '<p><b style="color:' + AMBER + '">' + combo38Name(c, dd) + ' = ' +
+        pair38(d.sum) + '</b> 代入左邊得到 <b>' + fmtCD(d.fs) + '</b>，直線需要 ' +
+        fmtCD(state.k) + '：' +
+        (d.ok ? '<b style="color:var(--good)">在線上 ✓</b>'
+              : '<b style="color:var(--bad)">不在線上 ✗</b>') + '</p>';
+    } else {
+      readoutEl.innerHTML = '<p><b style="color:' + AMBER + '">' +
+        combo38Name(c, dd) + ' = ' + pair38(d.sum) + '</b>：' +
+        (d.ok ? '<b style="color:var(--good)">在裡面 ✓</b>'
+              : '<b style="color:var(--bad)">在外面 ✗</b>') + '</p>';
+    }
+  }
+  var api = { state: state, render: render, set: set, derived: derived, inSet: inSet };
+  render();
+  return api;
+}
+
+/* ---- 主圖 ---- */
+var mainPlane38 = createSub38(document.getElementById('mainPlane38'), {
+  u: [2, 1], w: [-4, -2], controls: ['c', 'd'], drag: ['cu', 'dw']
+});
+function setStep38(cfg){
+  var s = mainPlane38.state;
+  s.kind = 'line'; s.a = 1; s.b = -2; s.k = 0;
+  s.u = [2, 1]; s.w = [-4, -2]; s.c = 1; s.d = 1;
+  s.show = { u: true, w: true, cu: true, dw: true, sum: true };
+  s.dimUW = true; s.expr = 'combo'; s.lattice = false; s.target = null;
+  s.note = ''; s.readoutText = null;
+  s.controls = ['c', 'd']; s.drag = ['cu', 'dw'];
+  mainPlane38.set(cfg || {});
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS38 = [
+  { kicker: '第 1 步 · 回顧與新詞', title: '空間裡面的小空間：子空間',
+    body: '<p>上一章給了向量空間的兩條規則：<b>規則 1</b>，任意兩個向量相加，和還在裡面；<b>規則 2</b>，任意一個乘以任意數字，還在裡面。整個平面 <span class="math">R²</span> 兩條都遵守。</p>' +
+      '<p>今天的問題是更小的集合：平面的一部分，例如一條直線。如果 <span class="math">R²</span> 裡面的一個集合，自己就遵守兩條規則，我們叫它<b>子空間</b>（subspace）——一個住在大空間裡面的向量空間。</p>' +
+      '<p><b>檢驗法：</b>在集合裡挑兩個向量 <span class="math">u</span> 和 <span class="math">w</span>。它們的和必須留在集合裡，每個倍數也必須留在集合裡。只要有一個和、或一個倍數跑出去，這個集合就不是子空間。</p>' +
+      '<div class="try"><b>和高中接起來：</b>高中學的直線方程式 <span class="math">ax + by = k</span> 馬上要上場——這一章就是拿直線來做子空間檢驗。先想一想：哪種直線比較有機會通過？</div>',
+    presets: [
+      ['整個平面 R²', function(){ setStep38({ kind: 'all', u: [2, 1], w: [-1, 3],
+        note: 'R²：平面上每一支箭頭都在裡面' }); }],
+      ['R² 裡相加、伸縮', function(){ setStep38({ kind: 'all', u: [-1, 2], w: [3, -1],
+        c: 2, d: 0, expr: 'cu', show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '2u 還是平面上的箭頭' }); }],
+      ['更小的集合：一條直線', function(){ setStep38({
+        note: '平面的一部分：直線 x − 2y = 0，它是子空間嗎？' }); }],
+      ['檢驗：u + w', function(){ setStep38({ note: 'u 和 w 都在線上，和還在線上嗎？' }); }],
+      ['檢驗：倍數', function(){ setStep38({ c: 2, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '2u 在線上；−1.5u 呢？拖 c 試試' }); }]],
+    apply: function(){ setStep38({ kind: 'all', u: [2, 1], w: [-1, 3],
+      note: '兩條規則：相加留在裡面，伸縮留在裡面' }); } },
+  { kicker: '第 2 步 · 檢驗 1', title: '通過原點的直線：x − 2y = 0',
+    body: '<p>檢驗第一個集合：直線 <span class="math">x − 2y = 0</span>。第一章就知道，這樣的方程式是一條直線；右邊是 0，所以它<b>通過原點</b>。</p>' +
+      '<p>線上的一支向量：<span class="math">u = (2, 1)</span>。檢查：<span class="math">2 − 2·1 = 0</span> ✓。另一支：<span class="math">w = (−4, −2)</span>，<span class="math">−4 − 2·(−2) = −4 + 4 = 0</span> ✓。</p>' +
+      '<p>相加：上面 <span class="math">2 + (−4) = −2</span>，下面 <span class="math">1 + (−2) = −1</span>，和是 <span class="math">(−2, −1)</span>。圖上 <span class="math">w</span> 從 <span class="math">u</span> 的尖端接著走，和停在 <span class="math">(−2, −1)</span>。代入：<span class="math">−2 − 2·(−1) = −2 + 2 = 0</span>——在線上，圓圈變綠。</p>' +
+      '<p>再看倍數：<span class="math">3u = (6, 3)</span>，<span class="math">6 − 6 = 0</span>；<span class="math">−u = (−2, −1)</span>，在線上；<span class="math">0u</span> 是零向量，<span class="math">0 − 0 = 0</span>，也在線上。</p>',
+    presets: [
+      ['u 和 w 在線上', function(){ setStep38({ expr: 'uw', dimUW: false,
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: 'u = (2, 1)、w = (−4, −2)：代入都得到 0' }); }],
+      ['u + w = (−2, −1)', function(){ setStep38({ note: '和代入得到 0：在線上 ✓' }); }],
+      ['3u = (6, 3)', function(){ setStep38({ c: 3, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '6 − 6 = 0：在線上' }); }],
+      ['−u = (−2, −1)', function(){ setStep38({ c: -1, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '同一條線，指向反方向' }); }],
+      ['0u = 零向量', function(){ setStep38({ c: 0, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '0 − 0 = 0：零向量也在線上' }); }]],
+    apply: function(){ setStep38({ expr: 'uw', dimUW: false,
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '檢驗 1：直線 x − 2y = 0，右邊 0，通過原點' }); } },
+  { kicker: '第 3 步 · 為什麼永遠成立', title: '為什麼每個檢驗都通過？',
+    body: '<p>把 <span class="math">u</span> 代入左邊 <span class="math">x − 2y</span>，得到 0；把 <span class="math">w</span> 代入，也得到 0。</p>' +
+      '<p>兩個向量相加時，上面加上面、下面加下面，所以它們「給出的數字」也相加：和給出 <span class="math">0 + 0 = 0</span>。把 <span class="math">u</span> 乘以任意數字 <span class="math">c</span>，它給出 <span class="math">c · 0 = 0</span>，還是 0。</p>' +
+      '<p>看圖：<span class="math">u</span> 和 <span class="math">w</span> 可以在線上的任何位置（按按鈕移動它們，或直接拖尖端），和永遠給出 <span class="math">0 + 0</span>。沒有一個和、沒有一個倍數能離開。</p>' +
+      '<div class="try"><b>結論：<span class="math">x − 2y = 0</span> 是 <span class="math">R²</span> 的子空間。</b>關鍵就是那兩個 0——右邊是 0，線上每個向量都給出 0。</div>',
+    presets: [
+      ['u 換位置：(6, 3)', function(){ setStep38({ u: [6, 3],
+        note: 'u 在線上任何位置，代入都是 0' }); }],
+      ['u 換到 (−2, −1)', function(){ setStep38({ u: [-2, -1],
+        note: '和還是給出 0 + 0' }); }],
+      ['w 換位置：(6, 3)', function(){ setStep38({ w: [6, 3],
+        note: 'w 也一樣：代入得到 0' }); }],
+      ['w 換到 (4, 2)', function(){ setStep38({ w: [4, 2],
+        note: '沒有和、沒有倍數能離開這條線' }); }],
+      ['回到 u、w', function(){ setStep38({ note: 'x − 2y = 0 是 R² 的子空間' }); }]],
+    apply: function(){ setStep38({ controls: ['c', 'd', 'ux', 'uy', 'wx', 'wy'],
+      drag: ['u', 'w', 'cu', 'dw'],
+      note: 'u 給出 0、w 給出 0：和給出 0 + 0，倍數給出 c · 0' }); } },
+  { kicker: '第 4 步 · 檢驗 2', title: '另一條通過原點的直線：3x + y = 0',
+    body: '<p>再來一條通過原點的直線：<span class="math">3x + y = 0</span>。直線轉到新位置，<span class="math">u</span> 和 <span class="math">w</span> 跟著移動。</p>' +
+      '<p>現在 <span class="math">u = (1, −3)</span>：<span class="math">3 − 3 = 0</span>。<span class="math">w = (−2, 6)</span>：<span class="math">−6 + 6 = 0</span>。和是 <span class="math">(−1, 3)</span>：<span class="math">3·(−1) + 3 = 0</span>，在線上。</p>' +
+      '<p><span class="math">2u = (2, −6)</span>：<span class="math">6 − 6 = 0</span>。理由和剛才一模一樣：每個向量給出 0，所以和給出 <span class="math">0 + 0</span>，倍數給出某個數字乘以 0。</p>' +
+      '<div class="try"><b>每條通過原點的直線都是子空間。</b>方程式長什麼樣不重要，右邊是 0 就夠了。</div>',
+    presets: [
+      ['u、w 在新線上', function(){ setStep38({ a: 3, b: 1, u: [1, -3], w: [-2, 6],
+        expr: 'uw', dimUW: false,
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: 'u = (1, −3)、w = (−2, 6)：代入都得到 0' }); }],
+      ['u + w = (−1, 3)', function(){ setStep38({ a: 3, b: 1, u: [1, -3], w: [-2, 6],
+        note: '3·(−1) + 3 = 0：在線上 ✓' }); }],
+      ['2u = (2, −6)', function(){ setStep38({ a: 3, b: 1, u: [1, -3], w: [-2, 6],
+        c: 2, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '6 − 6 = 0' }); }],
+      ['−u 和 1.5u', function(){ setStep38({ a: 3, b: 1, u: [1, -3], w: [-2, 6],
+        c: -1, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '拖 c：倍數給出 c · 0，永遠在線上' }); }]],
+    apply: function(){ setStep38({ a: 3, b: 1, u: [1, -3], w: [-2, 6],
+      expr: 'uw', dimUW: false,
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '檢驗 2：直線 3x + y = 0' }); } },
+  { kicker: '第 5 步 · 小測驗', title: '小測驗：相加，再代入',
+    body: '<p>在直線 <span class="math">2x + y = 0</span> 上，<span class="math">u = (2, −4)</span>、<span class="math">w = (−1, 2)</span>。把它們相加，再把和代入 <span class="math">2x + y</span>。</p>' +
+      '<p class="math" style="font-size:1.15rem">u + w = [<input class="blank" id="q1_38a" inputmode="numeric" aria-label="u 加 w 上面的數">, <input class="blank" id="q1_38b" inputmode="numeric" aria-label="u 加 w 下面的數">]</p>' +
+      '<p class="math" style="font-size:1.15rem">2·1 + (−2) = <input class="blank" id="q1_38c" inputmode="numeric" aria-label="代入左邊的結果"></p>' +
+      '<div class="action-row"><button class="btn" id="q1_38Check" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q1_38Feedback"></div>',
+    apply: function(){
+      setStep38({ a: 2, b: 1, u: [2, -4], w: [-1, 2], expr: 'uw', dimUW: false,
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        controls: [], drag: [],
+        note: '先算 u + w，再代入 2x + y',
+        readoutText: '<p>上面加上面、下面加下面。然後把兩個數字代入左邊 <span class="math">2x + y</span>。</p>' });
+      document.getElementById('q1_38Check').addEventListener('click', function(){
+        var fb = document.getElementById('q1_38Feedback');
+        var a = readBlank('q1_38a'), b = readBlank('q1_38b'), cc = readBlank('q1_38c');
+        var okSum = a === 1 && b === -2, okVal = cc === 0;
+        if (okSum && okVal){
+          fb.className = 'feedback show ok';
+          fb.innerHTML = '答對了 ✓ <span class="math">2 + (−1) = 1</span>、<span class="math">−4 + 2 = −2</span>；代入得到 0，正是這條線需要的：和在線上。';
+          mainPlane38.set({ show: { cu: true, dw: true, sum: true },
+            expr: 'combo', readoutText: null,
+            note: 'u + w = (1, −2)：代入得到 0，在線上 ✓' });
+        } else {
+          fb.className = 'feedback show no';
+          fb.innerHTML = !okSum
+            ? '還不對。上面：<span class="math">2 + (−1)</span>；下面：<span class="math">−4 + 2</span>。'
+            : '和算對了。再代入：<span class="math">2</span> 乘以 <span class="math">1</span> 是 <span class="math">2</span>，然後 <span class="math">2 + (−2)</span>。';
+        }
+      });
+    } },
+  { kicker: '第 6 步 · 檢驗 3', title: '錯過原點的直線：x + y = 4',
+    body: '<p>現在一條錯過原點的直線：<span class="math">x + y = 4</span>，就是第一章的第一條線。右邊是 4，它不通過原點。</p>' +
+      '<p><span class="math">u = (1, 3)</span> 在線上：<span class="math">1 + 3 = 4</span>。<span class="math">w = (3, 1)</span>：<span class="math">3 + 1 = 4</span>。相加得到 <span class="math">(4, 4)</span>，代入：<span class="math">4 + 4 = 8</span>，不是 4。和離開了直線，圓圈變紅。</p>' +
+      '<p>這不是意外：每個向量給出 4，所以和給出 <span class="math">4 + 4 = 8</span>，永遠不會是 4。倍數也失敗：<span class="math">2u = (2, 6)</span> 給出 8；<span class="math">0u</span> 是零向量，給出 0，不是 4——零向量根本不在這條線上。</p>' +
+      '<div class="warn"><b>結論：<span class="math">x + y = 4</span> 不是子空間。</b>一次失敗就夠了，不用再檢驗別的。</div>',
+    presets: [
+      ['u、w 在線上', function(){ setStep38({ a: 1, b: 1, k: 4, u: [1, 3], w: [3, 1],
+        expr: 'uw', dimUW: false,
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: '右邊 4：錯過原點' }); }],
+      ['u + w = (4, 4)：給出 8', function(){ setStep38({ a: 1, b: 1, k: 4,
+        u: [1, 3], w: [3, 1], note: 'u 給出 4、w 給出 4：和給出 4 + 4 = 8 ✗' }); }],
+      ['2u = (2, 6)：給出 8', function(){ setStep38({ a: 1, b: 1, k: 4,
+        u: [1, 3], w: [3, 1], c: 2, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '倍數也離開直線' }); }],
+      ['0u = 零向量：不在線上', function(){ setStep38({ a: 1, b: 1, k: 4,
+        u: [1, 3], w: [3, 1], c: 0, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '(0, 0) 代入得到 0，不是 4' }); }]],
+    apply: function(){ setStep38({ a: 1, b: 1, k: 4, u: [1, 3], w: [3, 1],
+      expr: 'uw', dimUW: false,
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '檢驗 3：直線 x + y = 4' }); } },
+  { kicker: '第 7 步 · 快速檢驗', title: '快速檢驗：先找原點',
+    body: '<p>這給了我們一個快速檢驗。每個子空間都裝著零向量，因為 <span class="math">0</span> 乘以它的任何向量都是零向量，而那必須留在裡面。所以錯過原點的直線，永遠不可能是子空間。</p>' +
+      '<p>看直線滑動時檢驗怎麼變（按按鈕，或拖直線本身）：右邊是 2，和給出 4，不是 2，離開；右邊是 0，直線通過原點，和留在線上；右邊是 −2，和給出 −4，又離開。</p>' +
+      '<div class="try"><b>直線是子空間，恰好就是它通過原點的時候</b>（右邊是 0）。高中說的「截距為 0」，在這裡就是子空間的門票。</div>',
+    presets: [
+      ['右邊 4：離開', function(){ setStep38({ a: 1, b: 1, k: 4, u: [-1, 5], w: [3, 1],
+        controls: ['k', 'c', 'd'], drag: ['line', 'cu', 'dw'],
+        note: 'x + y = 4：和給出 8，不是 4' }); }],
+      ['右邊 2：離開', function(){ setStep38({ a: 1, b: 1, k: 2, u: [-1, 5], w: [3, 1],
+        controls: ['k', 'c', 'd'], drag: ['line', 'cu', 'dw'],
+        note: '右邊 2：和給出 4，不是 2' }); }],
+      ['右邊 0：通過原點 ✓', function(){ setStep38({ a: 1, b: 1, k: 0, u: [-1, 5], w: [3, 1],
+        controls: ['k', 'c', 'd'], drag: ['line', 'cu', 'dw'],
+        note: '右邊 0：通過原點，和留在線上' }); }],
+      ['右邊 −2：又離開', function(){ setStep38({ a: 1, b: 1, k: -2, u: [-1, 5], w: [3, 1],
+        controls: ['k', 'c', 'd'], drag: ['line', 'cu', 'dw'],
+        note: '右邊 −2：和給出 −4' }); }]],
+    apply: function(){ setStep38({ a: 1, b: 1, k: 4, u: [-1, 5], w: [3, 1],
+      controls: ['k', 'c', 'd'], drag: ['line', 'cu', 'dw'],
+      note: '0·u 是零向量，所以每個子空間都裝著 (0, 0)' }); } },
+  { kicker: '第 8 步 · 換你試試', title: '換你試試：把直線滑成子空間',
+    body: '<p>把直線滑到它成為子空間為止：拖直線本身，或改右邊的數字 <span class="math">k</span>。</p>' +
+      '<div class="action-row"><button class="btn" id="q2_38Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q2_38Hint" type="button">提示</button>' +
+      '<button class="btn ghost" id="q2_38Ans" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q2_38Feedback"></div>',
+    apply: function(){
+      setStep38({ a: 2, b: -1, k: 6, u: [1, -4], w: [4, 2],
+        controls: ['k'], drag: ['line'],
+        note: '直線 2x − y = 6：滑到它成為子空間' });
+      function msg(){
+        var kk = mainPlane38.state.k;
+        if (kk === 0) return { ok: true,
+          html: '答對了 ✓ 右邊是 0：直線 <span class="math">2x − y = 0</span> 通過原點，每個和都留在線上。' };
+        return { ok: false, html: kk > 0
+          ? '還沒到。右邊是 ' + fmt(kk) + '：直線錯過 (0, 0)。把它往原點滑。'
+          : '還沒到。右邊是 ' + fmt(kk) + '：還是錯過原點。把它往回滑。' };
+      }
+      document.getElementById('q2_38Check').addEventListener('click', function(){
+        var fb = document.getElementById('q2_38Feedback'), r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = r.html;
+      });
+      document.getElementById('q2_38Hint').addEventListener('click', function(){
+        var fb = document.getElementById('q2_38Feedback');
+        fb.className = 'feedback show no';
+        fb.innerHTML = '子空間要裝著零向量。直線通過原點時，右邊的數字是多少？';
+      });
+      document.getElementById('q2_38Ans').addEventListener('click', function(){
+        mainPlane38.set({ k: 0 });
+        var fb = document.getElementById('q2_38Feedback');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = msg().html;
+      });
+    } },
+  { kicker: '第 9 步 · 最小與最大', title: '最小的和最大的子空間',
+    body: '<p>再兩個子空間：最小的和最大的。</p>' +
+      '<p>先是只有一個向量的集合：零向量自己。<span class="math">0 + 0 = 0</span>，任何數字乘以 0 還是 0。不管 <span class="math">c</span>、<span class="math">d</span> 怎麼選，組合都停在原點。所以<b>只有零向量</b>是子空間——最小的一個。</p>' +
+      '<p>再來是最大的：整個平面。平面上箭頭的任何和、任何倍數，還是平面上的箭頭。<span class="math">R²</span> 是它自己的子空間。</p>' +
+      '<div class="try"><b>易錯提醒：</b>「只有零向量」和「單獨一個非零向量」完全不同——後者乘以 2 就跑出去了，上一章已經出局過。</div>',
+    presets: [
+      ['只有零向量', function(){ setStep38({ kind: 'zero', u: [0, 0], w: [0, 0],
+        note: '0 + 0 = 0，c · 0 = 0：最小的子空間' }); }],
+      ['組合停在原點', function(){ setStep38({ kind: 'zero', u: [0, 0], w: [0, 0],
+        c: 3, d: -2, note: '不管 c、d 怎麼選，都停在原點。拖 c、d 試試' }); }],
+      ['整個平面 R²', function(){ setStep38({ kind: 'all', u: [2, 1], w: [-1, 3],
+        note: '整個平面：最大的子空間' }); }],
+      ['在平面裡隨便組合', function(){ setStep38({ kind: 'all', u: [-3, 2], w: [1, -2],
+        c: 2, d: -1, note: 'R² 是它自己的子空間' }); }]],
+    apply: function(){ setStep38({ kind: 'zero', u: [0, 0], w: [0, 0],
+      note: '最小的子空間：只有零向量' }); } },
+  { kicker: '第 10 步 · 有零向量還不夠', title: '裝著零向量，就夠了嗎？',
+    body: '<p>想想上一章的四分之一平面：兩個數字都大於或等於 0（<span class="math">x ≥ 0</span> 且 <span class="math">y ≥ 0</span>）。它裝著零向量。</p>' +
+      '<p><span class="math">u = (2, 1)</span>、<span class="math">w = (1, 3)</span>，和 <span class="math">(3, 4)</span> 在裡面——大於或等於 0 的數字相加，不會變負。但是 <span class="math">−u = (−2, −1)</span> 在外面。所以四分之一平面不是子空間，雖然它裝著零向量。</p>' +
+      '<div class="warn"><b>教訓：零向量檢驗只能把集合淘汰，不能放行。</b>要放行，每個和、每個倍數都要通過。通過原點的直線做得到：<span class="math">−u</span> 躺在同一條線上，指向反方向。</div>',
+    presets: [
+      ['四分之一平面', function(){ setStep38({ kind: 'quarter', u: [2, 1], w: [1, 3],
+        expr: 'uw', dimUW: false,
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: 'x ≥ 0 且 y ≥ 0：裝著零向量' }); }],
+      ['u + w = (3, 4)：在裡面', function(){ setStep38({ kind: 'quarter',
+        u: [2, 1], w: [1, 3], note: '和在裡面：相加沒問題' }); }],
+      ['−u = (−2, −1)：在外面 ✗', function(){ setStep38({ kind: 'quarter',
+        u: [2, 1], w: [1, 3], c: -1, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '負的倍數跑出去：不是子空間' }); }],
+      ['對照：通過原點的直線', function(){ setStep38({ c: -1, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '−u 在同一條線上，指向反方向 ✓' }); }]],
+    apply: function(){ setStep38({ kind: 'quarter', u: [2, 1], w: [1, 3],
+      expr: 'uw', dimUW: false,
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '四分之一平面：裝著零向量，夠了嗎？' }); } },
+  { kicker: '第 11 步 · 換你試試', title: '換你試試：讓組合回到線上',
+    body: '<p>直線 <span class="math">x + y = 4</span> 不是子空間，但有些組合還是落在它上面。<span class="math">u = (1, 3)</span>、<span class="math">w = (3, 1)</span>：找 <span class="math">c</span> 和 <span class="math">d</span>，兩個都不是 0，讓 <span class="math">cu + dw</span> 回到線上。</p>' +
+      '<div class="action-row"><button class="btn" id="q3_38Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q3_38Hint" type="button">提示</button>' +
+      '<button class="btn ghost" id="q3_38Ans" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q3_38Feedback"></div>',
+    apply: function(){
+      setStep38({ a: 1, b: 1, k: 4, u: [1, 3], w: [3, 1],
+        note: '找 c、d（都不是 0），讓 cu + dw 回到線上' });
+      function msg(){
+        var s = mainPlane38.state, d = mainPlane38.derived();
+        if (s.c === 0 || s.d === 0)
+          return { ok: false, html: '還沒到。c 和 d 都不可以是 0。' };
+        if (d.ok) return { ok: true,
+          html: '答對了 ✓ <span class="math">c + d = ' + fmtCD(s.c + s.d) +
+            '</span>：u 和 w 各給出 4，所以 cu + dw 給出 <span class="math">4c + 4d = 4·1 = 4</span>。只有 c + d = 1 時才成立；子空間會要求每一組 c、d 都成立。' };
+        return { ok: false,
+          html: '還沒到。cu + dw 給出 <span class="math">4·' +
+            (s.c + s.d < 0 ? '(' + fmtCD(s.c + s.d) + ')' : fmtCD(s.c + s.d)) +
+            ' = ' + fmtCD(4 * (s.c + s.d)) + '</span>，不是 4。c + d 應該是多少？' };
+      }
+      document.getElementById('q3_38Check').addEventListener('click', function(){
+        var fb = document.getElementById('q3_38Feedback'), r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = r.html;
+      });
+      document.getElementById('q3_38Hint').addEventListener('click', function(){
+        var fb = document.getElementById('q3_38Feedback');
+        fb.className = 'feedback show no';
+        fb.innerHTML = 'u 給出 4、w 給出 4，所以 cu + dw 給出 4c + 4d。要等於 4，c + d 應該是多少？試試 c = 2。';
+      });
+      document.getElementById('q3_38Ans').addEventListener('click', function(){
+        mainPlane38.set({ c: 2, d: -1 });
+        var fb = document.getElementById('q3_38Feedback');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = msg().html;
+      });
+    } },
+  { kicker: '第 12 步 · 全部清單', title: '平面的子空間，就這些',
+    body: '<p>所以，平面的子空間到底有哪些？我們找到了：<b>只有零向量</b>、<b>每條通過原點的直線</b>、<b>整個平面 <span class="math">R²</span></b>。還會有別的種類嗎？</p>' +
+      '<p>假設一個子空間裝著一支非零向量 <span class="math">u</span>。那它就裝著 <span class="math">u</span> 的每個倍數：通過 <span class="math">u</span> 的整條線。如果它還裝著一支線外的向量 <span class="math">w</span>，它就裝著每個組合 <span class="math">cu + dw</span>——第六章看過，這些組合填滿整個平面。</p>' +
+      '<div class="try"><b>沒有中間地帶：</b>平面的子空間是一個點（零向量）、一條通過原點的直線，或整個 <span class="math">R²</span>。</div>',
+    presets: [
+      ['只有零向量', function(){ setStep38({ kind: 'zero', u: [0, 0], w: [0, 0],
+        note: '清單 1：只有零向量' }); }],
+      ['通過原點的直線', function(){ setStep38({ c: 2.5, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '清單 2：每條通過原點的直線。拖 c，倍數掃過整條線' }); }],
+      ['轉一轉直線', function(){ setStep38({ a: 2, b: 1, u: [1, -2], w: [2, -4],
+        note: '換個方向，還是子空間' }); }],
+      ['整個平面 R²', function(){ setStep38({ kind: 'all', u: [2, 1], w: [-1, 2],
+        lattice: true, note: '清單 3：整個平面。組合 cu + dw 填滿它' }); }],
+      ['一支 u 帶來整條線', function(){ setStep38({ c: -2, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: 'u ≠ 0 → 它的整條線都在子空間裡' }); }],
+      ['再加線外的 w → 整個平面', function(){ setStep38({ kind: 'all',
+        u: [2, 1], w: [-1, 2], c: 1, d: 2, lattice: true,
+        note: 'w 在線外 → 每個 cu + dw → 整個平面' }); }]],
+    apply: function(){ setStep38({ kind: 'zero', u: [0, 0], w: [0, 0],
+      note: '平面的子空間：還會有別的種類嗎？' }); } },
+  { kicker: '第 13 步 · 小測驗', title: '小測驗：哪個集合是子空間？',
+    body: '<p>下面四個集合，哪一個是 <span class="math">R²</span> 的子空間？</p>' +
+      '<div class="opts" id="q4_38Opts">' +
+      '<button type="button" data-q4="0">1：直線 y = 2x + 1</button>' +
+      '<button type="button" data-q4="1">2：直線 y = 2x</button>' +
+      '<button type="button" data-q4="2">3：四分之一 x ≥ 0、y ≥ 0</button>' +
+      '<button type="button" data-q4="3">4：單獨一個點 (1, 1)</button></div>' +
+      '<div class="feedback" id="q4_38Feedback"></div>',
+    presets: [
+      ['看 1：y = 2x + 1', function(){ setStep38({ a: 2, b: -1, k: -1,
+        u: [0, 1], w: [1, 3], note: '直線 y = 2x + 1：通過原點嗎？' }); }],
+      ['看 2：y = 2x', function(){ setStep38({ a: 2, b: -1, k: 0,
+        u: [1, 2], w: [-1, -2], note: '直線 y = 2x，也就是 2x − y = 0' }); }],
+      ['看 3：四分之一', function(){ setStep38({ kind: 'quarter', u: [1, 1], w: [2, 1],
+        c: -1, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '四分之一：−u 在哪裡？' }); }],
+      ['看 4：單獨一個點 (1, 1)', function(){ setStep38({ kind: 'zero',
+        u: [1, 1], w: [0, 0], c: 2, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '只有 (1, 1)：2 倍之後還在嗎？',
+        readoutText: '<p><span class="math">2·(1, 1) = (2, 2)</span>，不在集合裡；零向量也不在。</p>' }); }]],
+    apply: function(){
+      setStep38({ a: 2, b: -1, k: -1, u: [0, 1], w: [1, 3],
+        controls: [], drag: [],
+        note: '四個集合，哪一個是子空間？按按鈕逐個看' });
+      var whys = [
+        '還不對。(0, 0) 代入得到 0 = 0 + 1？不成立。它錯過原點，兩個向量的和也會離開它。',
+        '答對了 ✓ <span class="math">y = 2x</span> 就是 <span class="math">2x − y = 0</span>：右邊 0，通過原點。每個和、每個倍數都留在它上面。',
+        '還不對。和留在裡面，但 −1 乘以 (1, 1) 是 (−1, −1)：在外面。',
+        '還不對。<span class="math">2·(1, 1) = (2, 2)</span> 不在裡面；零向量也不在。'
+      ];
+      document.querySelectorAll('#q4_38Opts button').forEach(function(b){
+        b.addEventListener('click', function(){
+          var i = +b.dataset.q4, fb = document.getElementById('q4_38Feedback');
+          document.querySelectorAll('#q4_38Opts button').forEach(function(x){
+            x.classList.remove('right', 'wrong');
+          });
+          b.classList.add(i === 1 ? 'right' : 'wrong');
+          fb.className = 'feedback show ' + (i === 1 ? 'ok' : 'no');
+          fb.innerHTML = whys[i];
+        });
+      });
+    } }
+];
+var curStep38 = 0;
+var step38Dots = document.getElementById('step38Dots');
+STEPS38.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep38(i); });
+  step38Dots.appendChild(b);
+});
+function goStep38(i){
+  curStep38 = clamp(i, 0, STEPS38.length - 1);
+  var s = STEPS38[curStep38];
+  document.getElementById('step38Kicker').textContent = s.kicker;
+  document.getElementById('step38Title').textContent = s.title;
+  document.getElementById('step38Body').innerHTML = s.body;
+  var row = document.getElementById('preset38Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step38Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep38);
+  });
+  document.getElementById('step38Prev').disabled = curStep38 === 0;
+  document.getElementById('step38Next').textContent =
+    curStep38 === STEPS38.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step38Prev').addEventListener('click', function(){ goStep38(curStep38 - 1); });
+document.getElementById('step38Next').addEventListener('click', function(){
+  if (curStep38 === STEPS38.length - 1)
+    document.getElementById('summary38').scrollIntoView({ behavior: 'smooth' });
+  else goStep38(curStep38 + 1);
+});
+goStep38(0);
+
+/* ---- 章末練習第 1 組：是子空間嗎（原站 SETQ） ---- */
+grid37('sets38', [
+  { label: '<span>直線 <span class="math">y = 3x</span></span>', ans: 'y',
+    why: '它就是 3x − y = 0：右邊 0，通過原點。和給出 0 + 0，倍數給出 c·0。' },
+  { label: '<span>直線 <span class="math">y = 3x + 1</span></span>', ans: 'n',
+    why: '(0, 0) 代入得到 0 = 1？不成立：零向量不在它上面。' },
+  { label: '<span>x 軸，<span class="math">y = 0</span></span>', ans: 'y',
+    why: '通過原點的直線：(a, 0) + (b, 0) = (a + b, 0)，c·(a, 0) = (ca, 0)。' },
+  { label: '<span>直線 <span class="math">x = 2</span></span>', ans: 'n',
+    why: '(2, 0) + (2, 1) = (4, 1)：x 是 4，不是 2。它錯過原點。' },
+  { label: '<span>只有零向量</span>', ans: 'y',
+    why: '0 + 0 = 0、c·0 = 0：最小的子空間。' },
+  { label: '<span>單獨一個點 <span class="math">(1, 1)</span></span>', ans: 'n',
+    why: '2·(1, 1) = (2, 2)，不是 (1, 1)；零向量也不在裡面。' },
+  { label: '<span>整個平面 <span class="math">R²</span></span>', ans: 'y',
+    why: '平面上向量的每個和、每個倍數，都在平面上。' },
+  { label: '<span>上半平面，<span class="math">y ≥ 0</span></span>', ans: 'n',
+    why: '(0, 1) 在裡面，但 −1·(0, 1) = (0, −1) 不在。' }
+], [['y', '是子空間'], ['n', '不是']], 'sets38');
+
+/* ---- 章末練習第 2 組：相加代入（原站 SUMQ）＋ 哪些線是子空間 ---- */
+blankQuiz13('sums38', [
+  { label: '<span class="math">2x + y = 0：u = (1, −2)、w = (−3, 6)。u + w = ({0}, {1})，左邊得到 {2}</span>',
+    blanks: [-2, 4, 0],
+    why: 'u + w = (−2, 4)，代入得到 0。和 u、w 一樣：留在線上。',
+    hint: '上面加上面、下面加下面。再把兩個數字代入方程式左邊。' },
+  { label: '<span class="math">x − 3y = 0：u = (3, 1)、w = (−6, −2)。u + w = ({0}, {1})，左邊得到 {2}</span>',
+    blanks: [-3, -1, 0],
+    why: 'u + w = (−3, −1)，代入得到 0。留在線上。',
+    hint: '上面加上面、下面加下面。再把兩個數字代入方程式左邊。' },
+  { label: '<span class="math">x + y = 4：u = (1, 3)、w = (2, 2)。u + w = ({0}, {1})，左邊得到 {2}</span>',
+    blanks: [3, 5, 8],
+    why: 'u + w = (3, 5)，代入得到 8。這條線需要 4：和離開了直線。',
+    hint: '上面加上面、下面加下面。再把兩個數字代入方程式左邊。' },
+  { label: '<span class="math">x − y = 1：u = (3, 2)、w = (0, −1)。u + w = ({0}, {1})，左邊得到 {2}</span>',
+    blanks: [3, 1, 2],
+    why: 'u + w = (3, 1)，代入得到 2。這條線需要 1：和離開了直線。',
+    hint: '上面加上面、下面加下面。再把兩個數字代入方程式左邊。' }
+], 'sums38_');
+textInputs29('#sums38 input');
+grid37('lines38', [
+  { label: '<span class="math">2x + y = 0</span>', ans: 'y',
+    why: '右邊 0：通過原點。' },
+  { label: '<span class="math">x − 3y = 0</span>', ans: 'y',
+    why: '右邊 0：通過原點。' },
+  { label: '<span class="math">x + y = 4</span>', ans: 'n',
+    why: '右邊 4：錯過原點，和給出兩倍的 4。' },
+  { label: '<span class="math">x − y = 1</span>', ans: 'n',
+    why: '右邊 1：錯過原點，和給出兩倍的 1。' }
+], [['y', '是子空間'], ['n', '不是']], 'lines38');
+
+/* ---- 章末練習第 3 組：用規則算（原站 RULEQ） ---- */
+blankQuiz13('rule38', [
+  { label: '<span>直線 <span class="math">x + 2y = 3</span> 上每個向量都給出 3。u + w 給出 {0}</span>',
+    blanks: [6], why: '3 + 3 = 6：和離開了直線。',
+    hint: 'u 給出 3、w 給出 3。合起來給出多少？' },
+  { label: '<span>……而且 4u 給出 {0}</span>',
+    blanks: [12], why: '4 · 3 = 12。',
+    hint: 'u 的四倍，給出 u 給出的四倍。' },
+  { label: '<span>……而且 0u，也就是零向量，給出 {0}</span>',
+    blanks: [0], why: '0 + 2·0 = 0，不是 3：零向量不在這條線上。',
+    hint: '把 x = 0、y = 0 代入 x + 2y。' },
+  { label: '<span><span class="math">x + 5y = k</span> 是子空間，恰好在 k = {0} 的時候</span>',
+    blanks: [0], why: '只有那時它才通過原點。',
+    hint: '子空間要裝著零向量：把 (0, 0) 代入 x + 5y。' },
+  { label: '<span><span class="math">u = (2, 1)</span> 在一個子空間裡，所以 <span class="math">−3u = ({0}, {1})</span> 也在</span>',
+    blanks: [-6, -3], why: '每個倍數都留在裡面：−3·2 = −6、−3·1 = −3。',
+    hint: 'u 的兩個數字都乘以 −3。' },
+  { label: '<span><span class="math">u = (1, 2)</span>、<span class="math">w = (0, 1)</span> 在裡面，所以 <span class="math">2u − w = ({0}, {1})</span> 也在</span>',
+    blanks: [2, 3], why: '(2, 4) − (0, 1) = (2, 3)：組合留在裡面。',
+    hint: '先算 2u = (2, 4)，再減 w。' }
+], 'rule38_');
+textInputs29('#rule38 input');
+
+/* ---- 章末練習第 4 組：親手做（原站 p-make、p-back） ---- */
+var HANDS38 = [
+  { task: '把直線變成一個<b>通過 (3, 1) 的子空間</b>。改它的數字，或拖它。',
+    start: { a: 1, b: 1, k: 2, u: [0, 2], w: [3, -1], c: 1, d: 1 },
+    controls: ['a', 'b', 'k'], drag: ['line'], target: [3, 1],
+    check: function(s){
+      return s.k === 0 && 3 * s.a + s.b === 0 && (s.a || s.b);
+    },
+    why: function(){
+      return '<span class="math">x − 3y = 0</span>（或它的任何倍數）：右邊 0，而且 (3, 1) 代入得到 <span class="math">3 − 3 = 0</span>。';
+    },
+    hint: function(s){
+      if (s.k !== 0) return '子空間通過原點：先讓右邊的數字變成 0。';
+      return '(3, 1) 代入得到 ' + fmt(3 * s.a + s.b) +
+        '，不是 0。x 的數字的三倍，加上 y 的數字，必須是 0。';
+    },
+    ans: { a: 1, b: -3, k: 0 } },
+  { task: '現在 <span class="math">u = (2, 1)</span>、<span class="math">w = (4, 2)</span>。找 <span class="math">c ≠ 0</span> 和 <span class="math">d</span>，讓 <span class="math">cu + dw</span> 是零向量。',
+    start: { a: 1, b: -2, k: 0, u: [2, 1], w: [4, 2], c: 1, d: 1 },
+    controls: ['c', 'd'], drag: ['cu', 'dw'], target: null,
+    check: function(s, d){
+      return Math.abs(s.c) > 1e-9 && Math.hypot(d.sum[0], d.sum[1]) < 1e-9;
+    },
+    why: function(){
+      return '<span class="math">w = 2u</span>，所以 <span class="math">2u − w = 0</span>（任何倍數也行：−4u + 2w、……）。';
+    },
+    hint: function(s){
+      if (Math.abs(s.c) < 1e-9) return 'c 不可以是 0。';
+      return '還不是零。w 是 u 的兩倍：幾支 u 能抵消一支 w？';
+    },
+    ans: { c: 2, d: -1 } }
+];
+var hands38Idx = 0;
+var handsPlane38 = createSub38(document.getElementById('handsPlane38'), {
+  u: [0, 2], w: [3, -1], controls: ['a', 'b', 'k'], drag: ['line']
+});
+function loadHands38(i){
+  hands38Idx = i;
+  var h = HANDS38[i];
+  document.getElementById('hands38Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands38Feedback').className = 'feedback';
+  document.getElementById('hands38Next').hidden = true;
+  var s = handsPlane38.state;
+  s.kind = 'line'; s.dimUW = true; s.expr = 'combo'; s.lattice = false;
+  s.show = { u: true, w: true, cu: true, dw: true, sum: true };
+  s.note = ''; s.readoutText = null;
+  handsPlane38.set({ a: h.start.a, b: h.start.b, k: h.start.k,
+    u: h.start.u.slice(), w: h.start.w.slice(),
+    c: h.start.c, d: h.start.d,
+    controls: h.controls, drag: h.drag, target: h.target });
+}
+function handsMsg38(){
+  var h = HANDS38[hands38Idx], s = handsPlane38.state;
+  var d = handsPlane38.derived(), ok = h.check(s, d);
+  return { ok: ok, hint: h.hint(s, d),
+    html: ok ? '答對了 ✓ ' + h.why(s, d) +
+        (hands38Idx === HANDS38.length - 1 ? '兩題都做完了。' : '')
+      : '還沒到。' + h.hint(s, d) };
+}
+document.getElementById('hands38Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands38Feedback'), r = handsMsg38();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands38Idx < HANDS38.length - 1)
+    document.getElementById('hands38Next').hidden = false;
+});
+document.getElementById('hands38HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands38Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg38().hint;
+});
+document.getElementById('hands38Ans').addEventListener('click', function(){
+  var h = HANDS38[hands38Idx], fb = document.getElementById('hands38Feedback');
+  handsPlane38.set(h.ans);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = handsMsg38().html;
+  if (hands38Idx < HANDS38.length - 1)
+    document.getElementById('hands38Next').hidden = false;
+});
+document.getElementById('hands38Next').addEventListener('click', function(){
+  if (hands38Idx < HANDS38.length - 1) loadHands38(hands38Idx + 1);
+});
+loadHands38(0);
+
+/* ---- 自由探索（原站 Playground：直線、u、w、c、d，圓圈綠／紅） ---- */
+var playPlane38 = createSub38(document.getElementById('playPlane38'), {
+  u: [2, 1], w: [-4, -2],
+  controls: ['a', 'b', 'k', 'c', 'd', 'ux', 'uy', 'wx', 'wy'],
+  drag: ['line', 'u', 'w', 'cu', 'dw']
+});
+function playButtons38(activeId){
+  ['play38Slide', 'play38Neg', 'play38Turn'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function setPlay38(cfg){
+  var s = playPlane38.state;
+  s.kind = 'line'; s.a = 1; s.b = -2; s.k = 0;
+  s.u = [2, 1]; s.w = [-4, -2]; s.c = 1; s.d = 1;
+  s.show = { u: true, w: true, cu: true, dw: true, sum: true };
+  s.dimUW = true; s.expr = 'combo'; s.lattice = false; s.target = null;
+  s.readoutText = null;
+  s.controls = ['a', 'b', 'k', 'c', 'd', 'ux', 'uy', 'wx', 'wy'];
+  s.drag = ['line', 'u', 'w', 'cu', 'dw'];
+  s.note = '你的檢驗：改任何數字、拖直線或尖端，看圓圈';
+  playPlane38.set(cfg || {});
+}
+function resetPlay38(){ playButtons38(null); setPlay38({}); }
+document.getElementById('play38Slide').addEventListener('click', function(){
+  playButtons38('play38Slide');
+  setPlay38({ k: 4, note: '滑離原點：組合離開直線，圓圈變紅' });
+});
+document.getElementById('play38Neg').addEventListener('click', function(){
+  playButtons38('play38Neg');
+  setPlay38({ c: -1, note: '負的 c：組合還在線上，圓圈是綠的' });
+});
+document.getElementById('play38Turn').addEventListener('click', function(){
+  playButtons38('play38Turn');
+  setPlay38({ a: 3, b: 1, u: [1, -3], w: [-2, 6],
+    note: '轉個方向：3x + y = 0，還是子空間' });
+});
+document.getElementById('play38Reset').addEventListener('click', resetPlay38);
+resetPlay38();
+
+/* ================= 第三十九章：空間的子空間 =================
+   原站 ch39 Subspaces of Space（11 分鐘）：從平面到空間、檢驗法不變、R³ 是自己的子空間；
+   檢驗 1 平面 x+y+z=0（u=(1,0,−1)、w=(0,2,−2)，和 (1,2,−3)，2u、−u、0u）與為什麼永遠成立
+   （0+0、c·0，u、w 在平面上滑動）；檢驗 2 平面 x+2y+z=0（u=(2,−1,0)、w=(−1,2,−3)，
+   第十四章講義矩陣的第 1、2 行與它們的平坦薄片，和 (1,1,−3)，−w）；
+   小測驗 2x−y+z=0（u=(1,2,0)、w=(0,1,1)）；檢驗 3 平面 x+y+z=3（u=(2,1,0)、w=(2,0,1)，和給出 6）；
+   原點快速檢驗（右邊 1、0、−1 滑動）；換你試試把 x+2y−z=4 滑成子空間；
+   檢驗 4 通過原點的直線 t·(2,1,−1)（u=(2,1,−1)、w=(−4,−2,2)，和 (−2,−1,1)，2u）；
+   檢驗 5 錯過原點的直線 (0,0,2)+t·(2,1,−1)（u=(2,1,1)、w=(−2,−1,3)，和 (0,0,4) 不在線上）；
+   換你試試改直線起點；最小（只有零向量）與最大（整個 R³）；
+   空間的子空間清單（零向量、通過原點的直線、通過原點的平面、R³；一支向量帶來整條線、
+   加線外的 w 帶來平面、加第三支平面外的 (1,−1,3) 填滿空間）；小測驗哪個不是子空間（z=1）；
+   章末練習四組（判斷集合、相加代入、用規則算、親手做兩題）；自由探索。
+   在原站骨架上加入自家補充：高中空間平面方程式的橋接、易錯提醒、一句話小結。 */
+function tri39(p){ return '(' + p.map(function(v){ return fmtCD(v); }).join(', ') + ')'; }
+function combo39Name(c, d){ return combo38Name(c, d); }
+
+/* 子空間空間圖：集合（平面／直線／只有零向量／整個 R³）＋ u、w、cu、dw、組合。
+   改數字、拖平面或拖尖端，u、w 跟著留在集合裡（原站 fix 行為），
+   組合與「在不在集合裡」的圓圈即時連動；拖圖其他地方轉動空間。 */
+function createSub39(root, opts){
+  opts = opts || {};
+  var state = {
+    kind: 'plane', eq: [1, 1, 1, 0],
+    dir: [2, 1, -1], at: [0, 0, 0],
+    u: (opts.u || [1, 0, -1]).slice(), w: (opts.w || [0, 2, -2]).slice(),
+    c: 1, d: 1,
+    show: { u: true, w: true, cu: true, dw: true, sum: true },
+    dimUW: true, expr: 'combo', targets: [], extra: null,
+    view: { yaw: 30, pitch: 24 },
+    note: '', readoutText: null, controls: opts.controls || [],
+    drag: opts.drag || []
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="eq" aria-live="polite"></div>' +
+    '<div class="vec-cols" aria-live="polite"></div><div class="eq-note"></div></div>' +
+    '<svg class="plane-svg space39-svg" viewBox="0 0 640 480" role="img" ' +
+    'aria-label="空間中的集合與向量組合，可拖動轉動"></svg>' +
+    '<div class="drag-hint"></div><div class="controls"></div><div class="readout"></div>';
+  var eqEl = root.querySelector('.eq'), colsEl = root.querySelector('.vec-cols');
+  var noteEl = root.querySelector('.eq-note'), svg = root.querySelector('svg');
+  var hintEl = root.querySelector('.drag-hint'), readoutEl = root.querySelector('.readout');
+  var R = 4, SCALE39 = 42, CX = 320, CY = 252;
+  var lastPolyScreen = null;
+
+  function basis39(view){
+    var Y = view.yaw * Math.PI / 180, P = view.pitch * Math.PI / 180;
+    return [
+      [Math.cos(Y), -Math.sin(Y) * Math.sin(P)],
+      [-Math.sin(Y), -Math.cos(Y) * Math.sin(P)],
+      [0, -Math.cos(P)]
+    ];
+  }
+  function proj(p){
+    var b = basis39(state.view);
+    return [CX + SCALE39 * (p[0]*b[0][0] + p[1]*b[1][0] + p[2]*b[2][0]),
+            CY + SCALE39 * (p[0]*b[0][1] + p[1]*b[1][1] + p[2]*b[2][1])];
+  }
+  function fval(p){ return state.eq[0]*p[0] + state.eq[1]*p[1] + state.eq[2]*p[2]; }
+  function inSet(p){
+    if (state.kind === 'all') return true;
+    if (state.kind === 'zero') return Math.hypot(p[0], p[1], p[2]) < 1e-9;
+    if (state.kind === 'line'){
+      var r = [p[0]-state.at[0], p[1]-state.at[1], p[2]-state.at[2]], e = state.dir;
+      var cr = [r[1]*e[2]-r[2]*e[1], r[2]*e[0]-r[0]*e[2], r[0]*e[1]-r[1]*e[0]];
+      return Math.hypot(cr[0], cr[1], cr[2]) < 1e-9;
+    }
+    return Math.abs(fval(p) - state.eq[3]) < 1e-9;
+  }
+  function derived(){
+    var cu = state.u.map(function(v){ return state.c * v; });
+    var dw = state.w.map(function(v){ return state.d * v; });
+    var sum = cu.map(function(v, j){ return v + dw[j]; });
+    return { cu: cu, dw: dw, sum: sum, ok: inSet(sum),
+             fu: fval(state.u), fw: fval(state.w), fs: fval(sum) };
+  }
+  /* 原站 fix：改集合或向量的一個數字時，把 u、w 拉回集合裡 */
+  function fixUW(changed){
+    changed = changed || [];
+    ['u', 'w'].forEach(function(name){
+      var v = state[name];
+      if (state.kind === 'zero'){ state[name] = [0, 0, 0]; return; }
+      if (state.kind === 'plane'){
+        var n = state.eq.slice(0, 3);
+        if (!n[0] && !n[1] && !n[2]) return;
+        var free = [0, 1, 2].filter(function(j){
+          return changed.indexOf(name + j) < 0 && Math.abs(n[j]) > 1e-9;
+        });
+        var pool = free.length ? free : [0, 1, 2].filter(function(j){
+          return Math.abs(n[j]) > 1e-9;
+        });
+        var dep = pool.reduce(function(a, j){
+          return Math.abs(n[j]) > Math.abs(n[a]) ? j : a;
+        }, pool[0]);
+        var rest = [0, 1, 2].filter(function(j){ return j !== dep; })
+          .reduce(function(t, j){ return t + n[j] * v[j]; }, 0);
+        v[dep] = (state.eq[3] - rest) / n[dep] || 0;
+      } else if (state.kind === 'line'){
+        var e = state.dir, pt = state.at;
+        var den = e[0]*e[0] + e[1]*e[1] + e[2]*e[2];
+        if (!den) return;
+        var ch = [0, 1, 2].filter(function(j){
+          return changed.indexOf(name + j) >= 0 && Math.abs(e[j]) > 1e-9;
+        });
+        var t = ch.length === 1 ? (v[ch[0]] - pt[ch[0]]) / e[ch[0]]
+          : ((v[0]-pt[0])*e[0] + (v[1]-pt[1])*e[1] + (v[2]-pt[2])*e[2]) / den;
+        state[name] = [pt[0] + t*e[0] || 0, pt[1] + t*e[1] || 0, pt[2] + t*e[2] || 0];
+      }
+    });
+  }
+  function set(patch){
+    for (var key in patch){
+      if (key === 'show'){ for (var j in patch.show) state.show[j] = patch.show[j]; }
+      else if (key === 'view'){ state.view = { yaw: patch.view.yaw, pitch: patch.view.pitch }; }
+      else state[key] = patch[key];
+    }
+    render();
+    if (opts.onChange) opts.onChange(state, derived());
+  }
+  function setLive(patch, changed){
+    for (var key in patch) state[key] = patch[key];
+    fixUW(changed);
+    render();
+    if (opts.onChange) opts.onChange(state, derived());
+  }
+
+  /* 控制列 */
+  var ctrlDefs = [
+    { key:'n0', head:'平面 x 前面的數字', color:BLUE38, min:-4, max:4, step:1 },
+    { key:'n1', head:'平面 y 前面的數字', color:BLUE38, min:-4, max:4, step:1 },
+    { key:'n2', head:'平面 z 前面的數字', color:BLUE38, min:-4, max:4, step:1 },
+    { key:'k', head:'右邊的數字 k', color:BLUE38, min:-8, max:8, step:1 },
+    { key:'p0', head:'直線起點的第 1 個數', color:BLUE38, min:-4, max:4, step:1 },
+    { key:'p1', head:'直線起點的第 2 個數', color:BLUE38, min:-4, max:4, step:1 },
+    { key:'p2', head:'直線起點的第 3 個數', color:BLUE38, min:-4, max:4, step:1 },
+    { key:'c', head:'純量 c（伸縮 u）', color:GREEN6, min:-3, max:3, step:0.5 },
+    { key:'d', head:'純量 d（伸縮 w）', color:VIOLET6, min:-3, max:3, step:0.5 },
+    { key:'u0', head:'向量 u 的第 1 個數', color:GREEN6, min:-6, max:6, step:1 },
+    { key:'u1', head:'向量 u 的第 2 個數', color:GREEN6, min:-6, max:6, step:1 },
+    { key:'u2', head:'向量 u 的第 3 個數', color:GREEN6, min:-6, max:6, step:1 },
+    { key:'w0', head:'向量 w 的第 1 個數', color:VIOLET6, min:-6, max:6, step:1 },
+    { key:'w1', head:'向量 w 的第 2 個數', color:VIOLET6, min:-6, max:6, step:1 },
+    { key:'w2', head:'向量 w 的第 3 個數', color:VIOLET6, min:-6, max:6, step:1 }
+  ];
+  var ctrlEls = {};
+  function getVal(key){
+    if (key[0] === 'n') return state.eq[+key[1]];
+    if (key === 'k') return state.eq[3];
+    if (key[0] === 'p') return state.at[+key[1]];
+    if (key[0] === 'u') return state.u[+key[1]];
+    if (key[0] === 'w') return state.w[+key[1]];
+    return state[key];
+  }
+  function putVal(cfg, val){
+    val = clamp(Math.round(val / cfg.step) * cfg.step, cfg.min, cfg.max);
+    var patch = {};
+    if (cfg.key[0] === 'n'){ patch.eq = state.eq.slice(); patch.eq[+cfg.key[1]] = val; }
+    else if (cfg.key === 'k'){ patch.eq = state.eq.slice(); patch.eq[3] = val; }
+    else if (cfg.key[0] === 'p'){ patch.at = state.at.slice(); patch.at[+cfg.key[1]] = val; }
+    else if (cfg.key[0] === 'u'){ patch.u = state.u.slice(); patch.u[+cfg.key[1]] = val; }
+    else if (cfg.key[0] === 'w'){ patch.w = state.w.slice(); patch.w[+cfg.key[1]] = val; }
+    else patch[cfg.key] = val;
+    setLive(patch, [cfg.key]);
+  }
+  (function buildControls(){
+    var box = root.querySelector('.controls');
+    ctrlDefs.forEach(function(cfg){
+      var row = document.createElement('div');
+      row.className = 'ctrl';
+      row.innerHTML =
+        '<div class="lab">' + cfg.head + '</div>' +
+        '<button type="button" class="pm" data-d="-1" aria-label="' + cfg.head + '減少">−</button>' +
+        '<input type="range" min="' + cfg.min + '" max="' + cfg.max + '" step="' + cfg.step +
+          '" aria-label="調整' + cfg.head + '">' +
+        '<button type="button" class="pm" data-d="1" aria-label="' + cfg.head + '增加">＋</button>' +
+        '<div class="val"><span class="num-pill" style="color:' + cfg.color +
+          '" title="上下拖動改數字"></span></div>';
+      box.appendChild(row);
+      var slider = row.querySelector('input'), pill = row.querySelector('.num-pill');
+      ctrlEls[cfg.key] = { slider: slider, pill: pill, row: row, cfg: cfg };
+      row.querySelectorAll('.pm').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          putVal(cfg, getVal(cfg.key) + parseInt(btn.dataset.d, 10) * cfg.step);
+        });
+      });
+      slider.addEventListener('input', function(){ putVal(cfg, parseFloat(slider.value)); });
+      pill.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = getVal(cfg.key);
+        function move(e){
+          putVal(cfg, startV + Math.round((startY - e.clientY) / 16) * cfg.step);
+        }
+        function up(){
+          pill.removeEventListener('pointermove', move);
+          pill.removeEventListener('pointerup', up);
+          pill.removeEventListener('pointercancel', up);
+        }
+        pill.addEventListener('pointermove', move);
+        pill.addEventListener('pointerup', up);
+        pill.addEventListener('pointercancel', up);
+      });
+    });
+  })();
+
+  function arrow3(g, p1, p2, color, width, label, opacity, dash, ldx, ldy){
+    var a = proj(p1), b = proj(p2);
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    if (len < 4){
+      el('circle', {cx:b[0], cy:b[1], r:10, fill:color,
+        stroke:'var(--plane)', 'stroke-width':3}, g);
+    } else {
+      var ux = dx / len, uy = dy / len;
+      var at = {x1:a[0], y1:a[1], x2:b[0] - ux*14, y2:b[1] - uy*14,
+        stroke:color, 'stroke-width':width || 5.5, 'stroke-linecap':'round'};
+      if (dash) at['stroke-dasharray'] = '8 7';
+      if (opacity != null) at.opacity = opacity;
+      el('line', at, g);
+      var hx = b[0], hy = b[1], s = 19, wdt = 8.5;
+      var bx = hx - ux*s, by = hy - uy*s;
+      el('polygon', {points: hx+','+hy+' '+(bx - uy*wdt)+','+(by + ux*wdt)+' '+
+        (bx + uy*wdt)+','+(by - ux*wdt), fill:color,
+        opacity: opacity == null ? 1 : opacity}, g);
+    }
+    if (label){
+      var tt = el('text', {x:b[0]+(ldx == null ? 14 : ldx), y:b[1]+(ldy == null ? -12 : ldy), 'class':'pt-label', fill:color}, g);
+      tt.textContent = label;
+    }
+  }
+  function line3(g, p, q, attrs){
+    var a = proj(p), b = proj(q);
+    var at = { x1:a[0], y1:a[1], x2:b[0], y2:b[1] };
+    for (var k in attrs) at[k] = attrs[k];
+    return el('line', at, g);
+  }
+  function poly3(g, pts, attrs){
+    var at = { points: pts.map(function(p){
+      var s = proj(p); return s[0].toFixed(1) + ',' + s[1].toFixed(1);
+    }).join(' ') };
+    for (var k in attrs) at[k] = attrs[k];
+    return el('polygon', at, g);
+  }
+
+  function render(){
+    var d = derived(), u = state.u, w = state.w, c = state.c, dd = state.d;
+    if (state.kind === 'plane') eqEl.innerHTML = eqHTML11(state.eq.map(function(v){
+      return Math.round(v * 100) / 100;
+    }));
+    else if (state.kind === 'line'){
+      var atZero = !state.at[0] && !state.at[1] && !state.at[2];
+      eqEl.innerHTML = '<span class="math">' +
+        (atZero ? '' : tri39(state.at) + ' + ') +
+        't·' + tri39(state.dir) + '</span>';
+    }
+    else if (state.kind === 'zero') eqEl.innerHTML = '只有零向量';
+    else eqEl.innerHTML = '整個空間 R³';
+    if (state.expr === 'uw'){
+      colsEl.innerHTML = '<span class="one">' + nameHTML('u', GREEN6) + ' = ' +
+        tri39(u) + '</span><span class="one">' + nameHTML('w', VIOLET6) +
+        ' = ' + tri39(w) + '</span>';
+    } else if (state.expr === 'cu'){
+      colsEl.innerHTML = '<span class="one">' + fmtCD(c) + nameHTML('u', GREEN6) +
+        ' = <b style="color:' + AMBER + '">' + tri39(d.sum) + '</b></span>';
+    } else {
+      colsEl.innerHTML = '<span class="one">' + fmtCD(c) + nameHTML('u', GREEN6) +
+        (dd < 0 ? ' − ' + fmtCD(-dd) : ' + ' + fmtCD(dd)) + nameHTML('w', VIOLET6) +
+        ' = <b style="color:' + AMBER + '">' + tri39(d.sum) + '</b></span>';
+    }
+    noteEl.textContent = state.note || '';
+    hintEl.textContent = '拖圖轉動空間' +
+      (state.drag.indexOf('plane') >= 0 ? '；拖平面本身讓它滑動' : '') +
+      (state.drag.indexOf('cu') >= 0 ? '；拖箭頭尖端改 c、d' : '') +
+      '，或改下方數字';
+    svg.style.touchAction = 'none';
+    svg.style.cursor = 'grab';
+    ctrlDefs.forEach(function(cfg){
+      var ctl = ctrlEls[cfg.key];
+      ctl.row.style.display = state.controls.indexOf(cfg.key) >= 0 ? '' : 'none';
+      var val = getVal(cfg.key);
+      ctl.slider.value = clamp(val, cfg.min, cfg.max);
+      ctl.pill.textContent = fmtCD(Math.round(val * 100) / 100);
+    });
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var g = el('g', {}, svg);
+    /* 地板（z = 0）與格線 */
+    poly3(g, [[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]],
+      { fill:'var(--ink)', 'fill-opacity':.045, stroke:'none' });
+    for (var i = -R; i <= R; i++){
+      if (!i) continue;
+      line3(g, [i,-R,0], [i,R,0], { stroke:'var(--grid)', 'stroke-width':1 });
+      line3(g, [-R,i,0], [R,i,0], { stroke:'var(--grid)', 'stroke-width':1 });
+    }
+    /* 立方體的邊（淡） */
+    var corners = [];
+    [-1,1].forEach(function(sx){ [-1,1].forEach(function(sy){
+      [-1,1].forEach(function(sz){ corners.push([sx*R, sy*R, sz*R]); });
+    }); });
+    for (var ci = 0; ci < 8; ci++) for (var ck = ci + 1; ck < 8; ck++){
+      var diff = 0;
+      for (var j = 0; j < 3; j++) if (corners[ci][j] !== corners[ck][j]) diff++;
+      if (diff === 1)
+        line3(g, corners[ci], corners[ck],
+          { stroke:'var(--grid)', 'stroke-width':1.2, opacity:.8 });
+    }
+    /* 集合底圖 */
+    lastPolyScreen = null;
+    if (state.kind === 'all')
+      poly3(g, [[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]],
+        { fill:BLUE38, 'fill-opacity':.10, stroke:'none' });
+    if (state.kind === 'plane' && (state.eq[0] || state.eq[1] || state.eq[2])){
+      var pp = planePoly11(state.eq, R);
+      if (pp){
+        poly3(g, pp, { fill:BLUE38, 'fill-opacity':.28, stroke:BLUE38,
+          'stroke-width':2.5, 'stroke-linejoin':'round' });
+        lastPolyScreen = pp.map(proj);
+      }
+    }
+    if (state.kind === 'line'){
+      var e = state.dir, at = state.at, T = 2.1;
+      line3(g,
+        [at[0]-T*e[0], at[1]-T*e[1], at[2]-T*e[2]],
+        [at[0]+T*e[0], at[1]+T*e[1], at[2]+T*e[2]],
+        { stroke:BLUE38, 'stroke-width':6, 'stroke-linecap':'round', opacity:.85 });
+      var ap = proj(at);
+      el('circle', {cx:ap[0], cy:ap[1], r:7, fill:BLUE38,
+        stroke:'var(--plane)', 'stroke-width':2.5}, g);
+    }
+    if (state.kind === 'zero'){
+      var zp = proj([0, 0, 0]);
+      el('circle', {cx:zp[0], cy:zp[1], r:16, fill:'none', stroke:BLUE38,
+        'stroke-width':4}, g);
+    }
+    /* 座標軸 */
+    var axisNames = ['x', 'y', 'z'];
+    for (var aj = 0; aj < 3; aj++){
+      var from = [0,0,0], to = [0,0,0];
+      from[aj] = -R; to[aj] = R + .5;
+      line3(g, from, to, { stroke:AXC11[aj], 'stroke-width':3.5,
+        'stroke-linecap':'round', opacity:.9 });
+      var tip = proj(to);
+      var t = el('text', {x:tip[0]+6, y:tip[1]+6, 'class':'axis-name',
+        fill:AXC11[aj]}, g);
+      t.textContent = axisNames[aj];
+    }
+    /* 目標環 */
+    (state.targets || []).forEach(function(q){
+      var s = proj(q);
+      el('circle', {cx:s[0], cy:s[1], r:17, fill:'none', stroke:AMBER,
+        'stroke-width':3.5, 'stroke-dasharray':'5 5'}, g);
+      var tg = el('text', {x:s[0]+22, y:s[1]-18, 'class':'pt-label', fill:AMBER}, g);
+      tg.textContent = tri39(q);
+    });
+    /* 原點標記 */
+    var op = proj([0, 0, 0]);
+    el('circle', {cx:op[0], cy:op[1], r:5, fill:'var(--ink)'}, g);
+    if (state.extra)
+      arrow3(g, [0,0,0], state.extra, '#c0398a', 5.5, tri39(state.extra));
+    if (state.show.w) arrow3(g, [0,0,0], w, VIOLET6, 4.5,
+      'w ' + tri39(w), state.dimUW ? .45 : 1, false, -118, 26);
+    if (state.show.u) arrow3(g, [0,0,0], u, GREEN6, 4.5,
+      'u ' + tri39(u), state.dimUW ? .45 : 1, false, 14, -26);
+    if (state.show.cu) arrow3(g, [0,0,0], d.cu, GREEN6, 6.5, combo39Name(c, 0));
+    if (state.show.dw) arrow3(g, d.cu, d.sum, VIOLET6, 6, combo39Name(0, dd));
+    if (state.show.sum){
+      arrow3(g, [0,0,0], d.sum, AMBER, 6.5,
+        combo39Name(c, dd) + ' ' + tri39(d.sum), null, false, 16, 30);
+      var sp = proj(d.sum);
+      el('circle', {cx:sp[0], cy:sp[1], r:19, fill:'none',
+        stroke: d.ok ? 'var(--good)' : 'var(--bad)', 'stroke-width':4}, g);
+    }
+
+    if (state.readoutText != null) readoutEl.innerHTML = state.readoutText;
+    else if (state.kind === 'plane'){
+      readoutEl.innerHTML =
+        '<p>' + nameHTML('u', GREEN6) + ' 代入左邊得到 <b>' + fmtCD(d.fu) + '</b>；' +
+        nameHTML('w', VIOLET6) + ' 得到 <b>' + fmtCD(d.fw) + '</b>。</p>' +
+        '<p><b style="color:' + AMBER + '">' + combo39Name(c, dd) + ' = ' +
+        tri39(d.sum) + '</b> 代入左邊得到 <b>' + fmtCD(d.fs) + '</b>，平面需要 ' +
+        fmtCD(state.eq[3]) + '：' +
+        (d.ok ? '<b style="color:var(--good)">在平面上 ✓</b>'
+              : '<b style="color:var(--bad)">不在平面上 ✗</b>') + '</p>';
+    } else if (state.kind === 'line'){
+      readoutEl.innerHTML =
+        '<p><b style="color:' + AMBER + '">' + combo39Name(c, dd) + ' = ' +
+        tri39(d.sum) + '</b>：' +
+        (d.ok ? '<b style="color:var(--good)">在直線上 ✓</b>'
+              : '<b style="color:var(--bad)">不在直線上 ✗</b>') + '</p>';
+    } else {
+      readoutEl.innerHTML = '<p><b style="color:' + AMBER + '">' +
+        combo39Name(c, dd) + ' = ' + tri39(d.sum) + '</b>：' +
+        (d.ok ? '<b style="color:var(--good)">在裡面 ✓</b>'
+              : '<b style="color:var(--bad)">在外面 ✗</b>') + '</p>';
+    }
+  }
+
+  /* 拖曳：轉動空間／滑動平面／拖尖端改 c、d */
+  function pointInPoly39(x, y, poly){
+    var inside = false;
+    for (var i = 0, k = poly.length - 1; i < poly.length; k = i++){
+      var xi = poly[i][0], yi = poly[i][1], xk = poly[k][0], yk = poly[k][1];
+      if ((yi > y) !== (yk > y) &&
+          x < (xk - xi) * (y - yi) / (yk - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  svg.addEventListener('pointerdown', function(ev){
+    ev.preventDefault(); svg.setPointerCapture(ev.pointerId);
+    var rect = svg.getBoundingClientRect();
+    function toSvg(e){
+      return [(e.clientX - rect.left) * 640 / rect.width,
+              (e.clientY - rect.top) * 480 / rect.height];
+    }
+    var start = toSvg(ev), startView = { yaw: state.view.yaw, pitch: state.view.pitch };
+    var d0 = derived();
+    var cuS = proj(d0.cu), sumS = proj(d0.sum);
+    var mode = 'rotate';
+    if (state.drag.indexOf('cu') >= 0 && state.show.cu &&
+        Math.hypot(start[0]-cuS[0], start[1]-cuS[1]) < 34) mode = 'cu';
+    else if (state.drag.indexOf('dw') >= 0 && state.show.sum &&
+        Math.hypot(start[0]-sumS[0], start[1]-sumS[1]) < 34) mode = 'dw';
+    else if (state.drag.indexOf('plane') >= 0 && state.kind === 'plane' &&
+        lastPolyScreen && pointInPoly39(start[0], start[1], lastPolyScreen))
+      mode = 'plane';
+    var startK = state.eq[3], startC = state.c, startD = state.d;
+    var basis = basis39(state.view);
+    function screenVec(v){
+      return [SCALE39 * (v[0]*basis[0][0] + v[1]*basis[1][0] + v[2]*basis[2][0]),
+              SCALE39 * (v[0]*basis[0][1] + v[1]*basis[1][1] + v[2]*basis[2][1])];
+    }
+    var uS = screenVec(state.u), wS = screenVec(state.w);
+    var nS = screenVec(state.eq.slice(0, 3));
+    var nLen2 = state.eq[0]*state.eq[0] + state.eq[1]*state.eq[1] +
+      state.eq[2]*state.eq[2];
+    function snapCD(val){ return clamp(Math.round(val * 2) / 2, -3, 3); }
+    function move(e){
+      var cur = toSvg(e), dx = cur[0] - start[0], dy = cur[1] - start[1];
+      if (mode === 'rotate'){
+        state.view = {
+          yaw: startView.yaw + dx * .35,
+          pitch: clamp(startView.pitch + dy * .3, 2, 90)
+        };
+        render();
+      } else if (mode === 'plane'){
+        var vx = nS[0] / nLen2, vy = nS[1] / nLen2;
+        var denom = vx*vx + vy*vy;
+        if (denom > 1e-6){
+          var eq = state.eq.slice();
+          eq[3] = clamp(startK + Math.round((dx*vx + dy*vy) / denom), -8, 8);
+          setLive({ eq: eq }, ['k']);
+        }
+      } else if (mode === 'cu'){
+        var den = uS[0]*uS[0] + uS[1]*uS[1];
+        if (den) set({ c: snapCD(startC + (dx*uS[0] + dy*uS[1]) / den) });
+      } else if (mode === 'dw'){
+        var den2 = wS[0]*wS[0] + wS[1]*wS[1];
+        if (den2) set({ d: snapCD(startD + (dx*wS[0] + dy*wS[1]) / den2) });
+      }
+    }
+    function up(){
+      svg.removeEventListener('pointermove', move);
+      svg.removeEventListener('pointerup', up);
+      svg.removeEventListener('pointercancel', up);
+    }
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+  });
+
+  var api = { state: state, render: render, set: set, setLive: setLive,
+              derived: derived, inSet: inSet };
+  render();
+  return api;
+}
+
+/* ---- 主圖 ---- */
+var mainSpace39 = createSub39(document.getElementById('mainSpace39'), {
+  u: [1, 0, -1], w: [0, 2, -2], controls: ['c', 'd'], drag: ['plane', 'cu', 'dw']
+});
+function setStep39(cfg){
+  var s = mainSpace39.state;
+  s.kind = 'plane'; s.eq = [1, 1, 1, 0];
+  s.dir = [2, 1, -1]; s.at = [0, 0, 0];
+  s.u = [1, 0, -1]; s.w = [0, 2, -2]; s.c = 1; s.d = 1;
+  s.show = { u: true, w: true, cu: true, dw: true, sum: true };
+  s.dimUW = true; s.expr = 'combo'; s.targets = []; s.extra = null;
+  s.view = { yaw: 30, pitch: 24 };
+  s.note = ''; s.readoutText = null;
+  s.controls = ['c', 'd']; s.drag = ['plane', 'cu', 'dw'];
+  mainSpace39.set(cfg || {});
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS39 = [
+  { kicker: '第 1 步 · 從平面到空間', title: '從平面到空間：多一種子空間',
+    body: '<p>上一章在平面裡找到三種子空間：<b>只有零向量</b>、<b>每條通過原點的直線</b>、<b>整個平面</b>。</p>' +
+      '<p>現在搬到空間 <span class="math">R³</span>：向量有三個數字 <span class="math">x</span>、<span class="math">y</span>、<span class="math">z</span>。檢驗法完全一樣：在集合裡挑 <span class="math">u</span> 和 <span class="math">w</span>，每個和、每個倍數都必須留在裡面。</p>' +
+      '<p>先看最大的：整個 <span class="math">R³</span>。空間中兩支箭頭相加，和還是空間中的箭頭，所以 <span class="math">R³</span> 是它自己的子空間。</p>' +
+      '<div class="try"><b>空間多了一種可能：</b>一張平坦的平面，通過原點。第十一章的平面 <span class="math">x + y + z = 3</span> 把右邊滑到 0，就會通過原點——它會是子空間嗎？</div>',
+    presets: [
+      ['整個 R³', function(){ setStep39({ kind: 'all', u: [2, 1, 0], w: [-1, 1, 2],
+        note: 'R³：三個數字的向量，全部都在裡面' }); }],
+      ['只有零向量', function(){ setStep39({ kind: 'zero', u: [0, 0, 0], w: [0, 0, 0],
+        note: '平面的子空間之一：只有零向量' }); }],
+      ['通過原點的直線', function(){ setStep39({ kind: 'line',
+        u: [2, 1, -1], w: [-2, -1, 1], note: '平面的子空間之二：通過原點的直線' }); }],
+      ['通過原點的平面（新）', function(){ setStep39({
+        note: '空間多出來的：通過原點的平面 x + y + z = 0' }); }]],
+    apply: function(){ setStep39({ kind: 'all', u: [2, 1, 0], w: [-1, 1, 2],
+      note: '檢驗法不變：每個和、每個倍數都留在裡面嗎？' }); } },
+  { kicker: '第 2 步 · 檢驗 1', title: '通過原點的平面：x + y + z = 0',
+    body: '<p>檢驗第一個集合：平面 <span class="math">x + y + z = 0</span>。右邊是 0，所以它<b>通過原點</b>（第十一章那張 <span class="math">x + y + z = 3</span> 滑到右邊 0，就是它）。</p>' +
+      '<p>平面上的一支向量：<span class="math">u = (1, 0, −1)</span>。檢查：<span class="math">1 + 0 − 1 = 0</span> ✓。另一支：<span class="math">w = (0, 2, −2)</span>，<span class="math">0 + 2 − 2 = 0</span> ✓。</p>' +
+      '<p>相加：<span class="math">(1 + 0, 0 + 2, −1 + (−2)) = (1, 2, −3)</span>。圖上 <span class="math">w</span> 從 <span class="math">u</span> 的尖端接著走，和停在 <span class="math">(1, 2, −3)</span>。代入：<span class="math">1 + 2 − 3 = 0</span>——在平面上，圓圈變綠。</p>' +
+      '<p>再看倍數：<span class="math">2u = (2, 0, −2)</span>，<span class="math">2 + 0 − 2 = 0</span>；<span class="math">−u = (−1, 0, 1)</span>，還是 0；<span class="math">0u</span> 是零向量，也在平面上。</p>',
+    presets: [
+      ['u 和 w 在平面上', function(){ setStep39({ expr: 'uw', dimUW: false,
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: 'u = (1, 0, −1)、w = (0, 2, −2)：代入都得到 0' }); }],
+      ['u + w = (1, 2, −3)', function(){ setStep39({ note: '1 + 2 − 3 = 0：在平面上 ✓' }); }],
+      ['2u = (2, 0, −2)', function(){ setStep39({ c: 2, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '2 + 0 − 2 = 0：在平面上' }); }],
+      ['−u = (−1, 0, 1)', function(){ setStep39({ c: -1, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '同一張平面，指向反方向' }); }],
+      ['0u = 零向量', function(){ setStep39({ c: 0, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '零向量也在平面上' }); }]],
+    apply: function(){ setStep39({ expr: 'uw', dimUW: false,
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '檢驗 1：平面 x + y + z = 0，右邊 0，通過原點' }); } },
+  { kicker: '第 3 步 · 為什麼永遠成立', title: '為什麼每個檢驗都通過？',
+    body: '<p>理由和平面裡一模一樣。這張平面上的每個向量，代入 <span class="math">x + y + z</span> 都得到 0。</p>' +
+      '<p>兩個向量相加時，三個數字各自相加，所以它們「給出的數字」也相加：和給出 <span class="math">0 + 0 = 0</span>。乘以任意數字 <span class="math">c</span>，給出 <span class="math">c · 0 = 0</span>，還是 0。</p>' +
+      '<p>看圖：<span class="math">u</span> 和 <span class="math">w</span> 在平面上滑到任何位置（按按鈕移動它們），和永遠不離開平面。</p>' +
+      '<div class="try"><b>結論：<span class="math">x + y + z = 0</span> 是 <span class="math">R³</span> 的子空間。</b>和高中接起來：高中寫平面方程式，右邊那個常數是不是 0，就決定了平面過不過原點——在這裡，那就是子空間的門票。</div>',
+    presets: [
+      ['u 滑到 (2, −1, −1)', function(){ setStep39({ u: [2, -1, -1],
+        note: 'u 在平面上任何位置，代入都是 0' }); }],
+      ['w 滑到 (−1, 2, −1)', function(){ setStep39({ u: [2, -1, -1], w: [-1, 2, -1],
+        note: 'w 也一樣：代入得到 0' }); }],
+      ['u 滑到 (1, 1, −2)', function(){ setStep39({ u: [1, 1, -2], w: [-1, 2, -1],
+        note: '和還是給出 0 + 0，永遠不離開' }); }],
+      ['回到 u、w', function(){ setStep39({ note: 'x + y + z = 0 是 R³ 的子空間' }); }]],
+    apply: function(){ setStep39({
+      controls: ['c', 'd', 'u0', 'u1', 'u2', 'w0', 'w1', 'w2'],
+      note: 'u 給出 0、w 給出 0：和給出 0 + 0，倍數給出 c · 0' }); } },
+  { kicker: '第 4 步 · 檢驗 2', title: '另一張通過原點的平面：x + 2y + z = 0',
+    body: '<p>再來一張通過原點的平面：<span class="math">x + 2y + z = 0</span>。平面傾斜到新位置，<span class="math">u</span> 和 <span class="math">w</span> 跟著移動。</p>' +
+      '<p>現在 <span class="math">u = (2, −1, 0)</span>：<span class="math">2 − 2 + 0 = 0</span>。<span class="math">w = (−1, 2, −3)</span>：<span class="math">−1 + 4 − 3 = 0</span>。這兩支你見過：它們是第十四章講義矩陣的第 1、2 行，而這張平面就是它們躺著的那張平坦薄片。</p>' +
+      '<p>和是 <span class="math">(1, 1, −3)</span>：<span class="math">1 + 2 − 3 = 0</span>，在平面上。<span class="math">−w = (1, −2, 3)</span>：<span class="math">1 − 4 + 3 = 0</span>。</p>' +
+      '<div class="try"><b>每張通過原點的平面都是子空間。</b>理由永遠相同：每個向量給出 0，所以和與倍數都給出 0。</div>',
+    presets: [
+      ['u、w 在新平面上', function(){ setStep39({ eq: [1, 2, 1, 0],
+        u: [2, -1, 0], w: [-1, 2, -3], expr: 'uw', dimUW: false,
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: 'u = (2, −1, 0)、w = (−1, 2, −3)：代入都得到 0' }); }],
+      ['u + w = (1, 1, −3)', function(){ setStep39({ eq: [1, 2, 1, 0],
+        u: [2, -1, 0], w: [-1, 2, -3], note: '1 + 2 − 3 = 0：在平面上 ✓' }); }],
+      ['−w = (1, −2, 3)', function(){ setStep39({ eq: [1, 2, 1, 0],
+        u: [2, -1, 0], w: [-1, 2, -3], c: 0, d: -1,
+        show: { u: false, w: true, cu: false, dw: false, sum: true },
+        note: '1 − 4 + 3 = 0' }); }]],
+    apply: function(){ setStep39({ eq: [1, 2, 1, 0],
+      u: [2, -1, 0], w: [-1, 2, -3], expr: 'uw', dimUW: false,
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '檢驗 2：平面 x + 2y + z = 0' }); } },
+  { kicker: '第 5 步 · 小測驗', title: '小測驗：相加，再代入',
+    body: '<p>在平面 <span class="math">2x − y + z = 0</span> 上，<span class="math">u = (1, 2, 0)</span>、<span class="math">w = (0, 1, 1)</span>。把它們相加，再把和代入 <span class="math">2x − y + z</span>。</p>' +
+      '<p class="math" style="font-size:1.15rem">u + w = (<input class="blank" id="q1_39a" inputmode="numeric" aria-label="u 加 w 的第 1 個數">, <input class="blank" id="q1_39b" inputmode="numeric" aria-label="u 加 w 的第 2 個數">, <input class="blank" id="q1_39c" inputmode="numeric" aria-label="u 加 w 的第 3 個數">)</p>' +
+      '<p class="math" style="font-size:1.15rem">2·1 − 3 + 1 = <input class="blank" id="q1_39d" inputmode="numeric" aria-label="代入左邊的結果"></p>' +
+      '<div class="action-row"><button class="btn" id="q1_39Check" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q1_39Feedback"></div>',
+    apply: function(){
+      setStep39({ eq: [2, -1, 1, 0], u: [1, 2, 0], w: [0, 1, 1],
+        expr: 'uw', dimUW: false, view: { yaw: -30, pitch: 24 },
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        controls: [], drag: [],
+        note: '先算 u + w，再代入 2x − y + z',
+        readoutText: '<p>三個數字各自相加。然後把和代入左邊 <span class="math">2x − y + z</span>。</p>' });
+      document.getElementById('q1_39Check').addEventListener('click', function(){
+        var fb = document.getElementById('q1_39Feedback');
+        var a = readBlank('q1_39a'), b = readBlank('q1_39b'),
+            cc = readBlank('q1_39c'), dd = readBlank('q1_39d');
+        var okSum = a === 1 && b === 3 && cc === 1, okVal = dd === 0;
+        if (okSum && okVal){
+          fb.className = 'feedback show ok';
+          fb.innerHTML = '答對了 ✓ <span class="math">1 + 0</span>、<span class="math">2 + 1</span>、<span class="math">0 + 1</span>；代入得到 0，正是這張平面需要的：和在平面上。';
+          mainSpace39.set({ show: { cu: true, dw: true, sum: true },
+            expr: 'combo', readoutText: null,
+            note: 'u + w = (1, 3, 1)：代入得到 0，在平面上 ✓' });
+        } else {
+          fb.className = 'feedback show no';
+          fb.innerHTML = !okSum
+            ? '還不對。第 1 個數：<span class="math">1 + 0</span>；第 2 個：<span class="math">2 + 1</span>；第 3 個：<span class="math">0 + 1</span>。'
+            : '和算對了。再代入：<span class="math">2 − 3</span> 是 <span class="math">−1</span>，然後加上 <span class="math">1</span>。';
+        }
+      });
+    } },
+  { kicker: '第 6 步 · 檢驗 3', title: '錯過原點的平面：x + y + z = 3',
+    body: '<p>現在一張錯過原點的平面：<span class="math">x + y + z = 3</span>，第十一章的那一張。右邊是 3，它不通過原點。</p>' +
+      '<p><span class="math">u = (2, 1, 0)</span> 在平面上：<span class="math">2 + 1 + 0 = 3</span>。<span class="math">w = (2, 0, 1)</span>：<span class="math">2 + 0 + 1 = 3</span>。相加得到 <span class="math">(4, 1, 1)</span>，代入：<span class="math">4 + 1 + 1 = 6</span>，不是 3。和離開了平面，圓圈變紅。</p>' +
+      '<p>每個向量給出 3，所以和給出 <span class="math">3 + 3 = 6</span>。倍數也失敗：<span class="math">2u = (4, 2, 0)</span> 給出 6；<span class="math">0u</span> 是零向量，給出 0，不是 3——零向量根本不在這張平面上。</p>' +
+      '<div class="warn"><b>結論：<span class="math">x + y + z = 3</span> 不是子空間。</b>一次失敗就夠了。</div>',
+    presets: [
+      ['u、w 在平面上', function(){ setStep39({ eq: [1, 1, 1, 3],
+        u: [2, 1, 0], w: [2, 0, 1], expr: 'uw', dimUW: false,
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: '右邊 3：錯過原點' }); }],
+      ['u + w = (4, 1, 1)：給出 6', function(){ setStep39({ eq: [1, 1, 1, 3],
+        u: [2, 1, 0], w: [2, 0, 1], note: 'u 給出 3、w 給出 3：和給出 3 + 3 = 6 ✗' }); }],
+      ['2u = (4, 2, 0)：給出 6', function(){ setStep39({ eq: [1, 1, 1, 3],
+        u: [2, 1, 0], w: [2, 0, 1], c: 2, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '倍數也離開平面' }); }],
+      ['0u = 零向量：不在平面上', function(){ setStep39({ eq: [1, 1, 1, 3],
+        u: [2, 1, 0], w: [2, 0, 1], c: 0, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '(0, 0, 0) 代入得到 0，不是 3' }); }]],
+    apply: function(){ setStep39({ eq: [1, 1, 1, 3],
+      u: [2, 1, 0], w: [2, 0, 1], expr: 'uw', dimUW: false,
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '檢驗 3：平面 x + y + z = 3' }); } },
+  { kicker: '第 7 步 · 快速檢驗', title: '快速檢驗：先找原點',
+    body: '<p>快速檢驗在空間裡也成立：每個子空間都裝著零向量，因為 <span class="math">0</span> 乘以它的任何向量都是零向量，而那必須留在裡面。所以錯過原點的平面，永遠不可能是子空間。</p>' +
+      '<p>看平面滑動時檢驗怎麼變（按按鈕，或拖平面本身）：右邊是 1，和給出 2，不是 1，離開；右邊是 0，平面通過原點，和留在平面上；右邊是 −1，和給出 −2，又離開。</p>' +
+      '<div class="try"><b>平面是子空間，恰好就是它通過原點的時候</b>（右邊是 0）。</div>',
+    presets: [
+      ['右邊 3：離開', function(){ setStep39({ eq: [1, 1, 1, 3],
+        u: [2, 1, 0], w: [2, 0, 1], controls: ['k', 'c', 'd'],
+        note: 'x + y + z = 3：和給出 6，不是 3' }); }],
+      ['右邊 1：離開', function(){ setStep39({ eq: [1, 1, 1, 1],
+        u: [0, 1, 0], w: [0, 0, 1], controls: ['k', 'c', 'd'],
+        note: '右邊 1：和給出 2，不是 1' }); }],
+      ['右邊 0：通過原點 ✓', function(){ setStep39({ eq: [1, 1, 1, 0],
+        u: [-1, 1, 0], w: [-1, 0, 1], controls: ['k', 'c', 'd'],
+        note: '右邊 0：通過原點，和留在平面上' }); }],
+      ['右邊 −1：又離開', function(){ setStep39({ eq: [1, 1, 1, -1],
+        u: [-2, 1, 0], w: [-2, 0, 1], controls: ['k', 'c', 'd'],
+        note: '右邊 −1：和給出 −2' }); }]],
+    apply: function(){ setStep39({ eq: [1, 1, 1, 3],
+      u: [2, 1, 0], w: [2, 0, 1], controls: ['k', 'c', 'd'],
+      note: '子空間必須裝著 (0, 0, 0)。拖平面看它滑動' }); } },
+  { kicker: '第 8 步 · 換你試試', title: '換你試試：把平面滑成子空間',
+    body: '<p>把平面滑到它成為子空間為止：拖平面本身，或改右邊的數字 <span class="math">k</span>。</p>' +
+      '<div class="action-row"><button class="btn" id="q2_39Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q2_39Hint" type="button">提示</button>' +
+      '<button class="btn ghost" id="q2_39Ans" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q2_39Feedback"></div>',
+    apply: function(){
+      setStep39({ eq: [1, 2, -1, 4], u: [2, 2, 2], w: [0, 1, -2],
+        controls: ['k'], drag: ['plane'],
+        note: '平面 x + 2y − z = 4：滑到它成為子空間' });
+      function msg(){
+        var kk = mainSpace39.state.eq[3];
+        if (kk === 0) return { ok: true,
+          html: '答對了 ✓ 右邊是 0：平面 <span class="math">x + 2y − z = 0</span> 通過原點，每個和都留在它上面。' };
+        return { ok: false,
+          html: '還沒到。右邊是 ' + fmt(kk) + '：平面錯過 (0, 0, 0)。(0, 0, 0) 代入得到多少？' };
+      }
+      document.getElementById('q2_39Check').addEventListener('click', function(){
+        var fb = document.getElementById('q2_39Feedback'), r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = r.html;
+      });
+      document.getElementById('q2_39Hint').addEventListener('click', function(){
+        var fb = document.getElementById('q2_39Feedback');
+        fb.className = 'feedback show no';
+        fb.innerHTML = '子空間要裝著零向量。平面通過原點時，右邊的數字是多少？';
+      });
+      document.getElementById('q2_39Ans').addEventListener('click', function(){
+        mainSpace39.setLive({ eq: [1, 2, -1, 0] }, ['k']);
+        var fb = document.getElementById('q2_39Feedback');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = msg().html;
+      });
+    } },
+  { kicker: '第 9 步 · 檢驗 4', title: '通過原點的直線：t·(2, 1, −1)',
+    body: '<p>平面不是空間裡唯一的平坦東西。取一支向量的每個倍數：<span class="math">t·(2, 1, −1)</span>。那是一條通過原點的直線（高中寫的參數式，就是這個意思）。</p>' +
+      '<p><span class="math">u</span> 是它的一倍，就是向量自己：<span class="math">(2, 1, −1)</span>。<span class="math">w</span> 是負兩倍：<span class="math">−2·(2, 1, −1) = (−4, −2, 2)</span>。和是 <span class="math">(−2, −1, 1)</span>，正好是負一倍——還在直線上。</p>' +
+      '<p><span class="math">2u</span> 是兩倍，也在直線上。倍數加倍數還是倍數，倍數的倍數還是倍數。</p>' +
+      '<div class="try"><b>每條通過原點的直線都是 <span class="math">R³</span> 的子空間。</b></div>',
+    presets: [
+      ['u 和 w 在直線上', function(){ setStep39({ kind: 'line',
+        u: [2, 1, -1], w: [-4, -2, 2], expr: 'uw', dimUW: false,
+        view: { yaw: -15, pitch: 24 },
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: 'u = 1 倍，w = −2 倍' }); }],
+      ['u + w = (−2, −1, 1)', function(){ setStep39({ kind: 'line',
+        u: [2, 1, -1], w: [-4, -2, 2], view: { yaw: -15, pitch: 24 },
+        note: '和是 −1 倍：還在直線上 ✓' }); }],
+      ['2u = (4, 2, −2)', function(){ setStep39({ kind: 'line',
+        u: [2, 1, -1], w: [-4, -2, 2], c: 2, d: 0, expr: 'cu',
+        view: { yaw: -15, pitch: 24 },
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '兩倍：還在直線上' }); }]],
+    apply: function(){ setStep39({ kind: 'line',
+      u: [2, 1, -1], w: [-4, -2, 2], expr: 'uw', dimUW: false,
+      view: { yaw: -15, pitch: 24 },
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '檢驗 4：直線 t·(2, 1, −1)，通過原點' }); } },
+  { kicker: '第 10 步 · 檢驗 5', title: '錯過原點的直線',
+    body: '<p>現在把同一條直線往上搬，讓它從 <span class="math">(0, 0, 2)</span> 出發，而不是原點：每個點都是 <span class="math">(0, 0, 2) + t·(2, 1, −1)</span>。</p>' +
+      '<p><span class="math">u = (2, 1, 1)</span>（<span class="math">t = 1</span>）、<span class="math">w = (−2, −1, 3)</span>（<span class="math">t = −1</span>）。和是 <span class="math">(0, 0, 4)</span>。它在直線上嗎？第一個數字是 0，所以 <span class="math">t</span> 必須是 0，那個點就會是 <span class="math">(0, 0, 2)</span>，不是 <span class="math">(0, 0, 4)</span>。不在直線上。</p>' +
+      '<p>而且這條直線永遠不通過零向量。</p>' +
+      '<div class="warn"><b>錯過原點的直線不是子空間。</b>易錯提醒：直線的方向沒問題，問題在它不裝零向量。</div>',
+    presets: [
+      ['u 和 w 在直線上', function(){ setStep39({ kind: 'line', at: [0, 0, 2],
+        u: [2, 1, 1], w: [-2, -1, 3], expr: 'uw', dimUW: false,
+        view: { yaw: -15, pitch: 24 },
+        show: { u: true, w: true, cu: false, dw: false, sum: false },
+        note: '起點 (0, 0, 2)：直線錯過原點' }); }],
+      ['u + w = (0, 0, 4)：不在線上', function(){ setStep39({ kind: 'line',
+        at: [0, 0, 2], u: [2, 1, 1], w: [-2, -1, 3],
+        view: { yaw: -15, pitch: 24 },
+        note: '第一個數字 0 → t = 0 → 點會是 (0, 0, 2)，不是 (0, 0, 4) ✗' }); }]],
+    apply: function(){ setStep39({ kind: 'line', at: [0, 0, 2],
+      u: [2, 1, 1], w: [-2, -1, 3], expr: 'uw', dimUW: false,
+      view: { yaw: -15, pitch: 24 },
+      show: { u: true, w: true, cu: false, dw: false, sum: false },
+      note: '檢驗 5：直線 (0, 0, 2) + t·(2, 1, −1)' }); } },
+  { kicker: '第 11 步 · 換你試試', title: '換你試試：改直線的起點',
+    body: '<p>改起點（第一欄數字），直到這條直線成為子空間。金色圓圈標的是 <span class="math">(0, 0, 0)</span>。</p>' +
+      '<div class="action-row"><button class="btn" id="q3_39Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="q3_39Hint" type="button">提示</button>' +
+      '<button class="btn ghost" id="q3_39Ans" type="button">看答案</button></div>' +
+      '<div class="feedback" id="q3_39Feedback"></div>',
+    apply: function(){
+      setStep39({ kind: 'line', at: [0, 0, 2],
+        u: [2, 1, 1], w: [-2, -1, 3], view: { yaw: -15, pitch: 24 },
+        controls: ['p0', 'p1', 'p2'], drag: [], targets: [[0, 0, 0]],
+        note: '改起點，直到直線成為子空間' });
+      function msg(){
+        if (mainSpace39.inSet([0, 0, 0])) return { ok: true,
+          html: '答對了 ✓ 現在 (0, 0, 0) 在直線上，所以它是通過原點的直線：子空間。（起點放在 (0, 0, 0) 可以，放在 (2, 1, −1) 的任何倍數也可以。）' };
+        return { ok: false,
+          html: '還沒到。直線還是錯過 (0, 0, 0)。試試起點 (0, 0, 0)。' };
+      }
+      document.getElementById('q3_39Check').addEventListener('click', function(){
+        var fb = document.getElementById('q3_39Feedback'), r = msg();
+        fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+        fb.innerHTML = r.html;
+      });
+      document.getElementById('q3_39Hint').addEventListener('click', function(){
+        var fb = document.getElementById('q3_39Feedback');
+        fb.className = 'feedback show no';
+        fb.innerHTML = '子空間要裝著零向量：讓直線通過 (0, 0, 0)。';
+      });
+      document.getElementById('q3_39Ans').addEventListener('click', function(){
+        mainSpace39.setLive({ at: [0, 0, 0] }, ['p0', 'p1', 'p2']);
+        var fb = document.getElementById('q3_39Feedback');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = msg().html;
+      });
+    } },
+  { kicker: '第 12 步 · 最小與最大', title: '最小的和最大的子空間',
+    body: '<p>最小的和最大的，再來一次。</p>' +
+      '<p>只有零向量自己：<span class="math">0 + 0 = 0</span>，任何數字乘以 0 還是 0。不管 <span class="math">c</span>、<span class="math">d</span> 怎麼選，組合都停在原點。它是子空間。</p>' +
+      '<p>整個 <span class="math">R³</span>，裝著每個和、每個倍數。它是自己的子空間。</p>',
+    presets: [
+      ['只有零向量', function(){ setStep39({ kind: 'zero', u: [0, 0, 0], w: [0, 0, 0],
+        note: '0 + 0 = 0，c · 0 = 0：最小的子空間' }); }],
+      ['組合停在原點', function(){ setStep39({ kind: 'zero', u: [0, 0, 0], w: [0, 0, 0],
+        c: 3, d: -2, note: '不管 c、d 怎麼選，都停在原點。拖 c、d 試試' }); }],
+      ['整個 R³', function(){ setStep39({ kind: 'all', u: [2, 1, 0], w: [-1, 1, 2],
+        note: '整個空間：最大的子空間' }); }],
+      ['在空間裡隨便組合', function(){ setStep39({ kind: 'all',
+        u: [2, 1, 0], w: [-1, 1, 2], c: 2, d: -1,
+        note: 'R³ 是它自己的子空間' }); }]],
+    apply: function(){ setStep39({ kind: 'zero', u: [0, 0, 0], w: [0, 0, 0],
+      note: '最小的子空間：只有零向量' }); } },
+  { kicker: '第 13 步 · 全部清單', title: '空間的子空間，就這些',
+    body: '<p>所以，空間的子空間到底有哪些？<b>只有零向量</b>、<b>每條通過原點的直線</b>、<b>每張通過原點的平面</b>、<b>整個 <span class="math">R³</span></b>。還會有別的種類嗎？</p>' +
+      '<p>假設一個子空間裝著一支非零向量 <span class="math">u</span>。那它就裝著 <span class="math">u</span> 的每個倍數：整條直線。再加一支線外的 <span class="math">w</span>，它就裝著每個組合 <span class="math">cu + dw</span>：一整張通過原點的平面，就像第十四章那張平坦薄片。</p>' +
+      '<p>再加第三支平面外的向量（圖上粉紅色那支 <span class="math">(1, −1, 3)</span>，代入 <span class="math">x − y + z</span> 得到 5，不在平面上），組合就填滿整個空間，就像第十四章三行做到的那樣。</p>' +
+      '<div class="try"><b>點、線、平面，或全部。</b>沒有中間地帶。</div>',
+    presets: [
+      ['清單 1：只有零向量', function(){ setStep39({ kind: 'zero',
+        u: [0, 0, 0], w: [0, 0, 0], note: '清單 1：只有零向量' }); }],
+      ['清單 2：通過原點的直線', function(){ setStep39({ kind: 'line',
+        u: [2, 1, -1], w: [-2, -1, 1], c: 1.5, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: '清單 2：每條通過原點的直線。拖 c，倍數掃過整條線' }); }],
+      ['清單 3：通過原點的平面', function(){ setStep39({ eq: [1, -1, 1, 0],
+        u: [2, 1, -1], w: [0, 1, 1], note: '清單 3：每張通過原點的平面' }); }],
+      ['清單 4：整個 R³', function(){ setStep39({ kind: 'all',
+        u: [2, 1, -1], w: [0, 1, 1], note: '清單 4：整個 R³' }); }],
+      ['一支 u ≠ 0 → 整條線', function(){ setStep39({ kind: 'line',
+        u: [2, 1, -1], w: [-2, -1, 1], c: -1.5, d: 0, expr: 'cu',
+        show: { u: true, w: false, cu: false, dw: false, sum: true },
+        note: 'u ≠ 0 → 它的整條線都在子空間裡' }); }],
+      ['加線外的 w → 平面', function(){ setStep39({ eq: [1, -1, 1, 0],
+        u: [2, 1, -1], w: [0, 1, 1], c: -1, d: 2,
+        note: 'w 在線外 → 每個 cu + dw → 一張通過原點的平面' }); }],
+      ['加第三支 → 整個空間', function(){ setStep39({ kind: 'all',
+        u: [2, 1, -1], w: [0, 1, 1], extra: [1, -1, 3],
+        note: '第三支在平面外 → 組合填滿整個空間' }); }]],
+    apply: function(){ setStep39({ kind: 'zero', u: [0, 0, 0], w: [0, 0, 0],
+      note: '空間的子空間：還會有別的種類嗎？' }); } },
+  { kicker: '第 14 步 · 小測驗', title: '小測驗：哪個集合不是子空間？',
+    body: '<p>下面四個集合，哪一個<b>不是</b> <span class="math">R³</span> 的子空間？（圖上畫的是其中一個。）</p>' +
+      '<div class="opts" id="q4_39Opts">' +
+      '<button type="button" data-q4="0">1：平面 x + y + z = 0</button>' +
+      '<button type="button" data-q4="1">2：z 軸</button>' +
+      '<button type="button" data-q4="2">3：平面 z = 1</button>' +
+      '<button type="button" data-q4="3">4：整個 R³</button></div>' +
+      '<div class="feedback" id="q4_39Feedback"></div>',
+    presets: [
+      ['看 1：x + y + z = 0', function(){ setStep39({ controls: [], drag: [],
+        note: '平面 x + y + z = 0：通過原點嗎？' }); }],
+      ['看 2：z 軸', function(){ setStep39({ kind: 'line', dir: [0, 0, 1],
+        u: [0, 0, 2], w: [0, 0, -1], controls: [], drag: [],
+        note: 'z 軸：(0, 0, 1) 的每個倍數' }); }],
+      ['看 3：z = 1', function(){ setStep39({ eq: [0, 0, 1, 1],
+        u: [2, 0, 1], w: [0, 2, 1], controls: [], drag: [],
+        note: '平面 z = 1：通過原點嗎？' }); }],
+      ['看 4：整個 R³', function(){ setStep39({ kind: 'all',
+        u: [2, 1, 0], w: [-1, 1, 2], controls: [], drag: [],
+        note: '整個空間' }); }]],
+    apply: function(){
+      setStep39({ eq: [0, 0, 1, 1], u: [2, 0, 1], w: [0, 2, 1],
+        controls: [], drag: [],
+        note: '四個集合，哪一個不是子空間？按按鈕逐個看' });
+      var whys = [
+        '還不對。右邊 0：它通過原點，而且是子空間。',
+        '還不對。z 軸是 (0, 0, 1) 的每個倍數：通過原點的直線，子空間。',
+        '答對了 ✓ <span class="math">z = 1</span> 錯過原點：(0, 0, 0) 代入得到 0，不是 1。而且 <span class="math">(0, 0, 1) + (0, 0, 1) = (0, 0, 2)</span> 離開了它。',
+        '還不對。整個空間裝著每個和、每個倍數：是它自己的子空間。'
+      ];
+      document.querySelectorAll('#q4_39Opts button').forEach(function(b){
+        b.addEventListener('click', function(){
+          var i = +b.dataset.q4, fb = document.getElementById('q4_39Feedback');
+          document.querySelectorAll('#q4_39Opts button').forEach(function(x){
+            x.classList.remove('right', 'wrong');
+          });
+          b.classList.add(i === 2 ? 'right' : 'wrong');
+          fb.className = 'feedback show ' + (i === 2 ? 'ok' : 'no');
+          fb.innerHTML = whys[i];
+        });
+      });
+    } }
+];
+var curStep39 = 0;
+var step39Dots = document.getElementById('step39Dots');
+STEPS39.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep39(i); });
+  step39Dots.appendChild(b);
+});
+function goStep39(i){
+  curStep39 = clamp(i, 0, STEPS39.length - 1);
+  var s = STEPS39[curStep39];
+  document.getElementById('step39Kicker').textContent = s.kicker;
+  document.getElementById('step39Title').textContent = s.title;
+  document.getElementById('step39Body').innerHTML = s.body;
+  var row = document.getElementById('preset39Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step39Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep39);
+  });
+  document.getElementById('step39Prev').disabled = curStep39 === 0;
+  document.getElementById('step39Next').textContent =
+    curStep39 === STEPS39.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step39Prev').addEventListener('click', function(){ goStep39(curStep39 - 1); });
+document.getElementById('step39Next').addEventListener('click', function(){
+  if (curStep39 === STEPS39.length - 1)
+    document.getElementById('summary39').scrollIntoView({ behavior: 'smooth' });
+  else goStep39(curStep39 + 1);
+});
+goStep39(0);
+
+/* ---- 章末練習第 1 組：是子空間嗎（原站 SETQ） ---- */
+grid37('sets39', [
+  { label: '<span>平面 <span class="math">x + y + z = 0</span></span>', ans: 'y',
+    why: '右邊 0：通過原點。和給出 0 + 0，倍數給出 c·0。' },
+  { label: '<span>平面 <span class="math">x + y + z = 1</span></span>', ans: 'n',
+    why: '(0, 0, 0) 代入得到 0，不是 1：沒有零向量。' },
+  { label: '<span>z 軸</span>', ans: 'y',
+    why: '(0, 0, 1) 的每個倍數：通過原點的直線。' },
+  { label: '<span>地板，<span class="math">z = 0</span></span>', ans: 'y',
+    why: '平面 0x + 0y + z = 0，通過原點。' },
+  { label: '<span>平面 <span class="math">z = 2</span></span>', ans: 'n',
+    why: '(0, 0, 2) + (0, 0, 2) = (0, 0, 4)：z 是 4，不是 2。' },
+  { label: '<span>每個倍數 <span class="math">t·(1, 2, 3)</span></span>', ans: 'y',
+    why: '通過原點的直線：倍數加倍數還是倍數。' },
+  { label: '<span>直線 <span class="math">(1, 0, 0) + t·(0, 1, 0)</span></span>', ans: 'n',
+    why: '每個點的 x 都是 1，所以 (0, 0, 0) 不在它上面。' },
+  { label: '<span>單獨一個點 <span class="math">(1, 1, 1)</span></span>', ans: 'n',
+    why: '2·(1, 1, 1) = (2, 2, 2)，不在裡面。' }
+], [['y', '是子空間'], ['n', '不是']], 'sets39');
+
+/* ---- 章末練習第 2 組：相加代入（原站 SUMQ）＋ 哪些平面是子空間 ---- */
+blankQuiz13('sums39', [
+  { label: '<span class="math">x + y + z = 0：u = (1, 2, −3)、w = (2, −1, −1)。u + w = ({0}, {1}, {2})，左邊得到 {3}</span>',
+    blanks: [3, 1, -4, 0],
+    why: 'u + w = (3, 1, −4)，代入得到 0。在平面上。',
+    hint: '三個數字各自相加。再把和代入方程式左邊。' },
+  { label: '<span class="math">2x − y + z = 0：u = (1, 2, 0)、w = (1, 3, 1)。u + w = ({0}, {1}, {2})，左邊得到 {3}</span>',
+    blanks: [2, 5, 1, 0],
+    why: 'u + w = (2, 5, 1)，代入得到 4 − 5 + 1 = 0。在平面上。',
+    hint: '三個數字各自相加。再把和代入方程式左邊。' },
+  { label: '<span class="math">x + y + z = 3：u = (1, 1, 1)、w = (3, 0, 0)。u + w = ({0}, {1}, {2})，左邊得到 {3}</span>',
+    blanks: [4, 1, 1, 6],
+    why: 'u + w = (4, 1, 1)，代入得到 6。這張平面需要 3：和離開了平面。',
+    hint: '三個數字各自相加。再把和代入方程式左邊。' },
+  { label: '<span class="math">x − z = 2：u = (2, 5, 0)、w = (3, −1, 1)。u + w = ({0}, {1}, {2})，左邊得到 {3}</span>',
+    blanks: [5, 4, -1, 6],
+    why: 'u + w = (5, 4, −1)，代入得到 5 − (−1) = 6。這張平面需要 2：和離開了平面。',
+    hint: '三個數字各自相加。再把和代入方程式左邊。' }
+], 'sums39_');
+textInputs29('#sums39 input');
+grid37('planes39', [
+  { label: '<span class="math">x + y + z = 0</span>', ans: 'y',
+    why: '右邊 0：通過原點。' },
+  { label: '<span class="math">2x − y + z = 0</span>', ans: 'y',
+    why: '右邊 0：通過原點。' },
+  { label: '<span class="math">x + y + z = 3</span>', ans: 'n',
+    why: '右邊 3：錯過原點，和給出兩倍的 3。' },
+  { label: '<span class="math">x − z = 2</span>', ans: 'n',
+    why: '右邊 2：錯過原點，和給出兩倍的 2。' }
+], [['y', '是子空間'], ['n', '不是']], 'planes39');
+
+/* ---- 章末練習第 3 組：用規則算（原站 RULEQ） ---- */
+blankQuiz13('rule39', [
+  { label: '<span><span class="math">u = (1, −2, 3)</span> 在一個子空間裡，所以 <span class="math">−2u = ({0}, {1}, {2})</span> 也在</span>',
+    blanks: [-2, 4, -6], why: 'u 的每個數字乘以 −2。',
+    hint: 'u 的三個數字都乘以 −2。' },
+  { label: '<span><span class="math">u = (1, 0, 2)</span>、<span class="math">w = (0, 1, 1)</span> 在裡面，所以 <span class="math">u + 2w = ({0}, {1}, {2})</span> 也在</span>',
+    blanks: [1, 2, 4], why: '2w = (0, 2, 2)；再加 u：(1, 0, 2) + (0, 2, 2) = (1, 2, 4)。',
+    hint: '先算 2w，再加 u。' },
+  { label: '<span><span class="math">x + 2y − z = k</span> 是子空間，恰好在 k = {0} 的時候</span>',
+    blanks: [0], why: '只有那時 (0, 0, 0) 才在它上面。',
+    hint: '把 (0, 0, 0) 代入 x + 2y − z。' },
+  { label: '<span>平面 <span class="math">3x + y + z = 5</span> 上每個向量都給出 5。u + w 給出 {0}，2u 給出 {1}</span>',
+    blanks: [10, 10], why: '5 + 5 = 10、2 · 5 = 10：兩個都離開平面。',
+    hint: '和給出兩者之和；2u 給出 u 給出的兩倍。' },
+  { label: '<span>在直線 <span class="math">t·(1, 2, 2)</span> 上，點 <span class="math">(3, 6, 6)</span> 的 t = {0}</span>',
+    blanks: [3], why: '3·(1, 2, 2) = (3, 6, 6)。',
+    hint: '什麼乘以 1 是 3？' }
+], 'rule39_');
+textInputs29('#rule39 input');
+
+/* ---- 章末練習第 4 組：親手做（原站 p-plane、p-reach） ---- */
+var HANDS39 = [
+  { task: '把平面變成一個<b>同時裝著金色點 (1, 0, 1) 和 (0, 1, 1) 的子空間</b>。改它的數字。',
+    start: { eq: [1, 1, 1, 2], u: [1, 1, 0], w: [0, 1, 1], c: 1, d: 1 },
+    controls: ['n0', 'n1', 'n2', 'k'], drag: ['plane'],
+    targets: [[1, 0, 1], [0, 1, 1]],
+    check: function(s){
+      return s.eq[3] === 0 && s.eq[0] + s.eq[2] === 0 &&
+        s.eq[1] + s.eq[2] === 0 && (s.eq[0] || s.eq[1] || s.eq[2]);
+    },
+    why: function(){
+      return '<span class="math">x + y − z = 0</span>（或它的任何倍數）：右邊 0，而且兩個點代入都得到 <span class="math">1 − 1 = 0</span>。';
+    },
+    hint: function(s){
+      if (s.eq[3] !== 0) return '子空間通過原點：先讓右邊的數字變成 0。';
+      return '(1, 0, 1) 代入得到 ' + fmt(s.eq[0] + s.eq[2]) +
+        '，(0, 1, 1) 得到 ' + fmt(s.eq[1] + s.eq[2]) +
+        '；兩個都要是 0。試試 z 前面放 −1。';
+    },
+    ans: { eq: [1, 1, -1, 0] } },
+  { task: '在平面 <span class="math">x + y + z = 0</span> 上，<span class="math">u = (1, −1, 0)</span>、<span class="math">w = (1, 0, −1)</span>。找 <span class="math">c</span> 和 <span class="math">d</span>，讓 <span class="math">cu + dw</span> 落在金色圓圈上。',
+    start: { eq: [1, 1, 1, 0], u: [1, -1, 0], w: [1, 0, -1], c: 1, d: 1 },
+    controls: ['c', 'd'], drag: ['cu', 'dw'],
+    targets: [[1, 2, -3]],
+    check: function(s, d){
+      return d.sum[0] === 1 && d.sum[1] === 2 && d.sum[2] === -3;
+    },
+    why: function(){
+      return '<span class="math">c = −2、d = 3</span>：−2·(1, −1, 0) + 3·(1, 0, −1) = (1, 2, −3)。';
+    },
+    hint: function(s, d){
+      return '現在 cu + dw = ' + tri39(d.sum) +
+        '。中間的數字是 −c，最下面的數字是 −d：從圓圈的數字讀出 c 和 d。';
+    },
+    ans: { c: -2, d: 3 } }
+];
+var hands39Idx = 0;
+var handsSpace39 = createSub39(document.getElementById('handsSpace39'), {
+  u: [1, 1, 0], w: [0, 1, 1], controls: ['n0', 'n1', 'n2', 'k'], drag: ['plane']
+});
+function loadHands39(i){
+  hands39Idx = i;
+  var h = HANDS39[i];
+  document.getElementById('hands39Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands39Feedback').className = 'feedback';
+  document.getElementById('hands39Next').hidden = true;
+  var s = handsSpace39.state;
+  s.kind = 'plane'; s.dir = [2, 1, -1]; s.at = [0, 0, 0];
+  s.dimUW = true; s.expr = 'combo'; s.extra = null;
+  s.show = { u: true, w: true, cu: true, dw: true, sum: true };
+  s.view = { yaw: 30, pitch: 24 };
+  s.note = ''; s.readoutText = null;
+  handsSpace39.set({ eq: h.start.eq.slice(),
+    u: h.start.u.slice(), w: h.start.w.slice(),
+    c: h.start.c, d: h.start.d,
+    controls: h.controls, drag: h.drag, targets: h.targets });
+}
+function handsMsg39(){
+  var h = HANDS39[hands39Idx], s = handsSpace39.state;
+  var d = handsSpace39.derived(), ok = h.check(s, d);
+  return { ok: ok, hint: h.hint(s, d),
+    html: ok ? '答對了 ✓ ' + h.why(s, d) +
+        (hands39Idx === HANDS39.length - 1 ? '兩題都做完了。' : '')
+      : '還沒到。' + h.hint(s, d) };
+}
+document.getElementById('hands39Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands39Feedback'), r = handsMsg39();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands39Idx < HANDS39.length - 1)
+    document.getElementById('hands39Next').hidden = false;
+});
+document.getElementById('hands39HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands39Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg39().hint;
+});
+document.getElementById('hands39Ans').addEventListener('click', function(){
+  var h = HANDS39[hands39Idx], fb = document.getElementById('hands39Feedback');
+  if (h.ans.eq) handsSpace39.setLive(h.ans, ['n0', 'n1', 'n2', 'k']);
+  else handsSpace39.set(h.ans);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = handsMsg39().html;
+  if (hands39Idx < HANDS39.length - 1)
+    document.getElementById('hands39Next').hidden = false;
+});
+document.getElementById('hands39Next').addEventListener('click', function(){
+  if (hands39Idx < HANDS39.length - 1) loadHands39(hands39Idx + 1);
+});
+loadHands39(0);
+
+/* ---- 自由探索（原站 Playground：平面、u、w、c、d，圓圈綠／紅） ---- */
+var playSpace39 = createSub39(document.getElementById('playSpace39'), {
+  u: [1, 0, -1], w: [0, 2, -2],
+  controls: ['n0', 'n1', 'n2', 'k', 'c', 'd',
+             'u0', 'u1', 'u2', 'w0', 'w1', 'w2'],
+  drag: ['plane', 'cu', 'dw']
+});
+function playButtons39(activeId){
+  ['play39Slide', 'play39Tilt', 'play39Neg'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function setPlay39(cfg){
+  var s = playSpace39.state;
+  s.kind = 'plane'; s.eq = [1, 1, 1, 0];
+  s.dir = [2, 1, -1]; s.at = [0, 0, 0];
+  s.u = [1, 0, -1]; s.w = [0, 2, -2]; s.c = 1; s.d = 1;
+  s.show = { u: true, w: true, cu: true, dw: true, sum: true };
+  s.dimUW = true; s.expr = 'combo'; s.targets = []; s.extra = null;
+  s.view = { yaw: 30, pitch: 24 };
+  s.readoutText = null;
+  s.controls = ['n0', 'n1', 'n2', 'k', 'c', 'd',
+                'u0', 'u1', 'u2', 'w0', 'w1', 'w2'];
+  s.drag = ['plane', 'cu', 'dw'];
+  s.note = '你的檢驗：改任何數字、拖平面或尖端、轉動空間，看圓圈';
+  playSpace39.set(cfg || {});
+}
+function resetPlay39(){ playButtons39(null); setPlay39({}); }
+document.getElementById('play39Slide').addEventListener('click', function(){
+  playButtons39('play39Slide');
+  setPlay39({ eq: [1, 1, 1, 3], u: [2, 1, 0], w: [2, 0, 1],
+    note: '滑離原點：組合離開平面，圓圈變紅' });
+});
+document.getElementById('play39Tilt').addEventListener('click', function(){
+  playButtons39('play39Tilt');
+  setPlay39({ eq: [1, 2, 1, 0], u: [2, -1, 0], w: [-1, 2, -3],
+    note: '傾斜平面：x + 2y + z = 0，還是子空間' });
+});
+document.getElementById('play39Neg').addEventListener('click', function(){
+  playButtons39('play39Neg');
+  setPlay39({ c: -1, note: '負的 c：組合還在平面上，圓圈是綠的' });
+});
+document.getElementById('play39Reset').addEventListener('click', resetPlay39);
+resetPlay39();
+
+
+/* ================= 第四十章：行空間 =================
+   原站 ch40 The Column Space（12 分鐘，全書最後一章）：回顧第十四章的平坦薄片
+   （第 1、2 行 (2,−1,0)、(−1,2,−3)，混合 (1,1) 落在 (1,1,−3)，抬離薄片就到不了）；
+   講義的 A（3 列 2 行，第 1 行 (1,2,4)、第 2 行 (3,3,1)），混合 (1,1)=(4,5,5)、
+   (1,−1)=(−2,−1,3)，整數、分數、負數的混合填滿平面，命名行空間 C(A)；
+   C(A) 是子空間（(4,5,5)+(2,1,−3)=(6,6,2)，份量相加 0、2；−½ 倍得 (−3,−3,−1)，
+   份量 0、−1；零向量）；形狀是通過原點的平面（側面看縮成一條線，
+   大多數向量不在平面上）；小測驗 x=1、y=−1 算 Ax；
+   Ax=b 三列兩未知數，Ax 永遠在 C(A) 裡，有解恰好 b 在 C(A) 裡；
+   兩個圖像（b=(4,5,5) 三線交於 (1,1)；b=(4,5,6) 只有第三線滑動、不交；
+   放回去又相交）；解兩列檢驗第三列（x=b₂−b₁、y=(b₁−x)/3，
+   (4,5,5)✓、(−2,−1,3)✓、(1,2,3)✗）；再兩例逐步
+   （(5,4,−2) 混合 (−1,2)✓、(0,3,3) 檢驗 11≠3✗）；
+   換你試試只改 b 的最下面數字（(1,2,3)→(1,2,4)）；
+   其他矩陣其他形狀（地板行 (1,0,0)、(0,1,0)，b₃=0 才有解；
+   (1,1,1)、(2,2,2) 第 2 行是第 1 行的 2 倍，C(A) 是一條線；
+   第十四章三行三方向 C(A)=R³）；小測驗哪個 b 到得了（地板／直線五題）；
+   小測驗形狀（行 (1,2,3)、(2,4,6) 是通過原點的直線）；
+   章末練習四組（算 Ax、b 在不在 C(A)、找混合、親手移動 b 兩題）；自由探索。
+   在原站骨架上加入自家補充：行／列用語提醒、高中聯立方程式橋接、
+   易錯提醒、一句話小結與全書五單元收尾。 */
+var ROW40 = ['#2f6fb2', '#d95f4b', '#a67c00'];   /* 列的圖像：藍、珊瑚、黃 */
+function tri40(p){ return '(' + p.map(function(v){ return fmtCD(v); }).join(', ') + ')'; }
+function cross40(a, b){
+  return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+}
+
+/* 行空間空間圖：兩行箭頭、它們張出的 C(A)（平面／直線／一點）、
+   混合 x·第1行 + y·第2行 或自由的 b、列的圖像三條線。
+   改數字、拖尖端，圖與數字雙向連動；拖圖其他地方轉動空間。 */
+function createCol40(root, opts){
+  opts = opts || {};
+  var state = {
+    c1: (opts.c1 || [1, 2, 4]).slice(), c2: (opts.c2 || [3, 3, 1]).slice(),
+    x: 1, y: 1, b: [4, 5, 5], bFree: false,
+    show: { c1: true, c2: true, legs: true, b: true, shape: true },
+    eqMode: 'form', rows2: false, dots: [], extras: [], targets: [],
+    view: { yaw: 30, pitch: 24 },
+    note: '', readoutText: null, controls: opts.controls || [],
+    drag: opts.drag || []
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="eq" aria-live="polite"></div>' +
+    '<div class="vec-cols vec40" aria-live="polite"></div><div class="eq-note"></div></div>' +
+    '<svg class="plane-svg space40-svg" viewBox="0 0 640 480" role="img" ' +
+    'aria-label="空間中的兩行、行空間與目標 b，可拖動轉動"></svg>' +
+    '<div class="rows40" hidden><div class="rows40-cap">列的圖像：x、y 平面上的三條線</div>' +
+    '<svg class="plane-svg rows40-svg" viewBox="0 0 360 360" role="img" ' +
+    'aria-label="列的圖像：三條方程式直線"></svg></div>' +
+    '<div class="drag-hint"></div><div class="controls"></div><div class="readout"></div>';
+  var eqEl = root.querySelector('.eq'), colsEl = root.querySelector('.vec-cols');
+  var noteEl = root.querySelector('.eq-note'), svg = root.querySelector('.space40-svg');
+  var rowsWrap = root.querySelector('.rows40'), rowsSvg = root.querySelector('.rows40-svg');
+  var hintEl = root.querySelector('.drag-hint'), readoutEl = root.querySelector('.readout');
+  var R = 5, SCALE40 = 32, CX = 320, CY = 262;
+
+  function basis40(view){
+    var Y = view.yaw * Math.PI / 180, P = view.pitch * Math.PI / 180;
+    return [
+      [Math.cos(Y), -Math.sin(Y) * Math.sin(P)],
+      [-Math.sin(Y), -Math.cos(Y) * Math.sin(P)],
+      [0, -Math.cos(P)]
+    ];
+  }
+  function proj(p){
+    var b = basis40(state.view);
+    return [CX + SCALE40 * (p[0]*b[0][0] + p[1]*b[1][0] + p[2]*b[2][0]),
+            CY + SCALE40 * (p[0]*b[0][1] + p[1]*b[1][1] + p[2]*b[2][1])];
+  }
+  function shapeOf(){
+    var n = cross40(state.c1, state.c2);
+    if (Math.hypot(n[0], n[1], n[2]) > 1e-9) return { kind: 'plane', n: n };
+    var d = Math.hypot(state.c1[0], state.c1[1], state.c1[2]) > 1e-9
+      ? state.c1 : state.c2;
+    if (Math.hypot(d[0], d[1], d[2]) > 1e-9) return { kind: 'line', dir: d };
+    return { kind: 'point' };
+  }
+  function mixVec(x, y){
+    return [0, 1, 2].map(function(j){ return x * state.c1[j] + y * state.c2[j]; });
+  }
+  /* 解前兩列、檢驗第三列（原站的判斷法）；前兩列退化時改用形狀判斷 */
+  function solveB(b){
+    var a = state.c1, c = state.c2;
+    var det = a[0] * c[1] - c[0] * a[1];
+    if (Math.abs(det) > 1e-9){
+      var x = (b[0] * c[1] - c[0] * b[1]) / det;
+      var y = (a[0] * b[1] - b[0] * a[1]) / det;
+      var test = a[2] * x + c[2] * y;
+      return { x: x, y: y, test: test, ok: Math.abs(test - b[2]) < 1e-9, byRows: true };
+    }
+    var sh = shapeOf(), ok;
+    if (sh.kind === 'plane')
+      ok = Math.abs(sh.n[0]*b[0] + sh.n[1]*b[1] + sh.n[2]*b[2]) < 1e-9;
+    else if (sh.kind === 'line'){
+      var cr = cross40(sh.dir, b);
+      ok = Math.hypot(cr[0], cr[1], cr[2]) < 1e-9;
+    } else ok = Math.hypot(b[0], b[1], b[2]) < 1e-9;
+    var g11 = a[0]*a[0]+a[1]*a[1]+a[2]*a[2], g12 = a[0]*c[0]+a[1]*c[1]+a[2]*c[2];
+    var g22 = c[0]*c[0]+c[1]*c[1]+c[2]*c[2];
+    var r1 = a[0]*b[0]+a[1]*b[1]+a[2]*b[2], r2 = c[0]*b[0]+c[1]*b[1]+c[2]*b[2];
+    var gd = g11 * g22 - g12 * g12, x2 = 0, y2 = 0;
+    if (Math.abs(gd) > 1e-9){ x2 = (r1*g22 - r2*g12) / gd; y2 = (g11*r2 - g12*r1) / gd; }
+    else if (g11 > 1e-9) x2 = r1 / g11;
+    else if (g22 > 1e-9) y2 = r2 / g22;
+    return { x: x2, y: y2, test: a[2] * x2 + c[2] * y2, ok: ok, byRows: false };
+  }
+  function derived(){
+    var b = state.bFree ? state.b.slice() : mixVec(state.x, state.y);
+    var sol = state.bFree ? solveB(b)
+      : { x: state.x, y: state.y, test: b[2], ok: true, byRows: true };
+    return { b: b, sol: sol, ok: sol.ok, shape: shapeOf(),
+             leg: mixVec(sol.x, 0) };
+  }
+  function set(patch){
+    for (var key in patch){
+      if (key === 'show'){ for (var j in patch.show) state.show[j] = patch.show[j]; }
+      else if (key === 'view'){ state.view = { yaw: patch.view.yaw, pitch: patch.view.pitch }; }
+      else state[key] = patch[key];
+    }
+    render();
+    if (opts.onChange) opts.onChange(state, derived());
+  }
+
+  /* 控制列 */
+  var ctrlDefs = [
+    { key:'x', head:'份量 x（第 1 行拿幾份）', color:GREEN6, min:-3, max:3, step:0.5 },
+    { key:'y', head:'份量 y（第 2 行拿幾份）', color:VIOLET6, min:-3, max:3, step:0.5 },
+    { key:'b0', head:'b 的第 1 個數 b₁', color:AMBER, min:-6, max:6, step:1 },
+    { key:'b1', head:'b 的第 2 個數 b₂', color:AMBER, min:-6, max:6, step:1 },
+    { key:'b2', head:'b 的第 3 個數 b₃', color:AMBER, min:-6, max:6, step:1 },
+    { key:'a0', head:'第 1 行的第 1 個數', color:GREEN6, min:-4, max:4, step:1 },
+    { key:'a1', head:'第 1 行的第 2 個數', color:GREEN6, min:-4, max:4, step:1 },
+    { key:'a2', head:'第 1 行的第 3 個數', color:GREEN6, min:-4, max:4, step:1 },
+    { key:'d0', head:'第 2 行的第 1 個數', color:VIOLET6, min:-4, max:4, step:1 },
+    { key:'d1', head:'第 2 行的第 2 個數', color:VIOLET6, min:-4, max:4, step:1 },
+    { key:'d2', head:'第 2 行的第 3 個數', color:VIOLET6, min:-4, max:4, step:1 }
+  ];
+  var ctrlEls = {};
+  function getVal(key){
+    if (key[0] === 'b') return derived().b[+key[1]];
+    if (key[0] === 'a') return state.c1[+key[1]];
+    if (key[0] === 'd') return state.c2[+key[1]];
+    return state[key];
+  }
+  function putVal(cfg, val){
+    val = clamp(Math.round(val / cfg.step) * cfg.step, cfg.min, cfg.max);
+    var patch = {};
+    if (cfg.key[0] === 'b'){
+      patch.b = derived().b.slice(); patch.b[+cfg.key[1]] = val; patch.bFree = true;
+    } else if (cfg.key[0] === 'a'){
+      patch.c1 = state.c1.slice(); patch.c1[+cfg.key[1]] = val;
+    } else if (cfg.key[0] === 'd'){
+      patch.c2 = state.c2.slice(); patch.c2[+cfg.key[1]] = val;
+    } else { patch[cfg.key] = val; patch.bFree = false; }
+    set(patch);
+  }
+  (function buildControls(){
+    var box = root.querySelector('.controls');
+    ctrlDefs.forEach(function(cfg){
+      var row = document.createElement('div');
+      row.className = 'ctrl';
+      row.innerHTML =
+        '<div class="lab">' + cfg.head + '</div>' +
+        '<button type="button" class="pm" data-d="-1" aria-label="' + cfg.head + '減少">−</button>' +
+        '<input type="range" min="' + cfg.min + '" max="' + cfg.max + '" step="' + cfg.step +
+          '" aria-label="調整' + cfg.head + '">' +
+        '<button type="button" class="pm" data-d="1" aria-label="' + cfg.head + '增加">＋</button>' +
+        '<div class="val"><span class="num-pill" style="color:' + cfg.color +
+          '" title="上下拖動改數字"></span></div>';
+      box.appendChild(row);
+      var slider = row.querySelector('input'), pill = row.querySelector('.num-pill');
+      ctrlEls[cfg.key] = { slider: slider, pill: pill, row: row, cfg: cfg };
+      row.querySelectorAll('.pm').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          putVal(cfg, getVal(cfg.key) + parseInt(btn.dataset.d, 10) * cfg.step);
+        });
+      });
+      slider.addEventListener('input', function(){ putVal(cfg, parseFloat(slider.value)); });
+      pill.addEventListener('pointerdown', function(ev){
+        ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+        var startY = ev.clientY, startV = getVal(cfg.key);
+        function move(e){
+          putVal(cfg, startV + Math.round((startY - e.clientY) / 16) * cfg.step);
+        }
+        function up(){
+          pill.removeEventListener('pointermove', move);
+          pill.removeEventListener('pointerup', up);
+          pill.removeEventListener('pointercancel', up);
+        }
+        pill.addEventListener('pointermove', move);
+        pill.addEventListener('pointerup', up);
+        pill.addEventListener('pointercancel', up);
+      });
+    });
+  })();
+
+  function arrow3(g, p1, p2, color, width, label, opacity, dash, ldx, ldy){
+    var a = proj(p1), b = proj(p2);
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    if (len < 4){
+      el('circle', {cx:b[0], cy:b[1], r:10, fill:color,
+        stroke:'var(--plane)', 'stroke-width':3}, g);
+    } else {
+      var ux = dx / len, uy = dy / len;
+      var at = {x1:a[0], y1:a[1], x2:b[0] - ux*14, y2:b[1] - uy*14,
+        stroke:color, 'stroke-width':width || 5.5, 'stroke-linecap':'round'};
+      if (dash) at['stroke-dasharray'] = '8 7';
+      if (opacity != null) at.opacity = opacity;
+      el('line', at, g);
+      var hx = b[0], hy = b[1], s = 19, wdt = 8.5;
+      var bx = hx - ux*s, by = hy - uy*s;
+      el('polygon', {points: hx+','+hy+' '+(bx - uy*wdt)+','+(by + ux*wdt)+' '+
+        (bx + uy*wdt)+','+(by - ux*wdt), fill:color,
+        opacity: opacity == null ? 1 : opacity}, g);
+    }
+    if (label){
+      var tt = el('text', {x:b[0]+(ldx == null ? 14 : ldx), y:b[1]+(ldy == null ? -12 : ldy), 'class':'pt-label', fill:color}, g);
+      tt.textContent = label;
+    }
+  }
+  function line3(g, p, q, attrs){
+    var a = proj(p), b = proj(q);
+    var at = { x1:a[0], y1:a[1], x2:b[0], y2:b[1] };
+    for (var k in attrs) at[k] = attrs[k];
+    return el('line', at, g);
+  }
+  function poly3(g, pts, attrs){
+    var at = { points: pts.map(function(p){
+      var s = proj(p); return s[0].toFixed(1) + ',' + s[1].toFixed(1);
+    }).join(' ') };
+    for (var k in attrs) at[k] = attrs[k];
+    return el('polygon', at, g);
+  }
+  function miniA(){
+    var cells = '';
+    for (var i = 0; i < 3; i++)
+      cells += '<span style="color:' + GREEN6 + '">' + fmtCD(state.c1[i]) + '</span>' +
+               '<span style="color:' + VIOLET6 + '">' + fmtCD(state.c2[i]) + '</span>';
+    return '<span class="math">A =</span><span class="mini40">' + cells + '</span>';
+  }
+  function eqLine40(i, b){
+    function term(coef, sym, first){
+      var body = coef === 0 ? '<span class="zero">0' + sym + '</span>'
+        : Math.abs(coef) === 1 ? sym : fmtCD(Math.abs(coef)) + sym;
+      if (first) return (coef < 0 ? '−' : '') + body;
+      return (coef < 0 ? ' − ' : ' + ') + body;
+    }
+    return '<span class="eq40line" style="border-color:' + ROW40[i] + '">' +
+      term(state.c1[i], 'x', true) + term(state.c2[i], 'y', false) +
+      ' = ' + fmtCD(b[i]) + '</span>';
+  }
+
+  function render(){
+    var d = derived(), b = d.b, sol = d.sol;
+    if (state.eqMode === 'eqs'){
+      eqEl.innerHTML = '<span class="eqs40">' + eqLine40(0, b) + eqLine40(1, b) +
+        eqLine40(2, b) + '</span>';
+      colsEl.innerHTML = '<span class="one">' + miniA() + '</span>';
+    } else if (state.eqMode === 'none'){
+      eqEl.innerHTML = ''; colsEl.innerHTML = '';
+    } else {
+      eqEl.innerHTML = miniA();
+      var mixName = fmtCD(sol.x) + '·' + nameHTML('第1行', GREEN6) +
+        (sol.y < 0 ? ' − ' + fmtCD(-sol.y) : ' + ' + fmtCD(sol.y)) +
+        '·' + nameHTML('第2行', VIOLET6);
+      colsEl.innerHTML = state.bFree
+        ? '<span class="one"><b style="color:' + AMBER + '">b = ' + tri40(b) +
+          '</b>' + (d.ok ? ' = ' + mixName : '') + '</span>'
+        : '<span class="one">' + mixName + ' = <b style="color:' + AMBER + '">' +
+          tri40(b) + '</b></span>';
+    }
+    noteEl.textContent = state.note || '';
+    hintEl.textContent = '拖圖轉動空間' +
+      (state.drag.indexOf('b') >= 0 ? '；拖 b 的尖端移動 b' : '') +
+      (state.drag.indexOf('mix') >= 0 ? '；拖琥珀色尖端改份量 x、y' : '') +
+      (state.drag.indexOf('cols') >= 0 ? '；拖綠／紫尖端改那一行' : '') +
+      '，或改下方數字';
+    svg.style.touchAction = 'none';
+    svg.style.cursor = 'grab';
+    ctrlDefs.forEach(function(cfg){
+      var ctl = ctrlEls[cfg.key];
+      ctl.row.style.display = state.controls.indexOf(cfg.key) >= 0 ? '' : 'none';
+      var val = getVal(cfg.key);
+      ctl.slider.value = clamp(val, cfg.min, cfg.max);
+      ctl.pill.textContent = fmtCD(Math.round(val * 100) / 100);
+    });
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var g = el('g', {}, svg);
+    poly3(g, [[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]],
+      { fill:'var(--ink)', 'fill-opacity':.045, stroke:'none' });
+    for (var i = -R; i <= R; i++){
+      if (!i) continue;
+      line3(g, [i,-R,0], [i,R,0], { stroke:'var(--grid)', 'stroke-width':1 });
+      line3(g, [-R,i,0], [R,i,0], { stroke:'var(--grid)', 'stroke-width':1 });
+    }
+    var corners = [];
+    [-1,1].forEach(function(sx){ [-1,1].forEach(function(sy){
+      [-1,1].forEach(function(sz){ corners.push([sx*R, sy*R, sz*R]); });
+    }); });
+    for (var ci = 0; ci < 8; ci++) for (var ck = ci + 1; ck < 8; ck++){
+      var diff = 0;
+      for (var j = 0; j < 3; j++) if (corners[ci][j] !== corners[ck][j]) diff++;
+      if (diff === 1)
+        line3(g, corners[ci], corners[ck],
+          { stroke:'var(--grid)', 'stroke-width':1.2, opacity:.8 });
+    }
+    /* C(A) 的形狀 */
+    if (state.show.shape){
+      if (d.shape.kind === 'plane'){
+        var pp = planePoly11([d.shape.n[0], d.shape.n[1], d.shape.n[2], 0], R);
+        if (pp) poly3(g, pp, { fill:AMBER, 'fill-opacity':.20, stroke:AMBER,
+          'stroke-width':2.5, 'stroke-linejoin':'round' });
+      } else if (d.shape.kind === 'line'){
+        var e = d.shape.dir, T = R / Math.max(Math.abs(e[0]), Math.abs(e[1]), Math.abs(e[2]));
+        line3(g, [-T*e[0], -T*e[1], -T*e[2]], [T*e[0], T*e[1], T*e[2]],
+          { stroke:AMBER, 'stroke-width':7, 'stroke-linecap':'round', opacity:.55 });
+      } else {
+        var zp = proj([0, 0, 0]);
+        el('circle', {cx:zp[0], cy:zp[1], r:16, fill:'none', stroke:AMBER,
+          'stroke-width':4}, g);
+      }
+    }
+    var axisNames = ['x', 'y', 'z'];
+    for (var aj = 0; aj < 3; aj++){
+      var from = [0,0,0], to = [0,0,0];
+      from[aj] = -R; to[aj] = R + .5;
+      line3(g, from, to, { stroke:AXC11[aj], 'stroke-width':3.5,
+        'stroke-linecap':'round', opacity:.9 });
+      var tip = proj(to);
+      var t = el('text', {x:tip[0]+6, y:tip[1]+6, 'class':'axis-name',
+        fill:AXC11[aj]}, g);
+      t.textContent = axisNames[aj];
+    }
+    (state.dots || []).forEach(function(q){
+      var s = proj(q);
+      el('circle', {cx:s[0], cy:s[1], r:6, fill:AMBER,
+        stroke:'var(--plane)', 'stroke-width':2}, g);
+    });
+    (state.targets || []).forEach(function(q){
+      var s = proj(q);
+      el('circle', {cx:s[0], cy:s[1], r:17, fill:'none', stroke:AMBER,
+        'stroke-width':3.5, 'stroke-dasharray':'5 5'}, g);
+      var tg = el('text', {x:s[0]+22, y:s[1]-18, 'class':'pt-label', fill:AMBER}, g);
+      tg.textContent = tri40(q);
+    });
+    var op = proj([0, 0, 0]);
+    el('circle', {cx:op[0], cy:op[1], r:5, fill:'var(--ink)'}, g);
+    (state.extras || []).forEach(function(ex){
+      arrow3(g, ex.from || [0,0,0], ex.to, ex.color || 'var(--ink)', 4.5,
+        ex.label, ex.opacity, ex.dash, ex.ldx, ex.ldy);
+    });
+    if (state.show.c2) arrow3(g, [0,0,0], state.c2, VIOLET6, 4.5,
+      '第 2 行 ' + tri40(state.c2), .55, false, -150, 30);
+    if (state.show.c1) arrow3(g, [0,0,0], state.c1, GREEN6, 4.5,
+      '第 1 行 ' + tri40(state.c1), .55, false, 14, -30);
+    if (state.show.legs && d.ok){
+      arrow3(g, [0,0,0], d.leg, GREEN6, 6.5, fmtCD(sol.x) + '·第 1 行');
+      arrow3(g, d.leg, b, VIOLET6, 6, fmtCD(sol.y) + '·第 2 行', null, false, 14, 34);
+    }
+    if (state.show.b){
+      arrow3(g, [0,0,0], b, AMBER, 6.5,
+        (state.bFree ? 'b ' : 'Ax ') + tri40(b), null, false, 16, 30);
+      var bp = proj(b);
+      el('circle', {cx:bp[0], cy:bp[1], r:19, fill:'none',
+        stroke: d.ok ? 'var(--good)' : 'var(--bad)', 'stroke-width':4}, g);
+    }
+
+    /* 列的圖像：三條線 a_i x + b_i y = b_i */
+    rowsWrap.hidden = !state.rows2;
+    if (state.rows2){
+      while (rowsSvg.firstChild) rowsSvg.removeChild(rowsSvg.firstChild);
+      var rg = el('g', {}, rowsSvg), RR = 5, RS = 30, RC = 180;
+      function rp(p){ return [RC + p[0] * RS, RC - p[1] * RS]; }
+      for (var gi = -RR; gi <= RR; gi++){
+        if (!gi) continue;
+        el('line', {x1:rp([gi,-RR])[0], y1:rp([gi,-RR])[1], x2:rp([gi,RR])[0],
+          y2:rp([gi,RR])[1], stroke:'var(--grid)', 'stroke-width':1}, rg);
+        el('line', {x1:rp([-RR,gi])[0], y1:rp([-RR,gi])[1], x2:rp([RR,gi])[0],
+          y2:rp([RR,gi])[1], stroke:'var(--grid)', 'stroke-width':1}, rg);
+      }
+      el('line', {x1:rp([-RR,0])[0], y1:rp([-RR,0])[1], x2:rp([RR,0])[0],
+        y2:rp([RR,0])[1], stroke:'var(--axis)', 'stroke-width':3}, rg);
+      el('line', {x1:rp([0,-RR])[0], y1:rp([0,-RR])[1], x2:rp([0,RR])[0],
+        y2:rp([0,RR])[1], stroke:'var(--axis)', 'stroke-width':3}, rg);
+      var xt = el('text', {x:rp([RR,0])[0]-4, y:rp([RR,0])[1]+24,
+        'class':'axis-name', fill:'var(--axis)'}, rg); xt.textContent = 'x';
+      var yt = el('text', {x:rp([0,RR])[0]+8, y:rp([0,RR])[1]+6,
+        'class':'axis-name', fill:'var(--axis)'}, rg); yt.textContent = 'y';
+      for (var li = 0; li < 3; li++){
+        var seg = (function(a, bb, c){
+          var pts = [];
+          if (bb !== 0) [-RR, RR].forEach(function(xx){
+            var yy = (c - a * xx) / bb;
+            if (yy >= -RR - 1e-9 && yy <= RR + 1e-9) pts.push({x: xx, y: yy});
+          });
+          if (a !== 0) [-RR, RR].forEach(function(yy){
+            var xx = (c - bb * yy) / a;
+            if (xx >= -RR - 1e-9 && xx <= RR + 1e-9) pts.push({x: xx, y: yy});
+          });
+          var uniq = [];
+          pts.forEach(function(q){
+            if (!uniq.some(function(u){ return Math.abs(u.x-q.x) < 1e-6 && Math.abs(u.y-q.y) < 1e-6; })) uniq.push(q);
+          });
+          return uniq.length >= 2 ? [uniq[0], uniq[uniq.length - 1]] : null;
+        })(state.c1[li], state.c2[li], b[li]);
+        if (!seg) continue;
+        var p1 = rp([clamp(seg[0].x, -RR, RR), clamp(seg[0].y, -RR, RR)]);
+        var p2 = rp([clamp(seg[1].x, -RR, RR), clamp(seg[1].y, -RR, RR)]);
+        el('line', {x1:p1[0], y1:p1[1], x2:p2[0], y2:p2[1], stroke:ROW40[li],
+          'stroke-width':4.5, 'stroke-linecap':'round'}, rg);
+      }
+      if (Math.abs(sol.x) <= RR && Math.abs(sol.y) <= RR){
+        var mp = rp([sol.x, sol.y]);
+        el('circle', {cx:mp[0], cy:mp[1], r:9, fill: d.ok ? 'var(--good)' : 'var(--bad)',
+          stroke:'var(--plane)', 'stroke-width':3}, rg);
+        var mt = el('text', {x:mp[0]+14, y:mp[1]-12, 'class':'pt-label',
+          fill: d.ok ? 'var(--good)' : 'var(--bad)'}, rg);
+        mt.textContent = '(' + fmtCD(sol.x) + ', ' + fmtCD(sol.y) + ')';
+      }
+    }
+
+    if (state.readoutText != null) readoutEl.innerHTML = state.readoutText;
+    else if (state.bFree){
+      function coefTerm(v, sym){
+        return v === 0 ? '0' + sym : Math.abs(v) === 1 ? sym : fmtCD(Math.abs(v)) + sym;
+      }
+      var testEq = (state.c1[2] < 0 ? '−' : '') + coefTerm(state.c1[2], 'x') +
+        (state.c2[2] < 0 ? ' − ' : ' + ') + coefTerm(state.c2[2], 'y');
+      readoutEl.innerHTML =
+        '<p>解前兩列：<b>x = ' + fmtCD(sol.x) + '、y = ' + fmtCD(sol.y) +
+        '</b>。檢驗第三列：<span class="math">' + testEq + ' = ' + fmtCD(sol.test) +
+        '</span>，而 <span class="math">b₃ = ' + fmtCD(b[2]) + '</span>：' +
+        (d.ok ? '<b style="color:var(--good)">相符，b 在 C(A) 裡 ✓ Ax = b 有解</b>'
+              : '<b style="color:var(--bad)">不相符，b 不在 C(A) 裡 ✗ Ax = b 無解</b>') +
+        '</p>';
+    } else {
+      readoutEl.innerHTML =
+        '<p><b style="color:' + AMBER + '">Ax = ' + tri40(b) +
+        '</b> 是各行的一個組合，所以它<b style="color:var(--good)">在 C(A) 裡 ✓</b>' +
+        '（份量 x = ' + fmtCD(state.x) + '、y = ' + fmtCD(state.y) + '）。</p>';
+    }
+  }
+
+  /* 拖曳：轉動空間／拖 b 尖端／拖混合尖端改份量／拖行尖端 */
+  svg.addEventListener('pointerdown', function(ev){
+    ev.preventDefault(); svg.setPointerCapture(ev.pointerId);
+    var rect = svg.getBoundingClientRect();
+    function toSvg(e){
+      return [(e.clientX - rect.left) * 640 / rect.width,
+              (e.clientY - rect.top) * 480 / rect.height];
+    }
+    var start = toSvg(ev), startView = { yaw: state.view.yaw, pitch: state.view.pitch };
+    var d0 = derived();
+    var bS = proj(d0.b), c1S = proj(state.c1), c2S = proj(state.c2);
+    var mode = 'rotate';
+    if (state.drag.indexOf('b') >= 0 && state.show.b &&
+        Math.hypot(start[0]-bS[0], start[1]-bS[1]) < 36) mode = 'b';
+    else if (state.drag.indexOf('mix') >= 0 && state.show.b &&
+        Math.hypot(start[0]-bS[0], start[1]-bS[1]) < 36) mode = 'mix';
+    else if (state.drag.indexOf('cols') >= 0 && state.show.c1 &&
+        Math.hypot(start[0]-c1S[0], start[1]-c1S[1]) < 34) mode = 'c1';
+    else if (state.drag.indexOf('cols') >= 0 && state.show.c2 &&
+        Math.hypot(start[0]-c2S[0], start[1]-c2S[1]) < 34) mode = 'c2';
+    var startB = d0.b.slice(), startX = state.x, startY = state.y;
+    var startC1 = state.c1.slice(), startC2 = state.c2.slice();
+    var basis = basis40(state.view);
+    function screenVec(v){
+      return [SCALE40 * (v[0]*basis[0][0] + v[1]*basis[1][0] + v[2]*basis[2][0]),
+              SCALE40 * (v[0]*basis[0][1] + v[1]*basis[1][1] + v[2]*basis[2][1])];
+    }
+    var c1v = screenVec(state.c1), c2v = screenVec(state.c2);
+    /* 螢幕位移 → 三維位移（最小範數解），再吸附整數 */
+    function delta3(dx, dy){
+      var J = [[SCALE40*basis[0][0], SCALE40*basis[1][0], SCALE40*basis[2][0]],
+               [SCALE40*basis[0][1], SCALE40*basis[1][1], SCALE40*basis[2][1]]];
+      var a = J[0][0]*J[0][0]+J[0][1]*J[0][1]+J[0][2]*J[0][2];
+      var bb = J[0][0]*J[1][0]+J[0][1]*J[1][1]+J[0][2]*J[1][2];
+      var c = J[1][0]*J[1][0]+J[1][1]*J[1][1]+J[1][2]*J[1][2];
+      var det = a * c - bb * bb;
+      if (!det) return [0, 0, 0];
+      var u = (c * dx - bb * dy) / det, v = (-bb * dx + a * dy) / det;
+      return [0, 1, 2].map(function(j){ return J[0][j] * u + J[1][j] * v; });
+    }
+    function move(e){
+      var cur = toSvg(e), dx = cur[0] - start[0], dy = cur[1] - start[1];
+      if (mode === 'rotate'){
+        state.view = {
+          yaw: startView.yaw + dx * .35,
+          pitch: clamp(startView.pitch + dy * .3, 2, 90)
+        };
+        render();
+      } else if (mode === 'b' || mode === 'c1' || mode === 'c2'){
+        var dv = delta3(dx, dy);
+        var base = mode === 'b' ? startB : mode === 'c1' ? startC1 : startC2;
+        var lim = mode === 'b' ? 6 : 4;
+        var nv = base.map(function(v, j){
+          return clamp(Math.round(v + dv[j]), -lim, lim);
+        });
+        if (mode === 'b') set({ b: nv, bFree: true });
+        else if (mode === 'c1') set({ c1: nv });
+        else set({ c2: nv });
+      } else if (mode === 'mix'){
+        var det = c1v[0]*c2v[1] - c2v[0]*c1v[1];
+        if (det){
+          var ddx = (dx*c2v[1] - c2v[0]*dy) / det;
+          var ddy = (c1v[0]*dy - dx*c1v[1]) / det;
+          set({ x: clamp(Math.round((startX + ddx) * 2) / 2, -3, 3),
+                y: clamp(Math.round((startY + ddy) * 2) / 2, -3, 3),
+                bFree: false });
+        }
+      }
+    }
+    function up(){
+      svg.removeEventListener('pointermove', move);
+      svg.removeEventListener('pointerup', up);
+      svg.removeEventListener('pointercancel', up);
+    }
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+  });
+
+  var api = { state: state, render: render, set: set, derived: derived,
+              solveB: solveB };
+  render();
+  return api;
+}
+
+/* ---- 主圖 ---- */
+var mainSpace40 = createCol40(document.getElementById('mainSpace40'), {
+  controls: ['x', 'y'], drag: ['mix']
+});
+function setStep40(cfg){
+  var s = mainSpace40.state;
+  s.c1 = [1, 2, 4]; s.c2 = [3, 3, 1];
+  s.x = 1; s.y = 1; s.b = [4, 5, 5]; s.bFree = false;
+  s.show = { c1: true, c2: true, legs: true, b: true, shape: true };
+  s.eqMode = 'form'; s.rows2 = false; s.dots = []; s.extras = []; s.targets = [];
+  s.view = { yaw: 30, pitch: 24 };
+  s.note = ''; s.readoutText = null;
+  s.controls = ['x', 'y']; s.drag = ['mix'];
+  mainSpace40.set(cfg || {});
+}
+var CH14C1 = [2, -1, 0], CH14C2 = [-1, 2, -3];
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var STEPS40 = [
+  { kicker: '第 1 步 · 回顧第十四章', title: '第十四章的那張平坦薄片',
+    body: '<p>還記得第十四章嗎？我們拿兩行來混合：<span class="math">x</span> 乘以第 1 行 <span class="math">(2, −1, 0)</span>，加上 <span class="math">y</span> 乘以第 2 行 <span class="math">(−1, 2, −3)</span>。</p>' +
+      '<p>每一個混合都落在一張<b>平坦的薄片</b>上，這張薄片通過原點。所以 <span class="math">Ax = b</span> 只有在 <span class="math">b</span> 躺在薄片上時才解得出來；離開薄片，沒有任何混合到得了。</p>' +
+      '<p>那張薄片是一個子空間——今天，它有了名字。</p>' +
+      '<div class="try"><b>先拖拖看：</b>改份量 <span class="math">x</span>、<span class="math">y</span>，混合永遠不離開薄片。</div>',
+    presets: [
+      ['混合 (1, 1) = (1, 1, −3)', function(){ setStep40({ c1: CH14C1.slice(), c2: CH14C2.slice(),
+        note: '在薄片上：解得出來' }); }],
+      ['混合 (2, 1) = (3, 0, −3)', function(){ setStep40({ c1: CH14C1.slice(), c2: CH14C2.slice(),
+        x: 2, note: '換一組份量，還是落在薄片上' }); }],
+      ['混合 (−1, 1) = (−3, 3, −3)', function(){ setStep40({ c1: CH14C1.slice(), c2: CH14C2.slice(),
+        x: -1, note: '負的份量也一樣：不離開薄片' }); }],
+      ['b 離開薄片：(1, 1, 2)', function(){ setStep40({ c1: CH14C1.slice(), c2: CH14C2.slice(),
+        b: [1, 1, 2], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: '離開薄片：沒有混合到得了' }); }]],
+    apply: function(){ setStep40({ c1: CH14C1.slice(), c2: CH14C2.slice(),
+      note: '第十四章的薄片：每個混合都落在上面' }); } },
+  { kicker: '第 2 步 · 命名', title: '所有組合：行空間 C(A)',
+    body: '<p>這是講義裡的矩陣 <span class="math">A</span>：<b>3 列、2 行</b>。第 1 行是 <span class="math">(1, 2, 4)</span>，第 2 行是 <span class="math">(3, 3, 1)</span>，每一行都是 <span class="math">R³</span> 裡的一支向量。</p>' +
+      '<p>現在拿<b>每一個組合</b>：<span class="math">x·</span>第 1 行 <span class="math">+ y·</span>第 2 行。<span class="math">x = 1、y = 1</span> 給出 <span class="math">(4, 5, 5)</span>；<span class="math">x = 1、y = −1</span> 給出 <span class="math">(−2, −1, 3)</span>。整數、分數、負數——<span class="math">x</span> 和 <span class="math">y</span> 隨便拿，圖上的點越填越滿。</p>' +
+      '<div class="try"><b>所有這些組合合在一起，叫 <span class="math">A</span> 的行空間，寫作 <span class="math">C(A)</span>：<span class="math">C(A) =</span> 每一個 <span class="math">x·</span>第 1 行 <span class="math">+ y·</span>第 2 行。</b></div>' +
+      '<div class="warn"><b>易錯提醒：</b>行空間裝的是<b>行</b>（直排）的組合，不是列（橫排）。高中矩陣乘法裡「列乘行」的那個「行」，就是它。</div>',
+    presets: [
+      ['第 1 行 (1, 2, 4)', function(){ setStep40({ x: 1, y: 0,
+        show: { c1: true, c2: false, legs: false, b: false, shape: false },
+        note: '第 1 行：x 前面的數字直著讀' }); }],
+      ['第 2 行 (3, 3, 1)', function(){ setStep40({ x: 0, y: 1,
+        show: { c1: false, c2: true, legs: false, b: false, shape: false },
+        note: '第 2 行：y 前面的數字直著讀' }); }],
+      ['(1, 1) = (4, 5, 5)', function(){ setStep40({ note: '1·(1, 2, 4) + 1·(3, 3, 1) = (4, 5, 5)' }); }],
+      ['(1, −1) = (−2, −1, 3)', function(){ setStep40({ y: -1,
+        note: '1·(1, 2, 4) − 1·(3, 3, 1) = (−2, −1, 3)' }); }],
+      ['很多混合填滿平面', function(){
+        var dots = [];
+        for (var i = -2; i <= 2; i++) for (var k = -2; k <= 2; k++){
+          var q = [i + 3 * k, 2 * i + 3 * k, 4 * i + k];
+          if (Math.max(Math.abs(q[0]), Math.abs(q[1]), Math.abs(q[2])) <= 6) dots.push(q);
+        }
+        setStep40({ x: 0.5, y: 1.5, dots: dots,
+          note: '整數、分數、負數：C(A) = 每一個 x·第 1 行 + y·第 2 行' }); }]],
+    apply: function(){ setStep40({ show: { c1: true, c2: true, legs: false, b: false, shape: false },
+      controls: [], drag: [], note: '講義的 A：3 列、2 行' }); } },
+  { kicker: '第 3 步 · 子空間檢驗', title: 'C(A) 是子空間',
+    body: '<p>行空間是子空間嗎？檢驗看看。拿裡面的兩個向量：<span class="math">(4, 5, 5) = 1·</span>第 1 行 <span class="math">+ 1·</span>第 2 行，和 <span class="math">(2, 1, −3) = −1·</span>第 1 行 <span class="math">+ 1·</span>第 2 行。</p>' +
+      '<p>相加（尖端接尾端）：和是 <span class="math">(6, 6, 2)</span>。份量也相加：<span class="math">x = 1 + (−1) = 0</span>、<span class="math">y = 1 + 1 = 2</span>，而 <span class="math">0·</span>第 1 行 <span class="math">+ 2·</span>第 2 行 <span class="math">= (6, 6, 2)</span>——又是一個組合。</p>' +
+      '<p>再乘以一個數字：<span class="math">−½·(6, 6, 2) = (−3, −3, −1)</span>，份量也乘以 <span class="math">−½</span>：<span class="math">0</span> 和 <span class="math">−1</span>。又是一個組合。還有 <span class="math">0·</span>第 1 行 <span class="math">+ 0·</span>第 2 行 <span class="math">= (0, 0, 0)</span>，零向量也在。</p>' +
+      '<div class="try"><b>和與倍數永遠不離開：<span class="math">C(A)</span> 永遠是子空間。</b>理由就一句話——組合的和與倍數，還是組合。</div>',
+    presets: [
+      ['兩個向量 (4, 5, 5)、(2, 1, −3)', function(){ setStep40({
+        extras: [{ to: [4, 5, 5], label: '(4, 5, 5)', ldx: -120, ldy: -16 },
+                 { to: [2, 1, -3], label: '(2, 1, −3)', ldx: 16, ldy: 30 }],
+        show: { c1: true, c2: true, legs: false, b: false, shape: true },
+        note: '兩個都在 C(A) 裡：份量 (1, 1) 和 (−1, 1)' }); }],
+      ['和 (6, 6, 2)：份量 (0, 2)', function(){ setStep40({ x: 0, y: 2,
+        extras: [{ to: [4, 5, 5], label: '(4, 5, 5)', ldx: -120, ldy: -16 },
+                 { from: [4, 5, 5], to: [6, 6, 2], dash: true, label: '+(2, 1, −3)', ldx: 16, ldy: -14 }],
+        note: '份量相加：x = 1 + (−1) = 0、y = 1 + 1 = 2' }); }],
+      ['−½ 倍 (−3, −3, −1)：份量 (0, −1)', function(){ setStep40({ x: 0, y: -1,
+        note: '份量也乘以 −½：0 和 −1，還是組合' }); }],
+      ['零向量：份量 (0, 0)', function(){ setStep40({ x: 0, y: 0,
+        note: '0·第 1 行 + 0·第 2 行 = (0, 0, 0)：在 C(A) 裡' }); }]],
+    apply: function(){ setStep40({
+      extras: [{ to: [4, 5, 5], label: '(4, 5, 5)', ldx: -120, ldy: -16 },
+               { to: [2, 1, -3], label: '(2, 1, −3)', ldx: 16, ldy: 30 }],
+      show: { c1: true, c2: true, legs: false, b: false, shape: true },
+      controls: [], drag: [], note: '檢驗：和與倍數留在 C(A) 裡嗎？' }); } },
+  { kicker: '第 4 步 · 形狀', title: '一張通過原點的平面',
+    body: '<p><span class="math">C(A)</span> 是什麼形狀？兩行指向<b>不同方向</b>：誰也不是誰的倍數。所以它們的組合填滿一整張平坦的平面，而且通過原點——因為 <span class="math">0</span> 乘以兩行就是零向量。</p>' +
+      '<p>把圖轉到沿著平面看：平面縮成一條線，兩行都躺在裡面（按按鈕試試）。</p>' +
+      '<p>對這個 <span class="math">A</span>，<span class="math">C(A)</span> 是 <span class="math">R³</span> 裡一張通過原點的平面。它不是整個 <span class="math">R³</span>：空間中大多數向量不在這張平面上。</p>',
+    presets: [
+      ['兩個方向 → 一張平面', function(){ setStep40({ x: 2, y: -1,
+        note: '第 2 行不是第 1 行的倍數：兩個方向填滿平面' }); }],
+      ['通過原點：份量 (0, 0)', function(){ setStep40({ x: 0, y: 0,
+        note: '零向量在平面上：平面通過原點' }); }],
+      ['沿著平面看：縮成一條線', function(){
+        var n = cross40([1, 2, 4], [3, 3, 1]), best = 30, low = -1;
+        for (var yaw = -90; yaw <= 90; yaw += .5){
+          var Y = yaw * Math.PI / 180, P = 8 * Math.PI / 180;
+          var ex = [Math.cos(Y), -Math.sin(Y), 0];
+          var ey = [-Math.sin(Y) * Math.sin(P), -Math.cos(Y) * Math.sin(P), -Math.cos(P)];
+          var px = n[0]*ex[0] + n[1]*ex[1] + n[2]*ex[2];
+          var py = n[0]*ey[0] + n[1]*ey[1] + n[2]*ey[2];
+          var len = Math.hypot(px, py);
+          if (len > low){ low = len; best = yaw; }
+        }
+        setStep40({ view: { yaw: best, pitch: 8 },
+          note: '側面看：平面縮成一條線，兩行都躺在裡面' }); }],
+      ['轉回來', function(){ setStep40({ note: 'C(A)：R³ 裡一張通過原點的平面' }); }],
+      ['b 離開平面：(4, 5, 6)', function(){ setStep40({ b: [4, 5, 6], bFree: true,
+        controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: '大多數向量不在平面上' }); }]],
+    apply: function(){ setStep40({ note: 'C(A) 是什麼形狀？' }); } },
+  { kicker: '第 5 步 · 小測驗', title: '小測驗：算 Ax',
+    body: '<p>當 <span class="math">x = 1、y = −1</span>，算 <span class="math">Ax = 1·</span>第 1 行 <span class="math">− 1·</span>第 2 行。</p>' +
+      '<p class="math" style="font-size:1.15rem">Ax = (<input class="blank" id="q1_40a" inputmode="numeric" aria-label="Ax 的第 1 個數">, <input class="blank" id="q1_40b" inputmode="numeric" aria-label="Ax 的第 2 個數">, <input class="blank" id="q1_40c" inputmode="numeric" aria-label="Ax 的第 3 個數">)</p>' +
+      '<div class="action-row"><button class="btn" id="q1_40Check" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q1_40Feedback"></div>',
+    apply: function(){
+      setStep40({ x: 1, y: -1, controls: [], drag: [],
+        show: { c1: true, c2: true, legs: false, b: false, shape: true },
+        note: 'x = 1、y = −1：Ax 落在哪裡？',
+        readoutText: '<p>一個數字一個數字算：上面 <span class="math">1·1 − 1·3</span>，中間 <span class="math">1·2 − 1·3</span>，下面 <span class="math">1·4 − 1·1</span>。</p>' });
+      document.getElementById('q1_40Check').addEventListener('click', function(){
+        var fb = document.getElementById('q1_40Feedback');
+        var a = readBlank('q1_40a'), b = readBlank('q1_40b'), c = readBlank('q1_40c');
+        if (a === -2 && b === -1 && c === 3){
+          fb.className = 'feedback show ok';
+          fb.innerHTML = '答對了 ✓ <span class="math">(1 − 3, 2 − 3, 4 − 1) = (−2, −1, 3)</span>：<span class="math">C(A)</span> 裡的一個向量，圖上琥珀色箭頭就是它。';
+          mainSpace40.set({ show: { legs: true, b: true },
+            note: 'Ax = (−2, −1, 3)：在 C(A) 裡', readoutText: null });
+        } else {
+          fb.className = 'feedback show no';
+          fb.innerHTML = '還不對。上面：<span class="math">1·1 − 1·3</span>；中間：<span class="math">1·2 − 1·3</span>；下面：<span class="math">1·4 − 1·1</span>。';
+        }
+      });
+    } },
+  { kicker: '第 6 步 · 大重點', title: 'Ax = b：b 必須在 C(A) 裡',
+    body: '<p>現在講大重點。<span class="math">Ax = b</span> 是三列方程式、兩個未知數：<span class="math">x + 3y = b₁</span>、<span class="math">2x + 3y = b₂</span>、<span class="math">4x + y = b₃</span>（圖上方三條，顏色和下方列的圖像對應）。</p>' +
+      '<p>直著讀每一行：<span class="math">Ax</span> 就是 <span class="math">x·</span>第 1 行 <span class="math">+ y·</span>第 2 行。所以 <span class="math">Ax</span> <b>永遠在 <span class="math">C(A)</span> 裡</b>——不管 <span class="math">x</span>、<span class="math">y</span> 拿什麼，改改看。</p>' +
+      '<p>這表示 <span class="math">Ax = b</span> 只有在 <span class="math">b</span> 在 <span class="math">C(A)</span> 裡時才解得出來。反過來，<span class="math">b</span> 若在 <span class="math">C(A)</span> 裡，它就是某個組合，而那組份量 <span class="math">x</span>、<span class="math">y</span> 正好解開方程式。</p>' +
+      '<div class="try"><b><span class="math">Ax = b</span> 有解，恰好就是 <span class="math">b</span> 在 <span class="math">C(A)</span> 裡的時候。</b>和高中接起來：高中解聯立方程式問「有沒有解」，答案就藏在右邊的 <span class="math">b</span> 躺不躺在行空間裡。</div>',
+    presets: [
+      ['三列方程式', function(){ setStep40({ eqMode: 'eqs',
+        note: 'x + 3y = b₁、2x + 3y = b₂、4x + y = b₃' }); }],
+      ['混合 (2, −1)：Ax = (−1, 1, 7)', function(){ setStep40({ eqMode: 'eqs', x: 2, y: -1,
+        note: 'Ax 永遠在 C(A) 裡' }); }],
+      ['混合 (−1, 1)：Ax = (2, 1, −3)', function(){ setStep40({ eqMode: 'eqs', x: -1, y: 1,
+        note: '換份量，還是組合，還是留在平面上' }); }],
+      ['b = (4, 5, 5)：有解', function(){ setStep40({ eqMode: 'eqs', b: [4, 5, 5], bFree: true,
+        controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'b 在 C(A) 裡：份量 (1, 1) 就是解' }); }],
+      ['b = (4, 5, 6)：無解', function(){ setStep40({ eqMode: 'eqs', b: [4, 5, 6], bFree: true,
+        controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'b 不在 C(A) 裡：Ax = b 無解' }); }]],
+    apply: function(){ setStep40({ eqMode: 'eqs', note: 'Ax = b：三列、兩個未知數' }); } },
+  { kicker: '第 7 步 · 兩個圖像', title: '兩個圖像，同一個答案',
+    body: '<p>兩個圖像一起看。兩個未知數時，每列方程式在 <span class="math">xy</span> 平面上是一條直線：第一列藍色、第二列珊瑚色、第三列黃色（圖下方）。</p>' +
+      '<p>拿 <span class="math">b = (4, 5, 5)</span>：在空間裡，<span class="math">b</span> 躺在平面上；下方，三條線交於同一個點 <span class="math">(1, 1)</span>。那個點就是混合：<span class="math">x = 1、y = 1</span>。</p>' +
+      '<p>把 <span class="math">b</span> 抬離平面，變成 <span class="math">(4, 5, 6)</span>：只有第三條線滑動，三條線不再有共同點——無解。把 <span class="math">b</span> 放回平面，線又相交了。</p>',
+    presets: [
+      ['b = (4, 5, 5)：三線交於 (1, 1)', function(){ setStep40({ eqMode: 'eqs', rows2: true,
+        b: [4, 5, 5], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'b 在平面上；三線交於混合 (1, 1)' }); }],
+      ['b = (4, 5, 6)：第三線滑開', function(){ setStep40({ eqMode: 'eqs', rows2: true,
+        b: [4, 5, 6], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'b 離開平面：三線沒有共同點，無解' }); }],
+      ['放回去：又相交', function(){ setStep40({ eqMode: 'eqs', rows2: true,
+        b: [4, 5, 5], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'b 回到平面上，線又交於 (1, 1)' }); }]],
+    apply: function(){ setStep40({ eqMode: 'eqs', rows2: true,
+      b: [4, 5, 5], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+      note: '列的圖像在下方：三條線' }); } },
+  { kicker: '第 8 步 · 判斷法', title: '解兩列，檢驗第三列',
+    body: '<p>不用圖，怎麼判斷？<b>解兩列，再檢驗第三列。</b></p>' +
+      '<p>第二列減第一列：<span class="math">(2x + 3y) − (x + 3y) = b₂ − b₁</span>，得到 <span class="math">x = b₂ − b₁</span>。再由第一列 <span class="math">x + 3y = b₁</span> 得到 <span class="math">y = (b₁ − x)/3</span>。最後檢驗第三列：<span class="math">4x + y = b₃</span> 嗎？</p>' +
+      '<table><tr><th>b</th><th>x = b₂ − b₁</th><th>y</th><th>檢驗 4x + y</th></tr>' +
+      '<tr><td>(4, 5, 5)</td><td>x = 1</td><td>y = 1</td><td>4 + 1 = 5 ✓ 有解</td></tr>' +
+      '<tr><td>(−2, −1, 3)</td><td>x = 1</td><td>y = −1</td><td>4 − 1 = 3 ✓ 有解</td></tr>' +
+      '<tr><td>(1, 2, 3)</td><td>x = 1</td><td>y = 0</td><td>4 + 0 = 4 ≠ 3 ✗ 無解</td></tr></table>' +
+      '<div class="warn"><b>易錯提醒：</b>解完前兩列不算解完——第三列是檢驗關。跳過它，就會把不在行空間裡的 <span class="math">b</span> 誤判成有解。</div>',
+    presets: [
+      ['b = (4, 5, 5) ✓', function(){ setStep40({ eqMode: 'eqs',
+        b: [4, 5, 5], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'x = 5 − 4 = 1、y = 1；檢驗 4 + 1 = 5 ✓' }); }],
+      ['b = (−2, −1, 3) ✓', function(){ setStep40({ eqMode: 'eqs',
+        b: [-2, -1, 3], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'x = −1 − (−2) = 1、y = −1；檢驗 4 − 1 = 3 ✓' }); }],
+      ['b = (1, 2, 3) ✗', function(){ setStep40({ eqMode: 'eqs',
+        b: [1, 2, 3], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'x = 1、y = 0；檢驗 4 ≠ 3：b 不在 C(A) 裡' }); }]],
+    apply: function(){ setStep40({ eqMode: 'eqs',
+      b: [4, 5, 5], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+      note: 'x = b₂ − b₁、y = (b₁ − x)/3、檢驗 4x + y = b₃？' }); } },
+  { kicker: '第 9 步 · 再兩例', title: '再兩例，一步一步',
+    body: '<p>再來兩個，兩個圖像一起看。</p>' +
+      '<p><span class="math">b = (5, 4, −2)</span>：<span class="math">x = 4 − 5 = −1</span>；第一列 <span class="math">−1 + 3y = 5</span>，<span class="math">3y = 6</span>，<span class="math">y = 2</span>；檢驗 <span class="math">4·(−1) + 2 = −2 = b₃</span> ✓。所以 <span class="math">b = −1·</span>第 1 行 <span class="math">+ 2·</span>第 2 行，下方三線交於 <span class="math">(−1, 2)</span>。</p>' +
+      '<p><span class="math">b = (0, 3, 3)</span>：<span class="math">x = 3 − 0 = 3</span>；<span class="math">3 + 3y = 0</span>，<span class="math">y = −1</span>；檢驗 <span class="math">4·3 + (−1) = 11</span>，但 <span class="math">b₃ = 3</span>。11 不是 3：無解，<span class="math">b</span> 躺在平面外，下方黃線錯過了另外兩線的交點。</p>',
+    presets: [
+      ['b = (5, 4, −2)：混合 (−1, 2) ✓', function(){ setStep40({ eqMode: 'eqs', rows2: true,
+        b: [5, 4, -2], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'x = −1、y = 2；檢驗 −4 + 2 = −2 ✓ 三線交於 (−1, 2)' }); }],
+      ['b = (0, 3, 3)：檢驗 11 ≠ 3 ✗', function(){ setStep40({ eqMode: 'eqs', rows2: true,
+        b: [0, 3, 3], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+        note: 'x = 3、y = −1；檢驗 11 ≠ 3：黃線錯過交點' }); }]],
+    apply: function(){ setStep40({ eqMode: 'eqs', rows2: true,
+      b: [5, 4, -2], bFree: true, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+      note: 'b = (5, 4, −2)：一步一步算' }); } },
+  { kicker: '第 10 步 · 換你試試', title: '換你試試：只改最下面的數字',
+    body: '<p>現在 <span class="math">b = (1, 2, 3)</span>，<span class="math">Ax = b</span> 無解。<b>只改 <span class="math">b</span> 最下面的數字</b>（下方滑桿），讓 <span class="math">Ax = b</span> 變得有解，再按「檢查」。</p>' +
+      '<div class="action-row"><button class="btn" id="q2_40Check" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q2_40Feedback"></div>',
+    apply: function(){
+      setStep40({ eqMode: 'eqs', rows2: true,
+        b: [1, 2, 3], bFree: true, controls: ['b2'], drag: [],
+        note: '只改 b₃：讓三線交於一點' });
+      document.getElementById('q2_40Check').addEventListener('click', function(){
+        var fb = document.getElementById('q2_40Feedback');
+        var d = mainSpace40.derived();
+        if (d.ok){
+          fb.className = 'feedback show ok';
+          fb.innerHTML = '答對了 ✓ <span class="math">b = (1, 2, 4)</span>：<span class="math">x = 1、y = 0</span>，檢驗 <span class="math">4·1 + 0 = 4</span>。<span class="math">b</span> 在 <span class="math">C(A)</span> 裡，三線交於 <span class="math">(1, 0)</span>。';
+        } else {
+          fb.className = 'feedback show no';
+          fb.innerHTML = '還沒到。當 <span class="math">b₃ = ' + fmtCD(d.b[2]) +
+            '</span>，第三條線錯過前兩線的交點。前兩列給出 <span class="math">x = 1、y = 0</span>：<span class="math">4x + y</span> 是多少？';
+        }
+      });
+    } },
+  { kicker: '第 11 步 · 其他形狀', title: '其他矩陣，其他行空間',
+    body: '<p>不同的矩陣，行空間形狀不同。</p>' +
+      '<p>拿兩行 <span class="math">(1, 0, 0)</span> 和 <span class="math">(0, 1, 0)</span>：它們的組合是每一個最下面數字為 0 的向量——<b>地板</b>。<span class="math">C(A)</span> 是地板，所以 <span class="math">Ax = b</span> 有解恰好在 <span class="math">b₃ = 0</span> 的時候。</p>' +
+      '<p>再拿兩行 <span class="math">(1, 1, 1)</span> 和 <span class="math">(2, 2, 2)</span>：第 2 行是第 1 行的 2 倍，所以每一個組合都是 <span class="math">(1, 1, 1)</span> 的倍數。<span class="math">C(A)</span> 只是一條直線，只有躺在線上的 <span class="math">b</span> 解得出來。</p>' +
+      '<p>而第十四章裡，三行指向三個真正不同的方向，填滿了整個空間：<span class="math">C(A) = R³</span>，每一個 <span class="math">b</span> 都解得出來。</p>',
+    presets: [
+      ['地板的行：C(A) 是地板', function(){ setStep40({ c1: [1, 0, 0], c2: [0, 1, 0],
+        x: 3, y: 2, note: '組合的最下面數字永遠是 0：b₃ = 0 才有解' }); }],
+      ['地板上換混合 (−2, 3)', function(){ setStep40({ c1: [1, 0, 0], c2: [0, 1, 0],
+        x: -2, y: 3, note: '還在地板上' }); }],
+      ['第 2 行 = 2 × 第 1 行：C(A) 是直線', function(){ setStep40({ c1: [1, 1, 1], c2: [2, 2, 2],
+        x: 1, y: 1, note: '每一個組合都是 (1, 1, 1) 的倍數' }); }],
+      ['直線上換混合 (−2, 0)', function(){ setStep40({ c1: [1, 1, 1], c2: [2, 2, 2],
+        x: -2, y: 0, note: '還在直線上' }); }],
+      ['回到講義的 A：平面', function(){ setStep40({
+        note: '兩行不同方向：C(A) 是平面；三行三方向（第十四章）：C(A) = R³' }); }]],
+    apply: function(){ setStep40({ c1: [1, 0, 0], c2: [0, 1, 0], x: 3, y: 2,
+      note: '地板的行 (1, 0, 0)、(0, 1, 0)' }); } },
+  { kicker: '第 12 步 · 小測驗', title: '小測驗：哪個 b 到得了？',
+    body: '<p><span class="math">b</span> 在行空間裡嗎？（圖上是地板的兩行 <span class="math">(1, 0, 0)</span>、<span class="math">(0, 1, 0)</span>。）</p>' +
+      '<div id="q3_40Host"></div>',
+    apply: function(){
+      setStep40({ c1: [1, 0, 0], c2: [0, 1, 0], x: 2, y: -3,
+        controls: [], drag: [], note: '地板的行：組合的最下面數字是 0' });
+      grid37('q3_40Host', [
+        { label: '<span>地板的行 (1, 0, 0)、(0, 1, 0)：b = (2, −3, 0)</span>', ans: 'y',
+          why: '最下面是 0：在地板上，2·第 1 行 − 3·第 2 行。' },
+        { label: '<span>地板的行：b = (1, 1, 1)</span>', ans: 'n',
+          why: '每個組合最下面都是 0；這個 b 最下面是 1。' },
+        { label: '<span>兩行 (1, 1, 1)、(2, 2, 2)：b = (3, 3, 3)</span>', ans: 'y',
+          why: '3·(1, 1, 1)：在直線上。' },
+        { label: '<span>兩行 (1, 1, 1)、(2, 2, 2)：b = (1, 2, 3)</span>', ans: 'n',
+          why: '每個組合的三個數字都相等。' },
+        { label: '<span>兩行 (1, 1, 1)、(2, 2, 2)：b = (0, 0, 0)</span>', ans: 'y',
+          why: '零向量在每一個行空間裡。' }
+      ], [['y', '在 C(A) 裡'], ['n', '不在']], 'q3s40');
+    } },
+  { kicker: '第 13 步 · 小測驗', title: '小測驗：這個行空間是什麼形狀？',
+    body: '<p>圖上這個 <span class="math">A</span> 的兩行是 <span class="math">(1, 2, 3)</span> 和 <span class="math">(2, 4, 6)</span>。它的行空間是什麼？</p>' +
+      '<div class="preset-row" id="q4_40Btns"></div>' +
+      '<div class="feedback" id="q4_40Feedback"></div>',
+    apply: function(){
+      setStep40({ c1: [1, 2, 3], c2: [2, 4, 6], x: 1, y: 0,
+        show: { c1: true, c2: true, legs: false, b: false, shape: false },
+        controls: [], drag: [], note: '兩行 (1, 2, 3)、(2, 4, 6)：C(A) 是什麼形狀？',
+        readoutText: '<p>先想：第 2 行和第 1 行有什麼關係？</p>' });
+      var opts = [
+        ['只有零向量', '兩行都不是零向量，它們的倍數走得比 0 更遠。'],
+        ['一條通過原點的直線', ''],
+        ['一張通過原點的平面', '平面需要兩行指向不同方向；這裡第 2 行是第 1 行的 2 倍。'],
+        ['整個 R³', '兩行永遠填不滿整個空間；而且這兩行還躺在同一條線上。']
+      ];
+      var host = document.getElementById('q4_40Btns');
+      host.innerHTML = '';
+      opts.forEach(function(o, i){
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.textContent = o[0];
+        btn.addEventListener('click', function(){
+          var fb = document.getElementById('q4_40Feedback');
+          host.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+          btn.classList.add('on');
+          if (i === 1){
+            fb.className = 'feedback show ok';
+            fb.innerHTML = '答對了 ✓ 第 2 行 = 2 × 第 1 行，所以每一個組合都是 <span class="math">(1, 2, 3)</span> 的倍數：一條通過原點的直線（圖上琥珀色）。';
+            mainSpace40.set({ show: { shape: true },
+              note: 'C(A)：一條通過原點的直線', readoutText: null });
+          } else {
+            fb.className = 'feedback show no';
+            fb.innerHTML = '還不對。' + o[1];
+          }
+        });
+        host.appendChild(btn);
+      });
+    } }
+];
+var curStep40 = 0;
+var step40Dots = document.getElementById('step40Dots');
+STEPS40.forEach(function(s, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep40(i); });
+  step40Dots.appendChild(b);
+});
+function goStep40(i){
+  curStep40 = clamp(i, 0, STEPS40.length - 1);
+  var s = STEPS40[curStep40];
+  document.getElementById('step40Kicker').textContent = s.kicker;
+  document.getElementById('step40Title').textContent = s.title;
+  document.getElementById('step40Body').innerHTML = s.body;
+  var row = document.getElementById('preset40Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step40Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep40);
+  });
+  document.getElementById('step40Prev').disabled = curStep40 === 0;
+  document.getElementById('step40Next').textContent =
+    curStep40 === STEPS40.length - 1 ? '看本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step40Prev').addEventListener('click', function(){ goStep40(curStep40 - 1); });
+document.getElementById('step40Next').addEventListener('click', function(){
+  if (curStep40 === STEPS40.length - 1)
+    document.getElementById('summary40').scrollIntoView({ behavior: 'smooth' });
+  else goStep40(curStep40 + 1);
+});
+goStep40(0);
+
+/* ---- 章末練習第 1 組：算 Ax（原站 AXQ） ---- */
+blankQuiz13('ax40', [
+  { label: '<span class="math">x = 2、y = 0：Ax = ({0}, {1}, {2})</span>',
+    blanks: [2, 4, 8], why: '2·(1, 2, 4) + 0·(3, 3, 1) = (2, 4, 8)。',
+    hint: 'x 乘以第 1 行，加上 y 乘以第 2 行，一個數字一個數字算。' },
+  { label: '<span class="math">x = 0、y = 1：Ax = ({0}, {1}, {2})</span>',
+    blanks: [3, 3, 1], why: '0·(1, 2, 4) + 1·(3, 3, 1) = (3, 3, 1)。',
+    hint: 'x 乘以第 1 行，加上 y 乘以第 2 行，一個數字一個數字算。' },
+  { label: '<span class="math">x = 1、y = 1：Ax = ({0}, {1}, {2})</span>',
+    blanks: [4, 5, 5], why: '1·(1, 2, 4) + 1·(3, 3, 1) = (4, 5, 5)。',
+    hint: 'x 乘以第 1 行，加上 y 乘以第 2 行，一個數字一個數字算。' },
+  { label: '<span class="math">x = 2、y = −1：Ax = ({0}, {1}, {2})</span>',
+    blanks: [-1, 1, 7], why: '2·(1, 2, 4) + (−1)·(3, 3, 1) = (−1, 1, 7)。',
+    hint: 'x 乘以第 1 行，加上 y 乘以第 2 行，一個數字一個數字算。' },
+  { label: '<span class="math">x = −1、y = 1：Ax = ({0}, {1}, {2})</span>',
+    blanks: [2, 1, -3], why: '−1·(1, 2, 4) + 1·(3, 3, 1) = (2, 1, −3)。',
+    hint: 'x 乘以第 1 行，加上 y 乘以第 2 行，一個數字一個數字算。' }
+], 'ax40_');
+textInputs29('#ax40 input');
+
+/* ---- 章末練習第 2 組：b 在 C(A) 裡嗎（原站 INQ） ---- */
+grid37('in40', [
+  { label: '<span class="math">b = (4, 5, 5)</span>', ans: 'y',
+    why: 'x = 5 − 4 = 1、y = 1；檢驗 4x + y = 5，就是 b₃：在 C(A) 裡。' },
+  { label: '<span class="math">b = (1, 2, 3)</span>', ans: 'n',
+    why: 'x = 2 − 1 = 1、y = 0；檢驗 4x + y = 4，不是 3：不在 C(A) 裡。' },
+  { label: '<span class="math">b = (3, 3, 1)</span>', ans: 'y',
+    why: 'x = 3 − 3 = 0、y = 1；檢驗 4x + y = 1，就是 b₃：在 C(A) 裡。' },
+  { label: '<span class="math">b = (0, 0, 0)</span>', ans: 'y',
+    why: 'x = 0 − 0 = 0、y = 0；檢驗 4x + y = 0，就是 b₃：在 C(A) 裡。' },
+  { label: '<span class="math">b = (5, 7, 9)</span>', ans: 'y',
+    why: 'x = 7 − 5 = 2、y = 1；檢驗 4x + y = 9，就是 b₃：在 C(A) 裡。' },
+  { label: '<span class="math">b = (1, 1, 1)</span>', ans: 'n',
+    why: 'x = 1 − 1 = 0、y = 1/3；檢驗 4x + y = 0 + 1/3，不是 1：不在 C(A) 裡。' },
+  { label: '<span class="math">b = (−1, 1, 7)</span>', ans: 'y',
+    why: 'x = 1 − (−1) = 2、y = −1；檢驗 4x + y = 7，就是 b₃：在 C(A) 裡。' },
+  { label: '<span class="math">b = (2, 4, 6)</span>', ans: 'n',
+    why: 'x = 4 − 2 = 2、y = 0；檢驗 4x + y = 8，不是 6：不在 C(A) 裡。' }
+], [['y', '在 C(A) 裡'], ['n', '不在']], 'in40');
+
+/* ---- 章末練習第 3 組：找混合（原站 MIXQ） ---- */
+blankQuiz13('mix40', [
+  { label: '<span class="math">b = (5, 7, 9)：x = {0}、y = {1}</span>',
+    blanks: [2, 1], why: '2·(1, 2, 4) + 1·(3, 3, 1) = (5, 7, 9)。',
+    hint: '第二列減第一列：x = b₂ − b₁。再由 x + 3y = b₁ 得 y。' },
+  { label: '<span class="math">b = (−2, −1, 3)：x = {0}、y = {1}</span>',
+    blanks: [1, -1], why: '1·(1, 2, 4) + (−1)·(3, 3, 1) = (−2, −1, 3)。',
+    hint: '第二列減第一列：x = b₂ − b₁。再由 x + 3y = b₁ 得 y。' },
+  { label: '<span class="math">b = (2, 1, −3)：x = {0}、y = {1}</span>',
+    blanks: [-1, 1], why: '−1·(1, 2, 4) + 1·(3, 3, 1) = (2, 1, −3)。',
+    hint: '第二列減第一列：x = b₂ − b₁。再由 x + 3y = b₁ 得 y。' },
+  { label: '<span class="math">b = (6, 6, 2)：x = {0}、y = {1}</span>',
+    blanks: [0, 2], why: '0·(1, 2, 4) + 2·(3, 3, 1) = (6, 6, 2)。',
+    hint: '第二列減第一列：x = b₂ − b₁。再由 x + 3y = b₁ 得 y。' },
+  { label: '<span>地板的行 (1, 0, 0)、(0, 1, 0)，b = (3, −2, 0)：x = {0}、y = {1}</span>',
+    blanks: [3, -2], why: '3·(1, 0, 0) − 2·(0, 1, 0) = (3, −2, 0)。',
+    hint: 'b 的最上面數字是 x，中間數字是 y。' }
+], 'mix40_');
+textInputs29('#mix40 input');
+
+/* ---- 章末練習第 4 組：親手做（原站 p-to、p-off） ---- */
+var HANDS40 = [
+  { task: '把 <span class="math">b</span> 移到琥珀色圓圈 <span class="math">(2, 1, −3)</span> 上。然後讀出混合。',
+    start: { b: [4, 5, 5] }, controls: ['b0', 'b1', 'b2'], drag: ['b'],
+    targets: [[2, 1, -3]],
+    check: function(s, d){ return d.b[0] === 2 && d.b[1] === 1 && d.b[2] === -3; },
+    why: function(){
+      return '<span class="math">b = (2, 1, −3) = −1·</span>第 1 行 <span class="math">+ 1·</span>第 2 行：混合是 <span class="math">x = −1、y = 1</span>。';
+    },
+    hint: function(s, d){
+      return '現在 b 在 ' + tri40(d.b) + '。拖它的尖端，或一個數字一個數字改 b 的三個數。';
+    },
+    ans: { b: [2, 1, -3], bFree: true } },
+  { task: '<b>只改 <span class="math">b</span> 中間的數字</b>，讓 <span class="math">Ax = b</span> 變得<b>無解</b>。',
+    start: { b: [4, 5, 5] }, controls: ['b1'], drag: [],
+    targets: [],
+    check: function(s, d){ return !d.ok; },
+    why: function(){
+      return '中間數字只要不是 5，<span class="math">b</span> 就離開平面：三條線不再相交。';
+    },
+    hint: function(){
+      return 'b 還在 C(A) 裡：三條線還相交。改中間的數字。';
+    },
+    ans: { b: [4, 6, 5], bFree: true } }
+];
+var hands40Idx = 0;
+var handsSpace40 = createCol40(document.getElementById('handsSpace40'), {
+  controls: ['b0', 'b1', 'b2'], drag: ['b']
+});
+function loadHands40(i){
+  hands40Idx = i;
+  var h = HANDS40[i];
+  document.getElementById('hands40Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + h.task;
+  document.getElementById('hands40Feedback').className = 'feedback';
+  document.getElementById('hands40Next').hidden = true;
+  var s = handsSpace40.state;
+  s.c1 = [1, 2, 4]; s.c2 = [3, 3, 1]; s.x = 1; s.y = 1;
+  s.show = { c1: true, c2: true, legs: true, b: true, shape: true };
+  s.eqMode = 'form'; s.rows2 = true; s.dots = []; s.extras = [];
+  s.view = { yaw: 30, pitch: 24 };
+  s.note = ''; s.readoutText = null;
+  handsSpace40.set({ b: h.start.b.slice(), bFree: true,
+    controls: h.controls, drag: h.drag, targets: h.targets });
+}
+function handsMsg40(){
+  var h = HANDS40[hands40Idx], s = handsSpace40.state;
+  var d = handsSpace40.derived(), ok = h.check(s, d);
+  return { ok: ok, hint: h.hint(s, d),
+    html: ok ? '答對了 ✓ ' + h.why(s, d) +
+        (hands40Idx === HANDS40.length - 1 ? '兩題都做完了，全書練習收尾。' : '')
+      : '還沒到。' + h.hint(s, d) };
+}
+document.getElementById('hands40Check').addEventListener('click', function(){
+  var fb = document.getElementById('hands40Feedback'), r = handsMsg40();
+  fb.className = 'feedback show ' + (r.ok ? 'ok' : 'no');
+  fb.innerHTML = r.html;
+  if (r.ok && hands40Idx < HANDS40.length - 1)
+    document.getElementById('hands40Next').hidden = false;
+});
+document.getElementById('hands40HintBtn').addEventListener('click', function(){
+  var fb = document.getElementById('hands40Feedback');
+  fb.className = 'feedback show no';
+  fb.innerHTML = handsMsg40().hint;
+});
+document.getElementById('hands40Ans').addEventListener('click', function(){
+  var h = HANDS40[hands40Idx], fb = document.getElementById('hands40Feedback');
+  handsSpace40.set(h.ans);
+  fb.className = 'feedback show ok';
+  fb.innerHTML = handsMsg40().html;
+  if (hands40Idx < HANDS40.length - 1)
+    document.getElementById('hands40Next').hidden = false;
+});
+document.getElementById('hands40Next').addEventListener('click', function(){
+  if (hands40Idx < HANDS40.length - 1) loadHands40(hands40Idx + 1);
+});
+loadHands40(0);
+
+/* ---- 自由探索（原站 Playground：改任何數字、拖 b 或行尖端、三條線） ---- */
+var playSpace40 = createCol40(document.getElementById('playSpace40'), {
+  controls: ['x', 'y', 'b0', 'b1', 'b2', 'a0', 'a1', 'a2', 'd0', 'd1', 'd2'],
+  drag: ['b', 'cols']
+});
+function playButtons40(activeId){
+  ['play40Lift', 'play40Line', 'play40Floor'].forEach(function(id){
+    document.getElementById(id).classList.toggle('on', id === activeId);
+  });
+}
+function setPlay40(cfg){
+  var s = playSpace40.state;
+  s.c1 = [1, 2, 4]; s.c2 = [3, 3, 1];
+  s.x = 1; s.y = 1; s.b = [4, 5, 5]; s.bFree = false;
+  s.show = { c1: true, c2: true, legs: true, b: true, shape: true };
+  s.eqMode = 'form'; s.rows2 = true; s.dots = []; s.extras = []; s.targets = [];
+  s.view = { yaw: 30, pitch: 24 };
+  s.readoutText = null;
+  s.controls = ['x', 'y', 'b0', 'b1', 'b2', 'a0', 'a1', 'a2', 'd0', 'd1', 'd2'];
+  s.drag = ['b', 'cols'];
+  s.note = '你的行空間：改任何數字、拖 b 或某一行的尖端、轉動圖';
+  playSpace40.set(cfg || {});
+}
+function resetPlay40(){ playButtons40(null); setPlay40({}); }
+document.getElementById('play40Lift').addEventListener('click', function(){
+  playButtons40('play40Lift');
+  setPlay40({ b: [4, 5, 6], bFree: true,
+    note: 'b 離開平面：Ax = b 無解，三線不相交' });
+});
+document.getElementById('play40Line').addEventListener('click', function(){
+  playButtons40('play40Line');
+  setPlay40({ c2: [2, 4, 8], x: 1, y: 0,
+    note: '第 2 行 = 2 × 第 1 行：平面塌成一條直線' });
+});
+document.getElementById('play40Floor').addEventListener('click', function(){
+  playButtons40('play40Floor');
+  setPlay40({ c1: [1, 0, 0], c2: [0, 1, 0], x: 3, y: 2,
+    note: '地板的行：C(A) 是地板，b₃ = 0 才有解' });
+});
+document.getElementById('play40Reset').addEventListener('click', resetPlay40);
+resetPlay40();
+
+
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
      lede:'先點一杯咖啡，慢慢來。線性代數的起點其實很樸素：一條寫在紙上的方程式，畫出來就是一條直線。改一個數字，直線就跟著動；拖動直線，數字也跟著改。兩邊永遠說著同一件事。',
@@ -34305,7 +37729,16 @@ var CHAPTER_META = {
      eq:'<span>Sᵀ = S</span><span class="arrow">⇄</span><span>翻過來還是自己</span>', mins:'約 11 分鐘'},
   37:{title:'什麼是向量空間？', sub:'中文互動線性代數 · 第五單元 第三十七章',
      lede:'一個新想法：一群向量，隨你相加、隨你伸縮，答案永遠留在裡面，叫向量空間。R²、R³、Rⁿ 都是；右上四分之一和格點不是——乘以 −1 或 ½ 就跑出去了。',
-     eq:'<span>v + w、c·v 都在裡面</span><span class="arrow">⇄</span><span>向量空間</span>', mins:'約 13 分鐘'}
+     eq:'<span>v + w、c·v 都在裡面</span><span class="arrow">⇄</span><span>向量空間</span>', mins:'約 13 分鐘'},
+  38:{title:'平面的子空間', sub:'中文互動線性代數 · 第五單元 第三十八章',
+     lede:'平面裡面有更小的世界：通過原點的直線，自己就遵守兩條規則，叫子空間。錯過原點的直線不是——它不裝零向量，和也會離開。平面的子空間就三種：零向量、通過原點的直線、整個平面。',
+     eq:'<span>x − 2y = 0</span><span class="arrow">⇄</span><span>子空間</span>', mins:'約 11 分鐘'},
+  39:{title:'空間的子空間', sub:'中文互動線性代數 · 第五單元 第三十九章',
+     lede:'同樣的檢驗搬到三維空間，空間多了一種子空間：通過原點的平面。錯過原點的平面或直線都不是——它們不裝零向量，和也會離開。空間的子空間就四種：零向量、通過原點的直線、通過原點的平面、整個 R³。',
+     eq:'<span>x + y + z = 0</span><span class="arrow">⇄</span><span>子空間</span>', mins:'約 11 分鐘'},
+  40:{title:'行空間', sub:'中文互動線性代數 · 第五單元 第四十章（全書最後一章）',
+     lede:'每個矩陣都帶著一個子空間：它的各行所有可能的組合，叫行空間 C(A)。它恰好告訴你哪些右邊的 b 解得出來——Ax = b 有解，就是 b 在 C(A) 裡的時候。全書在這一章收尾。',
+     eq:'<span>C(A) = 每一個 x·第 1 行 + y·第 2 行</span><span class="arrow">⇄</span><span>Ax = b 有解 ⟺ b 在 C(A) 裡</span>', mins:'約 12 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -34345,6 +37778,9 @@ function showChapter(n, scroll){
   document.getElementById('ch35View').hidden = n !== 35;
   document.getElementById('ch36View').hidden = n !== 36;
   document.getElementById('ch37View').hidden = n !== 37;
+  document.getElementById('ch38View').hidden = n !== 38;
+  document.getElementById('ch39View').hidden = n !== 39;
+  document.getElementById('ch40View').hidden = n !== 40;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -34353,7 +37789,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六','三十七'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六','三十七','三十八','三十九','四十'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -34405,6 +37841,9 @@ if (location.hash === '#ch34' || location.hash === '#chapter34') showChapter(34,
 if (location.hash === '#ch35' || location.hash === '#chapter35') showChapter(35, false);
 if (location.hash === '#ch36' || location.hash === '#chapter36') showChapter(36, false);
 if (location.hash === '#ch37' || location.hash === '#chapter37') showChapter(37, false);
+if (location.hash === '#ch38' || location.hash === '#chapter38') showChapter(38, false);
+if (location.hash === '#ch39' || location.hash === '#chapter39') showChapter(39, false);
+if (location.hash === '#ch40' || location.hash === '#chapter40') showChapter(40, false);
 
 </script>
 </body>
