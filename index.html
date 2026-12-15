@@ -391,6 +391,14 @@ footer p{margin:4px 0}
 .mixctrl13{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .mixctrl13 .one13{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-weight:900}
 .mixctrl13 button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--coffee2);font-size:1.2rem;font-weight:900;padding:0}
+/* 第十四章：對每個 b 都解得出來嗎 */
+.plane14-svg{touch-action:none}
+.colform14{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;
+  font-family:"Noto Serif TC",serif;font-size:clamp(1.2rem,4.5vw,1.65rem);font-weight:700;color:var(--coffee2);margin-top:10px}
+.colform14 .part14{display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:14px}
+.colform14 .part14.hl14{box-shadow:inset 0 0 0 3px var(--gold);background:var(--card2)}
+.colform14 .centry14{padding:0 .18em;border-radius:8px}
+.colform14 .centry14.editable{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;background:rgba(201,138,44,.16)}
 </style>
 </head>
 <body>
@@ -426,6 +434,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="11" aria-pressed="false">第十一章 · 三個未知數：空間中的平面</button>
       <button type="button" data-chapter-btn="12" aria-pressed="false">第十二章 · 三個平面，一個交點</button>
       <button type="button" data-chapter-btn="13" aria-pressed="false">第十三章 · 空間中的三個行向量</button>
+      <button type="button" data-chapter-btn="14" aria-pressed="false">第十四章 · 對每個 b 都解得出來嗎？</button>
     </div>
   </header>
 
@@ -1634,15 +1643,104 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play13Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章預告 · 第十四章（製作中）</div>
+      <div class="k">下一章 · 第十四章</div>
       <h3>對每個 b 都解得出來嗎？</h3>
       <p>下一章：我們能到達每一個 b 嗎？這是這一單元的大問題。</p>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="12" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十二章〈三個平面，一個交點〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="14" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈對每個 b 都解得出來嗎？〉→</button><button class="btn ghost" type="button" data-goto-chapter="12" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十二章〈三個平面，一個交點〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第十四章 ================= -->
+  <div id="ch14View" hidden>
+  <section class="block" id="chapter14">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">這是第一講的大問題：把<b>行</b>（直著讀的數字）固定住，把目標 <span class="math" style="color:var(--gold);font-weight:900">b</span> 搬到任何地方——是不是<b>永遠</b>有一個混合到得了它？先把用詞說清楚：橫的一排叫<b>列</b>，直的一排叫<b>行</b>；選多少第 1 行、多少第 2 行，叫一個<b>混合</b>，兩個數字就是 x、y。顏色整章固定：第 1 行<span style="color:#35a05a;font-weight:900">綠色</span>、第 2 行<span style="color:#9b59c9;font-weight:900">紫色</span>、第 3 行<span style="color:#2f6fb2;font-weight:900">藍色</span>、目標 b <span style="color:var(--gold);font-weight:900">琥珀色</span>。平面上的 b 和行的尖端都可以拖；到了空間，圖可以拖著轉。</p>
+    <div class="card">
+      <div class="step-layout" style="grid-template-columns:1fr">
+        <div style="max-width:780px">
+          <div class="step-kicker" id="step14Kicker"></div>
+          <h3 class="step-title" id="step14Title"></h3>
+          <div class="step-body" id="step14Body"></div>
+          <div class="preset-row" id="preset14Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainPlane14"></div>
+        <div class="plane-wrap" id="mainSpace14" hidden></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step14Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step14Dots"></div>
+        <button class="nav-btn primary" id="step14Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary14">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 先問混合填不填滿</h3><p>對每個 b 都解得出來嗎？問的是：<b>各行的混合，有沒有填滿整個空間</b>。</p></div>
+        <div class="sum-item"><h3>2 · 兩行</h3><p>兩行指向<b>不同方向</b>：填滿平面。排在<b>同一條線</b>上：只填那條線。</p></div>
+        <div class="sum-item"><h3>3 · 三行</h3><p>三行<b>不在同一張平面</b>裡：填滿空間。在同一張平面裡：只填那張平面。</p></div>
+        <div class="sum-item"><h3>4 · 躺平的時候</h3><p>各行躺平時：有些 b <b>一個混合都沒有</b>，其餘的 b 有<b>無限多個</b>混合。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice14">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共三組</span></div>
+    <p class="sec-intro">照原站的順序：先判斷各行到不到得了每個 b，再判斷到不到得了指定的 b，最後自己動手搬 b、搬行。答錯都有說明，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 到得了每個 b 嗎？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">這兩行的混合，到得了平面上的<b>每一個</b> b 嗎？</p>
+      <div id="fill2Quiz14"></div>
+      <p class="sec-intro" style="margin:18px 0 6px">這三行的混合，到得了空間中的<b>每一個</b> b 嗎？</p>
+      <div id="fill3Quiz14"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 到得了這個 b 嗎？</h3>
+      <p class="sec-intro" style="margin-bottom:6px">兩行是 <span class="math">(1, −1)</span> 和 <span class="math">(−3, 3)</span>。每個混合的下面那個數，都等於上面那個數的相反數。混合到得了 b 嗎？</p>
+      <div id="reach2Quiz14"></div>
+      <p class="sec-intro" style="margin:18px 0 6px">地板上的三行：<span class="math">(1, 0, 0)、(0, 1, 0)、(1, 1, 0)</span>。薄片上的三行：<span class="math">(2, −1, 0)、(−1, 2, −3)、(1, 1, −3)</span>（在薄片上，上面 + 2·中間 + 下面 = 0）。混合到得了 b 嗎？</p>
+      <div id="reach3Quiz14"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 3 組 · 搬 b、搬行</h3>
+      <div class="two-col" style="grid-template-columns:1fr">
+        <div>
+          <div class="task-box" id="move14Task"></div>
+          <p style="color:var(--muted);margin:0" id="move14Hint"></p>
+          <div class="action-row">
+            <button class="btn" id="move14Check" type="button">檢查</button>
+            <button class="btn ghost" id="move14Reset" type="button">重來</button>
+            <button class="btn ghost" id="move14Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="move14Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="movePlane14"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground14">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的兩行和 b。拖尖端、改任何數字，看混合的格線：什麼時候填滿平面，什麼時候壓扁成一條線？試試看：把第 2 行放到和第 1 行同一條線上，再把 b 放到那條線上、又放到線外。這裡不判對錯。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playPlane14"></div>
+      <div class="action-row"><button class="btn ghost" id="play14Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章預告 · 第十五章（製作中）</div>
+      <h3>數字比座標軸還多</h3>
+      <p>下一章：b 有四個數字，或九個——那時候「到得了嗎」又是什麼意思？</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="13" style="color:#f6e7d2;border-color:#f6e7d2">← 回第十三章〈空間中的三個行向量〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十三章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至十四章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -2106,7 +2204,7 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n >= 1 && n <= 13){
+      if (n >= 1 && n <= 14){
         html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : n === 11 ? 12 : n === 12 ? 14 : n === 13 ? 13 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
@@ -11722,6 +11820,7 @@ function createSpace13(root, opts){
     showPlanes: false, hlCol: null, hlRow: null,
     editableMix: false, editableA: false, dragTips: false,
     walkCol: null, walkUpTo: 3, ring: null, points: [], extraLines: [],
+    sheetD: null, sheetNormal: [1,2,1], bLabel: 'b', dimCols: [], planeOpacity: .26,
     view: { yaw: 35, pitch: 22 }, flat2d: false,
     note: '', readoutText: null
   };
@@ -11786,6 +11885,24 @@ function createSpace13(root, opts){
       render();
       if (q < 1) requestAnimationFrame(frame);
       else { state.view = to; render(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  function animateA(target, dur){
+    var from = aCopy13(state.A);
+    if (reducedMotion() || !dur){ state.A = aCopy13(target); render(); return; }
+    var token = ++animToken, t0 = null;
+    function frame(ts){
+      if (token !== animToken) return;
+      if (!t0) t0 = ts;
+      var q = Math.min(1, (ts - t0) / dur);
+      var e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2) / 2;
+      state.A = from.map(function(row, i){
+        return row.map(function(v, j){ return v + (target[i][j] - v) * e; });
+      });
+      render();
+      if (q < 1) requestAnimationFrame(frame);
+      else { state.A = aCopy13(target); render(); }
     }
     requestAnimationFrame(frame);
   }
@@ -12080,6 +12197,13 @@ function createSpace13(root, opts){
             { stroke: 'var(--grid)', 'stroke-width': 1.2, opacity: .8 });
       }
     }
+    /* 可達點的薄片（第十四章）：法向量 sheetNormal、sheetNormal·p = sheetD */
+    if (state.sheetD != null){
+      var shPoly = planePoly11([state.sheetNormal[0], state.sheetNormal[1],
+        state.sheetNormal[2], state.sheetD], R);
+      if (shPoly) poly3(shPoly, { fill: '#c98a1b', 'fill-opacity': .17,
+        stroke: '#c98a1b', 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+    }
     /* 平面圖像（列圖像） */
     if (state.showPlanes){
       var b = bVec();
@@ -12095,7 +12219,7 @@ function createSpace13(root, opts){
         }
         return depth(cen(c)) - depth(cen(a));
       }).forEach(function(i){
-        poly3(polys[i], { fill: PLANE12[i], 'fill-opacity': .26,
+        poly3(polys[i], { fill: PLANE12[i], 'fill-opacity': state.planeOpacity,
           stroke: PLANE12[i], 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
       });
       var eqs = state.A.map(function(row, i){ return [row[0], row[1], row[2], b[i]]; });
@@ -12170,13 +12294,14 @@ function createSpace13(root, opts){
     for (var j3 = 0; j3 < 3; j3++){
       if (!state.showCols[j3]) continue;
       var cvec = colOf13(state.A, j3);
-      var dim = state.hlCol != null && state.hlCol !== j3;
+      var dim = (state.hlCol != null && state.hlCol !== j3) ||
+                state.dimCols.indexOf(j3) >= 0;
       arrow3([0,0,0], cvec, COL13[j3], state.hlCol === j3 ? 8 : 6, null, dim ? .3 : 1);
       var sameB = state.showB && vecEq13(cvec, b2);
       if (!sameB || j3 !== 2)
         label3(cvec, '第 ' + (j3+1) + ' 行', COL13[j3], 11, -11, 17);
       else
-        label3(cvec, '第 3 行 = b', COL13[j3], 11, -11, 17);
+        label3(cvec, '第 3 行 = ' + state.bLabel, COL13[j3], 11, -11, 17);
       if (state.dragTips && (state.dragTips === true || state.dragTips.indexOf(j3) >= 0)){
         var hs = proj(cvec);
         el('circle', { cx: hs[0], cy: hs[1], r: 13, fill: 'none',
@@ -12185,10 +12310,10 @@ function createSpace13(root, opts){
     }
     if (state.showB && !vecEq13(colOf13(state.A, 2), b2)){
       arrow3([0,0,0], b2, '#c98a1b', 8.5, null, 1);
-      label3(b2, 'b', '#c98a1b', 11, 20, 19);
+      label3(b2, state.bLabel, '#c98a1b', 11, 20, 19);
     } else if (state.showB && !state.showCols[2]){
       arrow3([0,0,0], b2, '#c98a1b', 8.5, null, 1);
-      label3(b2, 'b', '#c98a1b', 11, 20, 19);
+      label3(b2, state.bLabel, '#c98a1b', 11, 20, 19);
     }
     /* 目標圈與一般點 */
     if (state.ring){
@@ -12214,7 +12339,8 @@ function createSpace13(root, opts){
   }
 
   var api = { state: state, set: set, render: render,
-              animateMix: animateMix, animateView: animateView, bVec: bVec };
+              animateMix: animateMix, animateView: animateView,
+              animateA: animateA, bVec: bVec };
   render();
   return api;
 }
@@ -12823,6 +12949,983 @@ document.getElementById('play13Reset').addEventListener('click', resetPlay13);
 goStep13(0);
 
 
+/* ================= 第十四章：對每個 b 都解得出來嗎？ =================
+   結構、步驟順序、範例數字與練習設計比照原站第十四章
+   Can We Solve for Every b?，以繁體中文重講。
+   台灣用語：橫的一排叫「列」（row），直的一排叫「行」（column）。 */
+var LA14 = [[2,-1],[-1,2]];                 /* 第一講的 2×2：兩行 (2,−1)、(−1,2) */
+var PAR0_14 = [[1,-1],[2,2]], PAR14 = [[1,2],[2,4]];  /* 第 2 行從 (−1,2) 轉到 (2,4) = 2·第 1 行 */
+var LEC3_14 = [[2,-1,0],[-1,2,-1],[0,-3,4]];          /* 第一講的 3×3 */
+var FLAT3_14 = [[2,-1,1],[-1,2,1],[0,-3,-3]];         /* 第 3 行 = 第 1 行 + 第 2 行 = (1,1,−3) */
+function aCopy14(A){ return A.map(function(r){ return r.slice(); }); }
+function solve14(A, b){
+  var det = A[0][0]*A[1][1] - A[0][1]*A[1][0];
+  if (Math.abs(det) > 1e-9)
+    return { kind:'one', det:det,
+      x:(b[0]*A[1][1] - A[0][1]*b[1]) / det,
+      y:(A[0][0]*b[1] - b[0]*A[1][0]) / det };
+  var c1 = [A[0][0], A[1][0]], c2 = [A[0][1], A[1][1]];
+  var cross = function(u, v){ return u[0]*v[1] - u[1]*v[0]; };
+  var on = Math.abs(cross(c1, b)) < 1e-9 && Math.abs(cross(c2, b)) < 1e-9 &&
+           (Math.hypot(c1[0], c1[1]) > 1e-9 || Math.hypot(c2[0], c2[1]) > 1e-9 ||
+            Math.hypot(b[0], b[1]) < 1e-9);
+  return { kind: on ? 'many' : 'none', det:0 };
+}
+function mixFmt14(v){
+  var r = Math.round(v * 12) / 12;
+  if (Math.abs(r - v) < 1e-9){
+    var n = Math.round(r * 12), d = 12, g = gcd(n, d) || 1;
+    return frac(n / g, d / g);
+  }
+  return fmt(Math.round(v * 100) / 100);
+}
+
+/* 平面元件：兩行 + 目標 b + 混合的格線（也可切換列圖像）。
+   拖 b、拖行的尖端、改數字，混合與圖同步，雙向連動。 */
+function createPlane14(root, opts){
+  opts = opts || {};
+  var state = {
+    A: aCopy14(LA14), b: [0, 3], view: 'col',   /* 'col' 行圖像 | 'row' 列圖像 */
+    showEq: true, showColForm: true, showB: true, showCols: true,
+    lattice: null,          /* {dots, lines, shade, span} */
+    showCombo: true, trips: null,   /* trips: [[x,y],...] 明確畫出的混合路徑 */
+    dragB: false, dragCols: false, editableA: false, editableB: false,
+    points: [], ring: null, hlCol: null,
+    note: '', readoutText: null
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="sys13" aria-live="polite"></div>' +
+    '<div class="colform14"></div><div class="eq-note"></div></div>' +
+    '<svg class="plane-svg plane14-svg" viewBox="0 0 640 480" role="img" ' +
+    'aria-label="兩行箭頭、目標 b 與混合的格線"></svg>' +
+    '<div class="drag-hint"></div><div class="readout"></div>';
+  var sysEl = root.querySelector('.sys13'), cfEl = root.querySelector('.colform14');
+  var noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('.plane14-svg'), hintEl = root.querySelector('.drag-hint');
+  var readoutEl = root.querySelector('.readout');
+  var SC = 42, CX = 320, CY = 240, X0 = -7.6, X1 = 7.6, Y0 = -5.7, Y1 = 5.7;
+  var animToken = 0;
+  function PX(x){ return CX + x * SC; }
+  function PY(y){ return CY - y * SC; }
+  function cols(){ return [[state.A[0][0], state.A[1][0]], [state.A[0][1], state.A[1][1]]]; }
+  function set(patch){
+    animToken++;
+    for (var k in patch){
+      if (k === 'A') state.A = aCopy14(patch.A);
+      else if (k === 'b') state.b = patch.b.slice();
+      else state[k] = patch[k];
+    }
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  function reducedMotion(){
+    return window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function animateTo(target, dur){
+    var fromA = aCopy14(state.A), fromB = state.b.slice();
+    var toA = target.A ? aCopy14(target.A) : fromA;
+    var toB = target.b ? target.b.slice() : fromB;
+    if (reducedMotion() || !dur){ state.A = toA; state.b = toB; render();
+      if (opts.onChange) opts.onChange(state); return; }
+    var token = ++animToken, t0 = null;
+    function frame(ts){
+      if (token !== animToken) return;
+      if (!t0) t0 = ts;
+      var q = Math.min(1, (ts - t0) / dur);
+      var e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2) / 2;
+      state.A = fromA.map(function(row, i){
+        return row.map(function(v, j){ return v + (toA[i][j] - v) * e; });
+      });
+      state.b = fromB.map(function(v, i){ return v + (toB[i] - v) * e; });
+      render();
+      if (q < 1) requestAnimationFrame(frame);
+      else { state.A = toA; state.b = toB; render();
+        if (opts.onChange) opts.onChange(state); }
+    }
+    requestAnimationFrame(frame);
+  }
+  function setEntry(i, j, v){
+    v = clamp(Math.round(v), -6, 6);
+    if (state.A[i][j] === v) return;
+    animToken++; state.A[i][j] = v; render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  function setB(i, v){
+    v = clamp(Math.round(v * 2) / 2, -7, 7);
+    if (state.b[i] === v) return;
+    animToken++; state.b[i] = v; render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  /* 上下拖數字（行裡的數字與 b 的數字） */
+  root.addEventListener('pointerdown', function(ev){
+    var t = ev.target.closest ? ev.target.closest('[data-drag14]') : null;
+    if (!t) return;
+    ev.preventDefault();
+    var kind = t.dataset.drag14, idx = t.dataset.idx.split(',').map(Number);
+    var startY = ev.clientY;
+    var startV = kind === 'b' ? state.b[idx[0]] : state.A[idx[0]][idx[1]];
+    function move(e){
+      var v = startV + Math.round((startY - e.clientY) / 16);
+      if (kind === 'b') setB(idx[0], v); else setEntry(idx[0], idx[1], v);
+    }
+    function up(){
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    }
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  });
+  root.addEventListener('keydown', function(ev){
+    var t = ev.target.closest ? ev.target.closest('[data-drag14]') : null;
+    if (!t || (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown')) return;
+    ev.preventDefault();
+    var d = ev.key === 'ArrowUp' ? 1 : -1, idx = t.dataset.idx.split(',').map(Number);
+    if (t.dataset.drag14 === 'b') setB(idx[0], state.b[idx[0]] + d);
+    else setEntry(idx[0], idx[1], state.A[idx[0]][idx[1]] + d);
+  });
+  /* 拖圖：拖 b 的尖端、拖行的尖端（吸附格點） */
+  svg.addEventListener('pointerdown', function(ev){
+    if (!state.dragB && !state.dragCols) return;
+    ev.preventDefault();
+    svg.setPointerCapture(ev.pointerId);
+    var rect = svg.getBoundingClientRect();
+    function toMath(e){
+      var sx = (e.clientX - rect.left) * 640 / rect.width;
+      var sy = (e.clientY - rect.top) * 480 / rect.height;
+      return [(sx - CX) / SC, (CY - sy) / SC];
+    }
+    var start = toMath(ev), cs = cols(), mode = null, dragCol = -1, best = 1.15;
+    if (state.dragB && state.showB){
+      var db = Math.hypot(state.b[0] - start[0], state.b[1] - start[1]);
+      if (db < best){ best = db; mode = 'b'; }
+    }
+    if (state.dragCols){
+      cs.forEach(function(c, j){
+        var d = Math.hypot(c[0] - start[0], c[1] - start[1]);
+        if (d < best){ best = d; mode = 'col'; dragCol = j; }
+      });
+    }
+    if (!mode) return;
+    function move(e){
+      var m = toMath(e);
+      if (mode === 'b'){
+        var nb = [clamp(Math.round(m[0] * 2) / 2, -7, 7),
+                  clamp(Math.round(m[1] * 2) / 2, -5.5, 5.5)];
+        if (nb[0] !== state.b[0] || nb[1] !== state.b[1]){
+          animToken++; state.b = nb; render();
+          if (opts.onChange) opts.onChange(state);
+        }
+      } else {
+        var nc = [clamp(Math.round(m[0]), -6, 6), clamp(Math.round(m[1]), -6, 6)];
+        if (nc[0] !== state.A[0][dragCol] || nc[1] !== state.A[1][dragCol]){
+          animToken++; state.A[0][dragCol] = nc[0]; state.A[1][dragCol] = nc[1];
+          render();
+          if (opts.onChange) opts.onChange(state);
+        }
+      }
+    }
+    function up(){
+      svg.removeEventListener('pointermove', move);
+      svg.removeEventListener('pointerup', up);
+      svg.removeEventListener('pointercancel', up);
+    }
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+    move(ev);
+  });
+
+  function eqHTML14(){
+    var syms = ['x', 'y'];
+    return state.A.map(function(row, i){
+      var out = '';
+      for (var j = 0; j < 2; j++){
+        var coef = row[j], body;
+        if (Math.abs(coef) < 1e-9) body = '<span class="zero">0' + syms[j] + '</span>';
+        else if (Math.abs(Math.abs(coef) - 1) < 1e-9) body = syms[j];
+        else body = fmt(Math.abs(Math.round(coef * 100) / 100)) + syms[j];
+        var dim = state.hlCol != null && state.hlCol !== j;
+        out += (j === 0 ? (coef < 0 ? '−' : '') : (coef < 0 ? ' − ' : ' + ')) +
+          '<span style="color:' + COL13[j] + (dim ? ';opacity:.3' : '') + '">' + body + '</span>';
+      }
+      out += ' = <span style="color:var(--gold)">' + fmt(state.b[i]) + '</span>';
+      return '<div class="eqline">' + out + '</div>';
+    }).join('');
+  }
+  function colVecHTML14(vec, color, colIdx){
+    var inner = vec.map(function(v, i){
+      var ed = colIdx != null && state.editableA;
+      var edB = colIdx == null && state.editableB;
+      var on = ed || edB;
+      return '<span class="centry14' + (on ? ' editable' : '') + '"' +
+        (on ? ' data-drag14="' + (edB ? 'b' : 'entry') + '" data-idx="' +
+          (edB ? i : i + ',' + colIdx) + '" tabindex="0" role="button" aria-label="' +
+          (edB ? 'b 的數字' : '第 ' + (colIdx + 1) + ' 行的數字') +
+          '，上下拖動改數字" title="上下拖動改數字"' : '') +
+        '>' + fmt(Math.round(v * 100) / 100) + '</span>';
+    }).join('');
+    return '<span class="colvec" style="color:' + color + '">' + inner + '</span>';
+  }
+  function colFormHTML14(){
+    var cs = cols(), syms = ['x', 'y'], parts = [];
+    for (var j = 0; j < 2; j++)
+      parts.push('<span class="part14' + (state.hlCol === j ? ' hl14' : '') + '">' +
+        '<span style="color:' + COL13[j] + '">' + syms[j] + '</span>·' +
+        colVecHTML14(cs[j], COL13[j], j) + '</span>');
+    return parts.join('<span>+</span>') + '<span>=</span>' +
+      '<span class="part14">' + colVecHTML14(state.b, 'var(--gold)', null) + '</span>';
+  }
+  function render(){
+    sysEl.innerHTML = state.showEq ? eqHTML14() : '';
+    sysEl.style.display = state.showEq ? '' : 'none';
+    cfEl.innerHTML = state.showColForm ? colFormHTML14() : '';
+    cfEl.style.display = state.showColForm ? '' : 'none';
+    noteEl.textContent = state.note || '';
+    var hints = [];
+    if (state.dragB) hints.push('拖 b 的尖端搬動目標');
+    if (state.dragCols) hints.push('拖行的尖端改那一行');
+    if (state.editableA) hints.push('上下拖行裡的數字');
+    if (state.editableB) hints.push('上下拖 b 的數字');
+    hintEl.textContent = hints.join('；');
+    if (state.readoutText != null){
+      readoutEl.style.display = state.readoutText === false ? 'none' : '';
+      if (state.readoutText !== false) readoutEl.innerHTML = state.readoutText;
+    } else {
+      readoutEl.style.display = '';
+      var s = solve14(state.A, state.b);
+      var txt;
+      if (s.kind === 'one')
+        txt = '<p>混合：<b>x = ' + mixFmt14(s.x) + '，y = ' + mixFmt14(s.y) +
+          '</b>。b = ' + mixFmt14(s.x) + '·第 1 行 + ' + mixFmt14(s.y) +
+          '·第 2 行 = (' + fmt(state.b[0]) + ', ' + fmt(state.b[1]) + ')。</p>';
+      else if (s.kind === 'many')
+        txt = '<p><b>無限多個混合</b>到得了 b = (' + fmt(state.b[0]) + ', ' +
+          fmt(state.b[1]) + ')：它就躺在兩行的那條線上。</p>';
+      else
+        txt = '<p><b>沒有混合</b>到得了 b = (' + fmt(state.b[0]) + ', ' +
+          fmt(state.b[1]) + ')：它不在兩行的那條線上。</p>';
+      readoutEl.innerHTML = txt;
+    }
+    draw();
+  }
+  function clipSeg(p, q){
+    /* 線段 p→q 裁進畫面框（Liang–Barsky） */
+    var dx = q[0] - p[0], dy = q[1] - p[1], t0 = 0, t1 = 1;
+    var ps = [-dx, dx, -dy, dy], qs = [p[0] - X0, X1 - p[0], p[1] - Y0, Y1 - p[1]];
+    for (var i = 0; i < 4; i++){
+      if (Math.abs(ps[i]) < 1e-12){ if (qs[i] < 0) return null; }
+      else {
+        var t = qs[i] / ps[i];
+        if (ps[i] < 0){ if (t > t1) return null; if (t > t0) t0 = t; }
+        else { if (t < t0) return null; if (t < t1) t1 = t; }
+      }
+    }
+    return [[p[0] + dx * t0, p[1] + dy * t0], [p[0] + dx * t1, p[1] + dy * t1]];
+  }
+  function draw(){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var g = el('g', {}, svg), cs = cols(), lat = state.lattice;
+    function line(p, q, attrs){
+      var seg = clipSeg(p, q); if (!seg) return null;
+      var at = { x1: PX(seg[0][0]), y1: PY(seg[0][1]),
+                 x2: PX(seg[1][0]), y2: PY(seg[1][1]) };
+      for (var k in attrs) at[k] = attrs[k];
+      return el('line', at, g);
+    }
+    function arrow(p, q, color, w, dash, opacity){
+      var a = [PX(p[0]), PY(p[1])], b = [PX(q[0]), PY(q[1])];
+      var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      if (len < 4){
+        el('circle', { cx: b[0], cy: b[1], r: 6, fill: color,
+          stroke: 'var(--plane)', 'stroke-width': 2,
+          opacity: opacity == null ? 1 : opacity }, g);
+        return;
+      }
+      var ux = dx / len, uy = dy / len, head = Math.min(16, len * .45);
+      var at = { stroke: color, 'stroke-width': w || 6, 'stroke-linecap': 'round',
+                 opacity: opacity == null ? 1 : opacity };
+      if (dash) at['stroke-dasharray'] = dash;
+      el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1],
+        stroke: at.stroke, 'stroke-width': at['stroke-width'],
+        'stroke-linecap': 'round', opacity: at.opacity,
+        'stroke-dasharray': dash || 'none' }, g);
+      var bx = b[0] - ux * head, by = b[1] - uy * head, pxn = -uy, pyn = ux, hw = head * .42;
+      el('polygon', { points: b[0].toFixed(1) + ',' + b[1].toFixed(1) + ' ' +
+        (bx + pxn * hw).toFixed(1) + ',' + (by + pyn * hw).toFixed(1) + ' ' +
+        (bx - pxn * hw).toFixed(1) + ',' + (by - pyn * hw).toFixed(1),
+        fill: color, opacity: opacity == null ? 1 : opacity }, g);
+    }
+    function label(p, text, color, dx, dy, size){
+      var t = el('text', { x: PX(p[0]) + (dx || 10), y: PY(p[1]) + (dy || -10),
+        'class': 'pt-label', fill: color || 'var(--ink)' }, g);
+      if (size) t.setAttribute('style', 'font-size:' + size + 'px');
+      t.textContent = text;
+      return t;
+    }
+    /* 底格線與座標軸 */
+    for (var i = Math.ceil(X0); i <= X1; i++)
+      if (i) line([i, Y0], [i, Y1], { stroke: 'var(--grid)', 'stroke-width': 1 });
+    for (var j = Math.ceil(Y0); j <= Y1; j++)
+      if (j) line([X0, j], [X1, j], { stroke: 'var(--grid)', 'stroke-width': 1 });
+    if (lat && lat.shade)
+      el('rect', { x: 0, y: 0, width: 640, height: 480, fill: '#c98a1b',
+        'fill-opacity': .10 }, g);
+    line([X0, 0], [X1, 0], { stroke: 'var(--axis)', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    line([0, Y0], [0, Y1], { stroke: 'var(--axis)', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    el('polygon', { points: '632,240 618,233 618,247', 'class': 'axis-arrow' }, g);
+    el('polygon', { points: '320,8 313,22 327,22', 'class': 'axis-arrow' }, g);
+    var tx = el('text', { x: 606, y: 228, 'class': 'axis-name' }, g); tx.textContent = 'x';
+    var ty = el('text', { x: 334, y: 30, 'class': 'axis-name' }, g); ty.textContent = 'y';
+
+    if (state.view === 'row'){
+      /* 列圖像：兩條方程式的直線 */
+      var rowCols = ['#1f7a8c', '#b4552d'];
+      state.A.forEach(function(row, i){
+        var a = row[0], bb = row[1], c = state.b[i];
+        if (Math.hypot(a, bb) < 1e-9) return;
+        var p0 = Math.abs(bb) > Math.abs(a) ? [0, c / bb] : [c / a, 0];
+        var dir = [-bb, a], dl = Math.hypot(dir[0], dir[1]);
+        dir = [dir[0] / dl * 12, dir[1] / dl * 12];
+        var same = i === 1 && solve14(state.A, state.b).kind === 'many';
+        line([p0[0] - dir[0], p0[1] - dir[1]], [p0[0] + dir[0], p0[1] + dir[1]],
+          { stroke: rowCols[i], 'stroke-width': 5, 'stroke-linecap': 'round',
+            'stroke-dasharray': same ? '14 12' : 'none', opacity: .92 });
+      });
+      var s = solve14(state.A, state.b);
+      if (s.kind === 'one'){
+        el('circle', { cx: PX(s.x), cy: PY(s.y), r: 10, fill: 'var(--ink)',
+          stroke: 'var(--plane)', 'stroke-width': 3 }, g);
+        label([s.x, s.y], '(' + mixFmt14(s.x) + ', ' + mixFmt14(s.y) + ')',
+          'var(--ink)', 13, -13, 18);
+      }
+    } else {
+      /* 行圖像：混合的格線 */
+      if (lat && lat.lines){
+        for (var k = -8; k <= 8; k++){
+          if (!k) continue;
+          var base1 = [k * cs[1][0], k * cs[1][1]];
+          line([base1[0] - 8 * cs[0][0], base1[1] - 8 * cs[0][1]],
+               [base1[0] + 8 * cs[0][0], base1[1] + 8 * cs[0][1]],
+               { stroke: COL13[0], 'stroke-width': 1.6, opacity: .38 });
+          var base2 = [k * cs[0][0], k * cs[0][1]];
+          line([base2[0] - 8 * cs[1][0], base2[1] - 8 * cs[1][1]],
+               [base2[0] + 8 * cs[1][0], base2[1] + 8 * cs[1][1]],
+               { stroke: COL13[1], 'stroke-width': 1.6, opacity: .38 });
+        }
+        line([-8 * cs[0][0], -8 * cs[0][1]], [8 * cs[0][0], 8 * cs[0][1]],
+          { stroke: COL13[0], 'stroke-width': 2, opacity: .5 });
+        line([-8 * cs[1][0], -8 * cs[1][1]], [8 * cs[1][0], 8 * cs[1][1]],
+          { stroke: COL13[1], 'stroke-width': 2, opacity: .5 });
+      }
+      if (lat && lat.span && Math.abs(state.A[0][0]*state.A[1][1] - state.A[0][1]*state.A[1][0]) < 1e-9){
+        var e = Math.hypot(cs[0][0], cs[0][1]) > 1e-9 ? cs[0] : cs[1];
+        if (Math.hypot(e[0], e[1]) > 1e-9)
+          line([-8 * e[0], -8 * e[1]], [8 * e[0], 8 * e[1]],
+            { stroke: '#c98a1b', 'stroke-width': 7, 'stroke-linecap': 'round',
+              opacity: .55 });
+      }
+      if (lat && lat.dots){
+        for (var di = -8; di <= 8; di++) for (var dj = -8; dj <= 8; dj++){
+          var dp = [di * cs[0][0] + dj * cs[1][0], di * cs[0][1] + dj * cs[1][1]];
+          if (dp[0] < X0 || dp[0] > X1 || dp[1] < Y0 || dp[1] > Y1) continue;
+          el('circle', { cx: PX(dp[0]), cy: PY(dp[1]), r: 3.4,
+            fill: 'var(--muted)', opacity: .65 }, g);
+        }
+      }
+      /* 混合路徑：尖端接尾端 */
+      var trips = state.trips;
+      if (!trips && state.showCombo){
+        var sol = solve14(state.A, state.b);
+        if (sol.kind === 'one') trips = [[sol.x, sol.y]];
+      }
+      (trips || []).forEach(function(mix, ti){
+        var mid = [mix[0] * cs[0][0], mix[0] * cs[0][1]];
+        var end = [mid[0] + mix[1] * cs[1][0], mid[1] + mix[1] * cs[1][1]];
+        var off = trips.length > 1 ? (ti - (trips.length - 1) / 2) * .22 : 0;
+        var c1 = cs[0], L = Math.hypot(c1[0], c1[1]) || 1;
+        var n = [-c1[1] / L * off, c1[0] / L * off];
+        if (Math.abs(mix[0]) > 1e-9)
+          arrow([n[0], n[1]], [mid[0] + n[0], mid[1] + n[1]], COL13[0], 4.5, '10 8', .95);
+        if (Math.abs(mix[1]) > 1e-9)
+          arrow([mid[0] + n[0], mid[1] + n[1]], [end[0] + n[0], end[1] + n[1]],
+            COL13[1], 4.5, '10 8', .95);
+      });
+      if (state.showCols){
+        cs.forEach(function(c, j2){
+          var dim = state.hlCol != null && state.hlCol !== j2;
+          arrow([0, 0], c, COL13[j2], state.hlCol === j2 ? 8 : 6, null, dim ? .3 : 1);
+          label(c, '第 ' + (j2 + 1) + ' 行', COL13[j2], 11, -11, 17);
+          if (state.dragCols)
+            el('circle', { cx: PX(c[0]), cy: PY(c[1]), r: 13, fill: 'none',
+              stroke: COL13[j2], 'stroke-width': 2.5, 'stroke-dasharray': '4 4',
+              opacity: .8 }, g);
+        });
+      }
+      if (state.showB){
+        arrow([0, 0], state.b, '#c98a1b', 8.5, null, 1);
+        label(state.b, 'b', '#c98a1b', 11, 22, 19);
+        if (state.dragB)
+          el('circle', { cx: PX(state.b[0]), cy: PY(state.b[1]), r: 15, fill: 'none',
+            stroke: '#c98a1b', 'stroke-width': 2.5, 'stroke-dasharray': '4 4',
+            opacity: .85 }, g);
+      }
+    }
+    if (state.ring){
+      el('circle', { cx: PX(state.ring[0]), cy: PY(state.ring[1]), r: 16, fill: 'none',
+        stroke: 'var(--bad)', 'stroke-width': 3.5, 'stroke-dasharray': '5 5' }, g);
+      label(state.ring, '(' + fmt(state.ring[0]) + ', ' + fmt(state.ring[1]) + ')',
+        'var(--bad)', 14, 24, 17);
+    }
+    state.points.forEach(function(q){
+      el('circle', { cx: PX(q.p[0]), cy: PY(q.p[1]), r: q.r || 9,
+        fill: q.ring ? 'none' : (q.color || 'var(--gold)'),
+        stroke: q.color || 'var(--gold)', 'stroke-width': 3 }, g);
+      if (q.label) label(q.p, q.label, q.color || 'var(--gold)', 12, -12, 17);
+    });
+    el('circle', { cx: PX(0), cy: PY(0), r: 5, fill: 'var(--ink)' }, g);
+  }
+  var api = { state: state, set: set, render: render, animateTo: animateTo };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var mainPlane14 = createPlane14(document.getElementById('mainPlane14'), {});
+var mainSpace14 = createSpace13(document.getElementById('mainSpace14'), {});
+function setStep14Plane(cfg){
+  var s = mainPlane14.state;
+  s.A = aCopy14(LA14); s.b = [0, 3]; s.view = 'col';
+  s.showEq = true; s.showColForm = true; s.showB = true; s.showCols = true;
+  s.lattice = null; s.showCombo = true; s.trips = null;
+  s.dragB = false; s.dragCols = false; s.editableA = false; s.editableB = false;
+  s.points = []; s.ring = null; s.hlCol = null;
+  s.note = ''; s.readoutText = null;
+  mainPlane14.set(cfg || {});
+}
+function setStep14Space(cfg){
+  var s = mainSpace14.state;
+  s.A = aCopy13(LEC3_14); s.mix = [0,0,1]; s.bTarget = [0,-1,4];
+  s.showEq = true; s.showColForm = true; s.showMatrix = false; s.mixLetters = false;
+  s.showCols = [true,true,true]; s.showB = true; s.showCombo = false; s.legLabels = false;
+  s.showPlanes = false; s.hlCol = null; s.hlRow = null;
+  s.editableMix = false; s.editableA = false; s.dragTips = false;
+  s.walkCol = null; s.walkUpTo = 3; s.ring = null; s.points = []; s.extraLines = [];
+  s.sheetD = null; s.sheetNormal = [1,2,1]; s.bLabel = 'b'; s.dimCols = [];
+  s.planeOpacity = .26;
+  s.view = { yaw: 50, pitch: 20 }; s.flat2d = false;
+  s.note = ''; s.readoutText = null;
+  mainSpace14.set(cfg || {});
+}
+function sweepSheet14(from, to, dur){
+  var reduced = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !dur){ mainSpace14.set({ sheetD: to }); return; }
+  var t0 = null;
+  function frame(ts){
+    if (!t0) t0 = ts;
+    var q = Math.min(1, (ts - t0) / dur);
+    mainSpace14.state.sheetD = from + (to - from) * q;
+    mainSpace14.render();
+    if (q < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+var STEPS14 = [
+  { kicker:'第 1 步 · 大問題', title:'每個 b，都有混合嗎？', mode:'2d',
+    body:'<p>這是我們第二章的聯立方程式：<span class="math">2x − y = 0</span>，<span class="math">−x + 2y = 3</span>。</p>' +
+      '<p>照第七章那樣直著讀每一行：x 乘以 (2, −1)，加上 y 乘以 (−1, 2)，等於 b。</p>' +
+      '<p>b = (0, 3) 時，混合是 <b>x = 1、y = 2</b>。</p>' +
+      '<p>到目前為止，都是別人給我們一個 b，我們找它的混合。現在問一個更大的問題：<b>把兩行留著，混合到得了每一個 b、平面上的每一個點嗎？</b></p>' +
+      '<p>來搬 b，看混合怎麼跟著走。b = (3, 0)：混合是 2 和 1。b = (−2, −2)：混合是 −2 和 −2。b = (1, 0)：混合是 2/3 和 1/3——是分數，但它在那裡。</p>',
+    presets:[
+      ['兩條方程式與兩行', function(){
+        setStep14Plane({ hlCol: null, note: '直著讀每一行：x·(2, −1) + y·(−1, 2) = b',
+          readoutText: '<p>b = (0, 3) 時，混合是 x = 1、y = 2。</p>' }); }],
+      ['到目前為止：一個 b，找它的混合', function(){
+        setStep14Plane({ note: '到目前為止：一個 b → 找它的混合',
+          readoutText: '<p>別人給一個 b，我們找它的混合。</p>' }); }],
+      ['現在：每一個 b，都有混合嗎？', function(){
+        setStep14Plane({ showCombo: false,
+          points: [[-4,3],[3,4],[5,-2],[-2,-5],[1,-1],[-5,0],[4,1],[-1,5],[2,-4]]
+            .map(function(p){ return { p:p, ring:true, color:'#c98a1b' }; }),
+          note: '現在：每一個 b → 永遠有混合嗎？',
+          readoutText: '<p>把兩行留著。平面上的每一個點，都到得了嗎？</p>' }); }],
+      ['b = (3, 0)：混合 2、1', function(){
+        setStep14Plane({ note: '搬 b，看混合跟著走' });
+        mainPlane14.animateTo({ b: [3, 0] }, 1300); }],
+      ['b = (−2, −2)：混合 −2、−2', function(){
+        setStep14Plane({ b: [3, 0], note: '搬 b，看混合跟著走' });
+        mainPlane14.animateTo({ b: [-2, -2] }, 1300); }],
+      ['b = (1, 0)：混合 2/3、1/3', function(){
+        setStep14Plane({ b: [-2, -2], note: '是分數，但它在那裡' });
+        mainPlane14.animateTo({ b: [1, 0] }, 1300); }],
+      ['自己拖 b', function(){
+        setStep14Plane({ dragB: true, editableB: true,
+          note: '拖 b 到任何地方，看混合' }); }]],
+    apply:function(){ setStep14Plane({
+      note: '第二章的聯立方程式', readoutText: '<p>按下方按鈕，一步一步來。</p>' }); } },
+  { kicker:'第 2 步 · 為什麼每個 b 都行', title:'斜格線，分數填滿空隙', mode:'2d',
+    body:'<p>為什麼一直行得通？把<b>整數混合</b>到得了的點全部標出來。</p>' +
+      '<p>照第六章那樣，它們排成一張<b>斜格線</b>：沿著第 1 行的線，和沿著第 2 行的線。</p>' +
+      '<p><b>分數把線與線之間的空隙全部填滿。</b>什麼都沒漏掉。</p>' +
+      '<p>所以把 b 拖到任何地方：混合跟著它，永遠不會卡住。列圖像也同意：b 移動時，兩條線滑動，但永遠相交於恰好一個點。</p>' +
+      '<p>所以對這兩行，答案是<b>是</b>：每個 b 都有混合，而且只有一個。</p>',
+    presets:[
+      ['整數混合的落點', function(){
+        setStep14Plane({ lattice: { dots: true }, showCombo: false,
+          note: '整數混合到得了的點',
+          readoutText: '<p>把整數混合的落點全部標出來。</p>' }); }],
+      ['斜格線：沿第 1 行、沿第 2 行', function(){
+        setStep14Plane({ lattice: { dots: true, lines: true }, showCombo: false,
+          note: '整數混合：一張斜格線',
+          readoutText: '<p>沿著第 1 行的線，和沿著第 2 行的線。</p>' }); }],
+      ['分數填滿空隙', function(){
+        setStep14Plane({ lattice: { dots: true, lines: true, shade: true },
+          showCombo: false, note: '分數把空隙全部填滿：什麼都沒漏掉',
+          readoutText: '<p>線與線之間，全是分數混合的落點。</p>' }); }],
+      ['拖 b：混合跟著走', function(){
+        setStep14Plane({ lattice: { dots: true, lines: true, shade: true },
+          dragB: true, editableB: true, note: '把 b 拖到任何地方，混合跟著它' }); }],
+      ['列圖像：兩條線永遠相交', function(){
+        setStep14Plane({ view: 'row', b: [3, 3],
+          note: 'b 移動，兩條線滑動，永遠相交於恰好一個點',
+          readoutText: '<p>列圖像也同意。</p>' });
+        mainPlane14.animateTo({ b: [-3, 4] }, 1600); }],
+      ['每個 b：恰好一個混合', function(){
+        setStep14Plane({ lattice: { dots: true, lines: true, shade: true },
+          dragB: true, editableB: true,
+          note: '每個 b：恰好一個混合' }); }]],
+    apply:function(){ setStep14Plane({ lattice: { dots: true }, showCombo: false,
+      note: '為什麼一直行得通？',
+      readoutText: '<p>先標出整數混合的落點。</p>' }); } },
+  { kicker:'第 3 步 · 換你試試', title:'換你試試：搬 b', mode:'2d',
+    body:'<p>搬動 <span class="math">b</span>（拖它的尖端，或上下拖行的形式裡 b 的數字），直到混合是 <b>x = 1、y = −1</b>，再按「檢查」。</p>' +
+      '<div class="action-row"><button class="btn ghost" type="button" id="q14aCheck">檢查</button>' +
+      '<button class="btn ghost" type="button" id="q14aReset">重來</button></div>' +
+      '<div class="feedback" id="q14aFeedback"></div>',
+    apply:function(){
+      function load(){
+        setStep14Plane({ lattice: { dots: true, lines: true },
+          dragB: true, editableB: true, note: '目標：混合 x = 1、y = −1' });
+        document.getElementById('q14aFeedback').className = 'feedback';
+      }
+      load();
+      document.getElementById('q14aReset').addEventListener('click', load);
+      document.getElementById('q14aCheck').addEventListener('click', function(){
+        var s = solve14(mainPlane14.state.A, mainPlane14.state.b);
+        var ok = s.kind === 'one' && Math.abs(s.x - 1) < 1e-9 && Math.abs(s.y + 1) < 1e-9;
+        var fb = document.getElementById('q14aFeedback');
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ b = 1·(2, −1) − 1·(−1, 2) = (3, −3)。沿第 1 行走一步，再沿第 2 行往回走一步。'
+          : '還沒到。從第 1 行的尖端 (2, −1) 出發，然後把第 2 行拿掉：往回走 (−1, 2)。';
+      });
+    } },
+  { kicker:'第 4 步 · 兩行排成一線', title:'當兩行排成一線', mode:'2d',
+    body:'<p>現在換一對行。第 1 行是 (1, 2)，第 2 行是 (−1, 2)。它們指向不同方向，所以格線蓋滿平面。</p>' +
+      '<p>現在把第 2 行轉過來，看格線壓扁、越來越扁，直到第 2 行是 (2, 4)：<b>恰好是第 1 行的兩倍</b>。</p>' +
+      '<p>現在每個混合都落在同一條線上，通過 (1, 2) 的那條線。為什麼？取 x 乘以 (1, 2)，加上 y 乘以 (2, 4)：上面是 x + 2y，下面是 2x + 4y，那就是上面的兩倍。<b>不管混合是什麼，下面那個數永遠是上面那個數的兩倍。</b></p>' +
+      '<p>現在取 b = (3, 1)。1 不是 3 的兩倍，所以 b 在線外，<b>沒有混合到得了它</b>。</p>' +
+      '<p>列圖像說的也一樣：x + 2y = 3 和 2x + 4y = 1，是兩條永遠不相遇的平行線。沒有解，兩種看法都一樣。</p>',
+    presets:[
+      ['第 1 行 (1, 2)、第 2 行 (−1, 2)', function(){
+        setStep14Plane({ A: PAR0_14, b: [0, 0], showB: false, showCombo: false,
+          lattice: { dots: true, lines: true, shade: true },
+          note: '指向不同方向：格線蓋滿平面',
+          readoutText: '<p>第 1 行 (1, 2)、第 2 行 (−1, 2)。</p>' }); }],
+      ['把第 2 行轉到 (2, 4)', function(){
+        setStep14Plane({ A: PAR0_14, b: [0, 0], showB: false, showCombo: false,
+          lattice: { dots: true, lines: true },
+          note: '看格線壓扁，直到第 2 行是第 1 行的兩倍',
+          readoutText: '<p>第 2 行轉向 (2, 4) = 2·第 1 行。</p>' });
+        mainPlane14.animateTo({ A: PAR14 }, 2400); }],
+      ['每個混合都落在同一條線上', function(){
+        setStep14Plane({ A: PAR14, b: [0, 0], showB: false, showCombo: false,
+          lattice: { dots: true, span: true },
+          note: '每個混合都落在通過 (1, 2) 的那條線上',
+          readoutText: '<p>格線壓扁成一條線。</p>' }); }],
+      ['為什麼：下面永遠是上面的兩倍', function(){
+        setStep14Plane({ A: PAR14, b: [0, 0], showB: false, showCombo: false,
+          lattice: { dots: true, span: true },
+          note: '上面：x + 2y　　下面：2x + 4y = 2·(x + 2y)',
+          readoutText: '<p><b>下面 = 2 × 上面</b>，不管混合是什麼。</p>' }); }],
+      ['b = (3, 1)：在線外', function(){
+        setStep14Plane({ A: PAR14, b: [0, 0], showCombo: false,
+          lattice: { dots: true, span: true }, ring: [3, 1],
+          note: '1 ≠ 2 · 3：b 在線外' });
+        mainPlane14.animateTo({ b: [3, 1] }, 1300); }],
+      ['列圖像：平行線，沒有解', function(){
+        setStep14Plane({ A: PAR14, b: [3, 1], view: 'row',
+          note: 'x + 2y = 3 與 2x + 4y = 1：平行線，沒有解',
+          readoutText: '<p>兩條平行線，永遠不相遇。沒有解，兩種看法都一樣。</p>' }); }]],
+    apply:function(){ setStep14Plane({ A: PAR0_14, b: [0, 0], showB: false,
+      showCombo: false, lattice: { dots: true, lines: true, shade: true },
+      note: '換一對行', readoutText: '<p>第 1 行 (1, 2)、第 2 行 (−1, 2)。</p>' }); } },
+  { kicker:'第 5 步 · 無限多個混合', title:'無限多個混合', mode:'2d',
+    body:'<p>但有些目標就在那條線上。把 b 滑到 (2, 4)。4 是 2 的兩倍，所以 b 在線上，現在有混合了：兩份第 1 行。</p>' +
+      '<p>或是一份第 2 行。或是 −2 份第 1 行，加上 2 份第 2 行。</p>' +
+      '<p>事實上，<b>無限多個混合</b>到得了它。</p>' +
+      '<p>在列圖像裡，兩條方程式現在畫出同一條線，所以線上的每一個點都同時解開兩條。</p>' +
+      '<p>所以當兩行排在同一條線上：<b>線外的 b 沒有混合，線上的 b 有無限多個混合。永遠不會恰好一個。</b></p>',
+    presets:[
+      ['b = (2, 4)：在線上', function(){
+        setStep14Plane({ A: PAR14, b: [3, 1],
+          lattice: { dots: true, span: true }, trips: [[2, 0]],
+          note: '4 = 2 · 2：b 在線上' });
+        mainPlane14.animateTo({ b: [2, 4] }, 1300); }],
+      ['混合 x = 2、y = 0', function(){
+        setStep14Plane({ A: PAR14, b: [2, 4],
+          lattice: { dots: true, span: true }, trips: [[2, 0]],
+          note: 'x = 2、y = 0：兩份第 1 行',
+          readoutText: '<p>2·(1, 2) = (2, 4)。</p>' }); }],
+      ['混合 x = 0、y = 1', function(){
+        setStep14Plane({ A: PAR14, b: [2, 4],
+          lattice: { dots: true, span: true }, trips: [[0, 1]],
+          note: 'x = 0、y = 1：一份第 2 行',
+          readoutText: '<p>1·(2, 4) = (2, 4)。</p>' }); }],
+      ['混合 x = −2、y = 2', function(){
+        setStep14Plane({ A: PAR14, b: [2, 4],
+          lattice: { dots: true, span: true }, trips: [[-2, 2]],
+          note: 'x = −2、y = 2',
+          readoutText: '<p>−2·(1, 2) + 2·(2, 4) = (2, 4)。無限多個混合到得了它。</p>' }); }],
+      ['列圖像：同一條線', function(){
+        setStep14Plane({ A: PAR14, b: [2, 4], view: 'row',
+          note: '同一條線：線上的每一個點都同時解開兩條',
+          readoutText: '<p>兩條方程式畫出同一條線。</p>' }); }],
+      ['小結：線外沒有、線上無限多個', function(){
+        setStep14Plane({ A: PAR14, b: [2, 4], dragB: true, editableB: true,
+          lattice: { dots: true, span: true },
+          note: '兩行排成一線：線外的 b 沒有混合；線上的 b 無限多個' }); }]],
+    apply:function(){ setStep14Plane({ A: PAR14, b: [3, 1], showCombo: false,
+      lattice: { dots: true, span: true }, ring: [3, 1],
+      note: '但有些目標就在那條線上',
+      readoutText: '<p>把 b 滑到線上看看。</p>' }); } },
+  { kicker:'第 6 步 · 快速檢查', title:'快速檢查：到得了嗎？', mode:'2d',
+    body:'<p>兩行是 <span class="math">(1, 2)</span> 和 <span class="math">(2, 4)</span>。混合到得了這個 b 嗎？逐題按「是」或「否」，圖上會標出那個 b。</p>' +
+      '<div id="q14bQuiz"></div>',
+    apply:function(){
+      setStep14Plane({ A: PAR14, b: [0, 0], showB: false, showCombo: false,
+        showEq: false, lattice: { dots: true, span: true },
+        note: '兩行 (1, 2) 與 (2, 4)：混合落在琥珀色的線上',
+        readoutText: '<p>下面是上面的兩倍，才在線上。</p>' });
+      ynQuiz14('q14bQuiz', [
+        { label:'b = (3, 6)', ans:true, why:'下面是上面的兩倍：在線上。',
+          fx:function(){ markPoint14([3, 6], true); } },
+        { label:'b = (1, 3)', ans:false, why:'下面不是上面的兩倍：在線外。',
+          fx:function(){ markPoint14([1, 3], false); } },
+        { label:'b = (−2, −4)', ans:true, why:'下面是上面的兩倍：在線上。',
+          fx:function(){ markPoint14([-2, -4], true); } },
+        { label:'b = (0, 0)', ans:true, why:'下面是上面的兩倍：在線上。',
+          fx:function(){ markPoint14([0, 0], true); } },
+        { label:'b = (4, 2)', ans:false, why:'下面不是上面的兩倍：在線外。',
+          fx:function(){ markPoint14([4, 2], false); } }
+      ]);
+    } },
+  { kicker:'第 7 步 · 三行填滿空間', title:'三行填滿空間', mode:'3d',
+    body:'<p>現在三個維度。第一講的三條方程式，和它們的三行。</p>' +
+      '<p>三行到得了空間中的每一個點嗎？先只看第 1 行和第 2 行：它們的混合，排成一張<b>平坦的薄片</b>，穿過原點，斜斜地浮在空間裡。</p>' +
+      '<p>第 3 行指到薄片<b>外面</b>。現在加上一份第 3 行：整張薄片被抬起來，穿過第 3 行的尖端。減一份，就把它降到原點底下。</p>' +
+      '<p>z 從低跑到高，薄片掃過整個空間，經過每一個點。所以<b>每個 b 都躺在其中一張薄片上，都有混合</b>。</p>' +
+      '<p>把 b 搬到任何地方，混合跟著走，就像平面上一樣。</p>',
+    presets:[
+      ['第一講的三行', function(){
+        setStep14Space({ showB: false, showColForm: false, mixLetters: true,
+          note: '每個 b 都到得了嗎？',
+          readoutText: '<p>三行到得了空間中的每一個點嗎？</p>' }); }],
+      ['第 1、2 行的混合：一張薄片', function(){
+        setStep14Space({ showB: false, showColForm: false, mixLetters: true,
+          dimCols: [2], sheetD: 0,
+          note: '第 1、2 行的混合：一張平坦的薄片',
+          readoutText: '<p>穿過原點，斜斜地浮在空間裡。</p>' }); }],
+      ['第 3 行指到薄片外面', function(){
+        setStep14Space({ showB: false, showColForm: false, mixLetters: true,
+          hlCol: 2, sheetD: 0, note: '第 3 行指到薄片外面',
+          readoutText: '<p>第 3 行 (0, −1, 4) 不在薄片上。</p>' }); }],
+      ['z = 1：薄片抬到第 3 行的尖端', function(){
+        setStep14Space({ mix: [0,0,1], sheetD: 0,
+          note: 'z = 1：薄片移到 1·第 3 行',
+          readoutText: '<p>加上一份第 3 行，整張薄片被抬起來。</p>' });
+        sweepSheet14(0, 2, 1400); }],
+      ['z = −1：薄片降到原點底下', function(){
+        setStep14Space({ mix: [0,0,-1], bTarget: [0,1,-4], sheetD: 2,
+          note: 'z = −1：薄片移到 −1·第 3 行',
+          readoutText: '<p>減一份第 3 行，薄片降到原點底下。</p>' });
+        sweepSheet14(2, -2, 1400); }],
+      ['薄片掃過整個空間', function(){
+        setStep14Space({ showB: false, showColForm: false, mixLetters: true,
+          sheetD: -14, note: 'z 從低跑到高，薄片掃過整個空間',
+          readoutText: '<p>薄片經過每一個點。</p>' });
+        sweepSheet14(-14, 18, 3600); }],
+      ['每個 b 都躺在一張薄片上', function(){
+        setStep14Space({ mix: [2,1,0], bTarget: [3,0,-3], sheetD: 0,
+          showCombo: true, editableMix: true,
+          note: '每個 b 都躺在其中一張薄片上：它有混合' }); }],
+      ['搬 b：混合跟著走', function(){
+        setStep14Space({ mix: [0,1,1], bTarget: [-1,1,1], sheetD: 2,
+          showCombo: true, editableMix: true,
+          note: 'b = (−1, 1, 1)：混合 0、1、1，薄片跟著 b' }); }]],
+    apply:function(){ setStep14Space({ showB: false, showColForm: false,
+      mixLetters: true, note: '現在三個維度',
+      readoutText: '<p>第一講的三條方程式，和它們的三行。</p>' }); } },
+  { kicker:'第 8 步 · 三行躺平', title:'當三行躺平', mode:'3d',
+    body:'<p>但三行也會失敗。看第 3 行掉進第 1、2 行的薄片裡。</p>' +
+      '<p>現在第 3 行是 (1, 1, −3)：<b>恰好是第 1 行加第 2 行</b>。加第 3 行不再抬起薄片——<b>每個混合都留在薄片裡</b>。</p>' +
+      '<p>用數字也能檢查：薄片上每個點，<b>上面 + 2·中間 + 下面 = 0</b>。改混合，Ax（混合落下的地方）在薄片裡移動，那個和一直是 0。</p>' +
+      '<p>現在取舊目標 (0, −1, 4)：0 + 2·(−1) + 4 = 2，不是 0。這個 b 在薄片外，<b>沒有混合到得了它</b>。</p>' +
+      '<p>在列圖像裡，三張平面沒有共同的點：沿著平面相交的線看過去，是一個三角形，沒有哪個角是三張平面共有的。</p>',
+    presets:[
+      ['第 3 行掉進薄片裡', function(){
+        setStep14Space({ mix: [0,0,1], bTarget: null, sheetD: 2,
+          note: '看第 3 行掉進第 1、2 行的薄片',
+          readoutText: '<p>b 跟著第 3 行一起掉下來。</p>' });
+        mainSpace14.animateA(FLAT3_14, 2200);
+        sweepSheet14(2, 0, 2200); }],
+      ['第 3 行 = 第 1 行 + 第 2 行', function(){
+        setStep14Space({ A: FLAT3_14, mix: [0,0,1], bTarget: [1,1,-3], sheetD: 0,
+          note: '第 3 行 = (2, −1, 0) + (−1, 2, −3) = (1, 1, −3)',
+          readoutText: '<p>每個混合都留在薄片裡。</p>' }); }],
+      ['檢查：上面 + 2·中間 + 下面 = 0', function(){
+        setStep14Space({ A: FLAT3_14, mix: [0,2,-1], bTarget: null, bLabel: 'Ax',
+          sheetD: 0, showCombo: true, editableMix: true,
+          note: '上面 + 2·中間 + 下面：−3 + 2·3 + (−3) = 0',
+          readoutText: '<p>改混合，Ax 在薄片裡移動，那個和一直是 0。</p>' }); }],
+      ['換混合：和還是 0', function(){
+        setStep14Space({ A: FLAT3_14, mix: [1,-1,1], bTarget: null, bLabel: 'Ax',
+          sheetD: 0, showCombo: true, editableMix: true,
+          note: 'Ax = (4, −2, 0)：4 + 2·(−2) + 0 = 0',
+          readoutText: '<p>再換一個混合試試看。</p>' }); }],
+      ['舊目標 (0, −1, 4)：在薄片外', function(){
+        setStep14Space({ A: FLAT3_14, mix: [0,0,1], bTarget: [0,-1,4], sheetD: 0,
+          showColForm: false, showB: false, ring: [0,-1,4],
+          note: '0 + 2·(−1) + 4 = 2 ≠ 0：b 在薄片外，沒有混合到得了它',
+          readoutText: '<p>側面看，薄片是一條線，b 不在那條線上。</p>' });
+        mainSpace14.animateView({ yaw: 45, pitch: 65 }, 2400); }],
+      ['列圖像：三張平面，沒有共同點', function(){
+        setStep14Space({ A: FLAT3_14, mix: [0,0,1], bTarget: [0,-1,4],
+          showColForm: false, planeOpacity: .42,
+          showCols: [false,false,false], showB: false, showPlanes: true,
+          view: { yaw: 38, pitch: 30 },
+          note: '三張平面，沒有共同的點',
+          readoutText: '<p>沿著平面相交的線看：一個三角形，沒有哪個角是三張平面共有的。</p>' }); }]],
+    apply:function(){ setStep14Space({ mix: [0,0,1], sheetD: 2,
+      note: '但三行也會失敗',
+      readoutText: '<p>看第 3 行掉進薄片裡。</p>' }); } },
+  { kicker:'第 9 步 · 換你試試', title:'換你試試：讓 Ax 落在圈圈上', mode:'3d',
+    body:'<p>改混合（上下拖行的形式裡的數字，或用圖下方的按鈕），直到 <span class="math">Ax</span> 落在金色圈圈 <b>(3, 0, −3)</b> 上，再按「檢查」。方法不只一種。</p>' +
+      '<div class="action-row"><button class="btn ghost" type="button" id="q14cCheck">檢查</button>' +
+      '<button class="btn ghost" type="button" id="q14cReset">重來</button></div>' +
+      '<div class="feedback" id="q14cFeedback"></div>',
+    apply:function(){
+      function load(){
+        setStep14Space({ A: FLAT3_14, mix: [0,0,0], bTarget: null, bLabel: 'Ax',
+          sheetD: 0, showCombo: true, editableMix: true, ring: [3,0,-3],
+          note: '目標：Ax 落在 (3, 0, −3) 上' });
+        document.getElementById('q14cFeedback').className = 'feedback';
+      }
+      load();
+      document.getElementById('q14cReset').addEventListener('click', load);
+      document.getElementById('q14cCheck').addEventListener('click', function(){
+        var ax = mixVec13(FLAT3_14, mainSpace14.state.mix);
+        var ok = vecEq13(ax, [3,0,-3]);
+        var fb = document.getElementById('q14cFeedback');
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '答對了 ✓ 例如 2·第 1 行 + 1·第 2 行 = (4 − 1, −2 + 2, 0 − 3) = (3, 0, −3)，或是第 1 行 + 第 3 行。第 3 行就是第 1 行加第 2 行，所以很多混合落在同一個點。'
+          : '還沒到，現在 Ax = ' + tri11(ax) + '。試 x = 2：那給出 (4, −2, 0)。還要加上什麼，才到 (3, 0, −3)？看第 2 行。';
+      });
+    } }
+];
+function markPoint14(p, ok){
+  var s = mainPlane14.state;
+  s.points = [{ p: p, color: ok ? '#2e7d4f' : '#b3382e',
+    label: '(' + fmt(p[0]) + ', ' + fmt(p[1]) + ')' }];
+  mainPlane14.render();
+}
+var curStep14 = 0;
+var step14Dots = document.getElementById('step14Dots');
+STEPS14.forEach(function(_, i){
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i + 1) + ' 步');
+  b.addEventListener('click', function(){ goStep14(i); });
+  step14Dots.appendChild(b);
+});
+function goStep14(i){
+  curStep14 = clamp(i, 0, STEPS14.length - 1);
+  var s = STEPS14[curStep14];
+  document.getElementById('step14Kicker').textContent = s.kicker;
+  document.getElementById('step14Title').textContent = s.title;
+  document.getElementById('step14Body').innerHTML = s.body;
+  document.getElementById('mainPlane14').hidden = s.mode !== '2d';
+  document.getElementById('mainSpace14').hidden = s.mode !== '3d';
+  var row = document.getElementById('preset14Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step14Dots.querySelectorAll('button').forEach(function(b, idx){
+    b.classList.toggle('on', idx === curStep14);
+  });
+  document.getElementById('step14Prev').disabled = curStep14 === 0;
+  document.getElementById('step14Next').textContent =
+    curStep14 === STEPS14.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step14Prev').addEventListener('click', function(){ goStep14(curStep14 - 1); });
+document.getElementById('step14Next').addEventListener('click', function(){
+  if (curStep14 === STEPS14.length - 1)
+    document.getElementById('summary14').scrollIntoView({ behavior: 'smooth' });
+  else goStep14(curStep14 + 1);
+});
+
+/* ---- 是／否練習列 ---- */
+function ynQuiz14(hostId, rows){
+  var host = document.getElementById(hostId);
+  host.innerHTML = '<div class="fit9">' + rows.map(function(r, i){
+    return '<div class="fitrow"><span class="q">' + r.label + '</span>' +
+      '<button type="button" data-i="' + i + '" data-v="1">是</button>' +
+      '<button type="button" data-i="' + i + '" data-v="0">否</button>' +
+      '<span class="why9" id="' + hostId + 'Why' + i + '"></span></div>';
+  }).join('') + '</div>';
+  host.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = +btn.dataset.i, v = btn.dataset.v === '1', r = rows[i];
+      var rowEl = btn.parentNode;
+      rowEl.querySelectorAll('button').forEach(function(b){
+        b.classList.remove('right', 'wrong');
+      });
+      btn.classList.add(v === r.ans ? 'right' : 'wrong');
+      document.getElementById(hostId + 'Why' + i).textContent =
+        (v === r.ans ? '答對了 ✓ ' : '還不對。') + r.why;
+      if (r.fx) r.fx();
+    });
+  });
+}
+
+/* ---- 章末練習第 1 組：到得了每個 b 嗎（原站 FILLQ / FILL3Q） ---- */
+ynQuiz14('fill2Quiz14', [
+  { label:'[1, 0] 和 [0, 1]', ans:true,
+    why:'向右和向上：不同方向。x·[1, 0] + y·[0, 1] = [x, y]，是每一個點。' },
+  { label:'[2, 1] 和 [4, 2]', ans:false, why:'[4, 2] 是 2·[2, 1]：同一條線。' },
+  { label:'[1, 3] 和 [3, 1]', ans:true,
+    why:'誰也不是誰的倍數：它們指向不同方向。' },
+  { label:'[−1, 2] 和 [2, −4]', ans:false,
+    why:'[2, −4] 是 −2·[−1, 2]。負的倍數，還是在同一條線上。' },
+  { label:'[0, 0] 和 [1, 1]', ans:false,
+    why:'零的那一行什麼都不加：只有 [1, 1] 的那條線。' },
+  { label:'[3, −1] 和 [1, 2]', ans:true, why:'不同方向：每個 b 都到得了。' }
+]);
+ynQuiz14('fill3Quiz14', [
+  { label:'(1, 0, 0)、(0, 1, 0)、(0, 0, 1)', ans:true,
+    why:'沿 x、沿 y、向上 z：x·… + y·… + z·… = (x, y, z)，是每一個點。' },
+  { label:'(1, 0, 0)、(0, 1, 0)、(1, 1, 0)', ans:false,
+    why:'三行都躺在地板上（下面那個數是 0）。(1, 1, 0) 是第 1 行加第 2 行。' },
+  { label:'(1, 1, 0)、(0, 1, 1)、(1, 0, 1)', ans:true,
+    why:'沒有哪一行是另外兩行的混合；它們填滿空間。' },
+  { label:'(1, 2, 3)、(2, 4, 6)、(0, 0, 1)', ans:false,
+    why:'第 2 行 = 2·第 1 行。只有兩個方向：一張平面。' },
+  { label:'(2, −1, 0)、(−1, 2, −3)、(1, 1, −3)', ans:false,
+    why:'第 3 行 = 第 1 行 + 第 2 行：這一章那張躺平的薄片。' },
+  { label:'(1, 0, 0)、(1, 1, 0)、(1, 1, 1)', ans:true,
+    why:'只有第 3 行離開地板，而第 1、2 行在地板上指向不同方向。' }
+]);
+
+/* ---- 章末練習第 2 組：到得了這個 b 嗎（原站 REACH2Q / REACH3Q） ---- */
+ynQuiz14('reach2Quiz14', [
+  { label:'b = [2, −2]', ans:true, why:'−2 = −2。b 是 2·第 1 行。' },
+  { label:'b = [−4, 4]', ans:true, why:'4 = −(−4)。b 是 −4·第 1 行。' },
+  { label:'b = [1, 1]', ans:false, why:'下面必須是上面的相反數：1 不是 −1。' },
+  { label:'b = [0, 0]', ans:true, why:'0 = −0：混合 0、0 到得了它（還有許多別的混合也行）。' },
+  { label:'b = [3, −2]', ans:false, why:'−2 不是 −3。' }
+]);
+ynQuiz14('reach3Quiz14', [
+  { label:'地板上的三行，b = (2, 3, 0)', ans:true,
+    why:'下面是 0：在地板上。2·第 1 行 + 3·第 2 行。' },
+  { label:'地板上的三行，b = (0, 0, 1)', ans:false,
+    why:'每個混合下面都是 0；這個 b 下面是 1。' },
+  { label:'地板上的三行，b = (−1, 4, 0)', ans:true,
+    why:'下面是 0：−1·第 1 行 + 4·第 2 行。' },
+  { label:'薄片上的三行，b = (3, 0, −3)', ans:true,
+    why:'3 + 2·0 + (−3) = 0：在薄片上。2·第 1 行 + 第 2 行到得了它。' },
+  { label:'薄片上的三行，b = (0, −1, 4)', ans:false,
+    why:'0 − 2 + 4 = 2，不是 0：在薄片外。' },
+  { label:'薄片上的三行，b = (1, 1, 1)', ans:false,
+    why:'1 + 2 + 1 = 4，不是 0。' }
+]);
+
+/* ---- 章末練習第 3 組：搬 b、搬行（原站 final4） ---- */
+var MOVEQ14 = [
+  { task:'兩行是 <b>(1, 2)</b> 和 <b>(2, 4)</b>。把 <b>b</b> 搬到一個混合到得了的點（不要原點）。',
+    hint:'拖 b 的尖端，或上下拖行的形式裡 b 的數字。',
+    cfg:{ A: PAR14, b: [3, 5], dragB: true, editableB: true,
+      lattice: { dots: true, span: true }, note: '把 b 搬到琥珀色的線上（不要原點）' },
+    check:function(st){
+      var s = solve14(st.A, st.b);
+      return s.kind === 'many' && (st.b[0] !== 0 || st.b[1] !== 0);
+    },
+    why:'在琥珀色的線上，b 的下面是上面的兩倍，無限多個混合到得了它。',
+    hint2:'每個混合都落在琥珀色的線上：下面那個數是上面那個數的兩倍。把 b 放到線上。' },
+  { task:'現在搬動<b>一行</b>，讓每個 b 都有混合（b 固定在 <b>(3, 5)</b>）。',
+    hint:'拖第 1 行或第 2 行的尖端，或上下拖行裡的數字。',
+    cfg:{ A: PAR14, b: [3, 5], dragCols: true, editableA: true,
+      lattice: { dots: true, lines: true }, note: 'b = (3, 5)：搬一行，讓每個 b 都有混合' },
+    check:function(st){ return solve14(st.A, st.b).kind === 'one'; },
+    why:'兩行現在指向不同方向：格線填滿平面，b 恰好有一個混合。',
+    hint2:'把第 1 行或第 2 行的尖端拖離那條線，讓兩行指向不同方向。' }
+];
+var move14Idx = 0;
+var movePlane14 = createPlane14(document.getElementById('movePlane14'), {});
+function loadMove14(i){
+  move14Idx = i;
+  var q = MOVEQ14[i];
+  document.getElementById('move14Task').innerHTML =
+    '<span class="big">第 ' + (i + 1) + ' 題</span>　' + q.task;
+  document.getElementById('move14Hint').textContent = q.hint;
+  document.getElementById('move14Feedback').className = 'feedback';
+  document.getElementById('move14Next').hidden = true;
+  var s = movePlane14.state;
+  s.view = 'col'; s.showEq = true; s.showColForm = true; s.showB = true;
+  s.showCols = true; s.showCombo = true; s.trips = null;
+  s.dragB = false; s.dragCols = false; s.editableA = false; s.editableB = false;
+  s.points = []; s.ring = null; s.hlCol = null; s.readoutText = null;
+  movePlane14.set(q.cfg);
+}
+document.getElementById('move14Reset').addEventListener('click', function(){ loadMove14(move14Idx); });
+document.getElementById('move14Next').addEventListener('click', function(){
+  if (move14Idx < MOVEQ14.length - 1) loadMove14(move14Idx + 1);
+});
+document.getElementById('move14Check').addEventListener('click', function(){
+  var q = MOVEQ14[move14Idx], ok = q.check(movePlane14.state);
+  var fb = document.getElementById('move14Feedback');
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok ? '答對了 ✓ ' + q.why : '還沒到。' + q.hint2;
+  if (ok && move14Idx < MOVEQ14.length - 1)
+    document.getElementById('move14Next').hidden = false;
+});
+loadMove14(0);
+
+/* ---- 自由探索（原站 Playground） ---- */
+var playPlane14 = createPlane14(document.getElementById('playPlane14'), {});
+function resetPlay14(){
+  playPlane14.set({ A: LA14, b: [0, 3], view: 'col', showEq: true,
+    showColForm: true, showB: true, showCols: true, showCombo: true,
+    trips: null, lattice: { dots: true, lines: true, span: true },
+    dragB: true, dragCols: true, editableA: true, editableB: true,
+    points: [], ring: null, hlCol: null, readoutText: null,
+    note: '試試看：把第 2 行放到和第 1 行同一條線上，再把 b 放到線上、又放到線外' });
+}
+resetPlay14();
+document.getElementById('play14Reset').addEventListener('click', resetPlay14);
+goStep14(0);
+
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -12863,7 +13966,10 @@ var CHAPTER_META = {
      eq:'<span>三條方程式</span><span class="arrow">⇄</span><span>三張平面，一個交點</span>', mins:'約 14 分鐘'},
   13:{title:'空間中的三個行向量', sub:'中文互動線性代數 · 第一單元 第十三章',
      lede:'上一章，三條方程式是三張平面。現在把同一組方程式直著讀每一行：它們變成空間中的三支箭頭，和一個要到達的目標——解，就是落在目標上的那個混合。',
-     eq:'<span>x·第 1 行 + y·第 2 行 + z·第 3 行</span><span class="arrow">=</span><span>b</span>', mins:'約 13 分鐘'}
+     eq:'<span>x·第 1 行 + y·第 2 行 + z·第 3 行</span><span class="arrow">=</span><span>b</span>', mins:'約 13 分鐘'},
+  14:{title:'對每個 b 都解得出來嗎？', sub:'中文互動線性代數 · 第一單元 第十四章',
+     lede:'第一講的大問題：把各行固定住，把目標 b 搬到任何地方——是不是永遠有一個混合到得了它？兩行指向不同方向時可以；排成一條線、或三行躺平時就不行。',
+     eq:'<span>Ax = b</span><span class="arrow">⇄</span><span>每個 b，都有混合嗎？</span>', mins:'約 10 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
@@ -12879,6 +13985,7 @@ function showChapter(n, scroll){
   document.getElementById('ch11View').hidden = n !== 11;
   document.getElementById('ch12View').hidden = n !== 12;
   document.getElementById('ch13View').hidden = n !== 13;
+  document.getElementById('ch14View').hidden = n !== 14;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -12887,7 +13994,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -12915,6 +14022,7 @@ if (location.hash === '#ch10' || location.hash === '#chapter10') showChapter(10,
 if (location.hash === '#ch11' || location.hash === '#chapter11') showChapter(11, false);
 if (location.hash === '#ch12' || location.hash === '#chapter12') showChapter(12, false);
 if (location.hash === '#ch13' || location.hash === '#chapter13') showChapter(13, false);
+if (location.hash === '#ch14' || location.hash === '#chapter14') showChapter(14, false);
 
 </script>
 </body>
