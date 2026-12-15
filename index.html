@@ -270,6 +270,25 @@ footer p{margin:4px 0}
 .ctrl-head{font-weight:900;margin-top:10px}
 .blank{width:76px;min-height:44px;border:2px solid var(--gold);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:900;text-align:center;padding:4px 8px}
 .next-card .btn.ghost{color:#f6e7d2;border-color:#f6e7d2}
+/* 第四章：向量欄位 */
+.colvec{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  vertical-align:middle;margin:0 .18em;padding:.08em .42em;line-height:1.28;
+  border-left:3px solid currentColor;border-right:3px solid currentColor;border-radius:6px;
+  font-family:"Noto Serif TC",serif;font-style:normal;font-weight:700;
+}
+.colvec span{display:block;text-align:center;min-width:1.1em}
+.colvec.sm{font-size:.92em;padding:.02em .34em;border-left-width:2.5px;border-right-width:2.5px}
+.vec-cols{
+  display:flex;gap:26px;flex-wrap:wrap;justify-content:center;align-items:center;
+  font-family:"Noto Serif TC",serif;font-size:clamp(1.45rem,5vw,2rem);font-weight:700;font-style:italic;
+  color:var(--coffee2);min-height:2.6em;
+}
+.vec-cols .one{display:inline-flex;align-items:center;gap:6px}
+.plane-svg .vec-leg{stroke-width:3;stroke-dasharray:6 6;opacity:.55;stroke-linecap:round;fill:none}
+.plane-svg .vec-count{font-size:17px;font-weight:700;font-family:"Noto Sans TC",sans-serif;paint-order:stroke;stroke:var(--plane);stroke-width:4px}
+.plane-svg .fan-arrow{stroke:var(--muted);stroke-width:2.5;opacity:.55;stroke-linecap:round}
+.plane-svg .fan-head{fill:var(--muted);opacity:.55}
 </style>
 </head>
 <body>
@@ -295,6 +314,7 @@ footer p{margin:4px 0}
       <button type="button" data-chapter-btn="1" class="on" aria-pressed="true">第一章 · 一條方程式，一條直線</button>
       <button type="button" data-chapter-btn="2" aria-pressed="false">第二章 · 兩條方程式，一個交點</button>
       <button type="button" data-chapter-btn="3" aria-pressed="false">第三章 · 相交、平行，還是同一條線</button>
+      <button type="button" data-chapter-btn="4" aria-pressed="false">第四章 · 向量：箭頭與一欄數字</button>
     </div>
   </header>
 
@@ -563,16 +583,127 @@ footer p{margin:4px 0}
       <div class="action-row"><button class="btn ghost" id="play3Reset" type="button">重設數字</button></div>
     </div>
     <div class="next-card">
-      <div class="k">下一章預告 · 第四章（製作中）</div>
+      <div class="k">下一章 · 第四章</div>
       <h3>向量：箭頭與一欄數字</h3>
       <p>一欄裡的兩個數字，和它們畫出的那支箭頭。下一章把眼光從直線移到向量。</p>
       <div class="eqs">⎡ 3 ⎤<br>⎣ 2 ⎦</div>
-      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="2" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二章〈兩條方程式，一個交點〉</button></div>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="4" style="color:#f6e7d2;border-color:#f6e7d2">下一章〈向量：箭頭與一欄數字〉→</button><button class="btn ghost" type="button" data-goto-chapter="2" style="color:#f6e7d2;border-color:#f6e7d2">← 回第二章〈兩條方程式，一個交點〉</button></div>
+    </div>
+  </section>
+  </div>
+  <!-- ================= 第四章 ================= -->
+  <div id="ch4View" hidden>
+  <section class="block" id="chapter4">
+    <div class="sec-head"><span class="no">1</span><h2>觀念講解</h2><span class="en">一步一步，圖跟著講</span></div>
+    <p class="sec-intro">先把用詞說清楚：把兩個數字一上一下寫在一欄、放在方括號裡，叫一個<b>向量</b>；上面那個叫<b>上面的數</b>（第一個數），下面那個叫<b>下面的數</b>（第二個數）。整欄用一個字母命名，例如 <span class="math" style="color:#35a05a;font-weight:900">v</span>。這一章的向量顏色固定：<span style="color:#35a05a;font-weight:900">v 綠色</span>、<span style="color:#9b59c9;font-weight:900">w 紫色</span>、<span style="color:#d65a8a;font-weight:900">u 粉紅色</span>。</p>
+    <div class="card">
+      <div class="step-layout">
+        <div>
+          <div class="step-kicker" id="step4Kicker"></div>
+          <h3 class="step-title" id="step4Title"></h3>
+          <div class="step-body" id="step4Body"></div>
+          <div class="preset-row" id="preset4Row"></div>
+        </div>
+        <div class="plane-wrap" id="mainPlane4"></div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-btn" id="step4Prev" type="button">← 上一步</button>
+        <div class="step-dots" id="step4Dots"></div>
+        <button class="nav-btn primary" id="step4Next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="summary4">
+    <div class="sec-head"><span class="no">2</span><h2>本章小結</h2><span class="en">Summary · 帶走四句話</span></div>
+    <div class="card">
+      <div class="sum-grid">
+        <div class="sum-item"><h3>1 · 一欄兩個數，一個字母</h3><p>向量是<b>一欄裡的兩個數字</b>，用一個字母命名。</p></div>
+        <div class="sum-item"><h3>2 · 箭頭從原點出發</h3><p>它的箭頭從<b>原點</b>出發：上面的數說向右多遠，下面的數說向上多遠。</p></div>
+        <div class="sum-item"><h3>3 · 負數與零向量</h3><p>負數指向左邊或下邊；上、下都是 0 的是<b>零向量</b>，是一個點。</p></div>
+        <div class="sum-item"><h3>4 · 數字與箭頭連動</h3><p>改數字，箭頭就動；移動箭頭，數字就跟著變。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice4">
+    <div class="sec-head"><span class="no">3</span><h2>章末練習</h2><span class="en">Chapter practice · 共四組</span></div>
+    <p class="sec-intro">照原站的順序：先讀箭頭、再判斷方向與相等、再找箭頭、最後自己做出向量。答錯都有說明，可以再試。</p>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 1 組 · 讀箭頭</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="read4Task"></div>
+          <p style="color:var(--muted);margin:0">把 <span class="math" style="color:#35a05a;font-weight:900">v</span> 寫成一欄：先填上面的數，再填下面的數。</p>
+          <p class="math" style="font-size:1.15rem;margin:14px 0 0">上面的數 <input class="blank" id="read4Top" inputmode="numeric" aria-label="上面的數">　下面的數 <input class="blank" id="read4Bot" inputmode="numeric" aria-label="下面的數"></p>
+          <div class="action-row">
+            <button class="btn" id="read4Check" type="button">檢查</button>
+            <button class="btn ghost" id="read4Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="read4Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="readPlane4"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 2 組 · 方向與相等</h3>
+      <p class="sec-intro" style="margin-bottom:6px">每個向量從原點出發，箭頭往哪個方向？</p>
+      <div id="dirQuiz4"></div>
+      <p class="sec-intro" style="margin:18px 0 6px">這兩個向量相等嗎？</p>
+      <div id="eqQuiz4"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <h3 class="step-title">第 3 組 · 找箭頭</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="match4Task"></div>
+          <p style="color:var(--muted);margin:0">圖上有三支箭頭，點出正確那支的尖端（手機直接點）。</p>
+          <div class="action-row"><button class="btn ghost" id="match4Next" type="button" hidden>下一題 →</button></div>
+          <div class="feedback" id="match4Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="matchPlane4"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="step-title">第 4 組 · 做出向量</h3>
+      <div class="two-col">
+        <div>
+          <div class="task-box" id="make4Task"></div>
+          <p style="color:var(--muted);margin:0">改數字，或拖箭頭的尖端。</p>
+          <div class="action-row">
+            <button class="btn" id="make4Check" type="button">檢查</button>
+            <button class="btn ghost" id="make4Reset" type="button">重來</button>
+            <button class="btn ghost" id="make4Next" type="button" hidden>下一題 →</button>
+          </div>
+          <div class="feedback" id="make4Feedback"></div>
+        </div>
+        <div class="plane-wrap" id="makePlane4"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="playground4">
+    <div class="sec-head"><span class="no">4</span><h2>自由探索</h2><span class="en">Playground · 隨便玩，不會壞</span></div>
+    <p class="sec-intro">你的兩個向量。改任何數字、拖任一支箭頭的尖端，看看什麼跟著變。這裡不判對錯。</p>
+    <div class="card">
+      <div class="plane-wrap" id="playPlane4"></div>
+      <p style="color:var(--muted);margin:14px 0 0">試試看：讓 <span class="math" style="color:#35a05a;font-weight:900">v</span> 指向左下方；讓 <span class="math" style="color:#9b59c9;font-weight:900">w</span> 等於 <span class="math" style="color:#35a05a;font-weight:900">v</span>；讓 <span class="math" style="color:#35a05a;font-weight:900">v</span> 變成零向量。</p>
+      <div class="action-row"><button class="btn ghost" id="play4Reset" type="button">重設數字</button></div>
+    </div>
+    <div class="next-card">
+      <div class="k">下一章預告 · 第五章（製作中）</div>
+      <h3>向量的加法與伸縮</h3>
+      <p>這一章把向量看成箭頭與一欄數字。下一章開始動手：把向量相加，再把它們拉長、縮短。</p>
+      <div class="action-row"><button class="btn ghost" type="button" data-goto-chapter="3" style="color:#f6e7d2;border-color:#f6e7d2">← 回第三章〈相交、平行，還是同一條線〉</button></div>
     </div>
   </section>
   </div>
   <footer>
-    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一、二、三章）</p>
+    <p>向宇老師的數學微故事咖啡館 · 中文互動線性代數（第一至四章）</p>
     <p>參考來源：<a href="https://papermorph.diamonddoge.org/linear-algebra/" target="_blank" rel="noopener">Papermorph《Linear Algebra》</a>，改編自 Gilbert Strang / MIT OpenCourseWare 18.06，依 CC BY-NC-SA 4.0 授權；本頁以中文重新講述與繪製。</p>
   </footer>
 </div>
@@ -1036,8 +1167,8 @@ var BOOK = [
     html += '<div class="toc-unit"><h3>' + unit[0] + '</h3><div class="toc-grid">';
     unit[1].forEach(function(title){
       n++;
-      if (n === 1 || n === 2 || n === 3){
-        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : 10) + ' 分鐘</span></a>';
+      if (n === 1 || n === 2 || n === 3 || n === 4){
+        html += '<a class="toc-item" href="#ch' + n + '" data-toc-chapter="' + n + '"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">可閱讀 · 約 ' + (n === 2 ? 11 : n === 4 ? 9 : 10) + ' 分鐘</span></a>';
       } else {
         html += '<div class="toc-item"><span class="no">' + n + '</span><span class="t">' + title + '</span><span class="st">製作中</span></div>';
       }
@@ -2304,6 +2435,649 @@ document.getElementById('play3Reset').addEventListener('click', function(){
 });
 
 
+/* ================= 第四章：向量，箭頭與一欄數字 =================
+   結構、步驟順序、範例數字與練習設計比照原站第四章
+   Vectors: Arrows and Columns of Numbers，以繁體中文重講。 */
+var VEC_COLORS = { v:'#35a05a', w:'#9b59c9', u:'#d65a8a' };
+function colHTML(x, y, color, sm){
+  return '<span class="colvec' + (sm ? ' sm' : '') + '"' +
+    (color ? ' style="color:' + color + '"' : '') + '><span>' + fmt(x) + '</span><span>' + fmt(y) + '</span></span>';
+}
+function acrossText(x, y){
+  var parts = [];
+  if (x) parts.push('向' + (x > 0 ? '右' : '左') + ' ' + Math.abs(x) + ' 步');
+  if (y) parts.push('向' + (y > 0 ? '上' : '下') + ' ' + Math.abs(y) + ' 步');
+  return parts.length ? parts.join('、') : '哪裡都不去（停在原點）';
+}
+function makeHint4(gx, gy, x, y){
+  if (x === gy && y === gx && gx !== gy)
+    return '你的兩個數字對調了：上面的數是向右多遠，下面的數是向上多遠。';
+  if (x === -gx && y === gy)
+    return '上面的數正負號反了：' + (gx < 0 ? '向左是負的' : '向右是正的') + '。';
+  if (x === gx && y === -gy)
+    return '下面的數正負號反了：' + (gy < 0 ? '向下是負的' : '向上是正的') + '。';
+  return '你現在是' + acrossText(x, y) + '；目標是' + acrossText(gx, gy) + '。';
+}
+
+function createVecPlane(root, opts){
+  opts = opts || {};
+  var state = {
+    vecs: opts.vecs.map(function(v){
+      return { name:v[0], x:v[1], y:v[2], show:v[3] !== false };
+    }),
+    showCols: opts.showCols !== false,
+    labels: opts.labels !== false,
+    legs: !!opts.legs, countLegs: !!opts.countLegs,
+    drag: opts.drag !== false, pickMode: false,
+    controlsVisible: true, fan: [], points: [], note: ''
+  };
+  root.innerHTML =
+    '<div class="eqbar"><div class="vec-cols" aria-live="polite"></div><div class="eq-note"></div></div>' +
+    '<svg class="plane-svg" viewBox="0 0 ' + SIZE + ' ' + SIZE + '" role="img" aria-label="座標平面與向量箭頭"></svg>' +
+    '<div class="drag-hint"></div>' +
+    (opts.controls ? '<div class="controls"></div>' : '') +
+    '<div class="readout"></div>';
+  var colsEl = root.querySelector('.vec-cols'), noteEl = root.querySelector('.eq-note');
+  var svg = root.querySelector('svg'), readoutEl = root.querySelector('.readout');
+  var hintEl = root.querySelector('.drag-hint');
+
+  var gStatic = el('g', {}, svg);
+  for (var i = -RANGE; i <= RANGE; i++) if (i !== 0){
+    el('line', {x1:px(i), y1:py(-RANGE), x2:px(i), y2:py(RANGE), 'class':'grid-l'}, gStatic);
+    el('line', {x1:px(-RANGE), y1:py(i), x2:px(RANGE), y2:py(i), 'class':'grid-l'}, gStatic);
+  }
+  el('line', {x1:px(-RANGE), y1:py(0), x2:px(RANGE)-8, y2:py(0), 'class':'axis-l'}, gStatic);
+  el('line', {x1:px(0), y1:py(-RANGE), x2:px(0), y2:py(RANGE)+8, 'class':'axis-l'}, gStatic);
+  el('polygon', {points:px(RANGE)+','+py(0)+' '+(px(RANGE)-14)+','+(py(0)-7)+' '+(px(RANGE)-14)+','+(py(0)+7), 'class':'axis-arrow'}, gStatic);
+  el('polygon', {points:px(0)+','+py(RANGE)+' '+(px(0)-7)+','+(py(RANGE)+14)+' '+(px(0)+7)+','+(py(RANGE)+14), 'class':'axis-arrow'}, gStatic);
+  for (var t = -RANGE; t <= RANGE; t++){
+    if (t === 0) continue;
+    var tx = el('text', {x:px(t), y:py(0)+24, 'text-anchor':'middle', 'class':'tick-t'}, gStatic); tx.textContent = fmt(t);
+    var ty = el('text', {x:px(0)-10, y:py(t)+5, 'text-anchor':'end', 'class':'tick-t'}, gStatic); ty.textContent = fmt(t);
+  }
+  var t0 = el('text', {x:px(0)-10, y:py(0)+24, 'text-anchor':'end', 'class':'tick-t'}, gStatic); t0.textContent = '0';
+  var xn = el('text', {x:px(RANGE)-6, y:py(0)-14, 'text-anchor':'end', 'class':'axis-name'}, gStatic); xn.textContent = 'x';
+  var yn = el('text', {x:px(0)+16, y:py(RANGE)+22, 'class':'axis-name'}, gStatic); yn.textContent = 'y';
+  var gDyn = el('g', {}, svg);
+
+  var ctrlEls = {};
+  if (opts.controls){
+    var box = root.querySelector('.controls');
+    state.vecs.forEach(function(v){
+      var head = document.createElement('div');
+      head.className = 'ctrl-head'; head.dataset.vecHead = v.name;
+      head.style.color = VEC_COLORS[v.name];
+      head.textContent = '向量 ' + v.name;
+      box.appendChild(head);
+      [['x','上面的數（向右 +、向左 −）'], ['y','下面的數（向上 +、向下 −）']].forEach(function(cfg){
+        var row = document.createElement('div');
+        row.className = 'ctrl'; row.dataset.vecRow = v.name;
+        row.innerHTML =
+          '<div class="lab">' + cfg[1] + '</div>' +
+          '<button type="button" class="pm" data-d="-1" aria-label="' + v.name + ' ' + cfg[1] + '減 1">−</button>' +
+          '<input type="range" step="1" min="-6" max="6" aria-label="調整 ' + v.name + ' ' + cfg[1] + '">' +
+          '<button type="button" class="pm" data-d="1" aria-label="' + v.name + ' ' + cfg[1] + '加 1">＋</button>' +
+          '<div class="val"><span class="num-pill" style="color:' + VEC_COLORS[v.name] + '" title="上下拖動改數字"></span></div>';
+        box.appendChild(row);
+        var slider = row.querySelector('input'), pill = row.querySelector('.num-pill');
+        ctrlEls[v.name + cfg[0]] = { slider:slider, pill:pill, row:row, head:head };
+        row.querySelectorAll('.pm').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var cur = getVec(v.name); setVec(v.name, cur.x + (cfg[0] === 'x' ? parseInt(btn.dataset.d,10) : 0),
+              cur.y + (cfg[0] === 'y' ? parseInt(btn.dataset.d,10) : 0));
+          });
+        });
+        slider.addEventListener('input', function(){
+          var cur = getVec(v.name), val = parseInt(slider.value, 10);
+          setVec(v.name, cfg[0] === 'x' ? val : cur.x, cfg[0] === 'y' ? val : cur.y);
+        });
+        pill.addEventListener('pointerdown', function(ev){
+          ev.preventDefault(); pill.setPointerCapture(ev.pointerId);
+          var startY = ev.clientY, startV = getVec(v.name)[cfg[0]];
+          function move(e){
+            var val = clamp(startV + Math.round((startY - e.clientY) / 16), -RANGE, RANGE);
+            var cur = getVec(v.name);
+            if (val !== cur[cfg[0]]) setVec(v.name, cfg[0] === 'x' ? val : cur.x, cfg[0] === 'y' ? val : cur.y);
+          }
+          function up(){
+            pill.removeEventListener('pointermove', move);
+            pill.removeEventListener('pointerup', up);
+            pill.removeEventListener('pointercancel', up);
+          }
+          pill.addEventListener('pointermove', move);
+          pill.addEventListener('pointerup', up);
+          pill.addEventListener('pointercancel', up);
+        });
+      });
+    });
+  }
+
+  function getVec(name){ return state.vecs.filter(function(v){ return v.name === name; })[0]; }
+  function setVec(name, x, y){
+    var v = getVec(name); if (!v) return;
+    v.x = clamp(Math.round(x), -RANGE, RANGE);
+    v.y = clamp(Math.round(y), -RANGE, RANGE);
+    render();
+    if (opts.onChange) opts.onChange(state);
+  }
+  function svgPoint(ev){
+    var r = svg.getBoundingClientRect();
+    return { x: clamp(Math.round(((ev.clientX-r.left)/r.width*SIZE - CENTER)/SCALE), -RANGE, RANGE),
+             y: clamp(Math.round((CENTER - (ev.clientY-r.top)/r.height*SIZE)/SCALE), -RANGE, RANGE) };
+  }
+  function arrowHead(parent, x, y, color, cls){
+    var dx = px(x) - px(0), dy = py(y) - py(0);
+    var len = Math.hypot(dx, dy); if (!len) return;
+    var ux = dx / len, uy = dy / len, hx = px(x), hy = py(y), s = 20, w = 9;
+    var bx = hx - ux * s, by = hy - uy * s;
+    el('polygon', {
+      points: hx+','+hy+' '+(bx - uy*w)+','+(by + ux*w)+' '+(bx + uy*w)+','+(by - ux*w),
+      fill: color, 'class': cls || ''
+    }, parent);
+  }
+  function label(p, text, color, parent){
+    var anchor = p.x > 3.4 ? 'end' : 'start';
+    var t = el('text', {x:px(p.x)+(p.x>3.4?-18:18), y:py(p.y)+(p.y>4.6?34:-16),
+      'text-anchor':anchor, 'class':'pt-label', fill:color}, parent);
+    t.textContent = text;
+  }
+
+  function render(){
+    var shown = state.vecs.filter(function(v){ return v.show; });
+    colsEl.innerHTML = shown.map(function(v){
+      var col = state.showCols ? colHTML(v.x, v.y, VEC_COLORS[v.name])
+        : '<span class="colvec" style="color:' + VEC_COLORS[v.name] + '"><span>?</span><span>?</span></span>';
+      return '<span class="one" style="color:' + VEC_COLORS[v.name] + '">' + v.name + ' = ' + col + '</span>';
+    }).join('');
+    noteEl.textContent = state.note || '';
+    hintEl.innerHTML = state.pickMode ? '點箭頭的尖端作答'
+      : state.drag ? '拖箭頭的尖端改數字，或改下方數字讓箭頭動（吸附整數格點）'
+      : '先看箭頭的尖端落在哪裡';
+    state.vecs.forEach(function(v){
+      ['x','y'].forEach(function(k){
+        var c = ctrlEls[v.name + k]; if (!c) return;
+        var vis = v.show && state.controlsVisible;
+        c.row.style.display = vis ? '' : 'none';
+        c.head.style.display = vis ? '' : 'none';
+        c.slider.value = v[k];
+        c.pill.textContent = fmt(v[k]);
+      });
+    });
+
+    while (gDyn.firstChild) gDyn.removeChild(gDyn.firstChild);
+
+    state.fan.forEach(function(p){
+      el('line', {x1:px(0), y1:py(0), x2:px(p[0]), y2:py(p[1]), 'class':'fan-arrow'}, gDyn);
+      arrowHead(gDyn, p[0], p[1], '', 'fan-head');
+      el('circle', {cx:px(p[0]), cy:py(p[1]), r:6, fill:'var(--ink)'}, gDyn);
+    });
+
+    if (state.legs){
+      shown.forEach(function(v, vi){
+        if (state.countLegs && vi > 0) return;
+        var color = VEC_COLORS[v.name];
+        if (v.x) el('line', {x1:px(0), y1:py(0), x2:px(v.x), y2:py(0), 'class':'vec-leg', stroke:color}, gDyn);
+        if (v.y) el('line', {x1:px(v.x), y1:py(0), x2:px(v.x), y2:py(v.y), 'class':'vec-leg', stroke:color}, gDyn);
+        if (state.countLegs){
+          var k;
+          for (k = 1; k <= Math.abs(v.x); k++){
+            var cxp = Math.sign(v.x) * k;
+            var ct = el('text', {x:px(cxp), y:py(0)+(v.y < 0 ? -14 : 42), 'text-anchor':'middle', 'class':'vec-count', fill:color}, gDyn);
+            ct.textContent = k;
+          }
+          for (k = 1; k <= Math.abs(v.y); k++){
+            var cyp = Math.sign(v.y) * k;
+            var ct2 = el('text', {x:px(v.x)+(v.x < 0 ? -20 : 20), y:py(cyp)+6, 'text-anchor':'middle', 'class':'vec-count', fill:color}, gDyn);
+            ct2.textContent = k;
+          }
+        }
+      });
+    }
+
+    state.points.forEach(function(p){
+      el('circle', {cx:px(p.x), cy:py(p.y), r:8, fill:'var(--ink)', stroke:'var(--plane)', 'stroke-width':2.5}, gDyn);
+      if (p.label) label(p, p.label, 'var(--ink)', gDyn);
+    });
+
+    /* 箭頭本體（同尖端的標籤合併，如 v = w） */
+    var groups = {};
+    shown.forEach(function(v){
+      var key = v.x + ',' + v.y;
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(v);
+    });
+    shown.forEach(function(v){
+      var color = VEC_COLORS[v.name];
+      var g = el('g', {}, gDyn);
+      if (v.x === 0 && v.y === 0){
+        el('circle', {cx:px(0), cy:py(0), r:11, fill:color, stroke:'var(--plane)', 'stroke-width':3}, g);
+      } else {
+        var dx = px(v.x) - px(0), dy = py(v.y) - py(0), len = Math.hypot(dx, dy);
+        var ex = px(v.x) - dx / len * 14, ey = py(v.y) - dy / len * 14;
+        el('line', {x1:px(0), y1:py(0), x2:ex, y2:ey, stroke:color, 'stroke-width':5.5, 'stroke-linecap':'round'}, g);
+        arrowHead(g, v.x, v.y, color);
+      }
+      var grp = groups[v.x + ',' + v.y];
+      if (state.labels && grp[0] === v){
+        var names = grp.map(function(q){ return q.name; }).join(' = ');
+        label(v, state.showCols ? names + ' ' + fmtPt(v) : names, color, g);
+      }
+      if (state.drag || state.pickMode){
+        var hit = el('g', {'class':'drag-pt', tabindex:'0', role: state.pickMode ? 'button' : 'slider',
+          'data-vec': v.name,
+          'aria-label': state.pickMode ? '箭頭尖端，點選作答'
+            : '向量 ' + v.name + ' 的尖端 ' + fmtPt(v) + '，可拖動或用方向鍵移動'}, gDyn);
+        el('circle', {cx:px(v.x), cy:py(v.y), r:30, fill:'transparent'}, hit);
+        if (state.pickMode){
+          hit.addEventListener('click', function(){ if (opts.onPick) opts.onPick(v.name, v, state); });
+          hit.addEventListener('keydown', function(ev){
+            if (ev.key === 'Enter' || ev.key === ' '){
+              ev.preventDefault();
+              if (opts.onPick) opts.onPick(v.name, v, state);
+            }
+          });
+        } else {
+          hit.addEventListener('pointerdown', function(ev){
+            ev.preventDefault(); hit.setPointerCapture(ev.pointerId);
+            function move(e){ var p = svgPoint(e); setVec(v.name, p.x, p.y); }
+            function up(){
+              hit.removeEventListener('pointermove', move);
+              hit.removeEventListener('pointerup', up);
+              hit.removeEventListener('pointercancel', up);
+            }
+            hit.addEventListener('pointermove', move);
+            hit.addEventListener('pointerup', up);
+            hit.addEventListener('pointercancel', up);
+            move(ev);
+          });
+          hit.addEventListener('keydown', function(ev){
+            var dx = ev.key === 'ArrowLeft' ? -1 : ev.key === 'ArrowRight' ? 1 : 0;
+            var dy = ev.key === 'ArrowUp' ? 1 : ev.key === 'ArrowDown' ? -1 : 0;
+            if (!dx && !dy) return;
+            ev.preventDefault();
+            var cur = getVec(v.name);
+            setVec(v.name, cur.x + dx, cur.y + dy);
+          });
+        }
+      }
+    });
+
+    if (opts.readout === false) readoutEl.innerHTML = '';
+    else if (typeof opts.readout === 'function') readoutEl.innerHTML = opts.readout(state);
+    else if (!state.showCols)
+      readoutEl.innerHTML = '<p>先數橫的步數，再數直的步數；向左、向下記得是負的。</p>';
+    else readoutEl.innerHTML = shown.map(function(v){
+      if (v.x === 0 && v.y === 0)
+        return '<p><b style="color:' + VEC_COLORS[v.name] + '">' + v.name + ' = ' + colHTML(0, 0, VEC_COLORS[v.name], true) +
+          '</b>：向右 0 步、向上 0 步，停在原點——<b>零向量</b>，是一個點，不是箭頭。</p>';
+      return '<p><b style="color:' + VEC_COLORS[v.name] + '">' + v.name + ' = ' + colHTML(v.x, v.y, VEC_COLORS[v.name], true) +
+        '</b>：從原點' + acrossText(v.x, v.y) + '，尖端落在 <b>' + fmtPt(v) + '</b>。</p>';
+    }).join('');
+  }
+
+  var api = {
+    state: state, render: render, setVec: setVec, getVec: getVec,
+    setVecs: function(list){
+      state.vecs.forEach(function(v){ v.show = false; });
+      list.forEach(function(item){
+        var v = getVec(item[0]);
+        if (v){ v.x = item[1]; v.y = item[2]; v.show = true; }
+      });
+      render();
+    }
+  };
+  render();
+  return api;
+}
+
+/* ---- 觀念講解步驟（比照原站 beats 順序） ---- */
+var mainPlane4 = createVecPlane(document.getElementById('mainPlane4'), {
+  vecs: [['v',3,2],['w',1,4,false],['u',2,3,false]], controls: true
+});
+function setStep4Plane(list, extra){
+  var s = mainPlane4.state;
+  s.showCols = true; s.labels = true; s.legs = false; s.countLegs = false;
+  s.drag = true; s.pickMode = false; s.controlsVisible = true;
+  s.fan = []; s.points = []; s.note = '';
+  if (extra) extra(s);
+  mainPlane4.setVecs(list);
+}
+var STEPS4 = [
+  { kicker:'第 1 步 · 一欄數字', title:'一欄數字',
+    body:'<p>到目前為止，兩個數字放在一起指的是一個<b>點</b>，例如 (3, 2)。現在把同樣的兩個數字<b>站起來</b>：3 在上面、2 在下面，放在方括號裡——這叫一個<b>向量</b>。</p>' +
+      '<p>給它一個字母：<span class="math" style="color:#35a05a;font-weight:900">v</span> = ' + colHTML(3, 2, '#35a05a', true) + '。一個字母代表整欄。上面的數是向量的<b>第一個數</b>，下面的數是<b>第二個數</b>。</p>' +
+      '<p>向量把兩個數字放在一起、不混淆，就像地圖上「向東 3 步、向北 2 步」。再看兩個：' + colHTML(-1, 5, null, true) + ' 和 ' + colHTML(0, 4, null, true) + '（按下方按鈕看它們的箭頭）。</p>' +
+      '<div class="warn"><b>順序很重要：</b>' + colHTML(3, 2, null, true) + ' 和 ' + colHTML(2, 3, null, true) + ' 不是同一個向量。</div>' +
+      '<p>為什麼要把數字站起來？因為到第七章，聯立方程式的數字就會站在正好這樣的欄位裡：2x − y = 0、−x + 2y = 3 的數字，站成 ' + colHTML(2, -1, '#35a05a', true) + ' 和 ' + colHTML(-1, 2, '#9b59c9', true) + ' 兩欄。</p>',
+    presets:[
+      ['v = [3; 2]', function(){ mainPlane4.setVecs([['v',3,2]]); }],
+      ['[−1; 5]', function(){ mainPlane4.setVecs([['v',-1,5]]); }],
+      ['[0; 4]', function(){ mainPlane4.setVecs([['v',0,4]]); }],
+      ['對調：[2; 3]', function(){ mainPlane4.setVecs([['v',2,3]]); }]
+    ],
+    apply:function(){ setStep4Plane([['v',3,2]], function(s){ s.legs = true; s.countLegs = true; }); } },
+  { kicker:'第 2 步 · 每個向量都是箭頭', title:'每個向量都是一支箭頭',
+    body:'<p>每個向量同時也是一支箭頭。回到第一章的平面：<span class="math" style="color:#35a05a;font-weight:900">v</span> = ' + colHTML(3, 2, '#35a05a', true) + '，上面的數 3 說：<b>向右走 3 步</b>；下面的數 2 說：<b>再向上走 2 步</b>（虛線就是這趟路，數字一步一步數）。</p>' +
+      '<p>箭頭從<b>原點 (0, 0)</b> 出發，結束在步伐結束的地方：點 <b>(3, 2)</b>。所以點和向量帶著同樣的兩個數字——<b>向量就是從原點到那個點的箭頭</b>。</p>' +
+      '<p>再來一個：<span class="math" style="color:#9b59c9;font-weight:900">w</span> = ' + colHTML(1, 4, '#9b59c9', true) + '，向右 1 步、向上 4 步，箭頭結束在 (1, 4)。</p>' +
+      '<p>而 <span class="math" style="color:#d65a8a;font-weight:900">u</span> = ' + colHTML(2, 3, '#d65a8a', true) + ' 是 v 的對調：向右 2 步、向上 3 步，是另一支箭頭，<b>u ≠ v</b>。這就是順序重要的原因。</p>',
+    apply:function(){ setStep4Plane([['v',3,2],['w',1,4],['u',2,3]], function(s){
+      s.legs = true; s.countLegs = true;
+      s.points = [{x:0,y:0,label:'(0, 0)'}];
+    }); } },
+  { kicker:'第 3 步 · 負數', title:'負數指向左邊或下邊',
+    body:'<p>數字可以是負的。<span class="math" style="color:#35a05a;font-weight:900">v</span> = ' + colHTML(-2, 3, '#35a05a', true) + '：上面的數是負的，表示向左——向左 2 步，再向上 3 步。</p>' +
+      '<p><span class="math" style="color:#9b59c9;font-weight:900">w</span> = ' + colHTML(4, -1, '#9b59c9', true) + '：向右 4 步、向下 1 步。下面的數是負的，表示向下。</p>' +
+      '<p><span class="math" style="color:#d65a8a;font-weight:900">u</span> = ' + colHTML(-3, -2, '#d65a8a', true) + '：向左 3 步、向下 2 步，箭頭指向左下方。</p>' +
+      '<div class="try"><b>正負號給方向：</b>上面的正負號說左或右，下面的正負號說下或上。<br>上面的數：− 向左、＋ 向右；下面的數：− 向下、＋ 向上。</div>',
+    apply:function(){ setStep4Plane([['v',-2,3],['w',4,-1],['u',-3,-2]], function(s){ s.legs = true; }); } },
+  { kicker:'第 4 步 · 零向量', title:'零向量',
+    body:'<p>有一個向量很特別：' + colHTML(0, 0, '#35a05a', true) + '，上、下都是 0。向右 0 步、向上 0 步：箭頭從不離開原點。</p>' +
+      '<p>這叫<b>零向量</b>。它短到畫不成箭頭，所以畫成原點上的一個<b>點</b>。</p>' +
+      '<p>只有一個 0 就不一樣了：<span class="math" style="color:#9b59c9;font-weight:900">w</span> = ' + colHTML(0, 3, '#9b59c9', true) + ' 是向上 3 步、沿著 y 軸直直向上；<span class="math" style="color:#d65a8a;font-weight:900">u</span> = ' + colHTML(4, 0, '#d65a8a', true) + ' 則平躺在 x 軸上。</p>',
+    apply:function(){ setStep4Plane([['v',0,0],['w',0,3],['u',4,0]], function(s){ s.legs = true; }); } },
+  { kicker:'第 5 步 · 點與向量', title:'每個點：一個向量',
+    body:'<p>一個漂亮的事實：任選平面上一個點，例如 <b>(−5, 2)</b>，從原點到它恰好只有一支箭頭：向量 ' + colHTML(-5, 2, '#35a05a', true) + '。同樣的數字，站起來。</p>' +
+      '<p>其他每個點也一樣（灰色箭頭）：<b>一個點、一支箭頭、一個向量</b>。反過來，每個向量也恰好結束在一個點上。點和向量一對一對應。</p>' +
+      '<div class="try"><b>差別只在想法：</b>點是一個<b>地方</b>；向量是<b>從原點到那個地方的這趟路</b>。寫成式子：點 (x, y) ↔ 向量 ' + colHTML('x', 'y', '#35a05a', true) + '。</div>',
+    apply:function(){ setStep4Plane([['v',-5,2]], function(s){
+      s.legs = true; s.countLegs = true;
+      s.fan = [[4,1],[2,-3],[-3,-4],[-1,5],[5,4],[-6,-1],[3,6],[-4,3],[0,-5],[6,-2],[-2,-2],[1,3]];
+      s.points = [{x:-5,y:2,label:'(−5, 2)'}];
+    }); } },
+  { kicker:'第 6 步 · 從箭頭讀數字', title:'從箭頭讀出向量',
+    body:'<p>反過來：從箭頭讀出它的數字。看這支箭頭，尖端落在哪裡？</p>' +
+      '<p>先數橫的：向左 1、2、3、4 步。向左是負的，所以上面的數是 <b>−4</b>。再數直的：向上 1 步，下面的數是 <b>1</b>。所以這個向量是 ' + colHTML(-4, 1, '#35a05a', true) + '。</p>' +
+      '<p>再來一支（按下方按鈕）：向右 2 步，上面的數是 2；再向下 5 步，下面的數是 −5。向量是 ' + colHTML(2, -5, '#35a05a', true) + '。</p>',
+    presets:[
+      ['第一支：[−4; 1]', function(){ mainPlane4.setVecs([['v',-4,1]]); }],
+      ['第二支：[2; −5]', function(){ mainPlane4.setVecs([['v',2,-5]]); }]
+    ],
+    apply:function(){ setStep4Plane([['v',-4,1]], function(s){ s.legs = true; s.countLegs = true; }); } },
+  { kicker:'第 7 步 · 小測驗', title:'小測驗：把箭頭寫成一欄',
+    body:'<p>把箭頭 <span class="math" style="color:#35a05a;font-weight:900">v</span> 寫成一欄的兩個數字。</p>' +
+      '<p>上面的數（向右 ＋、向左 −）：<input class="blank" id="q1Top" inputmode="numeric" aria-label="上面的數"></p>' +
+      '<p>下面的數（向上 ＋、向下 −）：<input class="blank" id="q1Bot" inputmode="numeric" aria-label="下面的數"></p>' +
+      '<div class="action-row"><button class="btn" id="q1Check" type="button">檢查</button></div>' +
+      '<div class="feedback" id="q1Feedback"></div>',
+    apply:function(){
+      setStep4Plane([['v',-3,2]], function(s){
+        s.showCols = false; s.drag = false; s.controlsVisible = false;
+      });
+      document.getElementById('q1Check').addEventListener('click', function(){
+        var top = parseFloat(String(document.getElementById('q1Top').value).replace('−','-'));
+        var bot = parseFloat(String(document.getElementById('q1Bot').value).replace('−','-'));
+        var fb = document.getElementById('q1Feedback');
+        var ok = top === -3 && bot === 2;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        if (ok){
+          fb.innerHTML = '答對了 ✓ 尖端在原點左邊 3 步：上面的數 −3；尖端在 x 軸上方 2 步：下面的數 2。所以 v = ' + colHTML(-3, 2, '#35a05a', true) + '。';
+          mainPlane4.state.showCols = true; mainPlane4.state.legs = true; mainPlane4.state.countLegs = true;
+          mainPlane4.render();
+        } else if (top !== -3){
+          fb.innerHTML = '上面的數還不對。提示：從原點數橫的到尖端，向左的步數算負的。';
+          mainPlane4.state.legs = true; mainPlane4.state.countLegs = true; mainPlane4.render();
+        } else {
+          fb.innerHTML = '下面的數還不對。提示：從 x 軸數直的到尖端。';
+          mainPlane4.state.legs = true; mainPlane4.state.countLegs = true; mainPlane4.render();
+        }
+      });
+    } },
+  { kicker:'第 8 步 · 數字與箭頭連動', title:'改一個，另一個跟著動',
+    body:'<p>最棒的部分：數字和箭頭是同一個東西。從 <span class="math" style="color:#35a05a;font-weight:900">v</span> = ' + colHTML(3, 2, '#35a05a', true) + ' 開始，把上面的數從 3 改成 5，尖端就向右移 2 步；把下面的數從 2 改成 −1，尖端就掉到 x 軸下方。</p>' +
+      '<p>反過來也行：抓住箭頭的尖端，拉到點 (−2, 4)，數字跟著變：上面 −2、下面 4。再拉一次，到 (3, −3)，那一欄就讀作 ' + colHTML(3, -3, '#35a05a', true) + '。</p>' +
+      '<div class="try"><b>改數字 → 箭頭動；移動箭頭 → 數字變。</b>按下方按鈕一步一步看，或直接自己拖、自己改。</div>',
+    presets:[
+      ['[3; 2]', function(){ mainPlane4.setVecs([['v',3,2]]); }],
+      ['上面的數 3 → 5', function(){ mainPlane4.setVecs([['v',5,2]]); }],
+      ['下面的數 2 → −1', function(){ mainPlane4.setVecs([['v',5,-1]]); }],
+      ['拖尖端到 (−2, 4)', function(){ mainPlane4.setVecs([['v',-2,4]]); }],
+      ['再拖到 (3, −3)', function(){ mainPlane4.setVecs([['v',3,-3]]); }]
+    ],
+    apply:function(){ setStep4Plane([['v',3,2]], function(s){ s.legs = true; }); } },
+  { kicker:'第 9 步 · 換你試試', title:'換你試試',
+    body:'<p>讓 <span class="math" style="color:#35a05a;font-weight:900">v</span> = ' + colHTML(-4, 3, '#35a05a', true) + '：上面 −4、下面 3。改數字，或拖箭頭的尖端。</p>' +
+      '<div class="action-row"><button class="btn" id="your4Check" type="button">檢查</button>' +
+      '<button class="btn ghost" id="your4Reset" type="button">重來</button></div>' +
+      '<div class="feedback" id="your4Feedback"></div>',
+    apply:function(){
+      setStep4Plane([['v',1,1]], function(s){ s.legs = true; });
+      document.getElementById('your4Reset').addEventListener('click', function(){
+        mainPlane4.setVecs([['v',1,1]]);
+        document.getElementById('your4Feedback').className = 'feedback';
+      });
+      document.getElementById('your4Check').addEventListener('click', function(){
+        var v = mainPlane4.getVec('v'), fb = document.getElementById('your4Feedback');
+        var ok = v.x === -4 && v.y === 3;
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok ? '答對了 ✓ 向左 4 步、向上 3 步。'
+                          : '還沒到。' + makeHint4(-4, 3, v.x, v.y);
+      });
+    } },
+  { kicker:'第 10 步 · 相等的向量', title:'好幾個向量，什麼時候相等',
+    body:'<p>我們可以同時有好幾個向量，每個有自己的字母和顏色：<span style="color:#35a05a;font-weight:900">v 綠色</span>、<span style="color:#9b59c9;font-weight:900">w 紫色</span>、<span style="color:#d65a8a;font-weight:900">u 粉紅色</span>。</p>' +
+      '<div class="try"><b>兩個向量什麼時候相等？上面的數相同，而且下面的數也相同——兩個都要。</b></div>' +
+      '<p>設 v = ' + colHTML(2, 1, '#35a05a', true) + '。如果 w 也是 ' + colHTML(2, 1, '#9b59c9', true) + '，那麼 w = v：同樣的兩個數字、同一支箭頭，正好疊在一起（按按鈕看）。</p>' +
+      '<p>但 ' + colHTML(1, 2, '#d65a8a', true) + ' 不等於 v：數字對調了，箭頭是另一支，u ≠ v。那 ' + colHTML(2, -1, '#d65a8a', true) + ' 呢？上面的數相同（2 = 2），下面的數不同（−1 ≠ 1），也不相等。<b>只對上一個數字不夠，兩個都要對上。</b></p>',
+    presets:[
+      ['起點：v [2;1]、w [−3;2]、u [1;−3]', function(){ mainPlane4.setVecs([['v',2,1],['w',-3,2],['u',1,-3]]); }],
+      ['w 變成 [2; 1]：w = v', function(){ mainPlane4.setVecs([['v',2,1],['w',2,1],['u',1,-3]]); }],
+      ['u 變成 [1; 2]：對調，u ≠ v', function(){ mainPlane4.setVecs([['v',2,1],['w',2,1],['u',1,2]]); }],
+      ['u 變成 [2; −1]：只對上上面', function(){ mainPlane4.setVecs([['v',2,1],['w',2,1],['u',2,-1]]); }]
+    ],
+    apply:function(){ setStep4Plane([['v',2,1],['w',-3,2],['u',1,-3]]); } },
+  { kicker:'第 11 步 · 小測驗', title:'小測驗：哪支箭頭是它？',
+    body:'<p>哪支箭頭是向量 ' + colHTML(-1, 3, null, true) + '？點它的尖端。</p>' +
+      '<div class="feedback" id="q3Feedback"></div>',
+    apply:function(){
+      setStep4Plane([['v',3,-1],['w',-1,3],['u',1,3]], function(s){
+        s.showCols = false; s.labels = false; s.drag = false;
+        s.pickMode = true; s.controlsVisible = false;
+      });
+    } }
+];
+var curStep4 = 0;
+var step4Dots = document.getElementById('step4Dots');
+STEPS4.forEach(function(_, i){
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+  b.setAttribute('aria-label', '第 ' + (i+1) + ' 步');
+  b.addEventListener('click', function(){ goStep4(i); });
+  step4Dots.appendChild(b);
+});
+function goStep4(i){
+  curStep4 = clamp(i, 0, STEPS4.length - 1);
+  var s = STEPS4[curStep4];
+  document.getElementById('step4Kicker').textContent = s.kicker;
+  document.getElementById('step4Title').textContent = s.title;
+  document.getElementById('step4Body').innerHTML = s.body;
+  var row = document.getElementById('preset4Row'); row.innerHTML = '';
+  (s.presets || []).forEach(function(cfg){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = cfg[0];
+    b.addEventListener('click', function(){
+      row.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cfg[1]();
+    });
+    row.appendChild(b);
+  });
+  step4Dots.querySelectorAll('button').forEach(function(b, idx){ b.classList.toggle('on', idx === curStep4); });
+  document.getElementById('step4Prev').disabled = curStep4 === 0;
+  document.getElementById('step4Next').textContent = curStep4 === STEPS4.length - 1 ? '去本章小結 ↓' : '下一步 →';
+  s.apply();
+}
+document.getElementById('step4Prev').addEventListener('click', function(){ goStep4(curStep4 - 1); });
+document.getElementById('step4Next').addEventListener('click', function(){
+  if (curStep4 === STEPS4.length - 1) document.getElementById('summary4').scrollIntoView({behavior:'smooth'});
+  else goStep4(curStep4 + 1);
+});
+/* 第 11 步點選作答（mainPlane4 的 pick 回呼在此掛上） */
+mainPlane4.state.pickMode = false;
+document.getElementById('mainPlane4').addEventListener('click', function(ev){
+  if (!mainPlane4.state.pickMode) return;
+  var fb = document.getElementById('q3Feedback');
+  if (!fb) return;
+  var g = ev.target.closest ? ev.target.closest('.drag-pt') : null;
+  if (!g) return;
+  var ok = g.getAttribute('data-vec') === 'w';
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok
+    ? '答對了 ✓ ' + colHTML(-1, 3, null, true) + '：向左 1 步、向上 3 步。'
+    : '這支箭頭不是。把上面的數讀成向右或向左，下面的數讀成向上或向下，再找一次。';
+});
+goStep4(0);
+
+/* ---- 章末練習第 1 組：讀箭頭 ---- */
+var READQ4 = [[2,5],[-4,-1],[5,-3],[0,-4],[-6,2]];
+var read4Idx = 0;
+var readPlane4 = createVecPlane(document.getElementById('readPlane4'), {
+  vecs: [['v',READQ4[0][0],READQ4[0][1]]], controls:false, drag:false, showCols:false
+});
+function loadRead4(i){
+  read4Idx = i;
+  var q = READQ4[i];
+  document.getElementById('read4Task').innerHTML =
+    '<div class="big">第 ' + (i+1) + ' 題（共 ' + READQ4.length + ' 題）</div>' +
+    '<div>把 v 寫成一欄：它的上面的數，然後下面的數。</div>';
+  document.getElementById('read4Top').value = '';
+  document.getElementById('read4Bot').value = '';
+  document.getElementById('read4Feedback').className = 'feedback';
+  document.getElementById('read4Next').hidden = true;
+  readPlane4.state.showCols = false;
+  readPlane4.state.legs = false; readPlane4.state.countLegs = false;
+  readPlane4.setVecs([['v',q[0],q[1]]]);
+}
+document.getElementById('read4Next').addEventListener('click', function(){ loadRead4(read4Idx + 1); });
+document.getElementById('read4Check').addEventListener('click', function(){
+  var q = READQ4[read4Idx], fb = document.getElementById('read4Feedback');
+  var top = parseFloat(String(document.getElementById('read4Top').value).replace('−','-'));
+  var bot = parseFloat(String(document.getElementById('read4Bot').value).replace('−','-'));
+  var ok = top === q[0] && bot === q[1];
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  if (ok){
+    fb.innerHTML = '答對了 ✓ ' + acrossText(q[0], q[1]) + '：上面 ' + fmt(q[0]) + '、下面 ' + fmt(q[1]) + '。' +
+      (read4Idx === READQ4.length - 1 ? ' 五題全過 ☕' : '');
+    readPlane4.state.showCols = true; readPlane4.state.legs = true; readPlane4.state.countLegs = true;
+    readPlane4.render();
+    if (read4Idx < READQ4.length - 1) document.getElementById('read4Next').hidden = false;
+  } else {
+    fb.innerHTML = '還不對。提示：上面是從原點數橫的步數（向左是負的）；下面是從 x 軸數直的步數（向下是負的）。虛線幫你數。';
+    readPlane4.state.legs = true; readPlane4.state.countLegs = true;
+    readPlane4.render();
+  }
+});
+loadRead4(0);
+
+/* ---- 章末練習第 2 組：方向與相等 ---- */
+(function(){
+  var dirQ = [[-3,2],[5,1],[-1,-6],[2,-4],[-7,3],[4,4]];
+  var dirNames = { ru:'向右、向上', lu:'向左、向上', ld:'向左、向下', rd:'向右、向下' };
+  buildQuiz2(document.getElementById('dirQuiz4'), dirQ.map(function(q){
+    var ans = (q[0] > 0 ? 'r' : 'l') + (q[1] > 0 ? 'u' : 'd');
+    return {
+      q: colHTML(q[0], q[1], null, true),
+      opts: ['ru','lu','ld','rd'].map(function(k){ return [dirNames[k], k === ans]; }),
+      ok: '上面的數 ' + fmt(q[0]) + ' 說' + (q[0] > 0 ? '向右' : '向左') +
+          '；下面的數 ' + fmt(q[1]) + ' 說' + (q[1] > 0 ? '向上' : '向下') + '。',
+      no: '上面的數 ' + fmt(q[0]) + ' 說' + (q[0] > 0 ? '向右' : '向左') +
+          '；下面的數 ' + fmt(q[1]) + ' 說' + (q[1] > 0 ? '向上' : '向下') + '。'
+    };
+  }));
+  var eqQ = [[[2,5],[5,2]],[[-1,3],[-1,3]],[[0,4],[4,0]],[[3,-2],[3,-2]],[[6,1],[6,-1]]];
+  buildQuiz2(document.getElementById('eqQuiz4'), eqQ.map(function(pair){
+    var a = pair[0], b = pair[1];
+    var same = a[0] === b[0] && a[1] === b[1];
+    var why = same ? '上面對上面、下面對下面：相等。'
+      : (a[0] !== b[0] && a[1] !== b[1]) ? '兩個數字都沒有和對方對上：不相等。'
+      : '一個數字對上、另一個沒有：不相等。';
+    return {
+      q: colHTML(a[0], a[1], null, true) + ' 和 ' + colHTML(b[0], b[1], null, true),
+      opts: [['相等', same], ['不相等', !same]],
+      ok: why, no: why
+    };
+  }));
+})();
+
+/* ---- 章末練習第 3 組：找箭頭 ---- */
+var MATCHQ4 = [
+  { goal:[2,-3], arrows:[[2,-3],[-3,2],[-2,3]], right:0 },
+  { goal:[-4,-1], arrows:[[4,1],[-1,-4],[-4,-1]], right:2 },
+  { goal:[0,5], arrows:[[5,0],[0,5],[0,-5]], right:1 },
+  { goal:[-5,2], arrows:[[5,-2],[-5,2],[2,5]], right:1 }
+];
+var match4Idx = 0;
+var matchPlane4 = createVecPlane(document.getElementById('matchPlane4'), {
+  vecs: [['v',1,1],['w',2,2],['u',3,3]], controls:false, drag:false,
+  showCols:false, labels:false,
+  onPick: function(name, v){
+    var q = MATCHQ4[match4Idx], fb = document.getElementById('match4Feedback');
+    var ok = v.x === q.goal[0] && v.y === q.goal[1];
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = ok
+      ? '答對了 ✓ ' + colHTML(q.goal[0], q.goal[1], null, true) + '：' + acrossText(q.goal[0], q.goal[1]) + '。' +
+        (match4Idx === MATCHQ4.length - 1 ? ' 四題全過 ☕' : '')
+      : '這支箭頭是' + acrossText(v.x, v.y) + '：它是 ' + colHTML(v.x, v.y, null, true) +
+        '。把上面的數讀成向右或向左，下面的數讀成向上或向下。';
+    if (ok && match4Idx < MATCHQ4.length - 1) document.getElementById('match4Next').hidden = false;
+  }
+});
+matchPlane4.state.pickMode = true;
+function loadMatch4(i){
+  match4Idx = i;
+  var q = MATCHQ4[i];
+  document.getElementById('match4Task').innerHTML =
+    '<div class="big">第 ' + (i+1) + ' 題（共 ' + MATCHQ4.length + ' 題）</div>' +
+    '<div>哪支箭頭是 ' + colHTML(q.goal[0], q.goal[1], null, true) + '？點它的尖端。</div>';
+  document.getElementById('match4Feedback').className = 'feedback';
+  document.getElementById('match4Next').hidden = true;
+  matchPlane4.state.pickMode = true;
+  matchPlane4.setVecs([['v',q.arrows[0][0],q.arrows[0][1]],
+                       ['w',q.arrows[1][0],q.arrows[1][1]],
+                       ['u',q.arrows[2][0],q.arrows[2][1]]]);
+}
+document.getElementById('match4Next').addEventListener('click', function(){ loadMatch4(match4Idx + 1); });
+loadMatch4(0);
+
+/* ---- 章末練習第 4 組：做出向量 ---- */
+var MAKEQ4 = [
+  { prompt:'讓 v = ' + colHTML(2, -3, '#35a05a', true) + '。', goal:[2,-3] },
+  { prompt:'讓 v = ' + colHTML(-5, 0, '#35a05a', true) + '。', goal:[-5,0] },
+  { prompt:'讓 v 是從原點到點 (−1, −4) 的箭頭。', goal:[-1,-4] },
+  { prompt:'讓 v 直直向下，長 3 步。', goal:[0,-3] },
+  { prompt:'讓 v 是 ' + colHTML(4, 1, null, true) + ' 的對調：同樣的兩個數字，換個順序。', goal:[1,4] }
+];
+var make4Idx = 0;
+var makePlane4 = createVecPlane(document.getElementById('makePlane4'), {
+  vecs: [['v',1,1]], controls:true, legs:true
+});
+function loadMake4(i){
+  make4Idx = i;
+  var q = MAKEQ4[i];
+  document.getElementById('make4Task').innerHTML =
+    '<div class="big">第 ' + (i+1) + ' 題（共 ' + MAKEQ4.length + ' 題）</div><div>' + q.prompt + '</div>';
+  document.getElementById('make4Feedback').className = 'feedback';
+  document.getElementById('make4Next').hidden = true;
+  makePlane4.setVecs([['v',1,1]]);
+}
+document.getElementById('make4Reset').addEventListener('click', function(){ loadMake4(make4Idx); });
+document.getElementById('make4Next').addEventListener('click', function(){ loadMake4(make4Idx + 1); });
+document.getElementById('make4Check').addEventListener('click', function(){
+  var q = MAKEQ4[make4Idx], v = makePlane4.getVec('v'), fb = document.getElementById('make4Feedback');
+  var ok = v.x === q.goal[0] && v.y === q.goal[1];
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok ? '答對了 ✓ ' + acrossText(q.goal[0], q.goal[1]) + '。' +
+                      (make4Idx === MAKEQ4.length - 1 ? ' 五題全過 ☕' : '')
+                    : '還沒到。' + makeHint4(q.goal[0], q.goal[1], v.x, v.y);
+  if (ok && make4Idx < MAKEQ4.length - 1) document.getElementById('make4Next').hidden = false;
+});
+loadMake4(0);
+
+/* ---- 自由探索 ---- */
+var playPlane4 = createVecPlane(document.getElementById('playPlane4'), {
+  vecs: [['v',3,2],['w',-2,1]], controls:true, legs:true
+});
+document.getElementById('play4Reset').addEventListener('click', function(){
+  playPlane4.setVecs([['v',3,2],['w',-2,1]]);
+});
+
 /* ================= 章節切換 ================= */
 var CHAPTER_META = {
   1:{title:'一條方程式，一條直線', sub:'中文互動線性代數 · 第一單元 第一章',
@@ -2314,12 +3088,16 @@ var CHAPTER_META = {
      eq:'<span>2x − y = 0</span><span class="arrow">＋</span><span>−x + 2y = 3</span><span class="arrow">→</span><span>交點 (1, 2)</span>', mins:'約 11 分鐘'},
   3:{title:'相交、平行，還是同一條線', sub:'中文互動線性代數 · 第一單元 第三章',
      lede:'兩條線相遇的方式只有三種：相遇一次、永遠不相遇、處處相遇。這一章學會只看數字，就判斷出是哪一種。',
-     eq:'<span>相交</span><span class="arrow">·</span><span>平行</span><span class="arrow">·</span><span>同一條線</span>', mins:'約 10 分鐘'}
+     eq:'<span>相交</span><span class="arrow">·</span><span>平行</span><span class="arrow">·</span><span>同一條線</span>', mins:'約 10 分鐘'},
+  4:{title:'向量：箭頭與一欄數字', sub:'中文互動線性代數 · 第一單元 第四章',
+     lede:'兩個數字，一上一下寫著，組成一種新的東西——而每一個這樣的東西，也都是一支箭頭。改數字，箭頭就動；拖箭頭，數字跟著變。',
+     eq:'<span>v = </span><span class="colvec sm" style="color:#7fd6a4"><span>3</span><span>2</span></span><span class="arrow">⇄</span><span>一支箭頭</span>', mins:'約 9 分鐘'}
 };
 function showChapter(n, scroll){
   document.getElementById('ch1View').hidden = n !== 1;
   document.getElementById('ch2View').hidden = n !== 2;
   document.getElementById('ch3View').hidden = n !== 3;
+  document.getElementById('ch4View').hidden = n !== 4;
   var meta = CHAPTER_META[n];
   document.getElementById('heroTitle').textContent = meta.title;
   document.getElementById('heroSub').textContent = meta.sub;
@@ -2328,7 +3106,7 @@ function showChapter(n, scroll){
   document.getElementById('heroMins').textContent = meta.mins;
   document.getElementById('heroStart').setAttribute('href', n === 1 ? '#chapter' : '#chapter' + n);
   document.getElementById('heroPlay').setAttribute('href', n === 1 ? '#playground' : '#playground' + n);
-  document.title = '中文互動線性代數｜第' + ['','一','二','三'][n] + '章 ' + meta.title;
+  document.title = '中文互動線性代數｜第' + ['','一','二','三','四'][n] + '章 ' + meta.title;
   document.querySelectorAll('[data-chapter-btn]').forEach(function(b){
     var on = parseInt(b.dataset.chapterBtn, 10) === n;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -2346,6 +3124,7 @@ document.addEventListener('click', function(ev){
 });
 if (location.hash === '#ch2' || location.hash === '#chapter2') showChapter(2, false);
 if (location.hash === '#ch3' || location.hash === '#chapter3') showChapter(3, false);
+if (location.hash === '#ch4' || location.hash === '#chapter4') showChapter(4, false);
 
 </script>
 </body>
